@@ -284,20 +284,18 @@
                     <h2 class="text-xl font-extrabold text-primary dark:text-white m-0">Formative Self-Assessment</h2>
                     <span id="quiz-pool-size" class="px-3 py-1 rounded-full text-xs font-bold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300"></span>
                 </div>
-                <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Test your mastery of <strong>Module 1: Introduction to AI, ML Landscape & Ethics</strong> with randomized scenario MCQs, fill-in-the-blanks, drag-and-drop ordering, concept matching, and live in-browser Python coding tasks. Best scores are saved automatically to your dashboard.</p>
+                <p class="text-sm text-slate-600 dark:text-slate-400 mb-5">Test your mastery of <strong>Module 1: Introduction to AI, ML Landscape & Ethics</strong> with randomized scenario MCQs, fill-in-the-blanks, drag-and-drop ordering, concept matching, and contextualized in-browser Python (Pyodide) coding labs with starter code, hints, and live output checking. Best scores are saved automatically to your dashboard.</p>
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-6">
                     <div>
-                        <label for="quiz-count" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Number of Questions</label>
+                        <label for="quiz-count" class="block text-xs font-bold uppercase tracking-wider text-slate-500 mb-1.5">Quiz Length</label>
                         <select id="quiz-count" class="w-full px-4 py-2.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm font-semibold text-slate-900 dark:text-white outline-none focus:border-secondary">
-                            <option value="5">5 Questions (Quick Check)</option>
-                            <option value="10" selected>10 Questions (Standard Revision)</option>
-                            <option value="15">15 Questions (Deep Practice)</option>
-                            <option value="99">All Questions in Bank</option>
+                            <option value="15" selected>15 Questions (Standard Quiz — incl. 2 Coding Labs)</option>
+                            <option value="30">30 Questions (Comprehensive Mastery — incl. 3 Coding Labs)</option>
                         </select>
                     </div>
                     <div class="p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800/70 border border-slate-200 dark:border-slate-700 text-xs text-slate-600 dark:text-slate-300">
                         <div class="font-bold text-primary dark:text-sky-400 mb-1">Revision Target: ≥ 70%</div>
-                        <div>Up to 3 attempts • Instant explanations after submission • Python engine loads only when you run code.</div>
+                        <div>Up to 3 attempts • Live Pyodide Python execution &amp; model solutions • Instant explanations after submission.</div>
                     </div>
                 </div>
                 <button id="q-start" type="button" class="w-full sm:w-auto px-8 py-3 rounded-xl bg-secondary hover:bg-amber-500 text-slate-950 font-extrabold text-sm shadow-md transition-colors cursor-pointer">Start Quiz →</button>
@@ -342,153 +340,7 @@
         </div>
     </div>
 </main>
-<script>window.EIARI4A_QUIZ_DATA = {
-            "scenario": [
-                {
-                    "type": "scenario",
-                    "question": "What is the primary difference between Weak AI (ANI) and Strong AI (AGI)?",
-                    "options": [
-                        "Weak AI is specialized for specific tasks, while Strong AI has general human-like reasoning.",
-                        "Weak AI is older, while Strong AI is a newer technology.",
-                        "Weak AI runs on CPUs, while Strong AI runs on GPUs.",
-                        "There is no difference; they are synonyms."
-                    ],
-                    "answer": "Weak AI is specialized for specific tasks, while Strong AI has general human-like reasoning.",
-                    "explanation": "Weak AI (Artificial Narrow Intelligence) excels at specific tasks (like Chess or Chatbots), whereas Strong AI (Artificial General Intelligence) creates machines with human-level reasoning across any domain."
-                },
-                {
-                    "type": "scenario",
-                    "question": "An AI hiring tool consistently downgrades resumes from women because it was trained on historical data dominated by men. What kind of bias is this?",
-                    "options": [
-                        "Historical Bias",
-                        "Measurement Bias",
-                        "Sampling Bias",
-                        "Evaluation Bias"
-                    ],
-                    "answer": "Historical Bias",
-                    "explanation": "The data reflects the prejudices of the past. The model is effectively \"laundering\" human bias."
-                },
-                {
-                    "type": "scenario",
-                    "question": "What is \"Red Teaming\" in AI?",
-                    "options": [
-                        "Simulating adversarial attacks to find vulnerabilities or harmful outputs (Ethical Hacking).",
-                        "The marketing team for the AI.",
-                        "The team that stops the AI.",
-                        "A communist AI."
-                    ],
-                    "answer": "Simulating adversarial attacks to find vulnerabilities or harmful outputs (Ethical Hacking).",
-                    "explanation": "Red Team attacks. Blue Team defends. It is crucial for finding jailbreaks before users do."
-                },
-                {
-                    "type": "scenario",
-                    "question": "What is the \"Black Box\" problem?",
-                    "options": [
-                        "Deep Learning models are so complex that even their creators cannot fully explain *why* they made a specific decision.",
-                        "The server is painted black.",
-                        "The data is encrypted.",
-                        "The model is closed source."
-                    ],
-                    "answer": "Deep Learning models are so complex that even their creators cannot fully explain *why* they made a specific decision.",
-                    "explanation": "Millions of floating point numbers are hard to interpret as \"reasoning\"."
-                }
-            ],
-            "fill_blank": [
-                {
-                    "type": "fill_blank",
-                    "question": "The _______ Conference in 1956 is considered the birthplace of AI as a field.",
-                    "answer": "Dartmouth",
-                    "explanation": "John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon organized this conference where the term \"Artificial Intelligence\" was coined."
-                },
-                {
-                    "type": "fill_blank",
-                    "question": "The _______ Problem refers to the challenge of ensuring that AI systems' goals and behaviors match human values and intent.",
-                    "answer": "Alignment",
-                    "explanation": "\"Make me happy\" -> AI injects heroin. This is a misalignment of intent vs execution."
-                },
-                {
-                    "type": "fill_blank",
-                    "question": "_______ (XAI) is a set of processes and methods that allows human users to comprehend and trust the results and output created by machine learning algorithms.",
-                    "answer": "Explainability",
-                    "explanation": "Trust is essential for adoption in high-stakes fields like Medicine or Law."
-                },
-                {
-                    "type": "fill_blank",
-                    "question": "Data _______ is an adversarial attack where malicious data is injected into the training set to corrupt the models behavior.",
-                    "answer": "Poisoning",
-                    "explanation": "A \"Backdoor\" attack."
-                }
-            ],
-            "matching": [
-                {
-                    "type": "matching",
-                    "question": "Match the AI Era to its description",
-                    "pairs": {
-                        "Symbolic AI": "Logic-based rules and symbols (Good Old Fashioned AI)",
-                        "Connectionism": "Neural networks mimicking the brain",
-                        "Statistical Learning": "Learning patterns from data using probability",
-                        "Deep Learning": "Multi-layered neural networks for complex patterns"
-                    },
-                    "explanation": "Symbolic AI ruled the 50s-80s using rules. Connectionism introduced neural nets. Statistical learning brought probability in the 90s. Deep Learning is the modern power behind things like GPT."
-                },
-                {
-                    "type": "matching",
-                    "question": "Match the Ethical Principle to its description",
-                    "pairs": {
-                        "Fairness": "Ensuring AI does not discriminate against protected groups (Race, Gender)",
-                        "Transparency": "Understanding how and why an AI system makes decisions (Explainability)",
-                        "Accountability": "Determining who is responsible when an AI system fails",
-                        "Privacy": "Protecting user data and right to be forgotten"
-                    },
-                    "explanation": "The pillar of Responsible AI."
-                },
-                {
-                    "type": "matching",
-                    "question": "Match the Regulation/Framework to its Region",
-                    "pairs": {
-                        "EU AI Act": "European Union (Risk-based approach)",
-                        "NIST AI RMF": "USA (Risk Management Framework)",
-                        "GDPR": "Europe (Data Privacy)",
-                        "POPIA": "South Africa (Protection of Personal Information)"
-                    },
-                    "explanation": "AI is now a regulated industry."
-                }
-            ],
-            "ordering": [
-                {
-                    "type": "ordering",
-                    "question": "arrange the timeline of AI History",
-                    "sequence": [
-                        "Turing Test Proposed (1950)",
-                        "Dartmouth Conference (1956)",
-                        "First AI Winter (1974-1980)",
-                        "Deep Blue beats Kasparov (1997)",
-                        "AlexNet Breakthrough (2012)"
-                    ],
-                    "explanation": "It started with Turing, grew at Dartmouth, hit a Winter in the 70s, recovered with Deep Blue, and exploded with Deep Learning (AlexNet)."
-                },
-                {
-                    "type": "ordering",
-                    "question": "Order the Risk Levels in the EU AI Act (High to Low)",
-                    "sequence": [
-                        "Unacceptable Risk (Banned, e.g., Social Scoring)",
-                        "High Risk (Metrics/Recruitment - Strict Compliance)",
-                        "Limited Risk (Chatbots - Transparency required)",
-                        "Minimal Risk (Spam filters - No requirements)"
-                    ],
-                    "explanation": "A tiered approach. Not all AI is dangerous."
-                }
-            ],
-            "code": [
-                {
-                    "type": "code",
-                    "question": "Write the Python code to import NLTK and download the 'punkt' tokenizer",
-                    "starter": "",
-                    "answer": "",
-                    "explanation": ""
-                }
-            ]
-        };</script>
+<script>window.EIARI4A_QUIZ_DATA = {"scenario": [{"type": "scenario", "question": "What is the primary difference between Weak AI (ANI) and Strong AI (AGI)?", "options": ["Weak AI is specialized for specific tasks, while Strong AI has general human-like reasoning.", "Weak AI is older, while Strong AI is a newer technology.", "Weak AI runs on CPUs, while Strong AI runs on GPUs.", "There is no difference; they are synonyms."], "answer": "Weak AI is specialized for specific tasks, while Strong AI has general human-like reasoning.", "explanation": "Weak AI (Artificial Narrow Intelligence) excels at specific tasks (like Chess or Chatbots), whereas Strong AI (Artificial General Intelligence) creates machines with human-level reasoning across any domain."}, {"type": "scenario", "question": "An AI hiring tool consistently downgrades resumes from women because it was trained on historical data dominated by men. What kind of bias is this?", "options": ["Historical Bias", "Measurement Bias", "Sampling Bias", "Evaluation Bias"], "answer": "Historical Bias", "explanation": "The data reflects the prejudices of the past. The model is effectively \"laundering\" human bias."}, {"type": "scenario", "question": "What is \"Red Teaming\" in AI?", "options": ["Simulating adversarial attacks to find vulnerabilities or harmful outputs (Ethical Hacking).", "The marketing team for the AI.", "The team that stops the AI.", "A communist AI."], "answer": "Simulating adversarial attacks to find vulnerabilities or harmful outputs (Ethical Hacking).", "explanation": "Red Team attacks. Blue Team defends. It is crucial for finding jailbreaks before users do."}, {"type": "scenario", "question": "What is the \"Black Box\" problem?", "options": ["Deep Learning models are so complex that even their creators cannot fully explain *why* they made a specific decision.", "The server is painted black.", "The data is encrypted.", "The model is closed source."], "answer": "Deep Learning models are so complex that even their creators cannot fully explain *why* they made a specific decision.", "explanation": "Millions of floating point numbers are hard to interpret as \"reasoning\"."}, {"type": "scenario", "question": "According to Géron (Ch. 1), which ML system learns incrementally by feeding data instances sequentially or in mini-batches?", "options": ["Online learning", "Batch learning", "Instance-based learning", "Symbolic rule inference"], "answer": "Online learning", "explanation": "Online learning updates parameters incrementally on streaming data, ideal for rapidly changing environments or huge datasets."}, {"type": "scenario", "question": "What distinguishes instance-based learning (e.g., KNN) from model-based learning (e.g., Linear Regression)?", "options": ["Instance-based memorizes training examples and compares new points using a similarity measure", "Instance-based always uses deep neural networks", "Model-based requires no training data", "Instance-based cannot perform classification"], "answer": "Instance-based memorizes training examples and compares new points using a similarity measure", "explanation": "Géron Ch. 1: Instance-based systems generalize via similarity to stored instances; model-based systems fit parameters to build a predictive model."}, {"type": "scenario", "question": "Which phenomenon describes society discounting a capability as 'not real AI' as soon as it becomes routine software?", "options": ["The AI Effect", "The Turing Gap", "The Curse of Dimensionality", "Mode Collapse"], "answer": "The AI Effect", "explanation": "Chess engines and OCR were once flagship AI milestones but are now treated as ordinary computing."}, {"type": "scenario", "question": "Why are GPUs far superior to CPUs for training modern Deep Learning models?", "options": ["GPUs contain thousands of cores optimized for massively parallel matrix operations", "GPUs have higher single-thread clock speeds", "CPUs cannot execute floating-point multiplication", "GPUs eliminate the need for training datasets"], "answer": "GPUs contain thousands of cores optimized for massively parallel matrix operations", "explanation": "Deep learning relies heavily on parallel tensor/matrix multiplications, matching GPU SIMD/tensor-core architectures."}, {"type": "scenario", "question": "Google's Tensor Processing Unit (TPU) is best classified as which type of AI hardware?", "options": ["ASIC (Application-Specific Integrated Circuit)", "General-purpose CPU", "FPGA", "Microcontroller"], "answer": "ASIC (Application-Specific Integrated Circuit)", "explanation": "TPUs are custom-hardwired ASICs built specifically for systolic-array matrix multiplication in neural networks."}, {"type": "scenario", "question": "Under South Africa's POPIA (Protection of Personal Information Act), what is a core obligation when building AI datasets?", "options": ["Obtain lawful consent, minimize personal data collected, and protect data subjects' privacy", "Publish all raw citizen datasets publicly for transparency", "Train only on unencrypted production databases", "Delete model weights after every prediction"], "answer": "Obtain lawful consent, minimize personal data collected, and protect data subjects' privacy", "explanation": "POPIA mandates lawful processing, purpose limitation, minimization, and security safeguards for personal information."}, {"type": "scenario", "question": "Which AI school of thought relies on agents interacting with an environment through trial, reward, and feedback?", "options": ["Behaviorism", "Symbolism", "Expert Rule Engineering", "Static Knowledge Graphs"], "answer": "Behaviorism", "explanation": "Behaviorism emphasizes perception-action loops in dynamic environments, underpinning robotics and reinforcement learning."}, {"type": "scenario", "question": "In Géron Ch. 1, what are the two fundamental causes of poor Machine Learning performance?", "options": ["Bad data and bad algorithms", "Too much RAM and fast GPUs", "Python version and IDE theme", "High resolution images and clean labels"], "answer": "Bad data and bad algorithms", "explanation": "Géron groups all ML challenges into bad data (insufficient, nonrepresentative, noisy, irrelevant features) and bad algorithms (overfitting/underfitting)."}, {"type": "scenario", "question": "A credit-scoring model trained exclusively on urban customers fails badly on rural applicants. Which data challenge from Géron Ch. 1 is this?", "options": ["Nonrepresentative training data (Sampling Bias)", "Over-regularization", "Gradient explosion", "Feature scaling error"], "answer": "Nonrepresentative training data (Sampling Bias)", "explanation": "If the training sample does not represent the deployment population, generalization fails even with a great algorithm."}, {"type": "scenario", "question": "Which AI capability level describes ALL currently deployed AI systems (including ChatGPT, AlphaFold, and Tesla Autopilot)?", "options": ["Artificial Narrow Intelligence (ANI)", "Artificial General Intelligence (AGI)", "Artificial Super Intelligence (ASI)", "Conscious Symbolic AI"], "answer": "Artificial Narrow Intelligence (ANI)", "explanation": "Every production AI today is Narrow AI — powerful within defined tasks but lacking general human-level reasoning across arbitrary domains."}, {"type": "scenario", "question": "What is the 'First AI Winter' (1974–1980) primarily attributed to?", "options": ["Over-optimistic promises and inability of early symbolic systems to handle real-world ambiguity and compute limits", "Lack of internet access for downloading Python", "Banning of neural networks by governments", "Excessive GPU energy bills"], "answer": "Over-optimistic promises and inability of early symbolic systems to handle real-world ambiguity and compute limits", "explanation": "Early symbolic systems struggled with combinatorial explosion and messy real-world perception, causing funding cuts."}], "fill_blank": [{"type": "fill_blank", "question": "The _______ Conference in 1956 is considered the birthplace of AI as a field.", "answer": "Dartmouth", "explanation": "John McCarthy, Marvin Minsky, Nathaniel Rochester, and Claude Shannon organized this conference where the term \"Artificial Intelligence\" was coined."}, {"type": "fill_blank", "question": "The _______ Problem refers to the challenge of ensuring that AI systems' goals and behaviors match human values and intent.", "answer": "Alignment", "explanation": "\"Make me happy\" -> AI injects heroin. This is a misalignment of intent vs execution."}, {"type": "fill_blank", "question": "_______ (XAI) is a set of processes and methods that allows human users to comprehend and trust the results and output created by machine learning algorithms.", "answer": "Explainability", "explanation": "Trust is essential for adoption in high-stakes fields like Medicine or Law."}, {"type": "fill_blank", "question": "Data _______ is an adversarial attack where malicious data is injected into the training set to corrupt the models behavior.", "answer": "Poisoning", "explanation": "A \"Backdoor\" attack."}, {"type": "fill_blank", "question": "An _______ is a custom-hardwired AI chip such as Google's TPU designed specifically for neural network math.", "answer": "ASIC", "explanation": "Application-Specific Integrated Circuits maximize throughput per watt for fixed matrix workloads."}, {"type": "fill_blank", "question": "In the AI Ecosystem Relationship Triangle, Cloud Computing is the body, Big Data is the memory, and _______ is the sensory nervous system.", "answer": "IoT", "explanation": "Internet of Things devices collect real-world telemetry and actuate edge decisions."}, {"type": "fill_blank", "question": "In Géron Ch. 1, selecting the most useful features, combining features, and discarding irrelevant ones is called Feature _______.", "answer": "Engineering", "explanation": "Feature Engineering (selection + extraction) is often the single highest-leverage step in ML project success."}], "matching": [{"type": "matching", "question": "Match the AI Era to its description", "pairs": {"Symbolic AI": "Logic-based rules and symbols (Good Old Fashioned AI)", "Connectionism": "Neural networks mimicking the brain", "Statistical Learning": "Learning patterns from data using probability", "Deep Learning": "Multi-layered neural networks for complex patterns"}, "explanation": "Symbolic AI ruled the 50s-80s using rules. Connectionism introduced neural nets. Statistical learning brought probability in the 90s. Deep Learning is the modern power behind things like GPT."}, {"type": "matching", "question": "Match the Ethical Principle to its description", "pairs": {"Fairness": "Ensuring AI does not discriminate against protected groups (Race, Gender)", "Transparency": "Understanding how and why an AI system makes decisions (Explainability)", "Accountability": "Determining who is responsible when an AI system fails", "Privacy": "Protecting user data and right to be forgotten"}, "explanation": "The pillar of Responsible AI."}, {"type": "matching", "question": "Match the Regulation/Framework to its Region", "pairs": {"EU AI Act": "European Union (Risk-based approach)", "NIST AI RMF": "USA (Risk Management Framework)", "GDPR": "Europe (Data Privacy)", "POPIA": "South Africa (Protection of Personal Information)"}, "explanation": "AI is now a regulated industry."}, {"type": "matching", "question": "Match each AI hardware accelerator to its defining engineering strength", "pairs": {"CPU": "Few powerful cores optimized for serial OS & control logic", "GPU": "Thousands of parallel cores for dense matrix training", "ASIC (TPU)": "Hardwired silicon delivering peak TOPS/watt for tensor math", "FPGA": "Reconfigurable hardware logic adaptable to evolving algorithms"}, "explanation": "Modern AI compute spans CPUs, GPUs, ASICs, and FPGAs depending on latency, flexibility, and power constraints."}], "ordering": [{"type": "ordering", "question": "arrange the timeline of AI History", "sequence": ["Turing Test Proposed (1950)", "Dartmouth Conference (1956)", "First AI Winter (1974-1980)", "Deep Blue beats Kasparov (1997)", "AlexNet Breakthrough (2012)"], "explanation": "It started with Turing, grew at Dartmouth, hit a Winter in the 70s, recovered with Deep Blue, and exploded with Deep Learning (AlexNet)."}, {"type": "ordering", "question": "Order the Risk Levels in the EU AI Act (High to Low)", "sequence": ["Unacceptable Risk (Banned, e.g., Social Scoring)", "High Risk (Metrics/Recruitment - Strict Compliance)", "Limited Risk (Chatbots - Transparency required)", "Minimal Risk (Spam filters - No requirements)"], "explanation": "A tiered approach. Not all AI is dangerous."}, {"type": "ordering", "question": "Order the major eras in the History of Artificial Intelligence chronologically", "sequence": ["Dartmouth Conference & Early Symbolic Reasoning (1956–1973)", "First AI Winter (1974–1980)", "Expert Systems & Knowledge Period (1980s)", "Deep Learning & Generative AI Era (2010s–Present)"], "explanation": "AI progressed cyclically from symbolic optimism through AI winters and expert systems to today's data-driven deep learning era."}], "code": [{"type": "code", "question": "Algorithmic Bias Audit: Compute Selection Rate & Disparate Impact Ratio", "context": "You are auditing an AI hiring screening tool (Module 1 Ethics Lab). Two applicant groups (Group A and Group B) were screened. Under the 80% (four-fifths) rule, a Disparate Impact Ratio (selection_rate_B / selection_rate_A) below 0.80 flags potential adverse bias.", "task": "Complete the code to compute `rate_a`, `rate_b`, and `di_ratio = rate_b / rate_a`, then print `round(di_ratio, 2)`.", "expected_output": "0.5", "starter_code": "group_a_applied, group_a_hired = 100, 60\ngroup_b_applied, group_b_hired = 100, 30\n\n# TODO: Calculate selection rates and disparate impact ratio\nrate_a = 0\nrate_b = 0\ndi_ratio = 0\n\nprint(round(di_ratio, 2))\n", "hint": "Use `rate_a = group_a_hired / group_a_applied`, `rate_b = group_b_hired / group_b_applied`, and `di_ratio = rate_b / rate_a`.", "answer": "group_a_applied, group_a_hired = 100, 60\ngroup_b_applied, group_b_hired = 100, 30\nrate_a = group_a_hired / group_a_applied\nrate_b = group_b_hired / group_b_applied\ndi_ratio = rate_b / rate_a\nprint(round(di_ratio, 2))", "check_tokens": ["group_a_hired", "group_b_hired", "rate_b / rate_a"], "explanation": "Group A has a 60% selection rate and Group B has 30%, giving a Disparate Impact Ratio of 0.50 (< 0.80), which fails the four-fifths fairness rule."}, {"type": "code", "question": "Rule-Based AI (Symbolism) vs. Data-Driven Threshold Classifier", "context": "In Module 1 (Symbolic AI / Expert Systems), engineers encode explicit `if/else` rules. A substation monitor classifies transformer alerts as 'CRITICAL' if temperature > 85°C OR vibration > 7.5 mm/s, otherwise 'NORMAL'.", "task": "Complete the `classify_alert(temp, vib)` function so running the test prints `['NORMAL', 'CRITICAL', 'CRITICAL']`.", "expected_output": "['NORMAL', 'CRITICAL', 'CRITICAL']", "starter_code": "def classify_alert(temp, vib):\n    # TODO: Return 'CRITICAL' if temp > 85 or vib > 7.5 else 'NORMAL'\n    pass\n\nreadings = [(72, 4.1), (91, 3.2), (80, 8.4)]\nprint([classify_alert(t, v) for t, v in readings])\n", "hint": "Use `return 'CRITICAL' if (temp > 85 or vib > 7.5) else 'NORMAL'`.", "answer": "def classify_alert(temp, vib):\n    return 'CRITICAL' if (temp > 85 or vib > 7.5) else 'NORMAL'\n\nreadings = [(72, 4.1), (91, 3.2), (80, 8.4)]\nprint([classify_alert(t, v) for t, v in readings])", "check_tokens": ["temp > 85", "vib > 7.5", "CRITICAL", "NORMAL"], "explanation": "Symbolic rule engines encode explicit logical thresholds. They are transparent but brittle when sensor patterns grow complex."}, {"type": "code", "question": "AI Hardware Speedup: Estimate GPU Parallel Speedup Over CPU", "context": "Module 1 covers why GPUs accelerate Deep Learning via massive parallelism. Suppose a matrix workload takes 120 seconds on a serial CPU and 4.8 seconds on an NVIDIA GPU.", "task": "Compute `speedup = cpu_time / gpu_time` and print the formatted result rounded to 1 decimal place (expected: `25.0x`).", "expected_output": "25.0x", "starter_code": "cpu_time = 120.0\ngpu_time = 4.8\n\n# TODO: Calculate speedup and print like '25.0x'\nspeedup = 0\nprint(f'{speedup:.1f}x')\n", "hint": "Set `speedup = cpu_time / gpu_time`.", "answer": "cpu_time = 120.0\ngpu_time = 4.8\nspeedup = cpu_time / gpu_time\nprint(f'{speedup:.1f}x')", "check_tokens": ["cpu_time / gpu_time"], "explanation": "Speedup = T_cpu / T_gpu = 120.0 / 4.8 = 25.0x. Parallel GPU cores execute thousands of matrix multiply-accumulate operations simultaneously."}]};</script>
 <script src="../../assets/quiz.js"></script>
 <footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
     <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
