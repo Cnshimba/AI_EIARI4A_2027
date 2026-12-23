@@ -1,4 +1,4 @@
-/* EIARI4A 2027 — Modern Interactive Quiz Engine (Contextualized Pyodide + 15/30 Mode) */
+/* EIARI4A 2027 — Modern Interactive Quiz Engine (40% Live Pyodide + Scenario MCQs + Multi-Select + 15/30 Mode) */
 (function () {
     let questions = [];
     let currentIdx = 0;
@@ -31,11 +31,13 @@
     function collectBuckets() {
         const data = window.EIARI4A_QUIZ_DATA || {};
         const code = Array.isArray(data.code) ? [...data.code] : [];
-        const other = [];
-        Object.keys(data).forEach((k) => {
-            if (k !== "code" && Array.isArray(data[k])) other.push(...data[k]);
-        });
-        return { code, other, total: code.length + other.length };
+        const scenario = Array.isArray(data.scenario) ? [...data.scenario] : [];
+        const multi_select = Array.isArray(data.multi_select) ? [...data.multi_select] : [];
+        const fill_blank = Array.isArray(data.fill_blank) ? [...data.fill_blank] : [];
+        const matching = Array.isArray(data.matching) ? [...data.matching] : [];
+        const ordering = Array.isArray(data.ordering) ? [...data.ordering] : [];
+        const total = code.length + scenario.length + multi_select.length + fill_blank.length + matching.length + ordering.length;
+        return { code, scenario, multi_select, fill_blank, matching, ordering, total };
     }
 
     function isAnswered(idx) {
@@ -59,6 +61,12 @@
     function checkQuestion(q, ans, idx) {
         if (q.type === "scenario" || q.type === "mcq") {
             return ans === q.answer;
+        }
+        if (q.type === "multi_select") {
+            if (!Array.isArray(ans) || !Array.isArray(q.answer)) return false;
+            const uSet = new Set(ans);
+            const aSet = new Set(q.answer);
+            return uSet.size === aSet.size && [...aSet].every((v) => uSet.has(v));
         }
         if (q.type === "fill_blank") {
             return String(ans || "").trim().toLowerCase() === String(q.answer || "").trim().toLowerCase();
@@ -106,8 +114,9 @@
         if (!box) return;
 
         const answeredCnt = questions.filter((_, i) => isAnswered(i)).length;
+        const codeCnt = questions.filter((q) => q.type === "code").length;
         if (bar) bar.style.width = `${Math.round((answeredCnt / Math.max(questions.length, 1)) * 100)}%`;
-        if (txt) txt.textContent = `Question ${currentIdx + 1} of ${questions.length} • ${answeredCnt} answered`;
+        if (txt) txt.textContent = `Question ${currentIdx + 1} of ${questions.length} • ${answeredCnt} answered • ${codeCnt} Live Python (${Math.round((codeCnt / Math.max(questions.length, 1)) * 100)}%)`;
 
         box.innerHTML = questions.map((q, i) => {
             let cls = "q-step-pill";
@@ -117,7 +126,8 @@
             } else if (isAnswered(i)) {
                 cls += " answered";
             }
-            return `<button type="button" class="${cls}" data-jump="${i}">${i + 1}</button>`;
+            const tag = q.type === "code" ? " title=\"Live Python Code\"" : (q.type === "multi_select" ? " title=\"Multiple Answers\"" : "");
+            return `<button type="button" class="${cls}" data-jump="${i}"${tag}>${i + 1}</button>`;
         }).join("");
 
         box.querySelectorAll("[data-jump]").forEach((b) => {
@@ -150,14 +160,16 @@
         aceEditors = {};
 
         questions.forEach((q, idx) => {
-            const typeBadge = {
-                scenario: "Multiple Choice",
-                mcq: "Multiple Choice",
-                fill_blank: "Fill in the Blank",
-                matching: "Match Pairs",
-                ordering: "Order Sequence",
-                code: "Live Python Code (Pyodide)"
-            }[q.type] || "Question";
+            const badgeMap = {
+                scenario: ["Scenario MCQ (Single Choice)", "bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300"],
+                mcq: ["Scenario MCQ (Single Choice)", "bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300"],
+                multi_select: ["Multiple Answers (Select All)", "bg-indigo-100 dark:bg-indigo-900/40 text-indigo-800 dark:text-indigo-300"],
+                fill_blank: ["Fill in the Blank", "bg-sky-100 dark:bg-sky-900/40 text-sky-800 dark:text-sky-300"],
+                matching: ["Match Pairs", "bg-teal-100 dark:bg-teal-900/40 text-teal-800 dark:text-teal-300"],
+                ordering: ["Order Sequence", "bg-purple-100 dark:bg-purple-900/40 text-purple-800 dark:text-purple-300"],
+                code: ["Live Python Code (Pyodide)", "bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"]
+            };
+            const [typeBadge, badgeCls] = badgeMap[q.type] || ["Question", "bg-amber-100 text-amber-800"];
 
             let bodyHtml = "";
             if (q.type === "scenario" || q.type === "mcq") {
@@ -166,7 +178,18 @@
                     <button type="button" data-opt-idx="${idx}" data-val="${escapeHtml(opt)}"
                         class="q-opt w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-secondary transition-all flex items-start gap-3 cursor-pointer">
                         <span class="w-6 h-6 rounded-full border-2 border-slate-300 dark:border-slate-600 flex-shrink-0 flex items-center justify-center text-xs font-bold mt-0.5">${String.fromCharCode(65 + oi)}</span>
-                        <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100">${escapeHtml(opt)}</span>
+                        <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100">${formatRichText(opt)}</span>
+                    </button>`).join("") + `</div>`;
+            } else if (q.type === "multi_select") {
+                const opts = shuffle(q.options || []);
+                userAnswers[idx] = [];
+                bodyHtml = `
+                    <p class="text-xs font-semibold text-indigo-600 dark:text-indigo-400 mb-3">Select ALL correct options below (multiple answers apply):</p>
+                    <div class="space-y-2.5" data-multi-group="${idx}">` + opts.map((opt) => `
+                    <button type="button" data-multi-idx="${idx}" data-val="${escapeHtml(opt)}"
+                        class="q-multi w-full text-left p-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-800/70 hover:border-indigo-400 transition-all flex items-start gap-3 cursor-pointer">
+                        <span class="q-check w-5 h-5 rounded-md border-2 border-slate-300 dark:border-slate-600 flex-shrink-0 flex items-center justify-center text-xs font-extrabold mt-0.5 transition-colors"></span>
+                        <span class="text-sm sm:text-base text-slate-800 dark:text-slate-100">${formatRichText(opt)}</span>
                     </button>`).join("") + `</div>`;
             } else if (q.type === "fill_blank") {
                 bodyHtml = `
@@ -183,7 +206,7 @@
                         ${items.map((item) => `
                             <li class="sortable-item p-3.5 rounded-xl bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 hover:border-secondary flex items-center gap-3 text-sm font-medium text-slate-800 dark:text-slate-100" data-val="${escapeHtml(item)}">
                                 <span class="text-secondary font-bold">⋮⋮</span>
-                                <span>${escapeHtml(item)}</span>
+                                <span>${formatRichText(item)}</span>
                             </li>`).join("")}
                     </ul>`;
             } else if (q.type === "matching") {
@@ -236,11 +259,11 @@
             const card = document.createElement("div");
             card.className = "q-card hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 sm:p-8 shadow-sm";
             card.innerHTML = `
-                <div class="flex items-center justify-between gap-2 mb-4">
+                <div class="flex flex-wrap items-center justify-between gap-2 mb-4">
                     <span class="px-2.5 py-1 rounded-full text-xs font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Question ${idx + 1}</span>
-                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold bg-amber-100 dark:bg-amber-900/40 text-amber-800 dark:text-amber-300">${typeBadge}</span>
+                    <span class="px-2.5 py-1 rounded-full text-xs font-semibold ${badgeCls}">${typeBadge}</span>
                 </div>
-                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-5">${escapeHtml(q.question)}</h3>
+                <h3 class="text-lg sm:text-xl font-bold text-slate-900 dark:text-white leading-snug mb-5">${formatRichText(q.question)}</h3>
                 ${bodyHtml}
                 <div id="exp-${idx}" class="hidden mt-5 p-4 rounded-xl border text-sm"></div>
             `;
@@ -260,6 +283,31 @@
                             b.classList.toggle("bg-amber-50", sel);
                             b.classList.toggle("dark:bg-amber-900/20", sel);
                         });
+                        updateStepper();
+                    });
+                });
+            } else if (q.type === "multi_select") {
+                card.querySelectorAll(".q-multi").forEach((btn) => {
+                    btn.addEventListener("click", () => {
+                        if (submitted) return;
+                        const val = btn.dataset.val;
+                        const cur = Array.isArray(userAnswers[idx]) ? userAnswers[idx] : [];
+                        const pos = cur.indexOf(val);
+                        if (pos >= 0) cur.splice(pos, 1); else cur.push(val);
+                        userAnswers[idx] = cur;
+                        const sel = cur.includes(val);
+                        btn.classList.toggle("border-indigo-500", sel);
+                        btn.classList.toggle("ring-2", sel);
+                        btn.classList.toggle("ring-indigo-400/40", sel);
+                        btn.classList.toggle("bg-indigo-50", sel);
+                        btn.classList.toggle("dark:bg-indigo-900/25", sel);
+                        const box = btn.querySelector(".q-check");
+                        if (box) {
+                            box.textContent = sel ? "✓" : "";
+                            box.classList.toggle("bg-indigo-600", sel);
+                            box.classList.toggle("border-indigo-600", sel);
+                            box.classList.toggle("text-white", sel);
+                        }
                         updateStepper();
                     });
                 });
@@ -379,13 +427,46 @@
     function startQuiz() {
         const countSel = document.getElementById("quiz-count");
         const desired = parseInt(countSel ? countSel.value : "15", 10);
-        const { code, other } = collectBuckets();
-        const shuffledCode = shuffle(code);
-        const shuffledOther = shuffle(other);
-        const wantCode = Math.min(shuffledCode.length, desired >= 25 ? 3 : 2);
-        const pickedCode = shuffledCode.slice(0, wantCode);
-        const pickedOther = shuffledOther.slice(0, Math.max(0, desired - pickedCode.length));
-        questions = shuffle([...pickedOther, ...pickedCode]);
+        const b = collectBuckets();
+
+        // Exact 40% Live Python (Pyodide) coding labs: 6 in 15-Q quiz, 12 in 30-Q quiz!
+        const wantCode = Math.min(b.code.length, Math.round(desired * 0.40));
+        const nonCodeTarget = Math.max(0, desired - wantCode);
+
+        const sCode = shuffle(b.code);
+        const sMulti = shuffle(b.multi_select);
+        const sScen = shuffle(b.scenario);
+        const sFill = shuffle(b.fill_blank);
+        const sMatch = shuffle(b.matching);
+        const sOrder = shuffle(b.ordering);
+
+        const qMulti = Math.min(sMulti.length, desired >= 25 ? 4 : 2);
+        const qFill = Math.min(sFill.length, desired >= 25 ? 2 : 1);
+        const qMatch = Math.min(sMatch.length, desired >= 25 ? 2 : 1);
+        const qOrder = Math.min(sOrder.length, 1);
+        const qScen = Math.min(sScen.length, Math.max(0, nonCodeTarget - qMulti - qFill - qMatch - qOrder));
+
+        const pickedNonCode = [
+            ...sScen.slice(0, qScen),
+            ...sMulti.slice(0, qMulti),
+            ...sFill.slice(0, qFill),
+            ...sMatch.slice(0, qMatch),
+            ...sOrder.slice(0, qOrder)
+        ];
+
+        // Top up from any leftover non-code items if needed
+        if (pickedNonCode.length < nonCodeTarget) {
+            const leftovers = shuffle([
+                ...sScen.slice(qScen),
+                ...sMulti.slice(qMulti),
+                ...sFill.slice(qFill),
+                ...sMatch.slice(qMatch),
+                ...sOrder.slice(qOrder)
+            ]);
+            pickedNonCode.push(...leftovers.slice(0, nonCodeTarget - pickedNonCode.length));
+        }
+
+        questions = shuffle([...sCode.slice(0, wantCode), ...pickedNonCode.slice(0, nonCodeTarget)]);
         currentIdx = 0;
         userAnswers = {};
         lastRunOutput = {};
@@ -413,12 +494,14 @@
                 let ansHint = "";
                 if (q.type === "code" && q.answer) {
                     ansHint = `<div class="mt-3"><div class="text-xs font-bold uppercase tracking-wider opacity-80 mb-1">Model Python Solution</div><pre class="p-3 rounded-lg bg-slate-950 text-emerald-300 text-xs font-mono overflow-x-auto m-0">${escapeHtml(q.answer)}</pre></div>`;
+                } else if (!ok && q.type === "multi_select" && Array.isArray(q.answer)) {
+                    ansHint = `<div class="mt-2 text-xs space-y-1"><strong>All Correct Answers:</strong>` + q.answer.map((a) => `<div>✓ ${formatRichText(a)}</div>`).join("") + `</div>`;
                 } else if (!ok && q.type === "ordering" && Array.isArray(q.sequence)) {
                     ansHint = `<div class="mt-2 text-xs"><strong>Correct Order:</strong> ${q.sequence.map((s, si) => `${si + 1}. ${escapeHtml(s)}`).join(" → ")}</div>`;
                 } else if (!ok && q.type === "matching" && q.pairs) {
                     ansHint = `<div class="mt-2 text-xs space-y-0.5"><strong>Correct Pairs:</strong>` + Object.entries(q.pairs).map(([k, v]) => `<div>• <strong>${escapeHtml(k)}:</strong> ${escapeHtml(v)}</div>`).join("") + `</div>`;
                 } else if (!ok && q.answer) {
-                    ansHint = `<div class="mt-1 font-mono text-xs"><strong>Expected:</strong> ${escapeHtml(q.answer)}</div>`;
+                    ansHint = `<div class="mt-1 text-xs"><strong>Expected:</strong> ${formatRichText(q.answer)}</div>`;
                 }
                 exp.innerHTML = `<div class="font-bold mb-1">${ok ? "✓ Correct!" : "✗ Not quite"}</div><div>${formatRichText(q.explanation || "")}</div>${ansHint}`;
             }
@@ -445,9 +528,33 @@
     }
 
     document.addEventListener("DOMContentLoaded", () => {
-        const { code, total } = collectBuckets();
+        const b = collectBuckets();
         const totalEl = document.getElementById("quiz-pool-size");
-        if (totalEl) totalEl.textContent = `${total} curated questions (${code.length} Pyodide coding labs)`;
+        if (totalEl) totalEl.textContent = `${b.total} questions (${b.code.length} Live Python • ${b.multi_select.length} Multi-Answer)`;
+
+        // Wire interactive 15 / 30 quiz length toggle cards if present
+        const countSel = document.getElementById("quiz-count");
+        const modeCards = Array.from(document.querySelectorAll("[data-quiz-mode]"));
+        function syncModeCards(val) {
+            modeCards.forEach((c) => {
+                const active = c.dataset.quizMode === String(val);
+                c.classList.toggle("border-secondary", active);
+                c.classList.toggle("ring-2", active);
+                c.classList.toggle("ring-amber-400/50", active);
+                c.classList.toggle("bg-amber-50/70", active);
+                c.classList.toggle("dark:bg-amber-900/20", active);
+            });
+        }
+        modeCards.forEach((card) => {
+            card.addEventListener("click", () => {
+                if (countSel) countSel.value = card.dataset.quizMode;
+                syncModeCards(card.dataset.quizMode);
+            });
+        });
+        if (countSel) {
+            countSel.addEventListener("change", () => syncModeCards(countSel.value));
+            syncModeCards(countSel.value);
+        }
 
         const startBtn = document.getElementById("q-start");
         if (startBtn) startBtn.addEventListener("click", startQuiz);
