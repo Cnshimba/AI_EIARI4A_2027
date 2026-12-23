@@ -422,7 +422,7 @@ Earlier in the course, we trained a small custom model on 20 sentences—an educ
 <h3>2.2 Pre-training: Next-Token Prediction</h3>
 <p>The model predicts the next token in massive text corpora. This simple objective accidentally teaches grammar, facts, reasoning, and code.</p>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>How Training Works</strong>: During training, the model makes a prediction, compares it to the actual next token using a <strong>loss function</strong> (e.g., cross-entropy), and then adjusts its <strong>weights</strong> (parameters) to reduce this error. This process repeats billions of times across trillions of tokens. Critically, <strong>only the weights are learned</strong>—the model's architecture and <strong>hyperparameters</strong> (like learning rate, batch size, number of layers) are set by engineers before training and remain fixed.</p></div></div>
-<h3>2.2 Alignment: From Text Completer to Helpful Assistant</h3>
+<h3>2.3 Alignment: From Text Completer to Helpful Assistant</h3>
 <p>Raw pre-trained models are great at continuation but not instruction-following.</p>
 <p><strong>Reinforcement Learning from Human Feedback (RLHF)</strong> or modern alternatives like <strong>Direct Preference Optimization (DPO)</strong> align models through a cyclical process. It begins with humans ranking model responses from best to worst. A "Reward Model" is then trained to learn these human preferences, essentially understanding what a "good" answer looks like. Finally, the main LLM is optimized against this reward model, learning to maximize its score by producing responses that are helpful, honest, and harmless.</p>
 <p><strong>Example</strong>:</p>
@@ -438,7 +438,7 @@ Earlier in the course, we trained a small custom model on 20 sentences—an educ
 </li>
 </ul>
 <p>As of 2027, many models incorporate <strong>inference-time scaling</strong> (e.g., internal chain-of-thought in reasoning models like OpenAI's o-series or <strong>DeepSeek R1</strong>) for better performance on complex tasks.</p>
-<h3>2.3 Foundation Model Flavors</h3>
+<h3>2.4 Foundation Model Flavors</h3>
 <p>While all modern models use Transformers, they come in different architectural flavors suited for specific tasks. <strong>Encoder-only</strong> models (like BERT) are bidirectional, meaning they look at the whole sentence at once; they excel at "understanding" tasks like classification or sentiment analysis. <strong>Decoder-only</strong> models (like GPT, Llama, and Claude) are autoregressive, meaning they predict the next word in a sequence; these have become the dominant architecture for modern generative AI and chatbots. Finally, <strong>Encoder-Decoder</strong> models (like T5) combine both, making them ideal for sequence-to-sequence tasks like translation or summarization.</p>
 <p>Many 2025–2027 models are multimodal (text + image/video/audio).</p>
 <h3>2.5 Classification of LLMs: Size vs. Application</h3>
@@ -592,7 +592,7 @@ Models are typically trained in high precision (FP16/BF16), requiring massive VR
     </a>
 </div>
 <hr />
-<h2>4. Textbook Companion (Géron Ch. 17): Generative Architectures Beyond LLMs</h2>
+<h2>Textbook Companion (Géron Ch. 17): Generative Architectures Beyond LLMs</h2>
 <p>Alongside Transformer-based Large Language Models (<strong>Ch. 16</strong> &amp; our Ollama/Phi edge labs), <strong>Géron Chapter 17</strong> introduces three foundational generative families used across vision, audio, and anomaly detection:</p>
 <table>
     <thead>

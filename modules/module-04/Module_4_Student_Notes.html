@@ -812,7 +812,7 @@ Manual Pandas cleaning usually fails this test. An sklearn Pipeline passes it in
 
 
 <hr />
-<h3>7.4 The sklearn Toolkit: A Full Reference</h3>
+<h3>7.2 The sklearn Toolkit: A Full Reference</h3>
 
 <h4>What is sklearn?</h4>
 <p><strong>scikit-learn</strong> (imported as <code>sklearn</code>) is the standard open-source Python library for <strong>traditional (non-deep-learning) machine learning</strong>. As of 2027, it is at version <strong>~1.8.x</strong>.</p>
@@ -1097,7 +1097,7 @@ from sklearn.svm              import SVC
 from sklearn.metrics          import accuracy_score, classification_report, ConfusionMatrixDisplay
 </code></pre>
 <hr />
-<h2>7. Summary</h2>
+<h2>8. Summary</h2>
 <p>We have expanded our toolkit from identifying relationships (Regression) to making choices (Classification).</p>
 <ul>
 <li>
@@ -1109,17 +1109,17 @@ from sklearn.metrics          import accuracy_score, classification_report, Conf
 </ul>
 <p>Next week, we will tackle the final paradigm of classical Machine Learning: <strong>Unsupervised Learning</strong>. What happens when we have data but no labels at all?</p>
 <hr />
-<h2>8. Lab Review</h2>
+<h2>9. Lab Review</h2>
 <p>We have prepared five practical experiments to solidify these concepts using the <strong>6-Phase Workflow</strong>.</p>
-<h3>8.1 Lab 1: Linear Regression Basics</h3>
+<h3>9.1 Lab 1: Linear Regression Basics</h3>
 <p>Implementing a full regression model using Scikit-Learn. Learn the weight $w$ and bias $b$ adjustment loop.</p>
-<h3>8.2 Lab 2: Advanced Regression & Pipelines</h3>
+<h3>9.2 Lab 2: Advanced Regression & Pipelines</h3>
 <p>Learn to handle multiple features and automate your workflow with <strong>Scikit-Learn Pipelines</strong>.</p>
-<h3>8.3 Lab 3: Logistic Regression</h3>
+<h3>9.3 Lab 3: Logistic Regression</h3>
 <p>Revisit housing data but as a classification problem. Learn how the <strong>Sigmoid function</strong> calculates pass/fail probabilities.</p>
-<h3>8.4 Lab 4: Decision Trees</h3>
+<h3>9.4 Lab 4: Decision Trees</h3>
 <p>Trace the AI's logic branch by branch using <strong>Entropy</strong> and <strong>Information Gain</strong> to predict if we should play tennis.</p>
-<h3>8.5 Lab 5: Random Forest & Ensemble Learning</h3>
+<h3>9.5 Lab 5: Random Forest & Ensemble Learning</h3>
 <p>Discover the <strong>Wisdom of the Crowd</strong>. Build a robust forest of 100 trees to solve complex prediction tasks.</p>
 <p><a id="labs"></a></p>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Hands-On Available</strong><br />
@@ -1141,17 +1141,17 @@ Ready to code? Access the step-by-step lab guides here:</p>
     </a>
 </div>
 <hr />
-<h2>6. Textbook Companion (Géron Ch. 4, 5 &amp; 7): Regularization, SVMs &amp; Boosting</h2>
-<h3>6.1 Regularized Linear Models (Géron Ch. 4)</h3>
+<h2>Textbook Companion (Géron Ch. 4, 5 &amp; 7): Regularization, SVMs &amp; Boosting</h2>
+<h3>Regularized Linear Models (Géron Ch. 4)</h3>
 <p>To prevent high-degree polynomial or wide linear models from overfitting, add a penalty term to the cost function during training:</p>
 <ul>
     <li><strong>Ridge Regression ($L_2$):</strong> Adds $\alpha \sum \theta_i^2$ — shrinks all weights smoothly toward zero (great default when most features matter).</li>
     <li><strong>Lasso Regression ($L_1$):</strong> Adds $\alpha \sum |\theta_i|$ — drives irrelevant feature weights to <em>exact zero</em> (automatic feature selection).</li>
     <li><strong>Elastic Net:</strong> Blends $L_1$ and $L_2$ penalties via mixing ratio $r$.</li>
 </ul>
-<h3>6.2 Support Vector Machines — SVMs (Géron Ch. 5)</h3>
+<h3>Support Vector Machines — SVMs (Géron Ch. 5)</h3>
 <p>An SVM finds the <strong>maximum-margin hyperplane</strong> separating classes (large-margin classification). Always scale features with <code>StandardScaler</code> before fitting an SVM! For nonlinear boundaries, the <strong>Kernel Trick</strong> (e.g., RBF kernel <code>SVC(kernel="rbf", gamma=..., C=...)</code>) maps data implicitly into higher dimensions without computing expensive polynomial features explicitly.</p>
-<h3>6.3 Ensemble Learning: Bagging vs. Boosting (Géron Ch. 7)</h3>
+<h3>Ensemble Learning: Bagging vs. Boosting (Géron Ch. 7)</h3>
 <ul>
     <li><strong>Bagging &amp; Random Forests:</strong> Train many deep trees in <em>parallel</em> on bootstrap subsets and average/vote to cut <strong>variance</strong>.</li>
     <li><strong>Boosting (AdaBoost &amp; Gradient Boosting / XGBoost):</strong> Train shallow trees <em>sequentially</em>, where each new tree corrects the residual errors of its predecessor to cut <strong>bias</strong>.</li>

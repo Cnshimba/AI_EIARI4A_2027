@@ -311,7 +311,6 @@
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (EIARI4A)<br />
 <strong>Topic</strong>: The Data Science Stack (NumPy, Pandas, Visualization)<br />
-<strong>Topic</strong>: The Data Science Stack (NumPy, Pandas, Visualization)<br />
 <strong>Reading Time</strong>: ~60 Minutes</p></div></div>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
 By the end of this chapter, you will be able to:<br />
@@ -373,20 +372,9 @@ conda list
 <p><strong>Cons</strong>: Requires internet, sessions time out after inactivity, difficult to use with local files.</p>
 </li>
 </ul>
-<h3>1.3 Pythonic Thinking: List Comprehensions</h3>
-<p>In C or Java, you are trained to write loops. In Python, specifically for Data Science, explicit loops are often a "code smell" (an indicator of poor design). They are verbose and often slower.</p>
-<p><strong>The Old Way (Loop):</strong></p>
-<pre><code class="language-python">squares = []
-for x in range(10):
-    squares.append(x**2)
-</code></pre>
-<p><strong>The Pythonic Way (List Comprehension):</strong></p>
-<pre><code class="language-python">squares = [x**2 for x in range(10)]
-</code></pre>
-<p>This is not just syntactic sugar; it is often faster because the iteration logic is handled in C rather than Python byte-code.</p>
 <h2>2. Data Fundamentals</h2>
 <p>Tools like NumPy and Pandas are powerful engines, but an engine is useless without fuel. In the context of Artificial Intelligence, that <strong>fuel is Data</strong>. Before we learn to process it, we must first understand its fundamental nature and structure.</p>
-<h3>2.1 The Three Types of Data</h3>
+<h3>2.1 Numerical vs. Categorical Data</h3>
 <p>Models treat numbers very different from words. To build effective systems, we must strictly categorize our variables into two primary families.</p>
 <h4>2.1.1 Numerical Data</h4>
 <p>This refers to quantitative metadata—things that can be measured or counted with arithmetic logic. Before feeding this into a model, we must distinguish between values that flow smoothly on a scale and values that jump in discrete steps. It comes in two flavors:</p>
@@ -424,7 +412,19 @@ for x in range(10):
 <h2>3. NumPy: The Engine of AI</h2>
 <p>Standard Python lists are flexible—they can hold integers, strings, and objects in the same list. But this flexibility comes at a cost: memory and speed. Every element in a Python list is a full object with a pointer/reference.</p>
 <p><strong>NumPy</strong> (Numerical Python) introduces the <code>ndarray</code>. These are dense, fixed-type arrays (e.g., a block of 1,000,000 <code>int32</code> numbers packed next to each other in memory).</p>
-<h3>3.1 Memory Layout &amp; Performance</h3>
+<h3>3.1 Pythonic Thinking: From Loops to List Comprehensions</h3>
+<p>In C or Java, you are trained to write loops. In Python, specifically for Data Science, explicit loops are often a "code smell" (an indicator of poor design). They are verbose and often slower.</p>
+<p><strong>The Old Way (Loop):</strong></p>
+<pre><code class="language-python">squares = []
+for x in range(10):
+    squares.append(x**2)
+</code></pre>
+<p><strong>The Pythonic Way (List Comprehension):</strong></p>
+<pre><code class="language-python">squares = [x**2 for x in range(10)]
+</code></pre>
+<p>This is not just syntactic sugar; it is often faster because the iteration logic is handled in C rather than Python byte-code.</p>
+
+<h3>3.2 Memory Layout &amp; Performance</h3>
 <p>Because NumPy arrays are <strong>C-Contiguous</strong> (stored sequentially in RAM), the CPU can fetch them efficiently into its cache. More importantly, it allows for <strong>SIMD (Single Instruction, Multiple Data)</strong>.</p>
 <ul>
 <li>
@@ -435,7 +435,7 @@ for x in range(10):
 </li>
 </ul>
 <p>This is why NumPy is often <strong>50x to 100x faster</strong> than pure Python loops. It leverages CPU vectorization and cache-friendly memory layouts to process data in blocks rather than individually.</p>
-<h3>3.2 Broadcasting rules</h3>
+<h3>3.3 Broadcasting Rules</h3>
 <p>One of NumPy's most powerful (and confusing) features is <strong>Broadcasting</strong>. It allows you to perform arithmetic on arrays of different shapes, provided they are compatible.</p>
 <p><strong>The Rules:</strong><br />
 1.  If dimensions differ, left-pad the smaller shape with 1s.<br />
@@ -460,36 +460,36 @@ curve  = np.array([5, 10, 0])
 # Broadcasting involves no loops!
 final_scores = scores + curve 
 </code></pre>
-<h3>3.3 Essential NumPy Operations</h3>
+<h3>3.4 Essential NumPy Operations</h3>
 <p>To harness the full power of NumPy, you must master the following five core pillars:</p>
-<h4>3.3.1 Array Creation</h4>
+<h4>3.4.1 Array Creation</h4>
 <p>While <code>np.array()</code> converts existing lists, we rarely type data by hand in deep learning. Instead, we generate it.</p>
-<h5>3.3.1.1 Placeholders (<code>zeros</code> / <code>ones</code>)</h5>
+<h5>3.4.1.1 Placeholders (<code>zeros</code> / <code>ones</code>)</h5>
 <p>When you build a Neural Network from scratch, you often need to initialize weights. <code>np.zeros((3,3))</code> creates a 3x3 matrix of pure zeros (useful for biases), while <code>np.ones((2,2))</code> creates a matrix of ones. This pre-allocates memory, which is faster than appending to a growing list.</p>
 <pre><code class="language-python"># Create a 2x3 matrix of zeros
 biases = np.zeros((2, 3)) 
 # Create a 2x2 matrix of ones
 mask = np.ones((2, 2))
 </code></pre>
-<h5>3.3.1.2 Integer Sequences (<code>arange</code>)</h5>
+<h5>3.4.1.2 Integer Sequences (<code>arange</code>)</h5>
 <p><code>np.arange(start, stop, step)</code> is the list-generating cousin of Python's <code>range()</code>. Use this when you need disjoint integer steps, such as iterating over loop indices or creating time-steps for a discrete simulation.</p>
 <pre><code class="language-python"># Generate even numbers from 0 to 18
 steps = np.arange(0, 20, 2) 
 # Result: [ 0,  2,  4,  6,  8, 10, 12, 14, 16, 18]
 </code></pre>
-<h5>3.3.1.3 Continuous Data (<code>linspace</code>)</h5>
+<h5>3.4.1.3 Continuous Data (<code>linspace</code>)</h5>
 <p>This is the champion of plotting. Unlike <code>arange</code> (which steps by a fixed amount), <code>np.linspace(start, stop, num_points)</code> guarantees perfectly aligned data points. Use this when plotting smooth functions (like Sine waves) to ensure you have enough resolution.</p>
 <pre><code class="language-python"># Generate 5,000 points between 0 and 1 for a smooth graph
 x_axis = np.linspace(0, 1, 5000)
 # Result: [0.0000, 0.0002, ... , 1.0000]
 </code></pre>
-<h4>3.3.2 Inspection (Attributes)</h4>
+<h4>3.4.2 Inspection (Attributes)</h4>
 <p>In standard Python, you often have to print a list to guess its structure. In NumPy, the array object carries its metadata with it.</p>
-<h5>3.3.2.1 The Shape (<code>.shape</code>)</h5>
+<h5>3.4.2.1 The Shape (<code>.shape</code>)</h5>
 <p>This is arguably the most important attribute. It returns a tuple representing the dimensions (e.g., <code>(100, 3)</code> means 100 rows, 3 columns). Deep Learning debugging is 90% checking if your matrix shapes match. If you try to multiply a <code>(3, 4)</code> matrix by a <code>(5, 2)</code> matrix, <code>.shape</code> is how you diagnose the error.</p>
-<h5>3.3.2.2 Data Type (<code>.dtype</code>)</h5>
+<h5>3.4.2.2 Data Type (<code>.dtype</code>)</h5>
 <p>Unlike Python lists which can hold integers and strings mixed together, NumPy arrays are homogeneous. <code>.dtype</code> tells you exactly what is inside (e.g., <code>float32</code>, <code>int64</code>, <code>uint8</code>). Knowing this is critical for memory management; an image storing pixels as <code>float64</code> takes 8x more RAM than one using <code>uint8</code>.</p>
-<h5>3.3.2.3 Dimensions (<code>.ndim</code>)</h5>
+<h5>3.4.2.3 Dimensions (<code>.ndim</code>)</h5>
 <p>This tells you the rank of the tensor: 1 for a Vector (list of numbers), 2 for a Matrix (spreadsheet), 3 for a Volume (cube of data like an RGB image).</p>
 <pre><code class="language-python">img = np.zeros((1080, 1920, 3)) # HD Image container
 
@@ -497,13 +497,13 @@ print(img.shape)  # Output: (1080, 1920, 3)
 print(img.ndim)   # Output: 3 (Volume/Tensor)
 print(img.dtype)  # Output: float64 (Default)
 </code></pre>
-<h4>3.3.3 Indexing &amp; Slicing</h4>
+<h4>3.4.3 Indexing &amp; Slicing</h4>
 <p>Accessing data in NumPy is both familiar and unexpectedly powerful.</p>
-<h5>3.3.3.1 Coordinate Access</h5>
+<h5>3.4.3.1 Coordinate Access</h5>
 <p>You can access specific elements using <code>[row, col]</code> syntax. Unlike Python lists where you might do <code>matrix[row][col]</code>, NumPy allows the cleaner <code>arr[0, 5]</code> to select specific data points.</p>
-<h5>3.3.3.2 Slicing (Views)</h5>
+<h5>3.4.3.2 Slicing (Views)</h5>
 <p>You can extract sub-sections of matrices using the colon operator. <code>arr[0:5, :]</code> says "Give me rows 0 to 4, and ALL columns". Crucially, in NumPy, slicing usually returns a <strong>View</strong>, not a copy. This means if you change the slice, you change the original array—perfect for manipulating patches of an image without duplicating memory.</p>
-<h5>3.3.3.3 Boolean Masks (Querying)</h5>
+<h5>3.4.3.3 Boolean Masks (Querying)</h5>
 <p>This feature allows you to select data based on conditions rather than position. It acts like a SQL <code>WHERE</code> clause.</p>
 <pre><code class="language-python">data = np.array([1, 10, 3, 20])
 mask = data &gt; 5            # Creates [False, True, False, True]
@@ -521,13 +521,13 @@ row_0 = arr[0, :]
 # 3. Masking: Get everything above 35
 big_vals = arr[arr &gt; 35] # [40, 50, 60]
 </code></pre>
-<h4>3.3.4 Math &amp; Aggregation</h4>
+<h4>3.4.4 Math &amp; Aggregation</h4>
 <p>We don't use NumPy just to store numbers; we use it to crunch them.</p>
-<h5>3.3.4.1 Element-wise Operations</h5>
+<h5>3.4.4.1 Element-wise Operations</h5>
 <p>If you write <code>A + B</code> or <code>A * B</code>, NumPy assumes you want to perform the operation on each corresponding cell. This is useful for scaling data (e.g., <code>image * 1.2</code> to increase brightness by 20%).</p>
-<h5>3.3.4.2 Matrix Multiplication (Linear Algebra)</h5>
+<h5>3.4.4.2 Matrix Multiplication (Linear Algebra)</h5>
 <p>When you need "Row times Column" dot products—the fundamental operation of neural networks—you use the <code>@</code> operator or <code>np.dot(A, B)</code>.</p>
-<h5>3.3.4.3 Aggregations (Collapsing Dimensions)</h5>
+<h5>3.4.4.3 Aggregations (Collapsing Dimensions)</h5>
 <p>Often we want to summarize data.</p>
 <ul>
 <li>
@@ -552,13 +552,13 @@ final_grades = np.dot(scores, weights)
 # Aggregation: Average score for each student (Row-wise)
 student_avgs = scores.mean(axis=1) 
 </code></pre>
-<h4>3.3.5 Reshaping</h4>
+<h4>3.4.5 Reshaping</h4>
 <p>Neural Networks represent data as tensors of specific shapes. A dense layer might expect a flat vector, while a Convolutional layer expects a grid.</p>
-<h5>3.3.5.1 Molding Data (<code>reshape</code>)</h5>
+<h5>3.4.5.1 Molding Data (<code>reshape</code>)</h5>
 <p><code>arr.reshape(rows, cols)</code> allows you to re-interpret the same raw data in a new configuration. It doesn't move memory; it just changes how NumPy reads it.</p>
-<h5>3.3.5.2 Flattening</h5>
+<h5>3.4.5.2 Flattening</h5>
 <p><code>arr.flatten()</code> is the standard tool for transitioning from a 2D image (processed by a CNN) to a 1D vector (fed into a classifier).</p>
-<h5>3.3.5.3 Transposing (<code>arr.T</code>)</h5>
+<h5>3.4.5.3 Transposing (<code>arr.T</code>)</h5>
 <p>Sometimes your data is "sideways". You might have rows of features and columns of samples, but your library expects the reverse. <code>arr.T</code> swaps the axes instantly.</p>
 <pre><code class="language-python"># Create a flat array of 12 numbers
 flat = np.arange(12) 

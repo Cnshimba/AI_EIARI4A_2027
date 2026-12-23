@@ -466,10 +466,10 @@ embedding_layer = layers.Embedding(
 </div>
 <p>GRUs are faster to train and have fewer parameters, making them ideal when training data or computation is limited.</p>
 
-<h3>3.2 1D Convolutions (TextCNN)</h3>
+<h3>3.3 1D Convolutions (TextCNN)</h3>
 <p>Surprisingly, Convolutional Neural Networks (CNNs) from last week also work exceptionally well on text! If an image is a 2D grid, a sentence is a 1D sequence of word embeddings. We can slide a 1D filter across 3 words at a time. This allows the network to detect <strong>N-Grams</strong> (local word patterns) like "Not Good" which instantly flip sentiment.</p>
 
-<h3>3.3 A Glimpse of the Future: Attention</h3>
+<h3>3.4 A Glimpse of the Future: Attention</h3>
 <p>LSTMs are unparallelizable (you must process word 3 before word 4), making them painfully slow to train on GPUs. This sparked the quest for a new architecture. Modern NLP replaces sequences with the <strong>Attention Mechanism</strong>: algorithms that allow the network to look at <em>all</em> words in a sentence simultaneously and calculate which words relate strictly to each other. This is the foundation of GenAI and Transformers, which we cover next week!</p>
 
 <hr />
