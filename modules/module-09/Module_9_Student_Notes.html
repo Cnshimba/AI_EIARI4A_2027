@@ -1,0 +1,640 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 9: Transformers, Hugging Face & Generative AI | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="../../index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="../../course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="../../assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="../../maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="../../glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-[90rem] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <div class="flex items-start gap-6">
+        <div id="course-sidebar-overlay" class="lg:hidden"></div>
+<aside id="course-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-70 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-5.5rem)] bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl shadow-xl lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col flex-shrink-0 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400">Course Modules</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-2.5 space-y-1">
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 1: AI Foundations & Classical ML</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-01" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M1: Introduction to AI, ML Landscape & Ethics</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-01/Module_1_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 1: AI Tools & Setup</a><a href="../../modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 2: Ethics & Bias Audit</a><a href="../../modules/module-01/Module_1_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-01/Module_1_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-02" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M2: End-to-End Data Prep, Python & Maths</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-02/Module_2_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-02/Module_2_Lab_1_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 2 – Lab 1: Python Data Science & Cleaning</a><a href="../../modules/module-02/Module_2_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-02/Module_2_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-03" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M3: ML Pipelines & Classification Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-03/Module_3_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 3 – Lab 1: ML Workflow & Pipelines</a><a href="../../modules/module-03/Module_3_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-03/Module_3_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-04" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M4: Training Supervised Models (Linear, SVM, Trees & Ensembles)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-04/Module_4_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 1: Linear Regression</a><a href="../../modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 2: Linear Regression Expansion</a><a href="../../modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 3: Logistic Regression</a><a href="../../modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 4: Decision Trees</a><a href="../../modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 5: Random Forest</a><a href="../../modules/module-04/Module_4_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-04/Module_4_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-05" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M5: Dimensionality Reduction & Unsupervised Learning</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-05/Module_5_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Lab 1: K-Means Clustering</a><a href="../../modules/module-05/Module_5_Semester_Assignment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Assignment 1: ML Pipeline (20%)</a><a href="../../modules/module-05/Module_5_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-05/Module_5_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 2: Deep Learning, GenAI & Edge AI</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-06" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M6: Artificial Neural Networks & Training Deep Nets</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-06/Module_6_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="../../modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 2: Intro to TensorFlow</a><a href="../../modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 3: Classification & Tuning (Keras)</a><a href="../../modules/module-06/Module_6_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-06/Module_6_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-07" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M7: Deep Computer Vision Using CNNs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-08" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M8: Sequence Modeling, RNNs & NLP Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-08/Module_8_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 1: Text Classification</a><a href="../../modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 2: Sequence Modeling</a><a href="../../modules/module-08/Module_8_Assignment_2_Brief.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Assignment 2: Applied AI Brief (20%)</a><a href="../../modules/module-08/Module_8_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-08/Module_8_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details open class="group rounded-xl border border-transparent bg-slate-50/90 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-primary dark:text-amber-400 truncate">M9: Transformers, Hugging Face & Generative AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-09/Module_9_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Student Notes</a><a href="../../modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a><a href="../../modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a><a href="../../modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 2: Local AI Assistant</a><a href="../../modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 3: Edge Vision (Moondream)</a><a href="../../modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 4: Real-Time Edge Detection</a><a href="../../modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 5: Gesture Control (MediaPipe)</a><a href="../../modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 6: Voice Assistant (Whisper)</a><a href="../../modules/module-09/Module_9_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-09/Module_9_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-10" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M10: Deploying Models to Mobile & Embedded Edge AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-10/Module_10_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 1: ESP32-S3 TinyML Node</a><a href="../../modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 2: RPi 5 Smart Gateway</a><a href="../../modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a><a href="../../modules/module-10/Module_10_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-10/Module_10_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 3: End-to-End AI Project</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-11" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M11: End-to-End AI Project & Presentation</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-11/Module_11_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-11/Module_11_Project_IDS.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track A: Network IDS</a><a href="../../modules/module-11/Module_11_Project_CNN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B1: CNN + XAI</a><a href="../../modules/module-11/Module_11_Project_NLP.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B2: NLP Sentiment</a><a href="../../modules/module-11/Module_11_Project_Recommender.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B3: Recommender System</a><a href="../../modules/module-11/Module_11_Project_Forecasting.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B4: Time-Series Forecasting</a><a href="../../modules/module-11/Module_11_Edge_Deployment_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Edge Deployment Guide</a><a href="../../modules/module-11/Module_11_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+            </div>
+        </details>
+        <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-1 px-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Course Hubs</div>
+            <a href="../../assessments.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">2027 Assessments (25/25/50)</a>
+            <a href="../../maths-refresher.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Maths for AI Refresher</a>
+            <a href="../../course-structure.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Course Structure &amp; ELOs</a>
+            <a href="../../glossary.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Glossary (36 Terms)</a>
+        </div>
+    </div>
+</aside>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-primary dark:text-sky-400 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+                        <span>Modules</span>
+                    </button>
+                    <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
+                    <span>/</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 9 / Student Notes</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+                    <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="mark-done-btn" data-page-id="module-09" type="button"></button>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <details id="mobile-toc" class="2xl:hidden mb-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 no-print">
+                <summary class="text-xs font-bold uppercase tracking-wider text-primary dark:text-sky-400 cursor-pointer select-none">On This Page</summary>
+                <nav id="mobile-toc-list" class="mt-2 space-y-0.5"></nav>
+            </details>
+
+            <div class="flex flex-col 2xl:flex-row gap-6 items-start">
+                <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    
+<div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
+            <img src="../../images/week_9_icon.webp" alt="Module 9" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 2 • MODULE 9</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Géron Ch. 16 & Ch. 17</span>
+                <span class="text-xs font-medium text-slate-300">19–23 Apr 2027</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Transformers, Hugging Face & Generative AI</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Ch. 16 (Transformers, Vision Transformers & Hugging Face) & Ch. 17: Autoencoders, GANs & Diffusion Models (+ Local Edge SLMs / Ollama)</p>
+        </div>
+    </div>
+    <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
+        <a href="Module_9_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_9_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_9_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_9_Lab_0_Baseline_Transformer.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 0</a><a href="Module_9_Lab_1_Edge_SLM.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 1</a><a href="Module_9_Lab_2_Local_Assistant.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 2</a><a href="Module_9_Lab_3_Edge_Vision.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 3</a><a href="Module_9_Lab_4_Edge_Detection.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 4</a><a href="Module_9_Lab_5_Gesture_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 5</a><a href="Module_9_Lab_6_Voice_Assistant.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 9 – Lab 6</a>
+    </div>
+</div><div class="not-prose mb-6 p-4 rounded-xl bg-blue-50/90 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800 border-l-4 border-l-primary flex items-start gap-3">
+    <div class="w-8 h-8 rounded-lg bg-primary text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">CH</div>
+    <div class="text-xs sm:text-sm">
+        <div class="font-bold text-primary dark:text-sky-300">Prescribed Textbook Reading (Géron, 3rd Ed.): Chapter 16 (Transformers & Hugging Face) & Chapter 17: Autoencoders, GANs & Diffusion Models</div>
+        <p class="text-slate-600 dark:text-slate-300 m-0 mt-0.5">Connects Géron's Transformer/Hugging Face (Ch. 16) and Generative Architectures (Ch. 17) to 2027 LLMs, Alignment, and Local Edge SLMs (Ollama/Phi/Whisper).</p>
+    </div>
+</div><p><strong>Course:</strong> Computer Systems Engineering<br />
+<strong>Module:</strong> Artificial Intelligence (AI)<br />
+<strong>Topic:</strong> Large Language Models (LLMs) &amp; Transformers<br />
+<strong>Estimated Reading Time:</strong> 35 Minutes</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
+By the end of this chapter, you will be able to:<br />
+1.  <strong>Explain</strong> the limitations of RNNs and the advantages of the Transformer architecture.<br />
+2.  <strong>Describe</strong> the mechanism of Self-Attention (Query, Key, Value).<br />
+3.  <strong>Contrast</strong> Pre-training (Next-Token Prediction) and Alignment (RLHF).<br />
+4.  <strong>Deploy</strong> a Quantized LLM for local inference using Python.</p></div></div>
+<!-- break -->
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 9 Goal:</strong><br />
+Earlier in the course, we trained a small custom model on 20 sentences—an educational exercise, but not how real-world AI works today. We're now in the era of <strong>foundation models</strong>: massive neural networks pre-trained on vast internet-scale data (Wikipedia, books, Reddit, code, and more) by companies like OpenAI, Meta, Anthropic, and Google. Models like GPT-4o, Llama 3.1, Claude 3.5, and Gemma exemplify generalized intelligence emerging from scale. This week, we shift from "training from scratch" to <strong>prompting and deploying</strong> these pre-built giants. We'll dive into the Transformer architecture that powers them and adopt the mindset of an AI Engineer who leverages rather than builds these models.</p></div></div>
+<h2>1. The Transformer Revolution</h2>
+
+<div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-700 my-6">
+    <h4 class="mt-0 font-bold text-primary dark:text-sky-400">Jargon Buster: Module 9 Key Terms</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>Foundation Model</strong>: A "pre-built" giant AI trained on the whole internet. You don't build it; you use it as a starting point.
+        </div>
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>Weights / Parameters</strong>: The "billions of knobs" inside the AI's brain. Their values define how the AI responds.
+        </div>
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>Inference</strong>: Using the AI to get an answer. Training is "school"; Inference is the "job."
+        </div>
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>Quantization</strong>: Shrinking a model so it fits on your phone or laptop without losing too much intelligence.
+        </div>
+    </div>
+</div>
+
+<p>Before 2017, sequence models like Recurrent Neural Networks (RNNs) and LSTMs processed text <strong>sequentially</strong>—word by word. This was slow (no parallelization across time steps) and suffered from vanishing gradients, making it hard to capture long-range dependencies.</p>
+<p>In 2017, Google researchers published the groundbreaking paper <strong>"Attention Is All You Need"</strong>, introducing the <strong>Transformer</strong> architecture—which ditched recurrence entirely in favor of attention mechanisms.</p>
+<p><img alt="Figure 1: The Transformer Architecture (Encoder-Decoder)" src="images/transformer_architecture.webp" /><br />
+<em>Figure 1: The classic Transformer architecture (Vaswani et al., 2017), showing the Encoder (Left) and Decoder (Right) stacks.</em></p>
+<h3>1.1 Self-Attention: The Core Innovation</h3>
+<p>Imagine reading "The animal didn't cross the street because it was too tired." What does "it" refer to? Humans instantly relate words across the sentence.</p>
+<p><strong>Self-attention</strong> does this mathematically—and for <strong>every word simultaneously</strong>. It computes attention scores between every pair of words, building a rich contextual representation.</p>
+<p>Your "bank" example remains perfect: For "bank" near "river" vs. "money," attention weights disambiguate meaning.</p>
+<p><img alt="Figure 2: Self-Attention Mechanism (Bank Example)" src="images/self_attention_bank.webp" /><br />
+<em>Figure 2: Visualizing how self-attention resolves ambiguity. Connections show how "Bank" pays attention to "River".</em></p>
+<h3>1.2 Multi-Head Attention</h3>
+<p>Transformers don't use just one attention layer—they use <strong>multi-head attention</strong>, running several attention mechanisms in parallel. Each "head" learns to focus on different aspects (e.g., one on syntax, another on semantics).</p>
+<p><img alt="Figure 3: Multi-Head Attention Diagram" src="images/multi_head_attention.webp" /><br />
+<em>Figure 3: Multiple heads process the input in parallel, capturing different linguistic features before being combined.</em></p>
+<h3>1.3 Positional Encoding</h3>
+<p>Attention has no built-in sense of order. To fix this, Transformers add <strong>positional encodings</strong> (fixed sine/cosine waves or learned vectors) to word embeddings.</p>
+<h3>1.4 Deep Dive: How Attention Works (Q, K, V)</h3>
+<p>Think of attention as a <strong>differentiable database lookup</strong>:</p>
+<ul>
+<li>
+<p><strong>Query (Q)</strong>: What the current word is "asking" for.</p>
+</li>
+<li>
+<p><strong>Key (K)</strong>: What each other word "offers" as a match.</p>
+</li>
+<li>
+<p><strong>Value (V)</strong>: The actual content to retrieve.</p>
+</li>
+</ul>
+<p><strong>Scaled Dot-Product Attention</strong> computes a weighted sum of values based on the relationship between Queries and Keys:</p>
+<div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-lg font-serif text-lg text-center my-6">
+    $Attention(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$
+</div>
+<p><strong>Steps:</strong><br />
+1. <strong>Similarity</strong>: $Q \cdot K^T$ calculates how much each word relates to others (dot-product).<br />
+2. <strong>Scaling</strong>: Divided by $\sqrt{d_k}$ (where $d_k$ is the vector dimension). This prevents the dot-product from exploding, which would cause the gradients to vanish during Softmax.<br />
+3. <strong>Normalization</strong>: Softmax turns scores into probabilities (summing to 1).<br />
+4. <strong>Aggregation</strong>: Multiplied by $V$ to get the final contextual representation.</p>
+<p>In decoder-only models (like GPT), causal masking prevents "peeking" at future tokens.</p>
+<h3>1.5 Parallelization &amp; Scale</h3>
+<p>By processing all words at once, Transformers are highly parallelizable on GPUs/TPUs. Self-attention scales quadratically with sequence length, which makes very long contexts computationally expensive and motivates recent efficiency innovations. However, this parallelization enabled training on thousands of GPUs for months, consuming petabytes of data—leading to <strong>emergent abilities</strong> (e.g., arithmetic, translation) not explicitly trained for.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 1</strong><br />
+-   <strong>Self-Attention</strong>: Relates every word to every other word to understand context ("Bank" of a river vs "Bank" for money).<br />
+-   <strong>Multi-Head</strong>: Multiple "eyes" looking at the text simultaneously to capture syntax, semantics, and context.<br />
+-   <strong>No Recurrence</strong>: Unlike RNNs, Transformers process the entire sentence at once, enabling massive parallel scaling.</p>
+<p>[!TIP]<br />
+<strong>Think About It</strong>: Why might parallelization enable "emergent" abilities?<br />
+<em>Hint: It's not just about speed. It allows the model to see vastly more data than any human could read in a thousand lifetimes. At this scale, the model stops just "memorizing" and starts "generalizing" to find rules.</em></p></div></div>
+<hr />
+<h2>2. Large Language Models (LLMs)</h2>
+<p>Modern LLMs follow a two-stage process: <strong>pre-training</strong> (expensive) + <strong>post-training</strong> (alignment).</p>
+<h3>2.1 Training from Scratch vs. Pre-training</h3>
+<p>As a Computer Systems Engineer, you must decide whether to build a custom model or leverage an existing foundation model. This is the difference between <strong>Primary Research</strong> and <strong>Application Engineering</strong>.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
+    <div class="bg-red-50 dark:bg-red-900/10 p-6 rounded-xl border border-red-200 dark:border-red-800">
+        <h4 class="mt-0 text-red-700 dark:text-red-400">Training from Scratch</h4>
+        <ul class="text-sm">
+            <li><strong>Data</strong>: Requires trillions of tokens (petabytes of text).</li>
+            <li><strong>Compute</strong>: Requires thousands of GPUs (H100s) for months.</li>
+            <li><strong>Cost</strong>: Millions of dollars in electricity and hardware.</li>
+            <li><strong>Advantage</strong>: Zero bias from internet data; full control over vocabulary.</li>
+            <li><strong>When to use?</strong>: For high-security military applications or extremely niche languages with no existing support.</li>
+        </ul>
+    </div>
+    <div class="bg-green-50 dark:bg-green-900/10 p-6 rounded-xl border border-green-200 dark:border-green-800">
+        <h4 class="mt-0 text-green-700 dark:text-green-400">Pre-trained models (Transfer Learning)</h4>
+        <ul class="text-sm">
+            <li><strong>Data</strong>: Minimal (or zero if using out-of-the-box).</li>
+            <li><strong>Compute</strong>: High-end laptop or single consumer GPU.</li>
+            <li><strong>Cost</strong>: Free (Open Source) or pay-per-token.</li>
+            <li><strong>Advantage</strong>: State-of-the-art weights; immediate deployment; multi-task capability.</li>
+            <li><strong>When to use?</strong>: 99% of commercial and academic projects.</li>
+        </ul>
+    </div>
+</div>
+
+<h3>2.2 Pre-training: Next-Token Prediction</h3>
+<p>The model predicts the next token in massive text corpora. This simple objective accidentally teaches grammar, facts, reasoning, and code.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>How Training Works</strong>: During training, the model makes a prediction, compares it to the actual next token using a <strong>loss function</strong> (e.g., cross-entropy), and then adjusts its <strong>weights</strong> (parameters) to reduce this error. This process repeats billions of times across trillions of tokens. Critically, <strong>only the weights are learned</strong>—the model's architecture and <strong>hyperparameters</strong> (like learning rate, batch size, number of layers) are set by engineers before training and remain fixed.</p></div></div>
+<h3>2.2 Alignment: From Text Completer to Helpful Assistant</h3>
+<p>Raw pre-trained models are great at continuation but not instruction-following.</p>
+<p><strong>Reinforcement Learning from Human Feedback (RLHF)</strong> or modern alternatives like <strong>Direct Preference Optimization (DPO)</strong> align models through a cyclical process. It begins with humans ranking model responses from best to worst. A "Reward Model" is then trained to learn these human preferences, essentially understanding what a "good" answer looks like. Finally, the main LLM is optimized against this reward model, learning to maximize its score by producing responses that are helpful, honest, and harmless.</p>
+<p><strong>Example</strong>:</p>
+<ul>
+<li>
+<p><strong>Prompt</strong>: "How do I bake a cake?"</p>
+</li>
+<li>
+<p><strong>Raw</strong>: Continues with unrelated text.</p>
+</li>
+<li>
+<p><strong>Aligned</strong>: Provides a clear recipe.</p>
+</li>
+</ul>
+<p>As of 2027, many models incorporate <strong>inference-time scaling</strong> (e.g., internal chain-of-thought in reasoning models like OpenAI's o-series or <strong>DeepSeek R1</strong>) for better performance on complex tasks.</p>
+<h3>2.3 Foundation Model Flavors</h3>
+<p>While all modern models use Transformers, they come in different architectural flavors suited for specific tasks. <strong>Encoder-only</strong> models (like BERT) are bidirectional, meaning they look at the whole sentence at once; they excel at "understanding" tasks like classification or sentiment analysis. <strong>Decoder-only</strong> models (like GPT, Llama, and Claude) are autoregressive, meaning they predict the next word in a sequence; these have become the dominant architecture for modern generative AI and chatbots. Finally, <strong>Encoder-Decoder</strong> models (like T5) combine both, making them ideal for sequence-to-sequence tasks like translation or summarization.</p>
+<p>Many 2025–2027 models are multimodal (text + image/video/audio).</p>
+<h3>2.5 Classification of LLMs: Size vs. Application</h3>
+<p>Modern AI utilizes a "Tier" system based on parameter count. As a Computer Systems Engineer, choosing the right size is a tradeoff between <strong>Latency, Memory, and Intelligence</strong>.</p>
+<table>
+    <thead>
+        <tr>
+            <th>Tier</th>
+            <th>Size (Params)</th>
+            <th>Examples</th>
+            <th>Primary Applications</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>SLM (Small)</strong></td>
+            <td>1B - 4B</td>
+            <td>Phi-3 Mini, Qwen-2.5-1.5B</td>
+            <td>Edge devices (Pi 5), simple text summarization, private offline tasks.</td>
+        </tr>
+        <tr>
+            <td><strong>Mid-Sized</strong></td>
+            <td>7B - 14B</td>
+            <td>Llama-3.1 8B, Mistral-7B</td>
+            <td>General purpose chatbots, local coding help, RAG (Search) systems.</td>
+        </tr>
+        <tr>
+            <td><strong>Large/Heavy</strong></td>
+            <td>70B - 405B</td>
+            <td>Llama-3.3 70B, Qwen-72B</td>
+            <td>Complex reasoning, multi-step planning, high-accuracy engineering tasks.</td>
+        </tr>
+        <tr>
+            <td><strong>Frontier/API</strong></td>
+            <td>Unk (Proprietary)</td>
+            <td>GPT-4o, Claude 3.5 Sonnet</td>
+            <td>World-class creative writing, advanced agentic workflows, multi-modal analysis.</td>
+        </tr>
+    </tbody>
+</table>
+
+<h3>2.6 Customization: Making a Foundation Model "Yours"</h3>
+<p>If you have a pre-trained model but need it to perform a specific task, you have three primary options:</p>
+<ol>
+    <li><strong>Prompt Engineering</strong>: No code/weights modified. You simply clever-craft the input (e.g., "Act as a VUT Cisco instructor...").</li>
+    <li><strong>RAG (Retrieval-Augmented Generation)</strong>: You give the model "eyes" to look at a PDF or database <em>during</em> the chat. This is the gold standard for accuracy without retraining.</li>
+    <li><strong>Fine-Tuning (LoRA/QLoRA)</strong>: You slightly update the weights on a small dataset (e.g., 500 examples of your company's support tickets). <strong>LoRA</strong> (Low-Rank Adaptation) allows you to do this on a single GPU by only training a tiny fraction of the parameters.</li>
+</ol>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 2</strong><br />
+-   <strong>Pre-training</strong>: Teaches the model "Language and Facts" (The base capability).<br />
+-   <strong>Alignment (RLHF/DPO)</strong>: Teaches the model "Helpfulness and Safety" (The chat personality).<br />
+-   <strong>Decoder-Only</strong>: The dominant architecture for today's Generative AI (GPT-4, Claude, Llama).</p></div></div>
+<hr />
+<h2>3. Hugging Face &amp; The Ecosystem</h2>
+<p>Hugging Face is the <strong>central nervous system of the open-source AI community</strong>. It is not just one repository; it consists of three pillars:</p>
+<ul>
+    <li><strong>The Model Hub</strong>: Over 1 million models (Llama, Phi, Mistral, etc.) organized by task (Translation, Object Detection, Chat).</li>
+    <li><strong>The Datasets Hub</strong>: High-quality data for training and evaluation.</li>
+    <li><strong>The Transformers Library</strong>: A Python library that allows you to download and run any model with just 3 lines of code.</li>
+</ul>
+<h3>3.1 The Standard Deployment Pipeline</h3>
+<p>Deploying an LLM involves a standardized pipeline, regardless of whether you are running a tiny model on your laptop or a massive one in the cloud. First, you <strong>Select a Model</strong> appropriate for your hardware constraints (e.g., Phi-3 for CPUs vs Llama-405B for GPU clusters). Next, the input text must be <strong>Tokenized</strong>, converting human language into the specific numerical IDs the model understands. The core step is <strong>Inference</strong>, where the model runs a forward pass to generate probability scores (logits) for the next possible token. Finally, a <strong>Decoding</strong> strategy (like sampling or greedy search) picks the best token and converts it back into text, repeating this loop until the response is complete.</p>
+<p>Tools like <code>transformers</code> library + <code>pipeline()</code> abstract this. Modern stacks often use <strong>vLLM</strong> for ultra-fast, high-throughput inference serving.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>How to fit 720GB into 131GB: Quantization</strong><br />
+Models are typically trained in high precision (FP16/BF16), requiring massive VRAM (e.g., <strong>DeepSeek R1</strong> needs ~720GB originally). <strong>Quantization</strong> maps these continuous floating-point spaces into discrete integer "buckets" (like INT8 or INT4). This doesn't just drastically shrink the model footprint by over 80% (fitting DeepSeek onto two H100 GPUs); it also replaces complex floating-point addition with simple single-cycle integer bitwise operations on CPUs, skyrocketing computational efficiency.</p>
+<p><strong>The Mechanics:</strong> To convert a float to an integer while maintaining the model's intelligence, we use a <strong>Scale</strong> (ratio mapping real to integer ranges) and a <strong>Zero Point</strong> (an offset ensuring 0 remains exactly 0). For edge devices like the <strong>Coral Edge TPU</strong> which lack floating-point support entirely, Post-Training Quantization (PTQ) to formats like GGUF is the only way to run inference locally.</p>
+<p>[!TIP]<br />
+<strong>Hardware Tip</strong>: In <strong>Lab 1</strong>, you will deploy a quantized <strong>Phi-3</strong> model via Ollama. It leverages these precise integer-based efficiency gains to run smoothly entirely on your laptop CPU or Raspberry Pi 5.</p>
+<p>[!NOTE]<br />
+<strong>Key Takeaways: Section 3</strong><br />
+-   <strong>The Hub</strong>: Hugging Face is the central repository for open-source AI.<br />
+-   <strong>Pipeline</strong>: Tokenize -&gt; Inference -&gt; Decode.<br />
+-   <strong>Optimization</strong>: Techniques like Quantization and FlashAttention are critical for running these giants on real hardware.</p></div></div>
+<hr />
+<h2>4. Lab Preview: From Scratch to Edge AI</h2>
+<p>For Module 9, we begin with a deep dive into architecture before pivoting to <strong>Local Empowerment</strong>. You will learn to both build and deploy AI stacks.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-6 my-8">
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0 text-primary dark:text-sky-400">Lab 0: VUT Transformer Fine-Tuning</h3>
+        <p class="text-sm">Build a 1M parameter Transformer and train it on the <strong>VUT Prospectus 2027</strong>. Learn how models "memorize" facts through next-token prediction.</p>
+        <a href="Module_9_Lab_0_Baseline_Transformer.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0">Lab 1: Universal SLM</h3>
+        <p class="text-sm">Deploy <strong>Phi-3</strong> on your Laptop or Pi 5. Master the Ollama API and benchmark edge performance.</p>
+        <a href="Module_9_Lab_1_Edge_SLM.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0">Lab 2: AI Assistant</h3>
+        <p class="text-sm">Integrate Ollama with <strong>VS Code</strong>. Build your own private, offline alternative to GitHub Copilot.</p>
+        <a href="Module_9_Lab_2_Local_Assistant.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0 text-primary dark:text-sky-400">Lab 3: Edge Vision</h3>
+        <p class="text-sm">Deploy <strong>Moondream2</strong>. Use Python to analyze images locally for visual inspection tasks.</p>
+        <a href="Module_9_Lab_3_Edge_Vision.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0">Lab 4: Edge Tracking</h3>
+        <p class="text-sm">Deploy <strong>YOLOv8</strong> for live tracking. Benchmark latency.</p>
+        <a href="Module_9_Lab_4_Edge_Detection.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0">Lab 5: Gesture Control</h3>
+        <p class="text-sm">Use <strong>MediaPipe Hands</strong> to translate live 3D finger landmarks into robotic control commands.</p>
+        <a href="Module_9_Lab_5_Gesture_Control.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+    <div class="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h3 class="mt-0">Lab 6: Voice Assistant</h3>
+        <p class="text-sm">Build a multimodal pipeline. Pipe local <strong>Whisper</strong> voice transcriptions directly into Ollama.</p>
+        <a href="Module_9_Lab_6_Voice_Assistant.html" class="text-secondary font-bold no-underline hover:underline">View Lab &rarr;</a>
+    </div>
+</div>
+
+<p>In these labs, you are not just using a web-chat; you are architecting a local AI stack that follows your rules and keeps your data private.</p>
+<hr />
+<h2>5. Summary &amp; Key Takeaways</h2>
+<ul>
+<li>
+<p>Transformers replaced sequential processing with parallel <strong>self-attention</strong>, enabling massive scale.</p>
+</li>
+<li>
+<p>Attention (QKV + multi-head) + positional encoding captures rich context.</p>
+</li>
+<li>
+<p>LLMs are <strong>pre-trained</strong> on next-token prediction, then <strong>aligned</strong> (RLHF/DPO) for helpfulness.</p>
+</li>
+<li>
+<p>Most modern LLMs are <strong>decoder-only</strong>; foundation models power everything from chatbots to code assistants.</p>
+</li>
+<li>
+<p>Hugging Face democratizes access—focus on <strong>prompting, fine-tuning, and deployment</strong>.</p>
+</li>
+</ul>
+<p><strong>Reflection Question:</strong> How might the quadratic complexity of attention limit context length, and what recent innovations (e.g., sparse attention, FlashAttention) address this?</p>
+<p>Next week: Embedded AI &amp; Edge Deployment (quantization, pruning, and hardware deployment).</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Glossary of Terms</strong><br />
+-   <strong>Attention</strong>: Mechanism to weigh the importance of different words in a sentence relative to each other.<br />
+-   <strong>Query / Key / Value (Q/K/V)</strong>: The internal vectors used to calculate attention scores. (Q looks for a match, K provides the match, V provides the content).<br />
+-   <strong>RLHF</strong>: Reinforcement Learning from Human Feedback. Examples: Learning not to be toxic.<br />
+-   <strong>Multimodal</strong>: Models that can see (Images), hear (Audio), and read (Text) simultaneously.<br />
+-   <strong>Inference</strong>: The process of using a trained model to generate predictions.</p></div></div>
+            
+            
+<div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
+    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
+    <p class="text-slate-600 dark:text-slate-300 mb-6">Ready to check your understanding of this week's material? Take the interactive quiz now!</p>
+    <a href="Module_9_Quiz.html" class="inline-block px-8 py-3 bg-[#002F6E] hover:bg-[#002355] text-white font-bold rounded-lg transition-colors shadow-md no-underline">
+        Start Quiz
+    </a>
+</div>
+<hr />
+<h2>4. Textbook Companion (Géron Ch. 17): Generative Architectures Beyond LLMs</h2>
+<p>Alongside Transformer-based Large Language Models (<strong>Ch. 16</strong> &amp; our Ollama/Phi edge labs), <strong>Géron Chapter 17</strong> introduces three foundational generative families used across vision, audio, and anomaly detection:</p>
+<table>
+    <thead>
+        <tr><th>Architecture</th><th>Core Mechanism</th><th>Engineering Use Cases</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Autoencoders &amp; VAEs</strong></td><td>Encoder compresses input into a compact latent space $z$; Decoder reconstructs it (VAEs enforce a smooth Gaussian latent prior).</td><td><strong>Network Intrusion / Anomaly Detection</strong> (high reconstruction error = anomaly — see Module 11 Track A!), denoising &amp; compression.</td></tr>
+        <tr><td><strong>GANs (Generative Adversarial Networks)</strong></td><td>Two networks compete: a <em>Generator</em> creates synthetic samples while a <em>Discriminator</em> tries to detect fakes.</td><td>Synthetic data augmentation, super-resolution &amp; image-to-image translation.</td></tr>
+        <tr><td><strong>Diffusion Models (DDPM)</strong></td><td>Learns to iteratively reverse Gaussian noise step-by-step to synthesize high-fidelity images/audio.</td><td>State-of-the-art text-to-image/video generation (Stable Diffusion, Imagen, Flux).</td></tr>
+    </tbody>
+</table>
+
+                </article>
+                <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
+                    <nav id="toc-list" class="space-y-0.5"></nav>
+                </aside>
+            </div>
+
+            <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
+                <a href="../module-08/Module_8_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">← Previous</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 8: Sequence Modeling, RNNs & NLP Foundations</div>
+    </a>
+                <a href="../module-10/Module_10_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next →</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 10: Deploying Models to Mobile & Embedded Edge AI</div>
+    </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="../../assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="../../course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="../../glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

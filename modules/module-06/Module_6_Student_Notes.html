@@ -1,0 +1,884 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 6: Artificial Neural Networks & Training Deep Nets | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="../../index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="../../course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="../../assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="../../maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="../../glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-[90rem] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <div class="flex items-start gap-6">
+        <div id="course-sidebar-overlay" class="lg:hidden"></div>
+<aside id="course-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-70 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-5.5rem)] bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl shadow-xl lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col flex-shrink-0 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400">Course Modules</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-2.5 space-y-1">
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 1: AI Foundations & Classical ML</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-01" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M1: Introduction to AI, ML Landscape & Ethics</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-01/Module_1_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 1: AI Tools & Setup</a><a href="../../modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 2: Ethics & Bias Audit</a><a href="../../modules/module-01/Module_1_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-01/Module_1_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-02" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M2: End-to-End Data Prep, Python & Maths</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-02/Module_2_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-02/Module_2_Lab_1_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 2 – Lab 1: Python Data Science & Cleaning</a><a href="../../modules/module-02/Module_2_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-02/Module_2_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-03" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M3: ML Pipelines & Classification Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-03/Module_3_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 3 – Lab 1: ML Workflow & Pipelines</a><a href="../../modules/module-03/Module_3_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-03/Module_3_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-04" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M4: Training Supervised Models (Linear, SVM, Trees & Ensembles)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-04/Module_4_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 1: Linear Regression</a><a href="../../modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 2: Linear Regression Expansion</a><a href="../../modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 3: Logistic Regression</a><a href="../../modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 4: Decision Trees</a><a href="../../modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 5: Random Forest</a><a href="../../modules/module-04/Module_4_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-04/Module_4_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-05" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M5: Dimensionality Reduction & Unsupervised Learning</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-05/Module_5_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Lab 1: K-Means Clustering</a><a href="../../modules/module-05/Module_5_Semester_Assignment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Assignment 1: ML Pipeline (20%)</a><a href="../../modules/module-05/Module_5_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-05/Module_5_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 2: Deep Learning, GenAI & Edge AI</div>
+        <details open class="group rounded-xl border border-transparent bg-slate-50/90 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-06" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-primary dark:text-amber-400 truncate">M6: Artificial Neural Networks & Training Deep Nets</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-06/Module_6_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Student Notes</a><a href="../../modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="../../modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 2: Intro to TensorFlow</a><a href="../../modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 3: Classification & Tuning (Keras)</a><a href="../../modules/module-06/Module_6_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-06/Module_6_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-07" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M7: Deep Computer Vision Using CNNs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-08" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M8: Sequence Modeling, RNNs & NLP Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-08/Module_8_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 1: Text Classification</a><a href="../../modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 2: Sequence Modeling</a><a href="../../modules/module-08/Module_8_Assignment_2_Brief.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Assignment 2: Applied AI Brief (20%)</a><a href="../../modules/module-08/Module_8_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-08/Module_8_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers, Hugging Face & Generative AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-09/Module_9_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a><a href="../../modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a><a href="../../modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 2: Local AI Assistant</a><a href="../../modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 3: Edge Vision (Moondream)</a><a href="../../modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 4: Real-Time Edge Detection</a><a href="../../modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 5: Gesture Control (MediaPipe)</a><a href="../../modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 6: Voice Assistant (Whisper)</a><a href="../../modules/module-09/Module_9_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-09/Module_9_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-10" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M10: Deploying Models to Mobile & Embedded Edge AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-10/Module_10_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 1: ESP32-S3 TinyML Node</a><a href="../../modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 2: RPi 5 Smart Gateway</a><a href="../../modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a><a href="../../modules/module-10/Module_10_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-10/Module_10_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 3: End-to-End AI Project</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-11" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M11: End-to-End AI Project & Presentation</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-11/Module_11_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-11/Module_11_Project_IDS.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track A: Network IDS</a><a href="../../modules/module-11/Module_11_Project_CNN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B1: CNN + XAI</a><a href="../../modules/module-11/Module_11_Project_NLP.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B2: NLP Sentiment</a><a href="../../modules/module-11/Module_11_Project_Recommender.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B3: Recommender System</a><a href="../../modules/module-11/Module_11_Project_Forecasting.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B4: Time-Series Forecasting</a><a href="../../modules/module-11/Module_11_Edge_Deployment_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Edge Deployment Guide</a><a href="../../modules/module-11/Module_11_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+            </div>
+        </details>
+        <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-1 px-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Course Hubs</div>
+            <a href="../../assessments.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">2027 Assessments (25/25/50)</a>
+            <a href="../../maths-refresher.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Maths for AI Refresher</a>
+            <a href="../../course-structure.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Course Structure &amp; ELOs</a>
+            <a href="../../glossary.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Glossary (36 Terms)</a>
+        </div>
+    </div>
+</aside>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-primary dark:text-sky-400 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+                        <span>Modules</span>
+                    </button>
+                    <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
+                    <span>/</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 6 / Student Notes</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+                    <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="mark-done-btn" data-page-id="module-06" type="button"></button>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <details id="mobile-toc" class="2xl:hidden mb-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 no-print">
+                <summary class="text-xs font-bold uppercase tracking-wider text-primary dark:text-sky-400 cursor-pointer select-none">On This Page</summary>
+                <nav id="mobile-toc-list" class="mt-2 space-y-0.5"></nav>
+            </details>
+
+            <div class="flex flex-col 2xl:flex-row gap-6 items-start">
+                <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    
+<div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
+            <img src="../../images/week_6_icon.webp" alt="Module 6" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 2 • MODULE 6</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Géron Ch. 10 & Ch. 11</span>
+                <span class="text-xs font-medium text-slate-300">30 Mar – 02 Apr 2027</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Artificial Neural Networks & Training Deep Nets</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Ch. 10: Intro to ANNs with Keras (Perceptrons, MLPs, Tuning) & Ch. 11: Training Deep Neural Nets (Vanishing Gradients, Optimizers, Dropout, BatchNorm); Ref: Ch. 12–13</p>
+        </div>
+    </div>
+    <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
+        <a href="Module_6_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_6_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_6_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_6_Lab_1_FCNN_from_Scratch.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 1</a><a href="Module_6_Lab_2_Intro_to_TensorFlow.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 2</a><a href="Module_6_Lab_3_Water_Quality_Keras.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 3</a>
+    </div>
+</div><div class="not-prose mb-6 p-4 rounded-xl bg-blue-50/90 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800 border-l-4 border-l-primary flex items-start gap-3">
+    <div class="w-8 h-8 rounded-lg bg-primary text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">CH</div>
+    <div class="text-xs sm:text-sm">
+        <div class="font-bold text-primary dark:text-sky-300">Prescribed Textbook Reading (Géron, 3rd Ed.): Chapter 10: Intro to ANNs with Keras & Chapter 11: Training Deep Neural Networks</div>
+        <p class="text-slate-600 dark:text-slate-300 m-0 mt-0.5">Master Perceptrons & MLPs (Ch. 10) plus deep-training stabilizers — He Init, BatchNorm, Dropout, Adam & LR Scheduling (Ch. 11). Optional ref: Ch. 12–13.</p>
+    </div>
+</div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
+<strong>Module</strong>: Artificial Intelligence (AI)<br />
+<strong>Topic</strong>: Neural Networks (The "Deep" in Deep Learning)<br />
+<strong>Estimated Reading Time</strong>: 40 Minutes</p></div></div>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
+By the end of this chapter, you will be able to:<br />
+1.  <strong>Explain</strong> the anatomy of a perceptron (weights, bias, activation).<br />
+2.  <strong>Differentiate</strong> between Sigmoid and ReLU activation functions.<br />
+3.  <strong>Design</strong> a Multi-Layer Perceptron (MLP) architecture.<br />
+4.  <strong>Trace</strong> the flow of Backpropagation (Forward, Loss, Backward, Update).<br />
+5.  <strong>Build</strong> a neural network forward pass using NumPy.</p></div></div>
+<!-- break -->
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 6 Goal</strong>:<br />
+We are leaving "Classical Machine Learning" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, <strong>Neural Networks</strong> attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python—before we introduce high-level frameworks like PyTorch next week.</p></div></div>
+<h2>1. The Perceptron</h2>
+<p>The smallest unit of a Neural Network is a <strong>Perceptron</strong> (or Neuron).</p>
+<h3>1.1 The Anatomy of a Neuron</h3>
+<p>To understand a neural network, we must first dissect its fundamental building block: the neuron. It consists of five key components (see Figure 1):</p>
+<ol>
+<li>
+<p><strong>Inputs ($x$)</strong>: These act as the raw data points entering the neuron, similar to how our eyes perceive individual pixels of light. In a digital image, each input might represent the brightness value of a single pixel.</p>
+</li>
+<li>
+<p><strong>Weights ($w$)</strong>: Assigned to each input, weights represent the importance or strength of that connection. If a specific input is crucial for the decision (like a sharp edge in an image), it gets a higher weight. Training a network is essentially just adjusting these weights until they are correct.</p>
+</li>
+<li>
+<p><strong>Bias ($b$)</strong>: This is an extra parameter that acts as a threshold or offset. It allows the neuron to shift its activation function left or right, ensuring that the neuron can fire even when all inputs are zero, much like the intercept in a linear equation.</p>
+</li>
+<li>
+<p><strong>Weighted Sum</strong>: The neuron first aggregates all information by multiplying each input by its weight and adding the bias: $z = \sum (x \cdot w) + b$. This is mathematically identical to the Linear Regression formula we learned earlier.</p>
+</li>
+<li>
+<p><strong>Activation Function ($a$)</strong>: This is the decision-maker. It takes the weighted sum and decides whether the neuron should "fire" (output a strong signal) or stay dormant. It adds non-linearity, enabling the network to learn complex patterns beyond simple straight lines.</p>
+</li>
+</ol>
+<p>$$Output = Activation(\sum (Input \cdot Weight) + Bias)$$</p>
+<p><img alt="Figure 1: Anatomy of an Artificial Neuron" src="images/neuron_anatomy.webp" /><br />
+<em>Figure 1: Anatomy of an Artificial Neuron. Inputs ($x$) are weighted ($w$) and summed with a bias ($b$) before passing through an activation function.</em></p>
+<hr />
+<h2>2. Activation Functions</h2>
+<h3>Why do we need them?</h3>
+<p>To understand their importance, imagine a neural network <em>without</em> activation functions. In such a scenario, every neuron would perform only a linear transformation (multiplying input by weight and adding bias).</p>
+<p>There is a fundamental mathematical limitation here: <strong>Linear + Linear = Linear</strong>.</p>
+<p>No matter how many layers you stack—you could have 100 hidden layers with 1,000 neurons each—the entire network would mathematically collapse into a single linear equation ($y = mx + c$). It would effectively be just a complex-looking Linear Regression model. It could draw a straight line through data, but it could never learn to separate data that is curved, circular, or scattered in complex ways.</p>
+<p><strong>Activation functions introduce non-linearity.</strong> They bend the line. By applying a non-linear function (like turning negative values to zero) at every neuron, we allow the network to approximate <em>any</em> function, no matter how complex. This capability, known as the <strong>Universal Approximation Theorem</strong>, is what enables neural networks to recognize faces, understand language, and drive cars.</p>
+<h3>2.1 Common Functions</h3>
+<p><img alt="Figure 2: Comparison of Sigmoid and ReLU" src="images/activation_functions.webp" /><br />
+<em>Figure 2: Comparison of Sigmoid and ReLU Activation Functions. Notice how Sigmoid saturates at 0 and 1, while ReLU is linear for positive values.</em></p>
+<p>There are several activation functions used in deep learning (see Figure 2), but two of the most critical ones to understand are Sigmoid and ReLU.</p>
+<h4>2.1.1 Sigmoid</h4>
+<p>The Sigmoid function, often represented by the Greek letter $\sigma$, produces a smooth S-shaped curve. Its defining characteristic is that it compresses, or “crushes,” any input value into a narrow range between 0 and 1. Because of this behaviour, sigmoid outputs are easy to interpret as probabilities. For example, if a neuron produces an output of 0.95, we can naturally read this as the model being 95% confident in its prediction.</p>
+<p>Despite this intuitive interpretation, the sigmoid function is poorly suited for deep neural networks. When input values become very large or very small, the sigmoid curve flattens out. In these flat regions, the gradient becomes extremely small. During backpropagation, these tiny gradients are passed backward through multiple layers and rapidly diminish, preventing earlier layers from learning effectively. This phenomenon is known as the vanishing gradient problem, and it is the main reason sigmoid is rarely used in the hidden layers of modern deep learning models.</p>
+<h4>2.1.2 ReLU (Rectified Linear Unit)</h4>
+<p>The ReLU (Rectified Linear Unit) activation function is defined by the simple mathematical rule:</p>
+<p>$$f(x) = max(0, x)$$</p>
+<p>Although this definition looks almost too simple, ReLU is one of the key reasons modern deep learning models are able to train effectively.</p>
+<p>At a basic level, ReLU acts as a gate. When the input to a neuron is positive, the function passes that value through unchanged, allowing the information to continue forward through the network. When the input is negative, the output becomes zero, effectively shutting the neuron off for that particular input. This behaviour introduces non-linearity while remaining easy to compute.</p>
+<p>One of ReLU’s greatest strengths is how it behaves during training. Unlike sigmoid, ReLU does not squash all outputs into a small range. For positive inputs, the gradient remains constant rather than shrinking toward zero. This allows error signals during backpropagation to flow backward through many layers without disappearing, greatly reducing the vanishing gradient problem. As a result, deep networks with many hidden layers can actually learn meaningful features.</p>
+<p>ReLU is also computationally efficient. It involves only a simple comparison and does not require expensive operations such as exponentials or divisions. This efficiency becomes critical when training large networks with millions of neurons and billions of calculations.</p>
+<p>Another important property of ReLU is that it encourages sparse activation. Because negative inputs produce an output of zero, many neurons are inactive at any given time. This sparsity can improve learning efficiency and help the network focus on the most relevant features in the data.</p>
+<p>Because of its simplicity, training stability, and practical effectiveness, ReLU has become the default activation function for hidden layers in most state-of-the-art neural networks used in computer vision, speech recognition, and natural language processing.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Dying ReLU Problem</strong><br />
+While ReLU solves many problems, it is not perfect. Some neurons can become permanently inactive if they only receive negative inputs during training, a situation known as the “dying ReLU” problem. Variants such as Leaky ReLU were introduced to address this issue.</p></div></div>
+<hr />
+<h2>3. The Multi-Layer Perceptron (MLP)</h2>
+<p>A single perceptron is fundamentally limited: it can only learn <strong>linearly separable</strong> patterns. This means it can only make decisions by drawing a single straight line through data. The classic example of this limitation is the <strong>XOR problem</strong>: a single neuron cannot learn the Exclusive-OR logic gate because the data points simply cannot be separated by one straight line.</p>
+<p>However, by connecting multiple neurons together across consecutive <strong>hidden layers</strong>, the network gains the ability to combine these simple lines into highly complex, non-linear boundaries. This architecture—which has the mathematical capacity to approximate any function—is known as a Multi-Layer Perceptron (MLP).</p>
+<h3>3.1 Network Architecture</h3>
+<p>A standard Multi-Layer Perceptron (MLP) consists of three distinct types of layers (see Figure 3), each with a specific purpose:</p>
+<ol>
+<li>
+<p><strong>Input Layer</strong>: This is the entryway for data into the network. It passively receives raw information, such as the 784 individual pixel values of a 28x28 grayscale image. Importantly, this layer usually performs no calculation; it simply holds the data for the next layer.</p>
+</li>
+<li>
+<p><strong>Hidden Layers</strong>: Positioned between the input and output, these layers do the heavy lifting. This is where the network extracts features and patterns. Early hidden layers might detect simple edges, while deeper layers combine these edges to recognize complexity like shapes, textures, or even eyes and noses. This hierarchical learning is why we call it "Deep" Learning.</p>
+</li>
+<li>
+<p><strong>Output Layer</strong>: The final destination of the signal. This layer transforms the network's understanding into a prediction. For a digit classification task, it would have 10 neurons, where each neuron represents the probability that the image corresponds to a specific digit from "0" through "9".</p>
+</li>
+</ol>
+<p><strong>Fully-Connected (Dense)</strong>: Every neuron in Layer 1 is connected to every neuron in Layer 2.</p>
+<p><img alt="Figure 3: Multi-Layer Perceptron Architecture" src="images/mlp_architecture.webp" /><br />
+<em>Figure 3: Multi-Layer Perceptron Architecture. Input data flows from left to right through connections to the hidden layer and finally the output layer.</em></p>
+<hr />
+<h2>4. How Training Works: Backpropagation</h2>
+<p>Backpropagation is the core algorithm that allows a neural network to learn from its mistakes. Without it, a network could make predictions, but it would have no systematic way to improve them. The process happens in four tightly connected steps and is repeated thousands of times during training.</p>
+<h3>Step 1: Forward Propagation — The Guess</h3>
+<p>Training begins with forward propagation. Input data is fed into the network and flows layer by layer from the input layer, through the hidden layers, and finally to the output layer.</p>
+<p>At each neuron, the input is multiplied by weights, a bias is added, and an activation function is applied. By the time the data reaches the output layer, the network produces a prediction.</p>
+<p>For example, when shown an image of a handwritten digit, the network might say:</p>
+<p>“I think this image is a digit ‘3’ with 50% confidence.”</p>
+<p>At this stage, the network is simply making its best guess based on its current weights.</p>
+<h3>Step 2: Loss Calculation — The Error</h3>
+<p>Next, the network compares its prediction to the true label. If the correct answer is actually the digit 5, then the prediction is wrong.</p>
+<p>This difference between the predicted output and the true answer is measured using a loss function. The loss is a single number that tells us how bad the prediction was. A small loss means the prediction was close; a large loss means it was far off.</p>
+<p>The loss function gives the network a clear objective: reduce this error.</p>
+<h3>Step 3: Backward Propagation — The Blame</h3>
+<p>Now comes the key idea. To reduce the loss, the network must figure out which weights caused the mistake and by how much. This is the purpose of backpropagation.</p>
+<p>Starting from the output layer, the algorithm moves backward through the network. Using the Chain Rule of Calculus, it computes how sensitive the loss is to each individual weight.</p>
+<p>In effect, the network assigns responsibility for the error:</p>
+<p>“Neuron 45 in Layer 2 contributed a lot to this mistake — your weight needs to decrease.”</p>
+<p>“Neuron 12 in Layer 1 had little effect — your weight should change only slightly.”</p>
+<p>Each weight receives a gradient, which tells us the direction and magnitude of change needed to reduce the error.</p>
+<h3>Step 4: Optimization — The Fix</h3>
+<p>Finally, the network updates its weights using an optimization method, most commonly Gradient Descent.</p>
+<p>Each weight is adjusted slightly in the opposite direction of its gradient. This nudges the network toward a better solution without changing things too drastically. After the update, the network is a little bit better than it was before.</p>
+<h3>The big picture</h3>
+<p>This entire process (as illustrated in Figure 4) — forward propagation, loss calculation, backpropagation, and weight updates — is repeated over and over with many training examples. With each cycle, the network gradually improves its predictions.</p>
+<p><img alt="Figure 4: The Cycle of Backpropagation" src="images/backprop_flow.webp" /><br />
+<em>Figure 4: The Cycle of Backpropagation. Training is an iterative loop of guessing, measuring error, and assigning blame to update weights.</em></p>
+<hr />
+<h2>5. Lab Preview: Building it from Scratch</h2>
+<p>In this week's lab (Experiment 1), we will <strong>not</strong> use <code>sklearn</code> or <code>PyTorch</code>.<br />
+We will use pure Python and <code>numpy</code> to build:<br />
+1.  <strong>Affine Layer</strong>: The $wx+b$ math.<br />
+2.  <strong>ReLU Layer</strong>: The non-linearity.<br />
+3.  <strong>SoftmaxWithLoss</strong>: The output probability and error calculation.<br />
+4.  <strong>Training Loop</strong>: The forward and backward pass.</p>
+<p>If you can build this, you understand AI.</p>
+<hr />
+<h2>6. Introduction to TensorFlow &amp; Keras</h2>
+<h3>6.1 What is TensorFlow?</h3>
+<p><strong>TensorFlow</strong> is an end-to-end open-source platform for machine learning, developed by <strong>Google</strong>. While it is famous for Deep Learning, it is essentially a library for <strong>numerical computation</strong> using data flow graphs.</p>
+<p>Key features:</p>
+<ul>
+<li>
+<p><strong>Ecosystem</strong>: From research (TensorFlow) to production (TFX) to mobile (TF Lite) and web (TF.js).</p>
+</li>
+<li>
+<p><strong>Hardware Acceleration</strong>: Automatically runs on CPUs, GPUs, and TPUs (Tensor Processing Units) without changing code.</p>
+</li>
+</ul>
+<h3>6.2 Tensors: The Atoms of Deep Learning</h3>
+<p>A <strong>Tensor</strong> is a multi-dimensional array, similar to a NumPy array, but with two key differences:<br />
+1.  It can run on a GPU.<br />
+2.  It is immutable (for <code>tf.constant</code>).</p>
+<p><strong>Types of Tensors:</strong></p>
+<ul>
+<li>
+<p><strong>Scalar (Rank 0)</strong>: A single number. <code>tf.constant(4)</code></p>
+</li>
+<li>
+<p><strong>Vector (Rank 1)</strong>: A list of numbers. <code>tf.constant([1.0, 2.0, 3.0])</code></p>
+</li>
+<li>
+<p><strong>Matrix (Rank 2)</strong>: A 2D table. <code>tf.constant([[1, 2], [3, 4]])</code></p>
+</li>
+<li>
+<p><strong>n-Tensor (Rank n)</strong>: Higher dimensions (e.g., an image is Rank 3: Height x Width x Channels).</p>
+</li>
+</ul>
+<p><strong>Variables:</strong><br />
+To train a model, we need values that <em>change</em> (like weights and biases). For this, we use <code>tf.Variable</code>.</p>
+<pre><code class="language-python">import tensorflow as tf
+
+# A constant (cannot change)
+c = tf.constant([[1.0, 2.0], [3.0, 4.0]])
+
+# A variable (can be updated during training)
+# Initialize with random values from a normal distribution
+w = tf.Variable(tf.random.normal([2, 2]), name='weights')
+</code></pre>
+<h3>6.3 Basic Operations</h3>
+<p>TensorFlow supports standard mathematical operations.</p>
+<pre><code class="language-python">a = tf.constant([[1, 2], [3, 4]])
+b = tf.constant([[1, 1], [1, 1]])
+
+# Element-wise Addition
+print(tf.add(a, b))  # [[2, 3], [4, 5]]
+
+# Element-wise Multiplication
+print(tf.multiply(a, b)) # [[1, 2], [3, 4]]
+
+# Matrix Multiplication (The Dot Product)
+# This is the most common operation in Neural Networks
+print(tf.matmul(a, b)) # [[3, 3], [7, 7]]
+</code></pre>
+<h3>6.4 Type Conversions and Broadcasting</h3>
+<p>Just like NumPy, TensorFlow supports <strong>Broadcasting</strong> (expanding smaller tensors to match larger ones for operations). However, TensorFlow is significantly stricter about <strong>Type Conversions</strong>: it will not automatically convert integer tensors to float tensors. You must do this manually using <code>tf.cast()</code> to avoid errors.</p>
+<pre><code class="language-python"># Broadcasting: Adding a scalar to a matrix
+print(tf.add(a, 10)) # Adds 10 to every element in tensor 'a'
+
+# Type Conversion
+t1 = tf.constant(42) # This is an int32 tensor
+t2 = tf.cast(t1, tf.float32) # Converting to float32
+</code></pre>
+
+<h3>6.5 Automatic Differentiation (<code>GradientTape</code>)</h3>
+<p>How do neural networks learn? By calculating <strong>gradients</strong> (derivatives) of the error with respect to the weights. TensorFlow handles this calculus automatically using the <strong>Gradient Tape</strong>.</p>
+<p>Any operation recorded inside a <code>with tf.GradientTape() as tape:</code> block can be differentiated.</p>
+<pre><code class="language-python">x = tf.Variable(3.0)
+
+with tf.GradientTape() as tape:
+    y = x ** 2  # y = x^2
+
+# Calculate dy/dx (which is 2x)
+dy_dx = tape.gradient(y, x)
+print(dy_dx.numpy())  # Output: 6.0 (since 2 * 3 = 6)
+</code></pre>
+<h3>6.6 Comparison: Linear Regression from Scratch</h3>
+<p>Let's solve a simple linear problem: $y = W \cdot x + b$.<br />
+We will generate synthetic data and train a model to find $W$ and $b$ using raw Tensors.</p>
+<pre><code class="language-python">import matplotlib.pyplot as plt
+
+# 1. Generate Synthetic Data
+TRUE_W = 3.0
+TRUE_B = 2.0
+NUM_EXAMPLES = 1000
+
+# Random inputs
+inputs = tf.random.normal(shape=[NUM_EXAMPLES])
+# True outputs with some random noise
+noise = tf.random.normal(shape=[NUM_EXAMPLES])
+outputs = inputs * TRUE_W + TRUE_B + noise
+
+# 2. Define the Model (Weights and Biases)
+# Initialize randomly
+W = tf.Variable(5.0)
+b = tf.Variable(0.0)
+
+def model(x):
+    return W * x + b
+
+# 3. Define Loss Function (Mean Squared Error)
+def loss(predicted_y, target_y):
+    return tf.reduce_mean(tf.square(predicted_y - target_y))
+
+# 4. Training Loop
+learning_rate = 0.1
+epochs = 20
+
+print(f&quot;Starting: W={W.numpy():.2f}, b={b.numpy():.2f}&quot;)
+
+for epoch in range(epochs):
+    with tf.GradientTape() as tape:
+        current_loss = loss(model(inputs), outputs)
+
+    # Compute Gradients
+    dW, db = tape.gradient(current_loss, [W, b])
+
+    # Update Weights (Gradient Descent)
+    W.assign_sub(learning_rate * dW)
+    b.assign_sub(learning_rate * db)
+
+    if epoch % 5 == 0:
+        print(f&quot;Epoch {epoch}: Loss: {current_loss.numpy():.2f}, W: {W.numpy():.2f}, b: {b.numpy():.2f}&quot;)
+
+print(f&quot;Final: W={W.numpy():.2f}, b={b.numpy():.2f} (Target: 3.0, 2.0)&quot;)
+</code></pre>
+<h3>6.7 The High-Level API: Keras</h3>
+<p>While <code>GradientTape</code> gives you complete low-level control over the math, it is exhausting to write manual training loops for massive neural networks. This is where <strong>Keras</strong> comes in. Keras is TensorFlow's official high-level API. It was designed for human beings, prioritizing readability and rapid prototyping.</p>
+<p>In Keras, you don't write calculus. Instead, you treat neural networks like Lego blocks, assembling pre-built <strong>Layers</strong> into a <strong>Model</strong>.</p>
+<pre><code class="language-python"># The exact same regression model using Keras
+model = tf.keras.Sequential([
+    tf.keras.layers.Dense(units=1, input_shape=[1])
+])
+
+# 1. Compile: Attach the optimization algorithm and the loss function
+model.compile(optimizer='sgd', loss='mean_squared_error')
+
+# 2. Fit: Automatically run the forward/backward loop (like our custom loop above) for 5 epochs
+model.fit(inputs, outputs, epochs=5)
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> Notice how those 3 lines of Keras code completely replace the 15 lines of raw math we wrote in Section 6.6! The <code>Dense(units=1)</code> layer automatically creates our Weight ($W$) and Bias ($b$). The <code>model.compile()</code> function links our Loss objective (MSE) and tells the model how to fix its mistakes (Stochastic Gradient Descent). Finally, calling <code>model.fit()</code> runs the entire training cycle—forward pass, loss, backward pass, and weight update—5 times automatically behind the scenes.
+</div>
+<p>To move beyond simple linear regression and actually do <strong>Deep Learning</strong>, all we have to do is stack more blocks together and apply the non-linear activation functions we learned about earlier in the lesson:</p>
+<pre><code class="language-python">model = tf.keras.Sequential([
+    tf.keras.layers.Dense(128, activation='relu'), # Hidden Layer
+    tf.keras.layers.Dense(10, activation='softmax') # Output Layer
+])
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> Expanding a network in Keras is trivial. The first line adds a large hidden layer of 128 neurons and uses the <code>relu</code> activation function (to stop the network's math from collapsing into a flat line). It is instantly connected to a final Output layer of 10 neurons wrapped in a <code>softmax</code> activation, giving us a probability curve across 10 possible classes. No manual calculus required!
+</div>
+<p class="mt-4 font-medium text-primary dark:text-sky-400">Now that we understand these Keras building blocks, let's put them together in a complete, end-to-end project.</p>
+<hr />
+<h2>7. Example: Building an Image Classifier with Keras</h2>
+<p>To put everything together, let's build a simple Neural Network to classify images. We will use the famous <strong>Fashion MNIST</strong> dataset, which contains 70,000 grayscale images of clothing items (like shirts, shoes, and coats) in 10 categories, each $28 \times 28$ pixels in size.</p>
+
+<h3>7.1 Loading the Data</h3>
+<p>Keras provides handy utility functions to fetch common datasets directly.</p>
+<pre><code class="language-python">import tensorflow as tf
+
+# Load the dataset
+fashion_mnist = tf.keras.datasets.fashion_mnist
+(X_train_full, y_train_full), (X_test, y_test) = fashion_mnist.load_data()
+
+# Scale pixel intensities down to the 0-1 range by dividing them by 255.0
+X_train_full = X_train_full / 255.0
+X_test = X_test / 255.0
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> Keras automatically downloads the dataset and splits it into training and testing sets. Because pixel brightness is represented as an integer from 0 (black) to 255 (white), we divide everything by 255.0 to scale the features down to a 0.0–1.0 float range. Neural networks converge much faster and more stably when input data is scaled.
+</div>
+
+
+<h3>7.2 Building the Model using the Sequential API</h3>
+<p>We will construct a Multi-Layer Perceptron (MLP) with two hidden layers using the <strong>Sequential API</strong>. We use the Sequential model because our network is a simple linear stack of layers—information flows straight from input to output without any complex branching or multiple inputs.</p>
+<ul class="mb-4">
+    <li><strong><code>Flatten</code> Layer:</strong> Neural networks expect flat, 1D arrays of numbers, but our images are 2D grids ($28 \times 28$ pixels). The Flatten layer simply unrolls this 2D grid into a single long 1D array of 784 pixels.</li>
+    <li><strong><code>Dense</code> Layers:</strong> These are <strong>Fully-Connected</strong> layers (as discussed in Section 3). The term "Dense" means every single neuron in this layer is connected to every single neuron in the previous layer. This dense web of connections allows the network to learn complex hierarchical patterns.</li>
+</ul>
+<pre><code class="language-python">model = tf.keras.models.Sequential([
+    # Input layer: Reshapes the 28x28 image into a 1D array of 784 pixels
+    tf.keras.layers.Flatten(input_shape=[28, 28]),
+    
+    # First Hidden Layer: 300 neurons with ReLU activation
+    tf.keras.layers.Dense(300, activation="relu"),
+    
+    # Second Hidden Layer: 100 neurons with ReLU activation
+    tf.keras.layers.Dense(100, activation="relu"),
+    
+    # Output Layer: 10 neurons (one for each class) with Softmax activation
+    tf.keras.layers.Dense(10, activation="softmax")
+])
+</code></pre>
+<p>The <code>softmax</code> activation function ensures that the output values are all between 0 and 1, and that they sum up to 1, representing the probability of each class.</p>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> The data flows sequentially from the Flatten layer (which makes the image 1D) through the two hidden ReLU layers, extracting significantly more complex features at each step. Finally, it reaches the 10-neuron output layer. Using the <code>softmax</code> function ensures the final output gives us a clean probability distribution spanning all 10 possible clothing categories.
+</div>
+
+<h3>7.3 Compiling and Training the Model</h3>
+<p>After defining the model, we need to specify the loss function and the optimizer (how we update the weights).</p>
+<pre><code class="language-python"># Compile the model
+model.compile(loss="sparse_categorical_crossentropy",
+              optimizer="sgd", # Stochastic Gradient Descent
+              metrics=["accuracy"])
+
+# Train the model for 30 epochs
+history = model.fit(X_train_full, y_train_full, epochs=30, validation_split=0.1)
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> In the compile step, we configure the model. We use <code>sparse_categorical_crossentropy</code> as the loss function because our labels are single integers (0 through 9). The optimizer is <code>sgd</code> (Stochastic Gradient Descent), which directs exactly how weights are updated during backpropagation. When we call <code>model.fit()</code>, the training loop runs for 30 epochs (complete passes over the dataset). The <code>validation_split=0.1</code> parameter tells Keras to hold back 10% of our training data strictly to benchmark the model's performance at the end of each epoch.
+</div>
+
+<h3>7.4 Making Predictions</h3>
+<p>Finally, we can use our trained network to predict the class of a new image.</p>
+<pre><code class="language-python"># Predict the probabilities for the first 3 images in the test set
+X_new = X_test[:3]
+y_proba = model.predict(X_new)
+print(y_proba.round(2)) # Prints an array of probabilities for each class
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> We take the first 3 images from our test set and ask the fully trained model to predict their classes using <code>model.predict()</code>. Instead of returning a single word like "shirt", it outputs a 10-element array for each image. Each number in the array represents the network's confidence that the image belongs to that specific mathematical class. The highest probability in that array becomes the model's final, definitive prediction.
+</div>
+
+<hr />
+<h2>7.5 From Cloud to Edge: Deploying with TensorFlow Lite</h2>
+<p>You have now trained a model and made predictions on a powerful desktop or server. But what happens when you need your AI to run on a <strong>smartphone, a Raspberry Pi, a microcontroller, or an IoT sensor</strong>? These devices have almost no GPU, very little RAM, and run on a tiny battery.</p>
+<p>This is the problem that <strong>TensorFlow Lite (TFLite)</strong> solves. It is Google's lightweight solution for deploying machine learning models on edge devices.</p>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>What is "the Edge"?</strong><br />
+"The Edge" refers to any computing device that is <em>at the edge of a network</em> — close to where data is generated — rather than in a centralised cloud server. Your phone, a smart doorbell camera, a medical wearable, or an autonomous vehicle's onboard computer are all edge devices. Running AI at the edge means real-time results without needing an internet connection.</div></div>
+
+<h3>7.5.1 The TFLite Workflow: Three Steps</h3>
+<p>Deploying a Keras model to an edge device follows three steps:</p>
+<ol>
+<li><strong>Train</strong> a standard Keras model (exactly as you did in Section 7.2–7.3).</li>
+<li><strong>Convert</strong> the trained model to the compact <code>.tflite</code> format using the TFLite Converter.</li>
+<li><strong>Run Inference</strong> on the edge device using the lightweight TFLite Interpreter — no TensorFlow installation required.</li>
+</ol>
+
+<h3>7.5.2 Step 1 — Convert a Trained Keras Model</h3>
+<p>The TFLite Converter takes your trained <code>.keras</code> model and produces a single, optimised <code>.tflite</code> file. This file packages the model architecture and its learned weights into an extremely compact binary format.</p>
+<pre><code class="language-python">import tensorflow as tf
+
+# Assume 'model' is your already-trained Keras model from Section 7.3
+
+# Step 1: Create a TFLite converter from the Keras model
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+
+# Step 2: Run the conversion
+tflite_model = converter.convert()
+
+# Step 3: Save the .tflite file to disk
+with open("water_quality_model.tflite", "wb") as f:
+    f.write(tflite_model)
+
+print("✅ TFLite model saved successfully!")
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> The converter inspects every layer of your trained Keras model and rewrites it in a flat FlatBuffer binary format. This format is significantly smaller (~4× smaller than a standard SavedModel) and is optimised for fast loading on constrained hardware. The resulting <code>.tflite</code> file is completely self-contained — it includes both the model structure and all learned weights.
+</div>
+
+<h3>7.5.3 Step 2 — Optional: Quantization (Making it Even Smaller)</h3>
+<p>By default, model weights are stored as 32-bit floating point numbers (<code>float32</code>). <strong>Quantization</strong> converts these weights to 8-bit integers (<code>int8</code>), which:</p>
+<ul>
+<li>Reduces the model file size by up to <strong>4×</strong></li>
+<li>Speeds up inference by <strong>2–3×</strong> on devices without a floating-point unit (FPU)</li>
+<li>Reduces power consumption — critical for battery-powered devices</li>
+<li>Causes a small drop in accuracy (typically &lt;1%)</li>
+</ul>
+<pre><code class="language-python"># Enable Dynamic Range Quantization (the simplest form)
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+
+tflite_quant_model = converter.convert()
+
+with open("water_quality_model_quantized.tflite", "wb") as f:
+    f.write(tflite_quant_model)
+
+# Compare file sizes
+import os
+original_size = os.path.getsize("water_quality_model.tflite")
+quantized_size = os.path.getsize("water_quality_model_quantized.tflite")
+print(f"Original:   {original_size / 1024:.1f} KB")
+print(f"Quantized:  {quantized_size / 1024:.1f} KB")
+print(f"Reduction:  {(1 - quantized_size/original_size)*100:.1f}%")
+</code></pre>
+
+<h3>7.5.4 Step 3 — Run Inference with the TFLite Interpreter</h3>
+<p>On the target device, you load the <code>.tflite</code> file using the <strong>TFLite Interpreter</strong>. This is a stripped-down runtime — it can load and run <code>.tflite</code> models but has no training functionality, keeping it small enough to run on a Raspberry Pi or Android phone.</p>
+<pre><code class="language-python">import numpy as np
+import tensorflow as tf
+
+# ── Load the TFLite model ─────────────────────────────────────────────────────
+interpreter = tf.lite.Interpreter(model_path="water_quality_model.tflite")
+interpreter.allocate_tensors()
+
+# ── Inspect input/output shapes ───────────────────────────────────────────────
+input_details  = interpreter.get_input_details()
+output_details = interpreter.get_output_details()
+
+print("Input shape: ", input_details[0]['shape'])   # e.g. [1, 9]
+print("Output shape:", output_details[0]['shape'])   # e.g. [1, 1]
+
+# ── Prepare a single water sample (9 features, float32) ───────────────────────
+# (Remember: the same StandardScaler from Lab 3 must be applied first!)
+sample = X_test[0:1].astype(np.float32)  # shape: (1, 9)
+
+# ── Run inference ─────────────────────────────────────────────────────────────
+interpreter.set_tensor(input_details[0]['index'], sample)
+interpreter.invoke()
+
+# ── Read the output ───────────────────────────────────────────────────────────
+output = interpreter.get_tensor(output_details[0]['index'])
+prediction = "Safe ✅" if output[0][0] > 0.5 else "Not Safe ❌"
+print(f"Water Quality Prediction: {prediction}  (confidence: {output[0][0]:.2%})")
+</code></pre>
+<div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> Unlike regular Keras inference (<code>model.predict()</code>), the TFLite Interpreter works with raw tensor buffers. You must manually: (1) retrieve the input tensor index, (2) copy your data in, (3) call <code>invoke()</code>, and (4) read the output tensor. This low-level API is intentional — it lets the runtime run on microcontrollers with no operating system.
+</div>
+
+<h3>7.5.5 TFLite vs Full TensorFlow — When to Use Which</h3>
+<table>
+<thead>
+<tr><th>Feature</th><th>TensorFlow (Full)</th><th>TensorFlow Lite</th></tr>
+</thead>
+<tbody>
+<tr><td>Use case</td><td>Training, research, cloud</td><td>Deployment, edge, mobile</td></tr>
+<tr><td>Target hardware</td><td>GPU / TPU server</td><td>CPU-only, phone, MCU</td></tr>
+<tr><td>Model format</td><td><code>SavedModel</code> / <code>.keras</code></td><td><code>.tflite</code></td></tr>
+<tr><td>Can train?</td><td>Yes</td><td>No (inference only)</td></tr>
+<tr><td>Typical model size</td><td>Megabytes to gigabytes</td><td>Kilobytes to low MB</td></tr>
+<tr><td>Latency</td><td>High (network round-trip)</td><td>Ultra-low (on-device)</td></tr>
+<tr><td>Privacy</td><td>Data sent to server</td><td>Data never leaves device</td></tr>
+</tbody>
+</table>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Real-World Applications of TFLite</strong><br />
+<strong>Healthcare:</strong> A wearable ECG monitor runs a TFLite model locally to detect arrhythmias — no data ever leaves the patient's wrist.<br />
+<strong>Agriculture:</strong> A solar-powered field sensor classifies leaf disease from a photograph, alerting farmers offline — no 4G needed.<br />
+<strong>Smart Home:</strong> A doorbell camera uses TFLite face detection entirely on-device, eliminating server round-trips for instant response.<br />
+<strong>Water Quality Monitoring:</strong> Your Lab 3 model could run on a cheap ESP32 microcontroller dropped into a dam — checking potability continuously, 24/7.</div></div>
+
+<hr />
+<h2>8. Summary</h2>
+<p>Neural Networks are built from layers of perceptrons. Activation functions such as ReLU give these networks the power to model complex patterns. Forward propagation is how the network makes predictions, while backpropagation is how it learns from its mistakes.</p>
+<p>Next week, we introduce the power tools: PyTorch and Convolutional Neural Networks (CNNs).</p>
+            
+            
+<hr />
+<h2>The Mathematics of Learning: Gradient Descent &amp; Backpropagation</h2>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base">Neural networks start as dumb random guessers. They learn by making mistakes and correcting them using <em>Calculus</em>. Here we explain the two key ideas — Gradient Descent and the Chain Rule — that make deep learning possible.</div></div>
+
+<h3>A. The Gradient &amp; Gradient Descent</h3>
+<p><strong>1. Concept (Intuition)</strong><br />
+Imagine standing on a foggy mountain (the Loss Function) at night wanting to reach the valley (minimum error). You can't see the bottom, but you can feel the slope.</p>
+<ul>
+<li><p><strong>Gradient</strong>: The slope vector that tells you which way is <em>Uphill</em>.</p></li>
+<li><p><strong>Gradient Descent</strong>: You step in the <em>opposite</em> direction (Downhill) — repeatedly.</p></li>
+</ul>
+<p><strong>2. Formula &amp; Code</strong><br />
+$$ \theta_{new} = \theta_{old} - \alpha \nabla f $$</p>
+<pre><code class="language-python">x  = 10.0  # Start position (model weight)
+lr = 0.1   # Learning rate (step size)
+
+for step in range(20):
+    grad = 2 * x      # Gradient of f(x) = x^2 is 2x
+    x    = x - lr * grad  # Step downhill
+    print(f"Step {step+1}: x = {x:.4f}")
+</code></pre>
+<p><strong>3. AI Application</strong><br />
+Gradient Descent is how <strong>ALL</strong> neural networks learn. Training iterates: forward pass → measure loss → compute gradient → nudge weights downhill. After millions of steps the model "arrives" at a good solution.</p>
+
+<h3>B. The Chain Rule &amp; Backpropagation</h3>
+<p><strong>1. Concept (Intuition)</strong><br />
+Neural networks are <em>deep</em> — layers upon layers of functions: $y = f_3(f_2(f_1(x)))$. When the output is wrong, who is to blame — Layer 3, Layer 2, or Layer 1?<br />
+The <strong>Chain Rule</strong> ripples the blame (gradient) backwards through the chain, assigning responsibility to each layer.</p>
+<p><strong>2. Formula</strong><br />
+$$ \frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx} $$</p>
+<p><strong>3. AI Application</strong><br />
+This is the mathematical backbone of <strong>Backpropagation</strong>. Without the Chain Rule we could measure the error but could not know <em>how</em> to update the weights in the very first layer of a 100-layer network. The Chain Rule is what makes deep learning possible — it turns arbitrary network depth into a trainable system.</p>
+
+<div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
+    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
+    <p class="text-slate-600 dark:text-slate-300 mb-6">Ready to check your understanding of this week's material? Take the interactive quiz now!</p>
+    <a href="Module_6_Quiz.html" class="inline-block px-8 py-3 bg-[#002F6E] hover:bg-[#002355] text-white font-bold rounded-lg transition-colors shadow-md no-underline">
+        Start Quiz
+    </a>
+</div>
+<hr />
+<h2>6. Textbook Companion (Géron Ch. 11): Training Deep Neural Networks Reliably</h2>
+<p>Stacking many hidden layers introduces unstable gradients and overfitting. <strong>Géron Chapter 11</strong> provides a battle-tested engineering checklist for deep MLPs and CNNs:</p>
+<table>
+    <thead>
+        <tr><th>Challenge</th><th>Recommended Default (Géron Ch. 11)</th><th>Why It Works</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Vanishing / Exploding Gradients</strong></td><td><strong>He Initialization</strong> + <strong>ReLU / GELU / Swish</strong> + <strong>Batch Normalization</strong></td><td>Keeps activation and gradient variances stable across deep layers.</td></tr>
+        <tr><td><strong>Slow Convergence</strong></td><td><strong>Adam / AdamW</strong> optimizer + <strong>Cosine / OneCycle LR Schedule</strong></td><td>Adaptive momentum accelerates convergence without manual step tuning.</td></tr>
+        <tr><td><strong>Overfitting</strong></td><td><strong>Dropout (0.2–0.5)</strong> + <strong>Early Stopping</strong> + <strong>L2 Weight Decay</strong></td><td>Forces redundant feature representations and stops training at minimum validation loss.</td></tr>
+        <tr><td><strong>Limited Training Data</strong></td><td><strong>Transfer Learning</strong> (freeze pretrained lower layers, fine-tune head)</td><td>Reuses general low-level representations learned on massive datasets.</td></tr>
+    </tbody>
+</table>
+<pre><code class="language-python">import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(20,)),
+    tf.keras.layers.Dense(128, kernel_initializer="he_normal", use_bias=False),
+    tf.keras.layers.BatchNormalization(),
+    tf.keras.layers.Activation("relu"),
+    tf.keras.layers.Dropout(0.3),
+    tf.keras.layers.Dense(64, kernel_initializer="he_normal", activation="relu"),
+    tf.keras.layers.Dense(1, activation="sigmoid")
+])
+model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="binary_crossentropy", metrics=["accuracy"])
+</code></pre>
+
+                </article>
+                <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
+                    <nav id="toc-list" class="space-y-0.5"></nav>
+                </aside>
+            </div>
+
+            <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
+                <a href="../module-05/Module_5_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">← Previous</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 5: Dimensionality Reduction & Unsupervised Learning</div>
+    </a>
+                <a href="../module-07/Module_7_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next →</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 7: Deep Computer Vision Using CNNs</div>
+    </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="../../assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="../../course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="../../glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>

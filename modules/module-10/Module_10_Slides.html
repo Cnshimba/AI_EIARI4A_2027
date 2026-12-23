@@ -1,0 +1,240 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 10 Slides - Slides</title>
+    <style>
+        * { margin: 0; padding: 0; box-sizing: border-box; }
+        
+        body {
+            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+            background: #1a1a2e;
+            color: #ffffff;
+            padding: 40px 20px;
+        }
+        
+        .slide {
+            min-height: 100vh;
+            max-width: 1200px;
+            margin: 0 auto 40px auto;
+            padding: 80px 100px;
+            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
+            border-radius: 20px;
+            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
+            display: flex;
+            flex-direction: column;
+            justify-content: center;
+        }
+        
+        .slide:nth-child(even) {
+            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
+        }
+        
+        .title-slide {
+            text-align: center;
+            align-items: center;
+            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
+        }
+        
+        .title-slide h1 {
+            font-size: 3.5em;
+            margin-bottom: 20px;
+            color: #c9984a;
+            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
+        }
+        
+        .title-slide p {
+            font-size: 1.5em;
+            color: #ffffff;
+        }
+        
+        h2 {
+            font-size: 2.8em;
+            color: #c9984a;
+            margin-bottom: 40px;
+            border-bottom: 4px solid #c9984a;
+            padding-bottom: 20px;
+        }
+        
+        h3 {
+            font-size: 2em;
+            color: #ffffff;
+            margin-top: 30px;
+            margin-bottom: 20px;
+        }
+        
+        p {
+            font-size: 1.5em;
+            line-height: 1.8;
+            margin-bottom: 20px;
+        }
+        
+        ul, ol {
+            font-size: 1.5em;
+            margin-left: 50px;
+            margin-bottom: 25px;
+            line-height: 1.8;
+        }
+        
+        li {
+            margin-bottom: 15px;
+            line-height: 1.8;
+        }
+        
+        code {
+            font-family: 'Courier New', monospace;
+            background: rgba(0, 0, 0, 0.3);
+            color: #f472b6;
+            padding: 2px 8px;
+            border-radius: 4px;
+        }
+        
+        pre {
+            background: #0f0f0f;
+            border-left: 4px solid #c9984a;
+            padding: 20px;
+            border-radius: 5px;
+            margin: 20px 0;
+            overflow-x: auto;
+        }
+        
+        pre code {
+            color: #38bdf8;
+            background: none;
+            padding: 0;
+        }
+        
+        .footer-note {
+            margin-top: auto;
+            text-align: center;
+            font-size: 0.9em;
+            opacity: 0.6;
+            color: #c9984a;
+        }
+        
+        .grid-2 {
+            display: grid;
+            grid-template-columns: 1fr 1fr;
+            gap: 40px;
+        }
+        
+        .back-link {
+            display: inline-block;
+            color: #c9984a;
+            text-decoration: none;
+            margin-bottom: 20px;
+            font-weight: bold;
+        }
+        
+        .back-link:hover {
+            color: #ffffff;
+        }
+    </style>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body>
+
+    <div class="slide title-slide">
+        <a href="Module_10_Student_Notes.html" class="back-link">← Back to Student Notes</a>
+        <h1>Module 10: Embedded AI &amp; Edge Deployment</h1>
+        <p><em>From Notebook to the Real World: Running AI on Hardware</em></p>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+    <div class="slide">
+        <h2>Why Edge AI?</h2>
+        <p>In classical engineering systems, streaming massive sensor bandwidth to the cloud introduces several bottlenecks:</p>
+        <ul>
+            <li><strong>Latency</strong>: Real-time decision systems need low-microsecond reactions.</li>
+            <li><strong>Connectivity</strong>: Bandwidth is expensive and internet connections can drop out in the field.</li>
+            <li><strong>Data Privacy</strong>: Regulations mandate local data residency.</li>
+        </ul>
+        <p><strong>Solution</strong>: Edge Inference runs trained neural networks locally on microcontrollers, systems-on-chips, and ASICs.</p>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+    <div class="slide">
+        <h2>Hardware Platform Landscape</h2>
+        <div class="grid-2">
+            <div>
+                <h3>1. Gateway Nodes</h3>
+                <ul>
+                    <li><strong>Raspberry Pi 5</strong>: High-performance general-purpose CPU. Perfect for local servers, coordinating node sockets, and hosting MQTT brokers.</li>
+                    <li><strong>NVIDIA Jetson Nano</strong>: GPU-parallelized vector processor (128 CUDA cores). Tailored for high-throughput local computer vision and TensorRT.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>2. Low-Power Edge Nodes</h3>
+                <ul>
+                    <li><strong>ESP32-S3 (TinyML)</strong>: Dual-core microcontroller with custom vector instructions. Runs neural networks in &lt;512KB RAM at sub-watt power budgets.</li>
+                    <li><strong>Active Sensors</strong>: Captures direct physical feeds (camera, sound) locally at the source, sleeping until alerts trigger.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+    <div class="slide">
+        <h2>Physical Camera Pipelines</h2>
+        <div class="grid-2">
+            <div>
+                <h3>Raspberry Pi 5</h3>
+                <ul>
+                    <li><strong>libcamera Framework</strong>: Modern media controller driver architecture (replaces legacy <code>raspistill</code>).</li>
+                    <li>Supports V4L2 standard USB webcams and CSI camera modules directly.</li>
+                </ul>
+            </div>
+            <div>
+                <h3>NVIDIA Jetson Nano</h3>
+                <ul>
+                    <li><strong>GStreamer Acceleration</strong>: Directs raw CSI frames to NVMM hardware GPU buffers.</li>
+                    <li>Avoids CPU bottlenecks with direct GPU formatting and BGR conversions inside OpenCV.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+    <div class="slide">
+        <h2>Smart IoT Edge Gateways</h2>
+        <p>Instead of continuous power-hungry high-res processing, we deploy a **Hierarchical Alert Network**:</p>
+        <ul>
+            <li><strong>Low-Power Guards (ESP32-S3)</strong>: Process local 96x96 grayscale feeds. When motion is classified, wakes radio to emit a 48-byte UDP flag.</li>
+            <li><strong>Smart Gateway (RPi5 / Jetson)</strong>: Standard standby mode. When UDP socket triggers occur, starts active high-res YOLOv8 verification.</li>
+            <li><strong>Optimizes Bandwidth &amp; Power</strong>: Reduces continuous network utilization by over 99%!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+    <div class="slide">
+        <h2>Model Optimization: Quantization</h2>
+        <p>Quantization maps continuous 32-bit floating point weights (FP32) to smaller discrete values, typically 8-bit integers (INT8):</p>
+        <pre><code>q = round(r / S) + Z</code></pre>
+        <p>Where mathematical components represent:</p>
+        <ul>
+            <li><strong>$r$</strong>: Original FP32 float weight.</li>
+            <li><strong>$S$</strong>: Scale factor (maps range onto integer grid).</li>
+            <li><strong>$Z$</strong>: Zero-point offset.</li>
+        </ul>
+        <p><strong>Impact</strong>: Reduces memory size exactly <strong>4&times;</strong>, speeds up mathematical computing, and allows high throughput execution on INT8-only ASICs.</p>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+    <div class="slide">
+        <h2>Practical Laboratories</h2>
+        <ul>
+            <li><strong>Lab 1: ESP32-S3 TinyML Node</strong>: Flash/simulate a local person classification loop on a 96x96 grayscale camera stream and emit UDP trigger packets.</li>
+            <li><strong>Lab 2: RPi 5 Smart Gateway</strong>: Listen on background UDP sockets. Upon node triggers, launch local YOLOv8 visual double-checks.</li>
+            <li><strong>Lab 3: Jetson Nano Hub</strong>: Compile ONNX models into accelerated TensorRT GPU engine files, utilize GStreamer pipes, and actuate physical LEDs.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+    </div>
+
+<script src="../../assets/slides.js"></script>
+</body>
+</html>

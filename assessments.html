@@ -1,0 +1,403 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>2027 Assessments & Schedule | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="./assets/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="./index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="./course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="./assessments.html" class="text-sm font-semibold text-primary dark:text-amber-400 border-b-2 border-secondary pb-0.5 no-underline">Assessments</a>
+            <a href="./maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="./glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="./index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="./course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="./assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="./maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="./glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-[90rem] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <div class="flex items-start gap-6">
+        <div id="course-sidebar-overlay" class="lg:hidden"></div>
+<aside id="course-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-70 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-5.5rem)] bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl shadow-xl lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col flex-shrink-0 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400">Course Modules</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-2.5 space-y-1">
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 1: AI Foundations & Classical ML</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-01" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M1: Introduction to AI, ML Landscape & Ethics</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-01/Module_1_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 1: AI Tools & Setup</a><a href="./modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 2: Ethics & Bias Audit</a><a href="./modules/module-01/Module_1_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-01/Module_1_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-02" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M2: End-to-End Data Prep, Python & Maths</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-02/Module_2_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-02/Module_2_Lab_1_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 2 – Lab 1: Python Data Science & Cleaning</a><a href="./modules/module-02/Module_2_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-02/Module_2_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-03" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M3: ML Pipelines & Classification Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-03/Module_3_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 3 – Lab 1: ML Workflow & Pipelines</a><a href="./modules/module-03/Module_3_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-03/Module_3_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-04" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M4: Training Supervised Models (Linear, SVM, Trees & Ensembles)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-04/Module_4_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 1: Linear Regression</a><a href="./modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 2: Linear Regression Expansion</a><a href="./modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 3: Logistic Regression</a><a href="./modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 4: Decision Trees</a><a href="./modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 5: Random Forest</a><a href="./modules/module-04/Module_4_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-04/Module_4_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-05" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M5: Dimensionality Reduction & Unsupervised Learning</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-05/Module_5_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Lab 1: K-Means Clustering</a><a href="./modules/module-05/Module_5_Semester_Assignment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Assignment 1: ML Pipeline (20%)</a><a href="./modules/module-05/Module_5_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-05/Module_5_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 2: Deep Learning, GenAI & Edge AI</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-06" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M6: Artificial Neural Networks & Training Deep Nets</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-06/Module_6_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="./modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 2: Intro to TensorFlow</a><a href="./modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 3: Classification & Tuning (Keras)</a><a href="./modules/module-06/Module_6_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-06/Module_6_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-07" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M7: Deep Computer Vision Using CNNs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a><a href="./modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-08" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M8: Sequence Modeling, RNNs & NLP Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-08/Module_8_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 1: Text Classification</a><a href="./modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 2: Sequence Modeling</a><a href="./modules/module-08/Module_8_Assignment_2_Brief.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Assignment 2: Applied AI Brief (20%)</a><a href="./modules/module-08/Module_8_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-08/Module_8_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers, Hugging Face & Generative AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-09/Module_9_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a><a href="./modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a><a href="./modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 2: Local AI Assistant</a><a href="./modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 3: Edge Vision (Moondream)</a><a href="./modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 4: Real-Time Edge Detection</a><a href="./modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 5: Gesture Control (MediaPipe)</a><a href="./modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 6: Voice Assistant (Whisper)</a><a href="./modules/module-09/Module_9_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-09/Module_9_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-10" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M10: Deploying Models to Mobile & Embedded Edge AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-10/Module_10_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 1: ESP32-S3 TinyML Node</a><a href="./modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 2: RPi 5 Smart Gateway</a><a href="./modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a><a href="./modules/module-10/Module_10_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="./modules/module-10/Module_10_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 3: End-to-End AI Project</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-11" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M11: End-to-End AI Project & Presentation</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="./modules/module-11/Module_11_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="./modules/module-11/Module_11_Project_IDS.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track A: Network IDS</a><a href="./modules/module-11/Module_11_Project_CNN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B1: CNN + XAI</a><a href="./modules/module-11/Module_11_Project_NLP.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B2: NLP Sentiment</a><a href="./modules/module-11/Module_11_Project_Recommender.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B3: Recommender System</a><a href="./modules/module-11/Module_11_Project_Forecasting.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B4: Time-Series Forecasting</a><a href="./modules/module-11/Module_11_Edge_Deployment_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Edge Deployment Guide</a><a href="./modules/module-11/Module_11_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+            </div>
+        </details>
+        <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-1 px-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Course Hubs</div>
+            <a href="./assessments.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">2027 Assessments (25/25/50)</a>
+            <a href="./maths-refresher.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Maths for AI Refresher</a>
+            <a href="./course-structure.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Course Structure &amp; ELOs</a>
+            <a href="./glossary.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Glossary (36 Terms)</a>
+        </div>
+    </div>
+</aside>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-primary dark:text-sky-400 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+                        <span>Modules</span>
+                    </button>
+                    <a href="./index.html" class="hover:text-secondary no-underline font-medium">Home</a>
+                    <span>/</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Assessments & 2027 Schedule</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+                    <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <details id="mobile-toc" class="2xl:hidden mb-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 no-print">
+                <summary class="text-xs font-bold uppercase tracking-wider text-primary dark:text-sky-400 cursor-pointer select-none">On This Page</summary>
+                <nav id="mobile-toc-list" class="mt-2 space-y-0.5"></nav>
+            </details>
+
+            <div class="flex flex-col 2xl:flex-row gap-6 items-start">
+                <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    
+<div class="mb-8 p-6 sm:p-8 bg-gradient-to-r from-primary via-blue-950 to-slate-900 text-white rounded-2xl shadow-lg border border-slate-700">
+    <div class="flex flex-wrap items-center gap-2 mb-2">
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-secondary/20 text-amber-300 border border-secondary/40">100% CASS MODULE</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-sky-500/20 text-sky-300 border border-sky-400/30">NQF LEVEL 7 • 20 CREDITS (ECSA 20.1)</span>
+        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-500/20 text-emerald-300 border border-emerald-400/30">SEMESTER 1, 2027</span>
+    </div>
+    <h1 class="text-white text-3xl sm:text-4xl font-extrabold m-0">2027 Assessment Structure &amp; Semester Schedule</h1>
+    <p class="text-slate-200 text-sm sm:text-base mt-2 mb-0">Official EIARI4A Continuous Assessment (CASS) breakdown mapped to the VUT ITS <strong>25% / 25% / 50%</strong> structure and the 2027 Integrated Calendar.</p>
+</div>
+
+<h2>1. Five Compulsory CASS Units (ITS 25% / 25% / 50%)</h2>
+<p>EIARI4A has <strong>no standalone June examination</strong>. All five assessment units are compulsory and map directly onto the three official VUT ITS entries. The Practical Component accounts for <strong>exactly 50%</strong> of your final mark:</p>
+
+<table>
+    <thead>
+        <tr><th>ITS Entry</th><th>Assessment Unit</th><th>Scope &amp; Platform</th><th>Weight</th><th>Schedule (2027)</th></tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>ITS Mark 1 (25%)</strong></td>
+            <td><strong>Theory Assessment 1</strong></td>
+            <td><strong>Unit 1 — Géron Ch. 1–9:</strong> ML Landscape, End-to-End Data Prep, Classification, Linear/SVM/Trees/Ensembles, PCA &amp; Unsupervised ML (Modules 1–5). <em>On-campus invigilated Blackboard Ultra.</em></td>
+            <td><strong>25%</strong></td>
+            <td>Wk 7 (15–19 Mar)<br><span class="text-xs text-slate-500">Reass. 1: Wk 8</span></td>
+        </tr>
+        <tr>
+            <td><strong>ITS Mark 2 (25%)</strong></td>
+            <td><strong>Theory Assessment 2</strong></td>
+            <td><strong>Unit 2 — Géron Ch. 10, 11, 14–17, 19:</strong> Neural Nets &amp; Keras, Deep Training, CNNs, Sequences/RNNs, NLP/Attention/Transformers, Autoencoders/GANs/Diffusion &amp; Edge Deployment (Modules 6–10). <em>On-campus invigilated Blackboard Ultra.</em></td>
+            <td><strong>25%</strong></td>
+            <td>Wk 14 (10–14 May)<br><span class="text-xs text-slate-500">Reass. 2: Wk 16</span></td>
+        </tr>
+        <tr>
+            <td rowspan="3"><strong>ITS Mark 3 (50% Practical)</strong></td>
+            <td><a href="modules/module-05/Module_5_Semester_Assignment.html"><strong>Practical Assignment 1</strong></a></td>
+            <td>Malicious Network Traffic ML Pipeline (<code>semester_project_data.csv</code>): Clean <code>.ipynb</code> + 2–3 pg PDF report.</td>
+            <td><strong>20%</strong></td>
+            <td>Issued Wk 3<br>Due Wk 6 (12 Mar)</td>
+        </tr>
+        <tr>
+            <td><a href="modules/module-08/Module_8_Assignment_2_Brief.html"><strong>Practical Assignment 2</strong></a></td>
+            <td>Deep Learning, CNN, NLP, Local LLM (Ollama) &amp; Embedded Edge AI lab portfolio + reflection.</td>
+            <td><strong>20%</strong></td>
+            <td>Issued Wk 8<br>Due Wk 13 (07 May)</td>
+        </tr>
+        <tr>
+            <td><a href="modules/module-11/Module_11_Student_Notes.html"><strong>End-to-End AI Project</strong></a></td>
+            <td>Choose 1 of 5 Tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting): Proposal, Notebook, 4–6 pg Report &amp; 5-Min Defence.</td>
+            <td><strong>10%</strong></td>
+            <td>Proposal Wk 10<br>Defence Wk 15</td>
+        </tr>
+    </tbody>
+</table>
+
+<h2>2. Passing Criteria, Invigilation &amp; Moderation (GAR 2026)</h2>
+<ul>
+    <li><strong>Dual Pass Requirement:</strong> You must achieve an <strong>overall weighted final mark ≥ 50%</strong> (≥ 75% Distinction) <strong>AND pass each of the 5 individual assessment units (≥ 50%)</strong>.</li>
+    <li><strong>Re-Assessment Opportunities:</strong> Each unit carries a corresponding re-assessment opportunity (Theory Reassessment 1 in Wk 8; Theory Reassessment 2 &amp; Practical re-assessments in Wk 16).</li>
+    <li><strong>Strict On-Campus Invigilation:</strong> All graded online Blackboard tests are written strictly on campus in scheduled invigilated venues — <em>no remote off-campus writing is permitted</em>. Valid VUT Student ID cards are mandatory.</li>
+    <li><strong>Exit-Level External Moderation (Rule G22):</strong> As an NQF Level 7 module, all assessment instruments, scripts, and project reports undergo internal and Senate-appointed external moderation.</li>
+    <li><strong>Absence &amp; Appeals:</strong> Sick/special assessment applications must be submitted to the Faculty Office within <strong>5 University working days</strong> (Rule G25); admission appeals within <strong>3 working days</strong> (Rule G20); test re-mark requests within <strong>10 working days</strong> (Rule G23).</li>
+</ul>
+
+<h2>3. Semester 1, 2027 Assessment Calendar</h2>
+<table>
+    <thead>
+        <tr><th>Week</th><th>2027 Dates</th><th>Milestone / Assessment</th><th>Notes</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Wk 1</strong></td><td>01 – 05 Feb</td><td>Classes Commence</td><td>Python/Jupyter/Colab setup &amp; Formative Quizzes begin</td></tr>
+        <tr><td><strong>Wk 3</strong></td><td>15 – 19 Feb</td><td><strong>Assignment 1 Issued (20%)</strong></td><td><a href="modules/module-05/Module_5_Semester_Assignment.html">ML Pipeline Brief</a></td></tr>
+        <tr><td><strong>Wk 6</strong></td><td>08 – 12 Mar</td><td><strong>Assignment 1 Submission</strong></td><td>20% → ITS Mark 3 (Blackboard Ultra)</td></tr>
+        <tr><td><strong>Wk 7</strong></td><td>15 – 19 Mar</td><td><strong>Theory Assessment 1 (25%)</strong></td><td>Modules 1–5 • On-campus invigilated (ITS Mark 1)</td></tr>
+        <tr class="bg-amber-50 dark:bg-amber-900/20"><td><strong>Recess</strong></td><td>22 – 29 Mar</td><td>Student Recess &amp; Easter Holidays</td><td>22 Mar PH, 23–25 Mar Recess, 26 &amp; 29 Mar Easter</td></tr>
+        <tr><td><strong>Wk 8</strong></td><td>30 Mar – 02 Apr</td><td><strong>Reassessment 1 &amp; Assignment 2 Issued (20%)</strong></td><td>Return to class (4-day week) • <a href="modules/module-08/Module_8_Assignment_2_Brief.html">Assignment 2 Brief</a></td></tr>
+        <tr><td><strong>Wk 10</strong></td><td>12 – 16 Apr</td><td><strong>AI Project Proposal Due</strong></td><td>1-page PDF proposal uploaded on Blackboard</td></tr>
+        <tr><td><strong>Wk 13</strong></td><td>03 – 07 May</td><td><strong>Assignment 2 Submission</strong></td><td>20% → ITS Mark 3 (DL, GenAI &amp; Edge AI Labs)</td></tr>
+        <tr><td><strong>Wk 14</strong></td><td>10 – 14 May</td><td><strong>Theory Assessment 2 (25%)</strong></td><td>Modules 6–10 • On-campus invigilated (ITS Mark 2)</td></tr>
+        <tr><td><strong>Wk 15</strong></td><td>17 – 21 May</td><td><strong>Final AI Project Presentations (10%)</strong></td><td>Notebook, 4–6 pg Report &amp; 5-Min Panel Defence (ITS Mark 3)</td></tr>
+        <tr><td><strong>Wk 16</strong></td><td>24 – 28 May</td><td><strong>Reassessment 2 &amp; Practical Sign-Offs</strong></td><td>Final teaching week before VUT Exams (31 May)</td></tr>
+        <tr class="bg-blue-50 dark:bg-sky-900/20"><td><strong>Wk 17–21</strong></td><td>31 May – 02 Jul</td><td><strong>External Moderation &amp; ITS Submission</strong></td><td>Final CASS Marks on ITS: <strong>Fri 02 Jul 2027</strong> (Results: 09 Jul)</td></tr>
+    </tbody>
+</table>
+
+                </article>
+                <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
+                    <nav id="toc-list" class="space-y-0.5"></nav>
+                </aside>
+            </div>
+
+            <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
+                <a href="index.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">← Previous</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Course Home</div>
+    </a>
+                <a href="maths-refresher.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next →</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Maths for AI Refresher</div>
+    </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="./assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="./course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="./glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="./assets/site.js"></script>
+</body>
+</html>

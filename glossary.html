@@ -1,0 +1,406 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>AI Engineering Glossary | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="./assets/site.css">
+    
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="./index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="./course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="./assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="./maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="./glossary.html" class="text-sm font-semibold text-primary dark:text-amber-400 border-b-2 border-secondary pb-0.5 no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="./index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="./course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="./assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="./maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="./glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-5xl mx-auto px-4 sm:px-6 pt-6 pb-12">
+    <div class="mb-8 p-6 sm:p-8 bg-gradient-to-r from-primary to-slate-800 text-white rounded-2xl shadow-lg border border-slate-700">
+        <div class="text-amber-400 font-bold text-xs uppercase tracking-wider mb-1">EIARI4A REFERENCE</div>
+        <h1 class="text-white text-3xl font-extrabold m-0">AI Engineering Glossary (36 Terms)</h1>
+        <p class="text-slate-200 text-sm sm:text-base mt-2 mb-0">Filter by topic or type any keyword to quickly revise key concepts for Theory Assessments 1 &amp; 2.</p>
+    </div>
+
+    <div class="bg-white dark:bg-slate-900 p-4 rounded-xl border border-slate-200 dark:border-slate-800 shadow-sm mb-6 space-y-3">
+        <input id="glossary-filter" type="text" placeholder="Filter glossary terms (e.g. backpropagation, INT8, F1, Transformer)..." class="w-full px-4 py-2.5 rounded-lg bg-slate-50 dark:bg-slate-800 border border-slate-200 dark:border-slate-700 text-sm text-slate-900 dark:text-white outline-none focus:border-secondary">
+        <div class="flex flex-wrap gap-2"><button type="button" data-gcat="ALL" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white cursor-pointer">All (36)</button><button type="button" data-gcat="Classical ML" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Classical ML</button><button type="button" data-gcat="Computer Vision" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Computer Vision</button><button type="button" data-gcat="Deep Learning" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Deep Learning</button><button type="button" data-gcat="Edge AI" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Edge AI</button><button type="button" data-gcat="Ethics" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Ethics</button><button type="button" data-gcat="Foundations" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">Foundations</button><button type="button" data-gcat="GenAI & LLMs" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">GenAI & LLMs</button><button type="button" data-gcat="NLP" class="gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 hover:border-secondary border border-transparent cursor-pointer">NLP</button></div>
+    </div>
+
+    <div id="glossary-grid" class="grid grid-cols-1 md:grid-cols-2 gap-4">
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Deep Learning" data-text="activation function deep learning a non-linear function (such as relu, sigmoid, or tanh) applied to a neuron's output so neural networks can learn complex non-linear patterns.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Activation Function</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Deep Learning</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A non-linear function (such as ReLU, Sigmoid, or Tanh) applied to a neuron's output so neural networks can learn complex non-linear patterns.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Ethics" data-text="algorithmic bias ethics systematic and repeatable unfairness in an ai system's outputs caused by skewed training data, proxy features, or flawed evaluation metrics.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Algorithmic Bias</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Ethics</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Systematic and repeatable unfairness in an AI system's outputs caused by skewed training data, proxy features, or flawed evaluation metrics.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Foundations" data-text="ani / agi / asi foundations artificial narrow intelligence (task-specific, all current ai), artificial general intelligence (human-level versatility), and artificial super intelligence (hypothetical).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">ANI / AGI / ASI</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Foundations</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Artificial Narrow Intelligence (task-specific, all current AI), Artificial General Intelligence (human-level versatility), and Artificial Super Intelligence (hypothetical).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="GenAI & LLMs" data-text="attention mechanism genai & llms a neural mechanism that dynamically weighs the relevance of every token in a sequence relative to every other token — the core building block of transformers.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Attention Mechanism</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">GenAI & LLMs</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A neural mechanism that dynamically weighs the relevance of every token in a sequence relative to every other token — the core building block of Transformers.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Deep Learning" data-text="backpropagation deep learning the chain-rule algorithm that computes gradients of the loss function with respect to every weight in a neural network from output back to input.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Backpropagation</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Deep Learning</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">The chain-rule algorithm that computes gradients of the loss function with respect to every weight in a neural network from output back to input.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Foundations" data-text="bayes' theorem foundations a fundamental probability rule for updating prior beliefs with observed evidence: p(a|b) = p(b|a)p(a)/p(b).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Bayes' Theorem</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Foundations</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A fundamental probability rule for updating prior beliefs with observed evidence: P(A|B) = P(B|A)P(A)/P(B).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="bias-variance tradeoff classical ml the balance between underfitting (high bias — model too simple) and overfitting (high variance — model memorizes training noise).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Bias-Variance Tradeoff</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">The balance between underfitting (high bias — model too simple) and overfitting (high variance — model memorizes training noise).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="classification classical ml a supervised learning task that predicts discrete category labels (e.g., benign vs. malicious network traffic).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Classification</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A supervised learning task that predicts discrete category labels (e.g., Benign vs. Malicious network traffic).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="clustering (k-means) classical ml an unsupervised learning algorithm that partitions unlabelled data points into k groups based on feature similarity.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Clustering (K-Means)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">An unsupervised learning algorithm that partitions unlabelled data points into K groups based on feature similarity.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Computer Vision" data-text="cnn (convolutional neural network) computer vision a deep learning architecture using learned spatial filters (convolutions) and pooling layers to extract hierarchical visual features from images.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">CNN (Convolutional Neural Network)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Computer Vision</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A deep learning architecture using learned spatial filters (convolutions) and pooling layers to extract hierarchical visual features from images.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="confusion matrix classical ml a table comparing predicted vs. actual classes (true positives, false positives, true negatives, false negatives) used to compute precision, recall, and f1.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Confusion Matrix</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A table comparing predicted vs. actual classes (True Positives, False Positives, True Negatives, False Negatives) used to compute precision, recall, and F1.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="cross-validation (k-fold) classical ml splitting training data into k folds and rotating validation folds to estimate model generalization reliably without leaking the test set.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Cross-Validation (K-Fold)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Splitting training data into K folds and rotating validation folds to estimate model generalization reliably without leaking the test set.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="data leakage classical ml when information from validation or test sets accidentally influences training or preprocessing (e.g., scaling before splitting), inflating evaluation scores.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Data Leakage</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">When information from validation or test sets accidentally influences training or preprocessing (e.g., scaling before splitting), inflating evaluation scores.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="decision tree & random forest classical ml tree-based supervised models; random forests combine an ensemble of bagged decision trees to reduce variance and improve accuracy.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Decision Tree & Random Forest</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Tree-based supervised models; Random Forests combine an ensemble of bagged decision trees to reduce variance and improve accuracy.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Edge AI" data-text="edge ai edge ai running ai inference locally on embedded hardware (esp32-s3, raspberry pi 5, jetson nano) for low latency, offline reliability, and privacy.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Edge AI</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Edge AI</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Running AI inference locally on embedded hardware (ESP32-S3, Raspberry Pi 5, Jetson Nano) for low latency, offline reliability, and privacy.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="NLP" data-text="embeddings nlp dense, low-dimensional vector representations of words, sentences, or images where semantically similar items lie close together.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Embeddings</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">NLP</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Dense, low-dimensional vector representations of words, sentences, or images where semantically similar items lie close together.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Deep Learning" data-text="epoch & batch size deep learning one epoch is a complete pass over the training dataset; batch size is the number of samples processed before one gradient update.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Epoch & Batch Size</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Deep Learning</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">One epoch is a complete pass over the training dataset; batch size is the number of samples processed before one gradient update.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="f1-score classical ml the harmonic mean of precision and recall, ideal for evaluating classifiers on imbalanced datasets such as cybersecurity intrusion detection.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">F1-Score</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">The harmonic mean of Precision and Recall, ideal for evaluating classifiers on imbalanced datasets such as cybersecurity intrusion detection.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="feature engineering classical ml creating, transforming, or selecting informative input variables (e.g., bytes_per_packet) from raw data to improve model accuracy.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Feature Engineering</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Creating, transforming, or selecting informative input variables (e.g., bytes_per_packet) from raw data to improve model accuracy.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="GenAI & LLMs" data-text="fine-tuning genai & llms adapting a pre-trained foundation model (such as a transformer or cnn) to a specialized domain dataset using additional gradient updates.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Fine-Tuning</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">GenAI & LLMs</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Adapting a pre-trained foundation model (such as a Transformer or CNN) to a specialized domain dataset using additional gradient updates.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Deep Learning" data-text="gradient descent deep learning an iterative optimization algorithm that updates model weights in the opposite direction of the loss gradient to minimize prediction error.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Gradient Descent</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Deep Learning</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">An iterative optimization algorithm that updates model weights in the opposite direction of the loss gradient to minimize prediction error.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="GenAI & LLMs" data-text="hallucination genai & llms when a large language model generates fluent, confident text that is factually incorrect or unsupported by source data.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Hallucination</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">GenAI & LLMs</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">When a Large Language Model generates fluent, confident text that is factually incorrect or unsupported by source data.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="hyperparameter classical ml a configuration setting chosen before training (e.g., learning rate, tree depth, k in knn) rather than learned from data.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Hyperparameter</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A configuration setting chosen before training (e.g., learning rate, tree depth, k in KNN) rather than learned from data.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="GenAI & LLMs" data-text="llm / slm genai & llms large language models (billions of parameters, cloud/gpu) and small language models (1b–8b parameters, e.g., phi/gemma/llama via ollama on edge devices).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">LLM / SLM</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">GenAI & LLMs</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Large Language Models (billions of parameters, cloud/GPU) and Small Language Models (1B–8B parameters, e.g., Phi/Gemma/Llama via Ollama on edge devices).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Deep Learning" data-text="loss function deep learning a mathematical function quantifying how wrong a model's predictions are (e.g., mse for regression, cross-entropy for classification).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Loss Function</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Deep Learning</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A mathematical function quantifying how wrong a model's predictions are (e.g., MSE for regression, Cross-Entropy for classification).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="overfitting classical ml when a model learns training data and noise too closely, scoring high on training data but failing to generalize to unseen test data.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Overfitting</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">When a model learns training data and noise too closely, scoring high on training data but failing to generalize to unseen test data.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="pca (principal component analysis) classical ml an unsupervised dimensionality-reduction technique projecting high-dimensional data onto orthogonal axes of maximum variance.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">PCA (Principal Component Analysis)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">An unsupervised dimensionality-reduction technique projecting high-dimensional data onto orthogonal axes of maximum variance.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="pipeline (scikit-learn) classical ml a chained workflow encapsulating preprocessing (imputers, scalers, encoders) and an estimator so transformations fit cleanly without data leakage.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Pipeline (Scikit-Learn)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A chained workflow encapsulating preprocessing (imputers, scalers, encoders) and an estimator so transformations fit cleanly without data leakage.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Computer Vision" data-text="pooling layer computer vision a cnn downsampling layer (max or average pooling) that reduces spatial feature-map dimensions, computation, and sensitivity to small shifts.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Pooling Layer</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Computer Vision</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A CNN downsampling layer (Max or Average Pooling) that reduces spatial feature-map dimensions, computation, and sensitivity to small shifts.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Edge AI" data-text="pruning edge ai systematically removing low-magnitude weights or neurons from a trained neural network to shrink size and accelerate inference.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Pruning</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Edge AI</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Systematically removing low-magnitude weights or neurons from a trained neural network to shrink size and accelerate inference.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Edge AI" data-text="quantization (int8) edge ai converting 32-bit floating-point model weights into 8-bit integers (fp32 → int8), cutting model size by ~4x and speeding up edge inference.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Quantization (INT8)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Edge AI</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Converting 32-bit floating-point model weights into 8-bit integers (FP32 → INT8), cutting model size by ~4x and speeding up edge inference.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="GenAI & LLMs" data-text="rag (retrieval-augmented generation) genai & llms grounding llm answers by retrieving relevant passages from an external knowledge base (e.g., course notes or manuals) before generating a response.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">RAG (Retrieval-Augmented Generation)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">GenAI & LLMs</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Grounding LLM answers by retrieving relevant passages from an external knowledge base (e.g., course notes or manuals) before generating a response.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Classical ML" data-text="regression classical ml a supervised learning task that predicts continuous numerical values (e.g., energy load, temperature, or medical cost).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Regression</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Classical ML</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">A supervised learning task that predicts continuous numerical values (e.g., energy load, temperature, or medical cost).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Edge AI" data-text="tensorrt / tflite / onnx edge ai model export and inference acceleration runtimes optimizing trained pytorch/keras models for jetson gpus, raspberry pi, and microcontrollers.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">TensorRT / TFLite / ONNX</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Edge AI</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Model export and inference acceleration runtimes optimizing trained PyTorch/Keras models for Jetson GPUs, Raspberry Pi, and microcontrollers.</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="NLP" data-text="tokenization & tf-idf nlp splitting text into words/subwords (tokens) and weighting terms by frequency vs. rarity across documents (tf-idf).">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">Tokenization & TF-IDF</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">NLP</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Splitting text into words/subwords (tokens) and weighting terms by frequency vs. rarity across documents (TF-IDF).</p>
+        </div>
+        <div class="g-card p-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 border-l-4 border-l-secondary shadow-sm" data-cat="Ethics" data-text="xai (explainable ai) ethics techniques such as grad-cam, shap, and feature importance that explain why an ai model made a specific prediction.">
+            <div class="flex items-start justify-between gap-3">
+                <h3 class="text-lg font-bold text-primary dark:text-sky-400 m-0">XAI (Explainable AI)</h3>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 whitespace-nowrap">Ethics</span>
+            </div>
+            <p class="text-sm text-slate-600 dark:text-slate-300 mt-2 mb-0">Techniques such as Grad-CAM, SHAP, and feature importance that explain why an AI model made a specific prediction.</p>
+        </div></div>
+</main>
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const input = document.getElementById("glossary-filter");
+    const cards = Array.from(document.querySelectorAll(".g-card"));
+    const btns = Array.from(document.querySelectorAll(".gcat-btn"));
+    let activeCat = "ALL";
+
+    function applyFilter() {
+        const q = (input.value || "").trim().toLowerCase();
+        cards.forEach((c) => {
+            const okCat = (activeCat === "ALL" || c.dataset.cat === activeCat);
+            const okTxt = (!q || c.dataset.text.includes(q));
+            c.style.display = (okCat && okTxt) ? "" : "none";
+        });
+    }
+    input.addEventListener("input", applyFilter);
+    btns.forEach((b) => {
+        b.addEventListener("click", () => {
+            activeCat = b.dataset.gcat;
+            btns.forEach((x) => {
+                const on = x === b;
+                x.className = on
+                    ? "gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-primary text-white cursor-pointer"
+                    : "gcat-btn px-3 py-1 rounded-full text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-transparent hover:border-secondary cursor-pointer";
+            });
+            applyFilter();
+        });
+    });
+});
+</script>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="./assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="./course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="./glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="./assets/site.js"></script>
+</body>
+</html>

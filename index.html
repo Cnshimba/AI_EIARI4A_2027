@@ -1,0 +1,787 @@
+<!DOCTYPE html>
+<html lang="en" data-root="./">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Course Home | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="./assets/site.css">
+    
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-16 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="./index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="./index.html" class="text-sm font-semibold text-primary dark:text-amber-400 border-b-2 border-secondary pb-0.5 no-underline">Course Home</a>
+            <a href="./course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="./assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="./maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="./glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="./index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="./course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="./assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="./maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="./glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+
+<!-- Hero Section -->
+<section class="bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white border-b border-secondary/30">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14">
+        <div class="grid grid-cols-1 lg:grid-cols-12 gap-8 items-center">
+            <div class="lg:col-span-8">
+                <div class="flex flex-wrap items-center gap-2 mb-3">
+                    <span class="px-3 py-1 rounded-full text-xs font-bold bg-secondary/20 text-amber-300 border border-secondary/50">EIARI4A • SEMESTER 1, 2027</span>
+                    <span class="px-3 py-1 rounded-full text-xs font-semibold bg-white/10 text-slate-200">NQF Level 7 • 20 Credits (ECSA 20.1) • 100% CASS</span>
+                </div>
+                <h1 class="text-3xl sm:text-5xl font-extrabold tracking-tight text-white mb-3">Artificial Intelligence</h1>
+                <p class="text-slate-200 text-base sm:text-lg max-w-2xl leading-relaxed mb-6">
+                    Advanced Diploma in Computer Systems Engineering (AD0822) — Vaal University of Technology. Master Classical Machine Learning, Deep Learning, CNNs, NLP, Generative AI &amp; LLMs, and Embedded Edge AI on ESP32-S3, Raspberry Pi 5, and Jetson Nano.
+                </p>
+                <div class="flex flex-wrap gap-3">
+                    <a href="modules/module-01/Module_1_Student_Notes.html" class="px-5 py-2.5 rounded-xl bg-secondary hover:bg-amber-500 text-slate-950 font-bold text-sm shadow-lg transition-colors no-underline">Start Module 1 →</a>
+                    <a href="assessments.html" class="px-5 py-2.5 rounded-xl bg-white/10 hover:bg-white/20 text-white font-semibold text-sm border border-white/20 transition-colors no-underline">2027 Schedule &amp; CASS (25/25/50)</a>
+                    <button type="button" data-open-search class="px-4 py-2.5 rounded-xl bg-slate-900/50 hover:bg-slate-900/80 text-slate-200 font-medium text-sm border border-slate-600 transition-colors cursor-pointer">Search Course (Ctrl+K)</button>
+                </div>
+            </div>
+            <!-- Student Progress Card -->
+            <div class="lg:col-span-4 bg-white/10 backdrop-blur-md rounded-2xl p-5 border border-white/15 shadow-xl">
+                <div class="flex items-center justify-between mb-2">
+                    <span class="text-xs font-bold uppercase tracking-wider text-amber-300">Your Study Progress</span>
+                    <span id="dashboard-progress-text" class="text-xs font-bold text-white">0 / 11 Modules (0%)</span>
+                </div>
+                <div class="w-full h-2.5 bg-slate-900/60 rounded-full overflow-hidden mb-4">
+                    <div id="dashboard-progress-bar" class="h-full bg-gradient-to-r from-secondary to-amber-300 rounded-full transition-all duration-300" style="width:0%"></div>
+                </div>
+                <div class="grid grid-cols-3 gap-2 text-center text-xs">
+                    <div class="bg-slate-900/40 rounded-xl p-2.5 border border-white/10">
+                        <div class="text-lg font-extrabold text-amber-300">25%</div>
+                        <div class="text-[11px] text-slate-300">Theory 1</div>
+                    </div>
+                    <div class="bg-slate-900/40 rounded-xl p-2.5 border border-white/10">
+                        <div class="text-lg font-extrabold text-amber-300">25%</div>
+                        <div class="text-[11px] text-slate-300">Theory 2</div>
+                    </div>
+                    <div class="bg-slate-900/40 rounded-xl p-2.5 border border-white/10">
+                        <div class="text-lg font-extrabold text-emerald-300">50%</div>
+                        <div class="text-[11px] text-slate-300">Practical</div>
+                    </div>
+                </div>
+                <p class="text-[11px] text-slate-300 mt-3 mb-0">5 compulsory CASS units • Pass ≥50% overall &amp; per unit • ITS Deadline: <strong>Fri 02 Jul 2027</strong></p>
+            </div>
+        </div>
+    </div>
+</section>
+
+<main class="max-w-7xl mx-auto px-4 sm:px-6 py-10 space-y-12">
+    <!-- Curriculum Modules Section -->
+    <section id="modules">
+        <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 mb-6">
+            <div>
+                <h2 class="text-2xl font-extrabold text-primary dark:text-white m-0">2027 Curriculum Units &amp; Modules</h2>
+                <p class="text-sm text-slate-500 dark:text-slate-400 mt-1 mb-0">11 progressive modules organized into 3 study units aligned to Aurélien Géron (3rd Ed.) — notes, presenter slides, interactive quizzes &amp; Colab-ready notebooks.</p>
+            </div>
+            <div class="flex items-center gap-2">
+                <button id="view-cards-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white cursor-pointer">Card View</button>
+                <button id="view-table-btn" type="button" class="px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer">Compact Table</button>
+            </div>
+        </div>
+
+        <!-- Unit Filter Tabs -->
+        <div class="flex flex-wrap gap-2 mb-6">
+            <button type="button" data-phase-filter="ALL" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary text-white cursor-pointer">All Units (11 Modules)</button>
+            <button type="button" data-phase-filter="Unit 1" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer">Unit 1: AI Foundations &amp; Classical ML (M1–M5)</button>
+            <button type="button" data-phase-filter="Unit 2" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer">Unit 2: Deep Learning, GenAI &amp; Edge AI (M6–M10)</button>
+            <button type="button" data-phase-filter="Unit 3" class="phase-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer">Unit 3: End-to-End AI Project (M11)</button>
+        </div>
+
+        <!-- Card Grid -->
+        <div id="modules-grid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+            
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Unit 1: AI Foundations & Classical ML</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 1</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-01"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_1_icon.webp" alt="Module 1 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Introduction to AI, ML Landscape & Ethics</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 1</span>
+                            <span class="text-xs text-slate-400">01–05 Feb 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">AI history, Turing Test, ML landscape (supervised/unsupervised, batch/online), overfitting challenges & algorithmic bias audit.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-01/Module_1_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-01/Module_1_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-01/Module_1_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-01" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 1 – Lab 1: AI Tools & Setup</a></li><li><a href="modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 1 – Lab 2: Ethics & Bias Audit</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Quiz 1 • Géron Ch. 1</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Unit 1: AI Foundations & Classical ML</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 2</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-02"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_2_icon.webp" alt="Module 2 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">End-to-End Data Prep, Python & Maths</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 2 & App. B</span>
+                            <span class="text-xs text-slate-400">08–12 Feb 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">NumPy, Pandas DataFrames, exploring & visualizing real data, cleaning, imputation, feature scaling & Maths for AI refresher.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-02/Module_2_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-02/Module_2_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-02/Module_2_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-02" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-02/Module_2_Lab_1_Guide.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 2 – Lab 1: Python Data Science & Cleaning</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Quiz 2 • Géron Ch. 2</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Unit 1: AI Foundations & Classical ML</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 3</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-03"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_3_icon.webp" alt="Module 3 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">ML Pipelines & Classification Foundations</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 2 & Ch. 3</span>
+                            <span class="text-xs text-slate-400">15–19 Feb 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Scikit-Learn Pipelines, Stratified Train/Val/Test split, Cross-Validation, Confusion Matrix, Precision/Recall/F1 & ROC curves.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-03/Module_3_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-03/Module_3_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-03/Module_3_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-03" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 3 – Lab 1: ML Workflow & Pipelines</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Assignment 1 Issued (20%) • Ch. 2–3</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Unit 1: AI Foundations & Classical ML</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 4</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-04"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_4_icon.webp" alt="Module 4 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Training Supervised Models (Linear, SVM, Trees & Ensembles)</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 4 – 7</span>
+                            <span class="text-xs text-slate-400">22 Feb – 05 Mar 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Linear/Polynomial/Logistic Regression, Gradient Descent, Regularization, SVMs, CART Decision Trees, Bagging, Random Forests & Boosting.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-04/Module_4_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-04/Module_4_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-04/Module_4_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-04" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 4 – Lab 1: Linear Regression</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 4 – Lab 2: Linear Regression Expansion</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 4 – Lab 3: Logistic Regression</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 4 – Lab 4: Decision Trees</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-04/Module_4_Lab_5_Random_Forest.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 4 – Lab 5: Random Forest</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Quiz 4 • Labs 4.1–4.5 • Ch. 4–7</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 1">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-blue-100 text-blue-800 dark:bg-blue-900/40 dark:text-blue-300">Unit 1: AI Foundations & Classical ML</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 5</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-05"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_5_icon.webp" alt="Module 5 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Dimensionality Reduction & Unsupervised Learning</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 8 & Ch. 9</span>
+                            <span class="text-xs text-slate-400">08–19 Mar 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Curse of Dimensionality, PCA, K-Means clustering, Silhouette/Elbow method, DBSCAN, Gaussian Mixtures & network anomaly detection.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-05/Module_5_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-05/Module_5_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-05/Module_5_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-05" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 5 – Lab 1: K-Means Clustering</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-05/Module_5_Semester_Assignment.html" class="text-xs sm:text-sm text-amber-700 dark:text-amber-400 font-bold hover:text-secondary no-underline hover:underline">Module 5 – Assignment 1: ML Pipeline (20%)</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Submit Assign. 1 (Wk 6) • Theory 1: Unit 1 (Wk 7)</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 2">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Unit 2: Deep Learning, GenAI & Edge AI</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 6</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-06"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_6_icon.webp" alt="Module 6 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Artificial Neural Networks & Training Deep Nets</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 10 & Ch. 11</span>
+                            <span class="text-xs text-slate-400">30 Mar – 02 Apr 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-06/Module_6_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-06/Module_6_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-06/Module_6_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-06" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 6 – Lab 2: Intro to TensorFlow</a></li><li><a href="modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 6 – Lab 3: Classification & Tuning (Keras)</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Reassessment 1 • Assign. 2 Issued • Ch. 10–11</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 2">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Unit 2: Deep Learning, GenAI & Edge AI</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 7</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-07"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_7_icon.webp" alt="Module 7 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Deep Computer Vision Using CNNs</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 14</span>
+                            <span class="text-xs text-slate-400">05–09 Apr 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-07/Module_7_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-07/Module_7_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-07/Module_7_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-07" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Quiz 7 • Project Tracks Released • Ch. 14</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 2">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Unit 2: Deep Learning, GenAI & Edge AI</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 8</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-08"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_8_icon.webp" alt="Module 8 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Sequence Modeling, RNNs & NLP Foundations</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 15 & Ch. 16</span>
+                            <span class="text-xs text-slate-400">12–16 Apr 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Recurrent neurons (RNN/LSTM/GRU), time-series forecasting, tokenization, embeddings, sentiment analysis, attention & Assignment 2 brief.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-08/Module_8_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-08/Module_8_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-08/Module_8_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-08" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-08/Module_8_Lab_1_Text_Classification.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 8 – Lab 1: Text Classification</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 8 – Lab 2: Sequence Modeling</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-08/Module_8_Assignment_2_Brief.html" class="text-xs sm:text-sm text-amber-700 dark:text-amber-400 font-bold hover:text-secondary no-underline hover:underline">Module 8 – Assignment 2: Applied AI Brief (20%)</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Submit Project Proposal (16 Apr) • Ch. 15–16</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 2">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Unit 2: Deep Learning, GenAI & Edge AI</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 9</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-09"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_9_icon.webp" alt="Module 9 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Transformers, Hugging Face & Generative AI</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 16 & Ch. 17</span>
+                            <span class="text-xs text-slate-400">19–23 Apr 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Self-attention, Transformer architecture, Hugging Face fine-tuning, Autoencoders/VAEs, GANs, Diffusion models & local SLMs (Ollama/Phi/Whisper).</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-09/Module_9_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-09/Module_9_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-09/Module_9_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-09" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a> <span class="text-[10px] font-mono px-1.5 py-0.5 rounded bg-slate-100 dark:bg-slate-800 text-slate-500">.ipynb</span></li><li><a href="modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a></li><li><a href="modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 2: Local AI Assistant</a></li><li><a href="modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 3: Edge Vision (Moondream)</a></li><li><a href="modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 4: Real-Time Edge Detection</a></li><li><a href="modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 5: Gesture Control (MediaPipe)</a></li><li><a href="modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 9 – Lab 6: Voice Assistant (Whisper)</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Quiz 9 • Project Data Milestone • Ch. 16–17</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 2">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-purple-100 text-purple-800 dark:bg-purple-900/40 dark:text-purple-300">Unit 2: Deep Learning, GenAI & Edge AI</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 10</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-10"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_10_icon.webp" alt="Module 10 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">Deploying Models to Mobile & Embedded Edge AI</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Ch. 19 (+ Ch. 18 Ref.)</span>
+                            <span class="text-xs text-slate-400">28 Apr – 07 May 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Serving models, TFLite quantization/pruning, GPU TensorRT acceleration, ESP32-S3 TinyML, Raspberry Pi 5 YOLOv8 & Jetson Nano GPIO.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-10/Module_10_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-10/Module_10_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    <a href="modules/module-10/Module_10_Quiz.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-amber-50 dark:bg-amber-900/30 text-amber-800 dark:text-amber-300 border border-amber-200 dark:border-amber-700 hover:bg-secondary hover:text-white transition-colors no-underline">Quiz</a>
+                    <span data-quiz-badge="module-10" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 10 – Lab 1: ESP32-S3 TinyML Node</a></li><li><a href="modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 10 – Lab 2: RPi 5 Smart Gateway</a></li><li><a href="modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Submit Assign. 2 (Wk 13) • Theory 2: Unit 2 (Wk 14)</span>
+            </div>
+        </div>
+        <div class="module-card bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-5 flex flex-col justify-between shadow-sm" data-phase="Unit 3">
+            <div>
+                <div class="flex items-center justify-between gap-2 mb-3">
+                    <div class="flex items-center gap-2">
+                        <span class="px-2.5 py-0.5 rounded-full text-xs font-bold bg-emerald-100 text-emerald-800 dark:bg-emerald-900/40 dark:text-emerald-300">Unit 3: End-to-End AI Project</span>
+                        <span class="text-xs font-semibold text-slate-400">Module 11</span>
+                    </div>
+                    <button type="button" data-week-toggle="module-11"></button>
+                </div>
+                <div class="flex items-start gap-3.5 mb-3">
+                    <div class="w-12 h-12 rounded-xl bg-primary/95 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-1.5 shadow-sm">
+                        <img src="images/week_11_icon.webp" alt="Module 11 icon" class="w-full h-full object-contain grayscale invert mix-blend-screen">
+                    </div>
+                    <div class="min-w-0">
+                        <h3 class="text-base sm:text-lg font-bold text-slate-900 dark:text-white leading-snug m-0">End-to-End AI Project & Presentation</h3>
+                        <div class="flex flex-wrap items-center gap-1.5 mt-1">
+                            <span class="px-2 py-0.5 rounded-md text-[10px] font-bold bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300">Géron Appendix A</span>
+                            <span class="text-xs text-slate-400">10–28 May 2027</span>
+                        </div>
+                    </div>
+                </div>
+                <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4 leading-relaxed">Apply Géron's Appendix A ML Project Checklist across 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4–6 pg report & 5-min defence.</p>
+                <div class="flex flex-wrap items-center gap-2 mb-4">
+                    <a href="modules/module-11/Module_11_Student_Notes.html" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white hover:bg-blue-900 transition-colors no-underline shadow-sm">Student Notes</a>
+                    <a href="modules/module-11/Module_11_Slides.html" class="inline-flex items-center gap-1 px-3 py-1.5 rounded-lg text-xs font-semibold bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors no-underline">Slides</a>
+                    
+                    <span data-quiz-badge="module-11" class="hidden px-2 py-1 rounded-md text-[11px] font-bold bg-emerald-100 dark:bg-emerald-900/40 text-emerald-800 dark:text-emerald-300"></span>
+                </div>
+                <div class="border-t border-slate-100 dark:border-slate-800 pt-3">
+                    <div class="text-[11px] font-bold uppercase tracking-wider text-slate-400 mb-1.5">Hands-On Labs &amp; Tasks</div>
+                    <ul class="space-y-1 pl-0 list-none m-0"><li><a href="modules/module-11/Module_11_Project_IDS.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Track A: Network IDS</a></li><li><a href="modules/module-11/Module_11_Project_CNN.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Track B1: CNN + XAI</a></li><li><a href="modules/module-11/Module_11_Project_NLP.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Track B2: NLP Sentiment</a></li><li><a href="modules/module-11/Module_11_Project_Recommender.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Track B3: Recommender System</a></li><li><a href="modules/module-11/Module_11_Project_Forecasting.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Track B4: Time-Series Forecasting</a></li><li><a href="modules/module-11/Module_11_Edge_Deployment_Guide.html" class="text-xs sm:text-sm text-primary dark:text-sky-400 font-medium hover:text-secondary no-underline hover:underline">Module 11 – Edge Deployment Guide</a></li></ul>
+                </div>
+            </div>
+            <div class="mt-4 pt-3 border-t border-slate-100 dark:border-slate-800 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
+                <span class="font-medium text-secondary">Final AI Project Presentations (10%) • App. A</span>
+            </div>
+        </div>
+        </div>
+
+        <!-- Compact Table View (Hidden by default) -->
+        <div id="modules-table" class="hidden bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 overflow-x-auto shadow-sm">
+            <table class="w-full text-left border-collapse">
+                <thead>
+                    <tr class="bg-slate-100 dark:bg-slate-800 text-xs uppercase tracking-wider text-slate-600 dark:text-slate-300">
+                        <th class="p-3">Module</th><th class="p-3">Topic &amp; Milestone</th><th class="p-3">Notes</th><th class="p-3">Labs / Assignments</th><th class="p-3">Slides</th><th class="p-3">Quiz</th>
+                    </tr>
+                </thead>
+                <tbody>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 1">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 1<div class="text-[11px] font-semibold text-secondary">Géron Ch. 1</div><div class="text-[11px] font-normal text-slate-400">01–05 Feb 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Introduction to AI, ML Landscape & Ethics<div class="text-xs font-normal text-slate-500">Quiz 1 • Géron Ch. 1</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-01/Module_1_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 1 – Lab 1: AI Tools & Setup</a><a href="modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 1 – Lab 2: Ethics & Bias Audit</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-01/Module_1_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-01/Module_1_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 1</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 1">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 2<div class="text-[11px] font-semibold text-secondary">Géron Ch. 2 & App. B</div><div class="text-[11px] font-normal text-slate-400">08–12 Feb 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">End-to-End Data Prep, Python & Maths<div class="text-xs font-normal text-slate-500">Quiz 2 • Géron Ch. 2</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-02/Module_2_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-02/Module_2_Lab_1_Guide.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 2 – Lab 1: Python Data Science & Cleaning</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-02/Module_2_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-02/Module_2_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 2</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 1">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 3<div class="text-[11px] font-semibold text-secondary">Géron Ch. 2 & Ch. 3</div><div class="text-[11px] font-normal text-slate-400">15–19 Feb 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">ML Pipelines & Classification Foundations<div class="text-xs font-normal text-slate-500">Assignment 1 Issued (20%) • Ch. 2–3</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-03/Module_3_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 3 – Lab 1: ML Workflow & Pipelines</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-03/Module_3_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-03/Module_3_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 3</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 1">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 4<div class="text-[11px] font-semibold text-secondary">Géron Ch. 4 – 7</div><div class="text-[11px] font-normal text-slate-400">22 Feb – 05 Mar 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Training Supervised Models (Linear, SVM, Trees & Ensembles)<div class="text-xs font-normal text-slate-500">Quiz 4 • Labs 4.1–4.5 • Ch. 4–7</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-04/Module_4_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 4 – Lab 1: Linear Regression</a><a href="modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 4 – Lab 2: Linear Regression Expansion</a><a href="modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 4 – Lab 3: Logistic Regression</a><a href="modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 4 – Lab 4: Decision Trees</a><a href="modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 4 – Lab 5: Random Forest</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-04/Module_4_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-04/Module_4_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 4</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 1">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 5<div class="text-[11px] font-semibold text-secondary">Géron Ch. 8 & Ch. 9</div><div class="text-[11px] font-normal text-slate-400">08–19 Mar 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Dimensionality Reduction & Unsupervised Learning<div class="text-xs font-normal text-slate-500">Submit Assign. 1 (Wk 6) • Theory 1: Unit 1 (Wk 7)</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-05/Module_5_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 5 – Lab 1: K-Means Clustering</a><a href="modules/module-05/Module_5_Semester_Assignment.html" class="block text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline no-underline mb-0.5">Module 5 – Assignment 1: ML Pipeline (20%)</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-05/Module_5_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-05/Module_5_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 5</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 2">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 6<div class="text-[11px] font-semibold text-secondary">Géron Ch. 10 & Ch. 11</div><div class="text-[11px] font-normal text-slate-400">30 Mar – 02 Apr 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Artificial Neural Networks & Training Deep Nets<div class="text-xs font-normal text-slate-500">Reassessment 1 • Assign. 2 Issued • Ch. 10–11</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-06/Module_6_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 6 – Lab 2: Intro to TensorFlow</a><a href="modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 6 – Lab 3: Classification & Tuning (Keras)</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-06/Module_6_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-06/Module_6_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 6</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 2">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 7<div class="text-[11px] font-semibold text-secondary">Géron Ch. 14</div><div class="text-[11px] font-normal text-slate-400">05–09 Apr 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Deep Computer Vision Using CNNs<div class="text-xs font-normal text-slate-500">Quiz 7 • Project Tracks Released • Ch. 14</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-07/Module_7_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-07/Module_7_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-07/Module_7_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 7</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 2">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 8<div class="text-[11px] font-semibold text-secondary">Géron Ch. 15 & Ch. 16</div><div class="text-[11px] font-normal text-slate-400">12–16 Apr 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Sequence Modeling, RNNs & NLP Foundations<div class="text-xs font-normal text-slate-500">Submit Project Proposal (16 Apr) • Ch. 15–16</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-08/Module_8_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 8 – Lab 1: Text Classification</a><a href="modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 8 – Lab 2: Sequence Modeling</a><a href="modules/module-08/Module_8_Assignment_2_Brief.html" class="block text-xs text-amber-700 dark:text-amber-400 font-bold hover:underline no-underline mb-0.5">Module 8 – Assignment 2: Applied AI Brief (20%)</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-08/Module_8_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-08/Module_8_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 8</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 2">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 9<div class="text-[11px] font-semibold text-secondary">Géron Ch. 16 & Ch. 17</div><div class="text-[11px] font-normal text-slate-400">19–23 Apr 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Transformers, Hugging Face & Generative AI<div class="text-xs font-normal text-slate-500">Quiz 9 • Project Data Milestone • Ch. 16–17</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-09/Module_9_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a><a href="modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a><a href="modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 2: Local AI Assistant</a><a href="modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 3: Edge Vision (Moondream)</a><a href="modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 4: Real-Time Edge Detection</a><a href="modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 5: Gesture Control (MediaPipe)</a><a href="modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 9 – Lab 6: Voice Assistant (Whisper)</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-09/Module_9_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-09/Module_9_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 9</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 2">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 10<div class="text-[11px] font-semibold text-secondary">Géron Ch. 19 (+ Ch. 18 Ref.)</div><div class="text-[11px] font-normal text-slate-400">28 Apr – 07 May 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">Deploying Models to Mobile & Embedded Edge AI<div class="text-xs font-normal text-slate-500">Submit Assign. 2 (Wk 13) • Theory 2: Unit 2 (Wk 14)</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-10/Module_10_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 10 – Lab 1: ESP32-S3 TinyML Node</a><a href="modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 10 – Lab 2: RPi 5 Smart Gateway</a><a href="modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-10/Module_10_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-10/Module_10_Quiz.html" class="text-xs font-semibold text-amber-700 dark:text-amber-400 hover:underline no-underline">Quiz 10</a></td>
+        </tr>
+        <tr class="border-b border-slate-200 dark:border-slate-800 hover:bg-slate-50 dark:hover:bg-slate-800/50" data-phase="Unit 3">
+            <td class="p-3 font-bold text-primary dark:text-sky-400 whitespace-nowrap">Mod 11<div class="text-[11px] font-semibold text-secondary">Géron Appendix A</div><div class="text-[11px] font-normal text-slate-400">10–28 May 2027</div></td>
+            <td class="p-3 font-semibold text-slate-900 dark:text-white">End-to-End AI Project & Presentation<div class="text-xs font-normal text-slate-500">Final AI Project Presentations (10%) • App. A</div></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-11/Module_11_Student_Notes.html" class="text-xs font-semibold text-primary dark:text-sky-400 hover:underline no-underline">Notes</a></td>
+            <td class="p-3"><a href="modules/module-11/Module_11_Project_IDS.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Track A: Network IDS</a><a href="modules/module-11/Module_11_Project_CNN.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Track B1: CNN + XAI</a><a href="modules/module-11/Module_11_Project_NLP.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Track B2: NLP Sentiment</a><a href="modules/module-11/Module_11_Project_Recommender.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Track B3: Recommender System</a><a href="modules/module-11/Module_11_Project_Forecasting.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Track B4: Time-Series Forecasting</a><a href="modules/module-11/Module_11_Edge_Deployment_Guide.html" class="block text-xs text-primary dark:text-sky-400 font-medium hover:underline no-underline mb-0.5">Module 11 – Edge Deployment Guide</a></td>
+            <td class="p-3 whitespace-nowrap"><a href="modules/module-11/Module_11_Slides.html" class="text-xs font-medium text-slate-600 dark:text-slate-300 hover:underline no-underline">Slides</a></td>
+            <td class="p-3 whitespace-nowrap">—</td>
+        </tr></tbody>
+            </table>
+        </div>
+    </section>
+
+    <!-- Prescribed Textbook, Laptop Specs & Quick Resources -->
+    <section class="grid grid-cols-1 md:grid-cols-3 gap-6">
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">Prescribed Textbook</div>
+            <h3 class="text-base font-bold text-primary dark:text-sky-400 mb-2">Hands-On Machine Learning (3rd Ed.)</h3>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 leading-relaxed mb-3">
+                <strong>Aurélien Géron (2022)</strong>. <em>Hands-On Machine Learning with Scikit-Learn, Keras &amp; TensorFlow</em>. O'Reilly Media.
+            </p>
+            <p class="text-xs text-slate-500 mb-0">Additional reference: Russell &amp; Norvig (2021), <em>Artificial Intelligence: A Modern Approach</em> (4th Ed.).</p>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">Student Laptop &amp; Cloud Setup</div>
+            <h3 class="text-base font-bold text-primary dark:text-sky-400 mb-2">Hardware Requirements</h3>
+            <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-400 space-y-1.5 pl-4 mb-0">
+                <li><strong>Minimum:</strong> Core i5 / Ryzen 5, 16 GB RAM, 512 GB SSD.</li>
+                <li><strong>Recommended:</strong> Core i7 / Ryzen 7, 32 GB RAM, 1 TB NVMe SSD, RTX 8 GB+ VRAM.</li>
+                <li><strong>No GPU?</strong> Every notebook includes a 1-click <strong>Open in Google Colab</strong> button.</li>
+            </ul>
+        </div>
+
+        <div class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 p-6 shadow-sm">
+            <div class="text-xs font-bold uppercase tracking-wider text-secondary mb-2">Essential Course Links</div>
+            <h3 class="text-base font-bold text-primary dark:text-sky-400 mb-3">Quick Navigation</h3>
+            <div class="space-y-2 text-sm">
+                <a href="assessments.html" class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 text-primary dark:text-sky-400 font-semibold no-underline"><span>2027 Assessment &amp; Schedule Hub</span><span>→</span></a>
+                <a href="maths-refresher.html" class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 text-primary dark:text-sky-400 font-semibold no-underline"><span>Mathematics for AI Refresher (ELO 1)</span><span>→</span></a>
+                <a href="course-structure.html" class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 text-primary dark:text-sky-400 font-semibold no-underline"><span>Detailed Course Structure &amp; ELOs</span><span>→</span></a>
+                <a href="glossary.html" class="flex items-center justify-between p-2 rounded-lg bg-slate-50 dark:bg-slate-800 hover:bg-amber-50 dark:hover:bg-slate-700 text-primary dark:text-sky-400 font-semibold no-underline"><span>Interactive AI Glossary (36 Terms)</span><span>→</span></a>
+            </div>
+        </div>
+    </section>
+
+    <!-- Instructor Card (Fixed email & room!) -->
+    <section class="bg-white dark:bg-slate-900 rounded-2xl border border-slate-200 dark:border-slate-800 shadow-sm overflow-hidden flex flex-col md:flex-row">
+        <div class="md:w-52 h-56 md:h-auto flex-shrink-0 bg-slate-200 dark:bg-slate-800">
+            <img src="instructor/instructor.webp" alt="Mr KT Nshimba" class="w-full h-full object-cover">
+        </div>
+        <div class="p-6 flex-1">
+            <div class="text-xs font-bold uppercase tracking-wider text-secondary mb-1">Course Designer &amp; Lecturer</div>
+            <h2 class="text-xl font-extrabold text-primary dark:text-sky-400 m-0">Mr KT Nshimba</h2>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 mt-1 mb-2">MSc Computer Sciences • BTech Computer Systems Engineering • BSc Computer Science</p>
+            <p class="text-xs text-slate-500 dark:text-slate-400 italic mb-3">Programme Coordinator: Computer Systems &amp; Process Control • Cisco Networking Academy Manager • Huawei ICT Academy Manager</p>
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-2 text-xs sm:text-sm text-slate-600 dark:text-slate-400 mb-4">
+                <div><strong class="text-primary dark:text-sky-400">Office:</strong> Main Campus, Room S314</div>
+                <div><strong class="text-primary dark:text-sky-400">Research Focus:</strong> IoT, Cybersecurity, HPC &amp; Edge AI</div>
+            </div>
+            <div class="flex flex-wrap gap-3 text-xs font-semibold">
+                <a href="mailto:nshimba@vut.ac.za" class="px-3 py-1.5 rounded-lg bg-primary/10 dark:bg-sky-500/20 text-primary dark:text-sky-300 hover:bg-secondary hover:text-white transition-colors no-underline">nshimba@vut.ac.za</a>
+                <a href="tel:+27169507519" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:border-secondary transition-colors no-underline">+27 16 950 7519</a>
+                <a href="https://orcid.org/0000-0002-0709-1123" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-secondary transition-colors no-underline">ORCID ↗</a>
+                <a href="https://linkedin.com/in/carlos-nshimba" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-lg bg-slate-100 dark:bg-slate-800 text-slate-700 dark:text-slate-200 hover:text-secondary transition-colors no-underline">LinkedIn ↗</a>
+            </div>
+        </div>
+    </section>
+</main>
+
+<script>
+document.addEventListener("DOMContentLoaded", () => {
+    const phaseBtns = Array.from(document.querySelectorAll(".phase-btn"));
+    const cards = Array.from(document.querySelectorAll("#modules-grid > div"));
+    const rows = Array.from(document.querySelectorAll("#modules-table tbody tr"));
+    const gridEl = document.getElementById("modules-grid");
+    const tblEl = document.getElementById("modules-table");
+    const btnCards = document.getElementById("view-cards-btn");
+    const btnTbl = document.getElementById("view-table-btn");
+
+    phaseBtns.forEach((b) => {
+        b.addEventListener("click", () => {
+            const ph = b.dataset.phaseFilter;
+            phaseBtns.forEach((x) => {
+                const on = x === b;
+                x.className = on
+                    ? "phase-btn px-3.5 py-1.5 rounded-full text-xs font-bold bg-primary text-white cursor-pointer"
+                    : "phase-btn px-3.5 py-1.5 rounded-full text-xs font-semibold bg-white dark:bg-slate-900 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer";
+            });
+            cards.forEach((c) => c.style.display = (ph === "ALL" || c.dataset.phase === ph) ? "" : "none");
+            rows.forEach((r) => r.style.display = (ph === "ALL" || r.dataset.phase === ph) ? "" : "none");
+        });
+    });
+
+    btnCards.addEventListener("click", () => {
+        gridEl.classList.remove("hidden"); tblEl.classList.add("hidden");
+        btnCards.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white cursor-pointer";
+        btnTbl.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer";
+    });
+    btnTbl.addEventListener("click", () => {
+        gridEl.classList.add("hidden"); tblEl.classList.remove("hidden");
+        btnTbl.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-primary text-white cursor-pointer";
+        btnCards.className = "px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 cursor-pointer";
+    });
+});
+</script>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="./assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="./course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="./glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="./assets/site.js"></script>
+</body>
+</html>

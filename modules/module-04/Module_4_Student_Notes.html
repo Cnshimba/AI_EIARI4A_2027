@@ -1,0 +1,1207 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 4: Training Supervised Models (Linear, SVM, Trees & Ensembles) | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="../../index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="../../course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="../../assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="../../maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="../../glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-[90rem] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <div class="flex items-start gap-6">
+        <div id="course-sidebar-overlay" class="lg:hidden"></div>
+<aside id="course-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-70 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-5.5rem)] bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl shadow-xl lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col flex-shrink-0 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400">Course Modules</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-2.5 space-y-1">
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 1: AI Foundations & Classical ML</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-01" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M1: Introduction to AI, ML Landscape & Ethics</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-01/Module_1_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 1: AI Tools & Setup</a><a href="../../modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 2: Ethics & Bias Audit</a><a href="../../modules/module-01/Module_1_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-01/Module_1_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-02" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M2: End-to-End Data Prep, Python & Maths</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-02/Module_2_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-02/Module_2_Lab_1_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 2 – Lab 1: Python Data Science & Cleaning</a><a href="../../modules/module-02/Module_2_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-02/Module_2_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-03" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M3: ML Pipelines & Classification Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-03/Module_3_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 3 – Lab 1: ML Workflow & Pipelines</a><a href="../../modules/module-03/Module_3_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-03/Module_3_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details open class="group rounded-xl border border-transparent bg-slate-50/90 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-04" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-primary dark:text-amber-400 truncate">M4: Training Supervised Models (Linear, SVM, Trees & Ensembles)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-04/Module_4_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Student Notes</a><a href="../../modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 1: Linear Regression</a><a href="../../modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 2: Linear Regression Expansion</a><a href="../../modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 3: Logistic Regression</a><a href="../../modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 4: Decision Trees</a><a href="../../modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 5: Random Forest</a><a href="../../modules/module-04/Module_4_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-04/Module_4_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-05" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M5: Dimensionality Reduction & Unsupervised Learning</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-05/Module_5_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Lab 1: K-Means Clustering</a><a href="../../modules/module-05/Module_5_Semester_Assignment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Assignment 1: ML Pipeline (20%)</a><a href="../../modules/module-05/Module_5_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-05/Module_5_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 2: Deep Learning, GenAI & Edge AI</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-06" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M6: Artificial Neural Networks & Training Deep Nets</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-06/Module_6_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="../../modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 2: Intro to TensorFlow</a><a href="../../modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 3: Classification & Tuning (Keras)</a><a href="../../modules/module-06/Module_6_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-06/Module_6_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-07" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M7: Deep Computer Vision Using CNNs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-08" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M8: Sequence Modeling, RNNs & NLP Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-08/Module_8_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 1: Text Classification</a><a href="../../modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 2: Sequence Modeling</a><a href="../../modules/module-08/Module_8_Assignment_2_Brief.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Assignment 2: Applied AI Brief (20%)</a><a href="../../modules/module-08/Module_8_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-08/Module_8_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers, Hugging Face & Generative AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-09/Module_9_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-09/Module_9_Lab_0_Baseline_Transformer.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 0: VUT Transformer Fine-Tuning</a><a href="../../modules/module-09/Module_9_Lab_1_Edge_SLM.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)</a><a href="../../modules/module-09/Module_9_Lab_2_Local_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 2: Local AI Assistant</a><a href="../../modules/module-09/Module_9_Lab_3_Edge_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 3: Edge Vision (Moondream)</a><a href="../../modules/module-09/Module_9_Lab_4_Edge_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 4: Real-Time Edge Detection</a><a href="../../modules/module-09/Module_9_Lab_5_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 5: Gesture Control (MediaPipe)</a><a href="../../modules/module-09/Module_9_Lab_6_Voice_Assistant.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 6: Voice Assistant (Whisper)</a><a href="../../modules/module-09/Module_9_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-09/Module_9_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-10" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M10: Deploying Models to Mobile & Embedded Edge AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-10/Module_10_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 1: ESP32-S3 TinyML Node</a><a href="../../modules/module-10/Module_10_Lab_2_RPi5_Deployment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 2: RPi 5 Smart Gateway</a><a href="../../modules/module-10/Module_10_Lab_3_Jetson_GPIO.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 3: Jetson Nano Hub & GPIO</a><a href="../../modules/module-10/Module_10_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-10/Module_10_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details><div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 3: End-to-End AI Project</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-11" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M11: End-to-End AI Project & Presentation</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-11/Module_11_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-11/Module_11_Project_IDS.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track A: Network IDS</a><a href="../../modules/module-11/Module_11_Project_CNN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B1: CNN + XAI</a><a href="../../modules/module-11/Module_11_Project_NLP.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B2: NLP Sentiment</a><a href="../../modules/module-11/Module_11_Project_Recommender.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B3: Recommender System</a><a href="../../modules/module-11/Module_11_Project_Forecasting.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Track B4: Time-Series Forecasting</a><a href="../../modules/module-11/Module_11_Edge_Deployment_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Edge Deployment Guide</a><a href="../../modules/module-11/Module_11_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+            </div>
+        </details>
+        <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-1 px-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Course Hubs</div>
+            <a href="../../assessments.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">2027 Assessments (25/25/50)</a>
+            <a href="../../maths-refresher.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Maths for AI Refresher</a>
+            <a href="../../course-structure.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Course Structure &amp; ELOs</a>
+            <a href="../../glossary.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Glossary (36 Terms)</a>
+        </div>
+    </div>
+</aside>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-primary dark:text-sky-400 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+                        <span>Modules</span>
+                    </button>
+                    <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
+                    <span>/</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 4 / Student Notes</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+                    <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="mark-done-btn" data-page-id="module-04" type="button"></button>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <details id="mobile-toc" class="2xl:hidden mb-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 no-print">
+                <summary class="text-xs font-bold uppercase tracking-wider text-primary dark:text-sky-400 cursor-pointer select-none">On This Page</summary>
+                <nav id="mobile-toc-list" class="mt-2 space-y-0.5"></nav>
+            </details>
+
+            <div class="flex flex-col 2xl:flex-row gap-6 items-start">
+                <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+                    
+<div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
+            <img src="../../images/week_4_icon.webp" alt="Module 4" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 1 • MODULE 4</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Géron Ch. 4 – 7</span>
+                <span class="text-xs font-medium text-slate-300">22 Feb – 05 Mar 2027</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Training Supervised Models (Linear, SVM, Trees & Ensembles)</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Ch. 4: Training Models (Linear/Poly/Logistic Reg, GD, Regularization), Ch. 5: SVMs, Ch. 6: Decision Trees (CART/Gini/Entropy), Ch. 7: Ensembles & Random Forests</p>
+        </div>
+    </div>
+    <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
+        <a href="Module_4_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_4_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_4_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_4_Lab_1_Linear_Regression.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 4 – Lab 1</a><a href="Module_4_Lab_2_Linear_Regression_Expansion.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 4 – Lab 2</a><a href="Module_4_Lab_3_Logistic_Regression.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 4 – Lab 3</a><a href="Module_4_Lab_4_Decision_Trees.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 4 – Lab 4</a><a href="Module_4_Lab_5_Random_Forest.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 4 – Lab 5</a>
+    </div>
+</div><div class="not-prose mb-6 p-4 rounded-xl bg-blue-50/90 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800 border-l-4 border-l-primary flex items-start gap-3">
+    <div class="w-8 h-8 rounded-lg bg-primary text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">CH</div>
+    <div class="text-xs sm:text-sm">
+        <div class="font-bold text-primary dark:text-sky-300">Prescribed Textbook Reading (Géron, 3rd Ed.): Chapters 4, 5, 6 & 7: Training Models, SVMs, Decision Trees & Ensemble Learning</div>
+        <p class="text-slate-600 dark:text-slate-300 m-0 mt-0.5">Covers Linear/Logistic Regression & Regularization (Ch. 4), Support Vector Machines (Ch. 5), CART Decision Trees (Ch. 6), and Random Forests & Boosting (Ch. 7).</p>
+    </div>
+</div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
+<strong>Module</strong>: Artificial Intelligence (AI)<br />
+<strong>Topic</strong>: Supervised Learning (Regression &amp; Classification)<br />
+<strong>Estimated Reading Time</strong>: 60 Minutes</p></div></div>
+<hr />
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
+By the end of this chapter, you will be able to:<br />
+1.  <strong>Differentiate</strong> between Linear Regression (Continuous) and Logistic Regression (Categorical).<br />
+2.  <strong>Calculate</strong> the Mean Squared Error (MSE) loss function for regression tasks.<br />
+3.  <strong>Implement</strong> Gradient Descent from scratch to optimize model weights.<br />
+4.  <strong>Construct</strong> a Decision Tree to classify data based on entropy and information gain.<br />
+5.  <strong>Apply</strong> the Sigmoid activation function to transform linear outputs into probabilities.</p></div></div>
+<!-- break -->
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Chapter Goal</strong><br />
+Weeks 1-4 laid the foundation (Python, Math, Data). Now, we begin the core of AI: <strong>Machine Learning Models</strong>. In this chapter, we master the three "Workhorse" algorithms of industry: <strong>Linear Regression</strong> (Predicting Numbers), <strong>Logistic Regression</strong> (Predicting Categories), and <strong>Decision Trees</strong> (Making Rule-Based Decisions). We will build them from scratch to understand the math, then implement them in Scikit-Learn.</p></div></div>
+<!-- break -->
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Chapter Goal</strong><br />
+This section bridges the gap between pure theory and practical application. We demystify the mathematics of <strong>Linear Regression</strong>, showing that "learning" is often just finding the line of best fit ($y=mx+c$). We will explore the core loop of all ML systems: Model, Loss Function, and Optimizer (Gradient Descent), and implement these from scratch in Python to understand the mechanics under the hood.</p></div></div>
+<hr />
+<h2>1. Introduction to Machine Learning</h2>
+<p>In Part 1, we learned the history and philosophy of AI. Now, we begin building it. We enter the domain of <strong>Machine Learning (ML)</strong>, a subset of AI where computers learn to perform tasks without being explicitly programmed for every edge case.</p>
+<p>In traditional programming, you write the rules: <code>If variable &gt; 5, Then return True</code>. The logic is hard-coded by the human.<br />
+In Machine Learning, we flip this paradigm. You provide the machine with the <em>Answers</em> (Data), and the machine figures out the <em>Rules</em>. This allows us to solve problems where the rules are too complex for humans to write down, such as recognizing a face or translating a language.</p>
+<h3>1.1 The Paradigms</h3>
+<p>Tom Mitchell (1998) famously defined ML as a program that improves its performance on a task through experience. We generally categorize this learning into three paradigms:</p>
+<ol>
+<li>
+<p><strong>Supervised Learning</strong>: This is the most common form of ML and our focus for this week. In this paradigm, we act as a teacher. We provide the model with a dataset containing both the Inputs ($X$) and the Correct Answers ($y$). The goal of the model is to learn a mapping function ($f(x) \approx y$) so that it can predict the answer for new, unseen inputs.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Dataset Structure</strong>:<br />
+-   <strong>Features ($X$)</strong>: The input data (matrix of shape $m \times n$).<br />
+-   <strong>Labels ($y$)</strong>: The target answer (vector of shape $m \times 1$).<br />
+-   <strong>Train/Test Split</strong>: Crucially, we split this data into two parts. We <strong>Train</strong> on one set and <strong>Test</strong> on a completely unseen set to ensure the model isn't just memorizing.</p></div></div>
+<p>There are two main types of Supervised Learning (see <strong>Figure 1</strong> below):</p>
+</li>
+</ol>
+<ul>
+<li>
+<p><strong>Regression</strong>: Predicting a <strong>continuous number</strong> (e.g., Price, Temperature, Speed).</p>
+</li>
+<li>
+<p><strong>Classification</strong>: Predicting a <strong>discrete class</strong> (e.g., Spam/Not Spam, Cat/Dog).</p>
+<p><img alt="Regression vs Classification Comparison" src="images/regression_vs_classification.webp" /><br />
+<em>Figure 1: Comparison between Regression (predicting values) and Classification (predicting categories).</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Visual Guide</strong>:<br />
+-   <strong>Left (Regression)</strong>: Notice the points following a <strong>continuous line</strong> (Predicting a number).<br />
+-   <strong>Right (Classification)</strong>: Notice the <strong>color boundary</strong> separating the red and white points (Predicting a category).</p></div></div>
+<!-- break -->
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Example 1: Medical Diagnosis</strong></p>
+<p>Imagine we are building an AI assistant for radiologists to analyze X-rays. Our goal is to automate the difficult task of disease detection to assist doctors in making faster decisions.</p>
+<ul>
+<li><strong>Regression</strong>: If we ask the AI to calculate the <em>estimated time left</em> to recover (e.g., 14.5 days), this is a Regression problem because the answer is a continuous number.</li>
+<li><strong>Classification</strong>: If we ask the AI to decide if the tumor is <strong>Benign</strong> or <strong>Malignant</strong>, this is a Classification problem because the answer is a distinct category (A or B).</li>
+</ul></div></div>
+</li>
+</ul>
+<ol start="2">
+<li>
+<p><strong>Unsupervised Learning</strong>: Here, there is no teacher. The model is given only the Input data ($X$) without any labels. Its goal is to explore the data and find hidden structures or patterns on its own. A common application is Customer Segmentation (Clustering), where an algorithm groups customers with similar buying habits.</p>
+</li>
+<li>
+<p><strong>Reinforcement Learning</strong>: This is learning by trial and error. An agent interacts with an environment and receives feedback in the form of <strong>Rewards</strong> (for good actions) or <strong>Penalties</strong> (for bad ones). Over time, it learns a policy to maximize its total reward. This is how DeepMind's AlphaGo learned to play Go and how robots learn to walk.</p>
+</li>
+</ol>
+<hr />
+<h2>2. Linear Regression: The "Hello World" of AI</h2>
+<p>We will start our journey with <strong>Linear Regression</strong>. While it is conceptually simple—often taught in high school statistics—it contains all the essential components of a modern Deep Learning system: a Model, a Loss Function, and an Optimization Algorithm.</p>
+<h3>2.1 The Model</h3>
+<p>The core idea is to find a relationship between an input variable ($x$) and an output variable ($y$). In its simplest form, we assume this relationship is a straight line. Mathematically, this is expressed as:</p>
+<p>$$y = wx + b$$</p>
+<ul>
+<li>
+<p><strong>$y$ (Prediction)</strong>: The value we want to guess (e.g., House Price).</p>
+</li>
+<li>
+<p><strong>$x$ (Input)</strong>: The feature we know (e.g., House Size in square meters).</p>
+</li>
+<li>
+<p><strong>$w$ (Weight)</strong>: Also known as the slope or coefficient. This represents the <em>importance</em> of the input. A high weight means the House Size drastically affects the Price.</p>
+</li>
+<li>
+<p><strong>$b$ (Bias)</strong>: Also known as the intercept. This allows the line to shift up or down, representing the base price of a house even if the size was zero.</p>
+</li>
+</ul>
+<p><img alt="Linear Model Components: Slope and Bias" src="images/linear_model_components.webp" /><br />
+<em>Figure 2: The geometric interpretation of Slope (w) and Bias (b). Notice how the Slope controls the angle, and the Bias controls the starting height on the y-axis.</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Example 2: The "Uber" Analogy</strong></p>
+<p>Imagine you are a developer coding the pricing algorithm for a ride-sharing app like Uber or Bolt. Your goal is to show the user an estimated price <em>before</em> they book the ride so they know exactly what to pay.</p>
+<p><strong>The Calculation</strong>:<br />
+We can think of the Linear Regression equation ($y = wx + b$) as the fare calculator. To find the weight ($w$), ask the question: "What changes?" To find the bias ($b$), ask: "What stays the same?"</p>
+<ul>
+<li><strong>$w$ is the Slope (Variable Cost)</strong>: This is the <strong>Price per KM</strong> (e.g., R15). We call it the slope because it determines how fast the price rises as you drive further. It is multiplied by the distance ($x$).</li>
+<li><strong>$b$ is the Bias (Fixed Cost)</strong>: This is the <strong>Base Booking Fee</strong> (e.g., R20). We call it the bias (or intercept) because you pay this amount even if the car doesn't move ($x=0$). It is the starting point.</li>
+</ul>
+<p>$$ \text{Price} = \underbrace{15}_{\text{Slope}(w)} \times \underbrace{(10)}_{\text{Dist}(x)} + \underbrace{20}_{\text{Bias}(b)} = \text{R170} $$</p></div></div>
+<p><strong>The Goal</strong>: The entire "Learning" process is simply the computer trying to find the optimal specific numbers for $w$ and $b$ so that the line passes as close as possible to our data points.</p>
+
+<h3>2.1.1 The Birth of a Model: Initialization & Adjustment</h3>
+<p>In traditional coding, you would hard-code the R15 and R20 from our Uber example. In AI, the computer doesn't know these numbers at the start. It must discover them.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6">
+    <!-- Step 1: Initialization -->
+    <div class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h4 class="font-bold text-secondary mb-2">1. The Cold Start (Initialization)</h4>
+        <p class="text-sm">When you click "Train," the model starts as a blank slate. It initializes $w$ and $b$ with <strong>random small numbers</strong> (or sometimes zeros). </p>
+        <p class="text-xs mt-2 text-slate-500"><em>At this moment, the model is useless. If you asked it for a price, it would give a completely random, wrong answer.</em></p>
+    </div>
+    <!-- Step 2: Adjustment -->
+    <div class="p-4 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h4 class="font-bold text-secondary mb-2">2. The Correction Loop (Adjustment)</h4>
+        <p class="text-sm">The model looks at its mistake (Loss), and slightly <strong>nudges</strong> $w$ and $b$ to reduce that mistake. </p>
+        <p class="text-xs mt-2 text-slate-500"><em>This happens thousands of times. If a prediction was too low, the model increases $w$. If it was too high, it decreases it. Over time, the random numbers "evolve" into the correct R15 and R20.</em></p>
+    </div>
+</div>
+<h3>2.2 The Cost Function (Loss)</h3>
+<p>How does the computer know if its current line is "good" or "bad"? We need a mathematical way to measure error. We typically use the <strong>Mean Squared Error (MSE)</strong>, often called the <strong>Loss Function</strong> $J(w,b)$.</p>
+<p>$$J(w,b) = \frac{1}{2m} \sum_{i=1}^{m} (\underbrace{wx^{(i)} + b}_{\text{Prediction}} - \underbrace{y^{(i)}}_{\text{Actual}})^2$$</p>
+<p>In plain English: For every data point, we take the difference between the computer's prediction and the actual true price. We square this difference (making negative errors positive and penalizing large errors more heavily) and average it across all data points.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Example 3: Why do we square the Error?</strong></p>
+<p>Continuing with our Uber app, suppose our algorithm predicted a fare of <strong>R170</strong>, but the actual trip cost ended up being <strong>R200</strong> (perhaps due to traffic). We need a way to measure exactly how "wrong" our algorithm was so we can improve it.</p>
+<p><strong>The Calculation</strong>:<br />
+Let's apply the <strong>Full Loss Formula</strong>: $J(w,b) = \frac{1}{2m} \sum (\text{Pred} - \text{Actual})^2$.</p>
+<ol>
+<li><strong>Calculate Difference</strong>: $(170 - 200) = -30$.</li>
+<li><strong>Square Difference</strong>: $(-30)^2 = 900$.</li>
+<li><strong>Average it (The $\frac{1}{2m}$ part)</strong>:<br />
+    Assuming this is our only trip ($m=1$), we finish the math:<br />
+    $$ J = \frac{1}{2(1)} \times 900 = \frac{900}{2} = 450 $$<br />
+<strong>The final Cost ($J$) is 450.</strong></li>
+</ol>
+    <p><strong>The Interpretation</strong>:<br />
+    Why did we divide by 2? It's a mathematical trick to make the derivative (calculus) cleaner later on. But the message is the same: <strong>450</strong> is the penalty score for this model.<br />
+    -   <strong>High Loss</strong>: The line is far from the dots. The model is bad.<br />
+    -   <strong>Low Loss</strong>: The line is close to the dots. The model is good.</p></div></div>
+
+<div class="bg-slate-100 dark:bg-slate-900/50 p-6 rounded-xl border-l-4 border-secondary my-8">
+    <h3 class="text-2xl font-bold text-primary dark:text-sky-400 mb-4 mt-0">2.2.1 Choosing a Performance Measure: RMSE vs. MAE</h3>
+    <p>Once your machine learning factory is built, you need a "quality control" metric to see how well it’s performing. For regression tasks (where you predict a continuous number like a house price), we primarily look at two distances: <strong>RMSE</strong> and <strong>MAE</strong>.</p>
+
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-6">
+        <!-- RMSE Detailed -->
+        <div class="p-5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+            <h4 class="font-bold text-secondary mb-3 flex items-center">
+                <span class="w-8 h-8 bg-secondary/20 rounded-full flex items-center justify-center mr-2 text-secondary">1</span>
+                Root Mean Square Error (RMSE)
+            </h4>
+            <p class="text-sm">RMSE is the gold standard for regression. It measures the average magnitude of the error by squaring the differences, which gives <strong>exponentially more weight to large errors</strong>.</p>
+            <div class="bg-gray-50 dark:bg-slate-900 p-3 rounded my-3 text-center">
+                $$RMSE(\mathbf{X}, h) = \sqrt{\frac{1}{m} \sum_{i=1}^{m} \left( h(\mathbf{x}^{(i)}) - y^{(i)} \right)^2}$$
+            </div>
+            <ul class="text-xs space-y-1 text-slate-500 list-disc ml-4">
+                <li><strong>Best for:</strong> Data where errors follow a Gaussian (normal) distribution.</li>
+                <li><strong>Personality:</strong> It is "unforgiving." A single R100,000 error spikes the result much harder than ten R10,000 errors.</li>
+            </ul>
+        </div>
+
+        <!-- MAE Detailed -->
+        <div class="p-5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+            <h4 class="font-bold text-secondary mb-3 flex items-center">
+                <span class="w-8 h-8 bg-secondary/20 rounded-full flex items-center justify-center mr-2 text-secondary">2</span>
+                Mean Absolute Error (MAE)
+            </h4>
+            <p class="text-sm">If your data has many <strong>outliers</strong> (extreme values that don't follow the norm), RMSE might become too distorted. In these cases, we use MAE.</p>
+            <div class="bg-gray-50 dark:bg-slate-900 p-3 rounded my-3 text-center">
+                $$MAE(\mathbf{X}, h) = \frac{1}{m} \sum_{i=1}^{m} \left| h(\mathbf{x}^{(i)}) - y^{(i)} \right|$$
+            </div>
+            <ul class="text-xs space-y-1 text-slate-500 list-disc ml-4">
+                <li><strong>Best for:</strong> Datasets with many "weird" anomalies or outliers.</li>
+                <li><strong>Personality:</strong> It is "steady." It treats a large error linearly, simply measuring the absolute distance.</li>
+            </ul>
+        </div>
+    </div>
+
+    <h4 class="font-bold text-primary dark:text-sky-400 mt-8 mb-4">Understanding the Notation</h4>
+    <p class="text-sm mb-4">To read these formulas like a pro, you need to understand the standard ML "alphabet":</p>
+    <div class="overflow-x-auto">
+        <table class="w-full text-sm text-left border-collapse">
+            <thead>
+                <tr class="bg-gray-100 dark:bg-slate-800 text-primary dark:text-sky-400">
+                    <th class="p-2 border border-gray-200 dark:border-gray-700">Notation</th>
+                    <th class="p-2 border border-gray-200 dark:border-gray-700">Meaning</th>
+                    <th class="p-2 border border-gray-200 dark:border-gray-700">Example</th>
+                </tr>
+            </thead>
+            <tbody>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$m$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">Number of instances (rows).</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">2,000 districts.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$\mathbf{x}^{(i)}$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">A vector of features for the $i^{th}$ row.</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">[Longitude, Latitude, Income]</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$y^{(i)}$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">The true label (the target).</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">The actual house price: R156,400.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$\mathbf{X}$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">The full feature matrix.</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">All 2,000 rows of data.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$h$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">The "Hypothesis" (your model).</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">The function that makes the guess.</td>
+                </tr>
+                <tr>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 font-mono">$\hat{y}$</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700">"y-hat" (the prediction).</td>
+                    <td class="p-2 border border-gray-200 dark:border-gray-700 italic">The model's guess: R158,400.</td>
+                </tr>
+            </tbody>
+        </table>
+    </div>
+
+    <h4 class="font-bold text-primary dark:text-sky-400 mt-8 mb-4">Distance Measures (Norms)</h4>
+    <p class="text-sm">Both RMSE and MAE are essentially measuring the <strong>distance</strong> between two vectors: the vector of your predictions and the vector of actual truths.</p>
+    <ul class="text-sm space-y-2 mt-2">
+        <li><strong>$\ell_2$ norm (Euclidean Distance):</strong> This is the "as the crow flies" distance used by <strong>RMSE</strong>. It’s the straight-line distance you learned in geometry.</li>
+        <li><strong>$\ell_1$ norm (Manhattan Distance):</strong> This is the distance used by <strong>MAE</strong>. It’s called "Manhattan" distance because it measures distance as if you were walking along orthogonal city blocks\u2014no shortcuts through buildings.</li>
+    </ul>
+
+    <div class="bg-secondary/10 dark:bg-secondary/20 p-4 border-l-4 border-secondary rounded-r-lg mt-8">
+        <h4 class="font-bold text-primary dark:text-white m-0">The Bottom Line</h4>
+        <ul class="text-sm mt-2 mb-0 list-disc ml-4">
+            <li>Use <strong>RMSE</strong> if your errors are generally small and you want to strictly penalize any large slip-ups.</li>
+            <li>Use <strong>MAE</strong> if your data is "noisy" and you don't want a few crazy outliers to ruin your performance score.</li>
+        </ul>
+    </div>
+
+    <h4 class="font-bold text-primary dark:text-sky-400 mt-8 mb-4">Implementation in Scikit-Learn</h4>
+    <p class="text-sm mb-4">Here is how easy it is to calculate these metrics in Python:</p>
+    <pre><code class="language-python">from sklearn.metrics import mean_squared_error, mean_absolute_error
+import numpy as np
+
+# Actual values
+y_true = [300000, 250000, 400000, 350000]
+# Model predictions
+y_pred = [310000, 240000, 390000, 480000] # Note the outlier in the last prediction
+
+# Calculate MSE
+mse = mean_squared_error(y_true, y_pred)
+# Calculate RMSE
+rmse = np.sqrt(mse)
+# Calculate MAE
+mae = mean_absolute_error(y_true, y_pred)
+
+print(f"MSE:  {mse:,.2f}")
+print(f"RMSE: {rmse:,.2f}  # Off by about R50k")
+print(f"MAE:  {mae:,.2f}  # Off by R32.5k")</code></pre>
+</div>
+<p><img alt="Visualizing Mean Squared Error Residuals" src="images/mse_residuals.webp" /><br />
+<em>Figure 3: Visualizing the Error. The Red Lines are the residuals (Equation 1), and the Red Squares represent the Squared Error (Equation 2).</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Visual Guide</strong>:<br />
+-   <strong>Red Lines</strong>: Represent the raw distance ($y - \hat{y}$).<br />
+-   <strong>Red Squares</strong>: Visually show the effect of squaring. Notice how a slightly longer line creates a <strong>massive square</strong>. This visually demonstrates why large errors are penalized so heavily.</p></div></div>
+<h3>2.3 Gradient Descent (The Optimization)</h3>
+<p>This is the "power" behind AI training. How does the computer find the best $w$ and $b$ without randomly guessing millions of combinations? It uses an algorithm called <strong>Gradient Descent</strong>.</p>
+<p>Imagine you are standing on top of a mountain at night in dense fog. You cannot see the bottom of the valley (the point of Minimum Loss). However, you can feel the slope of the ground under your feet. The strategy is simple:<br />
+1.  Feel the slope (Calculate the Gradient).<br />
+2.  Take a small step downhill (Update Weights).<br />
+3.  Repeat until the slope is zero (Convergence), as shown in <strong>Figure 4</strong>.</p>
+<p><img alt="Gradient Descent Optimization Landscape" src="images/gradient_descent_bowl.webp" /><br />
+<em>Figure 4: The 'Loss Landscape'. This 3D bowl represents all possible errors. The red path shows the algorithm 'walking' down to the bottom (minimum error).</em></p>
+<p>Mathematically, we update each weight by subtracting the gradient multiplied by a <strong>Learning Rate</strong> ($\alpha$). The Learning Rate determines the size of the step. If it's too big, you might overshoot the valley. If it's too small, it might take forever to reach the bottom.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Why "Descent"?</strong><br />
+We call it "Descent" because we are trying to travel <em>down</em> the error surface to find the lowest possible error.</p>
+<p><strong>Systems Thinking</strong>:<br />
+Think of each step of Gradient Descent as a computed cycle. A complex model needs millions of steps.<br />
+-   <strong>Learning Rate</strong>: Determines how fast we move. Too fast = unstable system; Too slow = wasted compute cycles.<br />
+-   <strong>Memory</strong>: Storing the gradients for millions of parameters requires massive RAM (which is why we need GPUs).</p></div></div>
+<hr />
+<h2>3. Regression vs. Classification</h2>
+<p>In Part 1, we learned <strong>Linear Regression</strong>, where the goal was to predict a continuous numerical output ($y$), such as a house price of R350,000.  However, many real-world problems aren't about "how much," but about "which one."</p>
+<p>In <strong>Classification</strong>, we predict a categorical label. Instead of an infinite range of numbers, the output is limited to a discrete set of classes.</p>
+<ul>
+<li>
+<p><strong>Binary Classification</strong>: Two possible classes (0 or 1). Example: Is this transaction Fraud (1) or Legal (0)?</p>
+</li>
+<li>
+<p><strong>Multi-Class Classification</strong>: More than two classes. Example: Is this image a Cat, a Dog, or a Bird?</p>
+</li>
+</ul>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Feature</th>
+<th style="text-align: left;">Regression</th>
+<th style="text-align: left;">Classification</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;"><strong>Output Type</strong></td>
+<td style="text-align: left;">Continuous Number</td>
+<td style="text-align: left;">Discrete Label/Category</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Example</strong></td>
+<td style="text-align: left;">Temperature ($23.5^\circ C$)</td>
+<td style="text-align: left;">Weather (Sunny/Rainy)</td>
+</tr>
+<tr>
+<td style="text-align: left;"><strong>Key Algo</strong></td>
+<td style="text-align: left;">Linear Regression</td>
+<td style="text-align: left;">Logistic Regression, Decision Trees</td>
+</tr>
+</tbody>
+</table>
+<hr />
+<h2>4. Logistic Regression</h2>
+<p>Despite its confusing name, <strong>Logistic Regression</strong> is a classification algorithm, not a regression one. It gets its name because it starts with the same underlying math as Linear Regression but adds a critical twist to make it suitable for categories.</p>
+<h3>4.1 The Problem with Lines</h3>
+<p>There are two main reasons why we cannot simply use a straight line (Linear Regression) for classification:</p>
+<ol>
+<li><strong>Unbounded Output</strong>: A straight line continues forever. For a very large feature input (e.g., a huge tumor), the linear equation might output a value like <strong>5.7</strong>. What does "5.7 Malignant" mean? It's confusing. We need a probability between 0 and 1.</li>
+<li><strong>Sensitivity to Outliers</strong>: Linear regression tries to minimize the distance to <em>all</em> points. If you add just one extreme outlier far to the right, the entire line tilts to accommodate it. This shifting angle ruins the threshold point, causing the model to misclassify normal data points.</li>
+</ol>
+<p><img alt="Linear vs Logistic Regression" src="images/linear_vs_logistic.webp" /><br />
+<em>Figure 5: Why Linear Regression fails for classification. The straight line (Left) overshoots 0 and 1, whereas the Logistic Curve (Right) fits the binary data perfectly.</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Example 1: The "Tumor" Probability</strong></p>
+<p>Imagine predicting if a tumor is malignant based on size. A linear line might output <strong>5.7</strong>, which makes no sense as a probability. We need a value between <strong>0</strong> (0%) and <strong>1</strong> (100%).</p></div></div>
+<h3>4.2 The Sigmoid Function</h3>
+<p>To address the limitations shown in Figure 5, we do not discard the linear model; instead, we transform its output using a special activation function. We take the linear result ($z = wx + b$) and pass it through the <strong>Sigmoid Activation Function</strong>:</p>
+<p>$$g(z) = \frac{1}{1 + e^{-z}}$$</p>
+<p><strong>Breaking down the Math</strong>:</p>
+<ul>
+<li>
+<p><strong>$z$ (The Linear Score)</strong>: This is just our familiar equation $wx + b$. It represents the raw "confidence score" before we turn it into a probability.</p>
+</li>
+<li>
+<p><strong>$e$ (Euler's Number)</strong>: A mathematical constant approximately equal to <strong>2.718</strong>.</p>
+</li>
+<li>
+<p><strong>The Effect</strong>: This formula mathematically forces any input ($z$)—from negative infinity to positive infinity—to "squash" strictly into the range <strong>0 to 1</strong>.</p>
+</li>
+</ul>
+<p><img alt="The Sigmoid Function" src="images/sigmoid_function.webp" /><br />
+<em>Figure 6: The Sigmoid Function. It "squashes" any number into the 0 to 1 range.</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Visual Guide</strong>:<br />
+-   <strong>High Input ($z$)</strong>: The curve flattens near top <strong>1</strong> (Yes).<br />
+-   <strong>Low Input ($-z$)</strong>: The curve flattens near bottom <strong>0</strong> (No).<br />
+-   <strong>Zero Input</strong>: The curve passes exactly through <strong>0.5</strong>.</p></div></div>
+<h3>4.3 The Decision Boundary</h3>
+<p>The model outputs a probability (e.g., 0.85). To get a final "Class", we need to make a decision. We apply a <strong>Threshold</strong>, typically 0.5.</p>
+<ul>
+<li>
+<p>If Probability $\geq$ 0.5 $\rightarrow$ Predict <strong>Class 1</strong>.</p>
+</li>
+<li>
+<p>If Probability $&lt;$ 0.5 $\rightarrow$ Predict <strong>Class 0</strong>.</p>
+</li>
+</ul>
+<p><img alt="Decision Boundary Visualization" src="images/decision_boundary.webp" /><br />
+<em>Figure 7: All points above the white line are classified as Red Squares (Class B), and all below are White Circles (Class A).</em></p>
+<p>The line where the probability is exactly 0.5 is called the <strong>Decision Boundary</strong>.</p>
+<p><strong>The Line in the Sand</strong>:<br />
+Think of the Decision Boundary as the crossover point where the model stops being "more likely No" and starts being "more likely Yes".</p>
+<ul>
+<li>
+<p>In a 1D problem (like Tumor Size), the boundary is a single <strong>Point</strong> (e.g., "Size &gt; 4cm").</p>
+</li>
+<li>
+<p>In a 2D problem (like Exam Score 1 vs Exam Score 2), the boundary is a <strong>Line</strong>.</p>
+</li>
+<li>
+<p>In a 3D problem, it becomes a <strong>Plane</strong>.</p>
+</li>
+</ul>
+<p>Crucially, even though the Sigmoid function is curvy (S-shape), the decision boundary created by Logistic Regression is always a <strong>Straight Line</strong> (Linear).</p>
+<hr />
+<h2>5. Decision Trees</h2>
+<p>While Logistic Regression behaves like a mathematician trying to draw a single, smooth dividing line through the data, <strong>Decision Trees</strong> take a completely different approach. They behave like a human playing the game "<strong>20 Questions</strong>".</p>
+<p>Instead of using complex calculus to find a curve, a Decision Tree solves the problem by breaking it down into a series of simple, logical rules. It asks a sequence of <strong>Yes/No questions</strong> to progressively narrow down the possibilities until it reaches a confident answer. This makes the model extremely easy to understand and visualize.</p>
+<p><img alt="Decision Tree Logic" src="images/decision_tree_logic_tennis.webp" /><br />
+<em>Figure 8: A Decision Tree determining if we should play tennis based on weather conditions.</em></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Example 2: The "Tennis" Logic</strong></p>
+<p><strong>The Process</strong>:<br />
+1.  <strong>Is it Raining?</strong><br />
+    -   If <strong>Yes</strong> $\rightarrow$ Check Wind.<br />
+    -   If <strong>No</strong> (Sunny/Overcast) $\rightarrow$ <strong>Play</strong>.<br />
+2.  <strong>Is it Windy?</strong> (Only if raining)<br />
+    -   <strong>Strong Wind</strong> $\rightarrow$ <strong>Don't Play</strong>.<br />
+    -   <strong>Weak Wind</strong> $\rightarrow$ <strong>Play</strong>.</p></div></div>
+<h3>5.1 Measuring Purity (Entropy)</h3>
+<p>The "Learning" part of a Decision Tree involves figuring out <strong>which question to ask first</strong>. Should we ask about the Wind or the Rain?</p>
+<p>To decide, the algorithm uses a metric called <strong>Entropy</strong>, which measures the chaos or impurity of a group.</p>
+<ul>
+<li>
+<p><strong>High Entropy (High Chaos)</strong>: A group mixed with 50% "Play" and 50% "Don't Play." It's hard to make a prediction here.</p>
+</li>
+<li>
+<p><strong>Low Entropy (Low Chaos)</strong>: A group with 100% "Play." The decision is obvious.</p>
+</li>
+</ul>
+<p>The algorithm (such as ID3 or CART) calculates <strong>Information Gain</strong>. It looks at every possible feature (Wind, Temp, Humidity) and picks the one that reduces Entropy the most—effectively splitting the messy mixed groups into cleaner, purer subgroups.</p>
+<hr />
+<h2>6. Random Forest & Ensemble Learning (Assembly)</h2>
+<p>While a single Decision Tree is easy to follow, it has a major weakness: it is <strong>greedy</strong> and prone to <strong>overfitting</strong>. It can sometimes focus too much on small details in the training data that don't apply to the real world.</p>
+<p>To solve this, we use <strong>Ensemble Learning</strong>. Instead of relying on one "expert" tree, we build a forest of hundreds of trees and let them vote. This is the philosophy of <strong>Random Forest</strong>.</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+    <div class="p-5 bg-white dark:bg-slate-800 rounded-lg border border-gray-200 dark:border-gray-700 shadow-sm">
+        <h4 class="font-bold text-secondary mb-3 italic">"Wisdom of the Crowd"</h4>
+        <p class="text-sm italic text-slate-500">"None of us is as smart as all of us."</p>
+        <p class="text-sm mt-2">In a Random Forest, each tree is slightly different. Some trees see different rows of data (<strong>Bagging</strong>), and some trees see different features (<strong>Feature Randomness</strong>). By averaging their results, the "noise" cancels out, leaving only the signal.</p>
+    </div>
+    <div class="p-5 bg-primary/10 dark:bg-primary/20 rounded-lg border border-primary/20">
+        <h4 class="font-bold text-primary dark:text-sky-400 mb-2">Why it’s a Powerhouse:</h4>
+        <ul class="text-xs space-y-2 list-disc ml-4">
+            <li><strong>Robustness:</strong> It handles missing data and outliers exceptionally well.</li>
+            <li><strong>Feature Importance:</strong> It can tell you which features were most helpful in making the decision.</li>
+            <li><strong>Plug-and-Play:</strong> It requires very little tuning compared to other models.</li>
+        </ul>
+    </div>
+</div>
+
+<p>Here is how you implement it in just a few lines:</p>
+<pre><code class="language-python">from sklearn.ensemble import RandomForestClassifier
+
+# Create our "Forest" of 100 trees
+forest = RandomForestClassifier(n_estimators=100, random_state=42)
+
+# Training the entire forest at once
+forest.fit(X_train, y_train)
+
+# Vote on the answer
+y_pred = forest.predict(X_test)</code></pre>
+
+<hr />
+<h2>7. From Pandas to Production: The sklearn Pipeline</h2>
+<p>In Module 2, we used <strong>Pandas</strong> to explore and clean data. Now that we understand supervised learning algorithms, it is the right time to answer a critical question: <em>"When do I use Pandas, and when do I switch to sklearn?"</em> Getting this boundary wrong is one of the most common mistakes in data science.</p>
+
+<h3>7.1 The Hand-off: Pandas &rarr; Scikit-learn</h3>
+<p>The boundary between Pandas and sklearn is where many projects fail. The rule of thumb: <strong>Pandas is for "Discovery & Structural Cleaning," while sklearn is for "Model-Ready Transformation."</strong></p>
+
+<div class="flex flex-col gap-4 my-6">
+    <div class="p-4 bg-[#002F6E]/5 dark:bg-[#002F6E]/10 rounded-lg border-l-4 border-[#002F6E]">
+        <h4 class="font-bold text-[#002F6E] mb-2">1. The Pandas Phase</h4>
+        <p class="text-sm"><strong>When:</strong> Before <code>train_test_split</code>.</p>
+        <p class="text-sm"><strong>Goal:</strong> Fix the dataset's "skeleton."</p>
+        <ul class="text-xs mt-2 list-disc ml-4">
+            <li>Drop useless columns (IDs, high missing %)</li>
+            <li>Rename columns for readability</li>
+            <li>Filter out impossible data (e.g., negative age)</li>
+            <li>Domain-specific Feature Engineering (e.g., Area = L * W)</li>
+        </ul>
+    </div>
+    <div class="p-4 bg-[#c9984a]/5 dark:bg-[#c9984a]/10 rounded-lg border-l-4 border-[#c9984a]">
+        <h4 class="font-bold text-[#c9984a] mb-2">2. The Scikit-learn Phase</h4>
+        <p class="text-sm"><strong>When:</strong> After <code>train_test_split</code>.</p>
+        <p class="text-sm"><strong>Goal:</strong> Prepare data for mathematical models.</p>
+        <ul class="text-xs mt-2 list-disc ml-4">
+            <li>Impute missing values (Mean/Median)</li>
+            <li>Scale numeric features (Standard/MinMax)</li>
+            <li>Encode categories (One-Hot/Ordinal)</li>
+            <li>Automate with <strong>Pipelines</strong> for production</li>
+        </ul>
+    </div>
+</div>
+
+<table>
+    <thead>
+        <tr>
+            <th style="text-align: left;">Task</th>
+            <th style="text-align: left;">Use <strong>Pandas</strong> if...</th>
+            <th style="text-align: left;">Use <strong>sklearn</strong> if...</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr>
+            <td><strong>Missing Values</strong></td>
+            <td>You want to delete the entire row/column.</td>
+            <td>You want to fill holes with learned statistics.</td>
+        </tr>
+        <tr>
+            <td><strong>Categorical Data</strong></td>
+            <td>You are grouping or counting categories.</td>
+            <td>You are turning words into numbers for the model.</td>
+        </tr>
+        <tr>
+            <td><strong>Feature Creation</strong></td>
+            <td>Logic is domain-specific (A + B = C).</td>
+            <td>Logic is mathematical (e.g., Polynomials).</td>
+        </tr>
+        <tr>
+            <td><strong>Scaling</strong></td>
+            <td>Never (causes data leakage).</td>
+            <td>Always (keeps train/test separated).</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>The Deployment Test</strong><br />
+Ask yourself: <em>"If a single new row of data arrives tomorrow, can my code handle it?"</em><br />
+Manual Pandas cleaning usually fails this test. An sklearn Pipeline passes it instantly because it "remembers" every transformation step.</div></div>
+
+
+<hr />
+<h3>7.4 The sklearn Toolkit: A Full Reference</h3>
+
+<h4>What is sklearn?</h4>
+<p><strong>scikit-learn</strong> (imported as <code>sklearn</code>) is the standard open-source Python library for <strong>traditional (non-deep-learning) machine learning</strong>. As of 2027, it is at version <strong>~1.8.x</strong>.</p>
+
+<p>It became the industry standard because of:</p>
+<ul>
+<li><strong>A clean, consistent API</strong> &mdash; nearly every algorithm follows the same <code>.fit()</code> / <code>.predict()</code> pattern, so learning one model teaches you all of them.</li>
+<li><strong>Built on NumPy &amp; SciPy</strong> &mdash; excellent numeric performance without needing a GPU.</li>
+<li><strong>Battle-tested</strong> &mdash; used in industry, research, Kaggle competitions, and teaching worldwide.</li>
+<li><strong>BSD license</strong> &mdash; free to use in commercial products.</li>
+</ul>
+
+<h4>Core Object Types in sklearn</h4>
+<p>In the sklearn ecosystem, every object you interact with follows a rigid structural design. This consistency is what makes the library so powerful. There are four primary roles an object can play:</p>
+
+<ul class="space-y-4 mb-6">
+    <li>
+        <strong>1. Estimators (The "Brains"):</strong> These are the models. Whether it's a simple Linear Regression or a complex Random Forest, an Estimator's job is to <em>look at data and learn from it</em>. They always have a <code>.fit()</code> method to start the learning process.
+    </li>
+    <li>
+        <strong>2. Transformers (The "Cleaners"):</strong> These objects prepare your data for the model. They handle the "math-heavy" chores like scaling numbers or encoding text. They use <code>.fit()</code> to learn the cleaning parameters (like the mean) and <code>.transform()</code> to apply them.
+    </li>
+    <li>
+        <strong>3. Pipelines (The "Glue"):</strong> A Pipeline allows you to bundle several Transformers and an Estimator into a single, unified object. This prevents "data leakage" and ensures that your preprocessing steps are never separated from your model.
+    </li>
+    <li>
+        <strong>4. Model Selection (The "Decision Makers"):</strong> These are utility tools that don't transform data themselves, but help you find the best version of your model. They handle splitting data, cross-validation, and finding the perfect hyperparameters.
+    </li>
+</ul>
+
+<p>The table below summarizes these roles for quick reference:</p>
+
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Type</th>
+<th style="text-align: left;">Job</th>
+<th style="text-align: left;">Main Methods</th>
+<th style="text-align: left;">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Estimator</strong></td>
+<td>Learns from data &amp; can predict</td>
+<td><code>.fit()</code>, <code>.predict()</code></td>
+<td><code>LinearRegression</code>, <code>RandomForestClassifier</code>, <code>SVC</code>, <code>KMeans</code></td>
+</tr>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>Changes / cleans data (no target needed)</td>
+<td><code>.fit()</code>, <code>.transform()</code></td>
+<td><code>StandardScaler</code>, <code>OneHotEncoder</code>, <code>PCA</code>, <code>SimpleImputer</code></td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>Chains steps together into one object</td>
+<td><code>.fit()</code>, <code>.predict()</code></td>
+<td><code>make_pipeline(scaler, model)</code></td>
+</tr>
+<tr>
+<td><strong>Model Selection</strong></td>
+<td>Helps choose and tune models</td>
+<td>varies</td>
+<td><code>GridSearchCV</code>, <code>cross_val_score</code>, <code>train_test_split</code></td>
+</tr>
+</tbody>
+</table>
+
+<h4>The Typical sklearn Workflow (Phase-by-Phase)</h4>
+<p>Every sklearn project follows a rigorous, predictable structure. By dividing the process into phases, you ensure that your code is modular, reproducible, and ready for production.</p>
+
+<div class="space-y-8 mt-6">
+    <!-- Phase 1: Splitting -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 1: Data Splitting (The "Final Exam" Setup)</h5>
+        <div class="flex flex-col gap-4 mb-4">
+            <div>
+                <p class="text-sm mb-2"><strong>The Tool:</strong> <code>train_test_split</code> (from <code>sklearn.model_selection</code>)</p>
+                <p class="text-sm">This shuffles your data and sets aside a "Final Exam" (the Test set) that the model will never see during training.</p>
+            </div>
+            <div class="bg-white dark:bg-slate-900 p-3 rounded border border-slate-200 dark:border-slate-700">
+                <ul class="text-xs space-y-1 text-slate-500">
+                    <li><strong><code>test_size=0.2</code>:</strong> Reserves 20% for testing.</li>
+                    <li><strong><code>random_state=42</code>:</strong> Ensures the same split every run (reproducibility).</li>
+                    <li><strong><code>stratify=y</code>:</strong> Preserves the class ratio (e.g., 90/10 Yes/No).</li>
+                </ul>
+            </div>
+        </div>
+        <pre><code class="language-python">from sklearn.model_selection import train_test_split
+
+# Splits data: 80% for study (Train), 20% for testing (Test)
+X_train, X_test, y_train, y_test = train_test_split(
+    X, y, test_size=0.2, random_state=42, stratify=y
+)</code></pre>
+    </section>
+
+    <!-- Step 2: Preprocessing Theory (Integrated) -->
+    <div class="space-y-4 my-6">
+        <h5 class="text-xl font-bold text-primary dark:text-sky-400">Step 2: Preprocessing — The Transformers</h5>
+        <p class="text-sm">Most classical ML algorithms are <strong>highly sensitive</strong> to feature scales, missing values, and categorical text. A well-engineered preprocessor is often <em>more valuable</em> than the algorithm itself.</p>
+
+        <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300">
+            <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg>
+            <div class="flex-1 text-sm md:text-base"><strong>Mental Model: The Tailor (sklearn) vs. The T-Shirt (Pandas)</strong><br />
+            Pandas cleaning is "one size fits all" &mdash; it calculates means on the fly. sklearn is the <strong>Tailor</strong>: it takes measurements (<code>.fit()</code>), writes them down in a notebook (<strong>State</strong>), and uses <em>those exact numbers</em> to cut the fabric later (<code>.transform()</code>), even if the market shifts tomorrow.</div>
+        </div>
+
+        <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+            <!-- Scalers Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead><tr class="bg-slate-100 dark:bg-slate-800"><th>Scaler</th><th>Effect</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>StandardScaler</code></td><td>Mean 0, Std 1. Formula: $z = \frac{x-\mu}{\sigma}$</td></tr>
+                        <tr><td><code>MinMaxScaler</code></td><td>Squashes values into range [0, 1].</td></tr>
+                        <tr><td><code>RobustScaler</code></td><td>Uses Median/IQR. Resistant to outliers.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+            <!-- Encoders Table -->
+            <div class="overflow-x-auto">
+                <table class="w-full text-xs">
+                    <thead><tr class="bg-slate-100 dark:bg-slate-800"><th>Encoder</th><th>Effect</th></tr></thead>
+                    <tbody>
+                        <tr><td><code>OneHotEncoder</code></td><td>Binary columns for categorical text.</td></tr>
+                        <tr><td><code>OrdinalEncoder</code></td><td>Maps categories to ranked integers.</td></tr>
+                        <tr><td><code>SimpleImputer</code></td><td>Fills holes with Median/Frequency.</td></tr>
+                    </tbody>
+                </table>
+            </div>
+        </di    <!-- Phase 2: ColumnTransformer -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 2: The Organiser (ColumnTransformer)</h5>
+        <p class="text-sm mb-3"><strong>The Tool:</strong> <code>ColumnTransformer</code> (from <code>sklearn.compose</code>)</p>
+        <p class="text-sm mb-4">You don't apply the same cleaning to every column. The <code>ColumnTransformer</code> acts as the "Air Traffic Controller," routing each column group to its specific tool. 
+        <strong>Pro Tip:</strong> Use <code>remainder='passthrough'</code> to keep any columns you didn't explicitly transform.</p>
+        
+        <p class="text-xs font-bold text-secondary uppercase tracking-wider mb-2">The "Full Pattern" Implementation:</p>
+        <pre><code class="language-python">from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+
+# Route each group to the right tool
+preprocessor = ColumnTransformer(transformers=[
+    # 1. Numeric: Fill missing (median) + Scale
+    ('num', make_pipeline(SimpleImputer(strategy='median'), StandardScaler()), numeric_cols),
+    
+    # 2. Categorical: Fill missing (frequent) + One-Hot Encode
+    ('cat', make_pipeline(SimpleImputer(strategy='most_frequent'), OneHotEncoder(handle_unknown='ignore')), cat_cols),
+    
+    # 3. Junk: Drop columns like IDs or Emails
+    ('drop_cols', 'drop', ['customer_id', 'email'])
+], remainder='passthrough')</code></pre>
+    </section>
+
+    <!-- Phase 3: Assembly -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 3: The Assembly (Pipeline)</h5>
+        <div class="flex flex-col gap-4 mb-4">
+            <div>
+                <p class="text-sm mb-2"><strong>The Tool:</strong> <code>Pipeline</code> or <code>make_pipeline</code></p>
+                <p class="text-sm">This "glues" your preprocessor and your algorithm into a single <strong>Estimator</strong>. Once assembled, the pipeline behaves like a single unit.</p>
+            </div>
+            <div class="bg-secondary/10 p-3 rounded border border-secondary/20">
+                <p class="text-xs text-secondary font-bold mb-1">THE GOLDEN RULE:</p>
+                <p class="text-xs text-secondary italic">"Fit Once, Predict Anywhere." The pipeline prevents data leakage automatically by ensuring test data is never used to fit transformers.</p>
+            </div>
+        </div>
+        <pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.ensemble import RandomForestClassifier
+
+# Assemble into one ready-to-use object
+pipe = make_pipeline(preprocessor, RandomForestClassifier(random_state=42))</code></pre>
+    </section>
+
+    <!-- Phase 4: Training & Prediction -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 4: Training & Prediction (The Estimators)</h5>
+        <div class="flex flex-col gap-4 mb-4">
+            <div>
+                <p class="text-sm">Whether you use a Decision Tree or a Linear Regression, all sklearn models share the same interface:</p>
+            </div>
+            <ul class="text-xs space-y-1 text-slate-500">
+                <li><strong><code>.fit(X, y)</code>:</strong> The "Study" phase. Model adjusts weights to minimize error.</li>
+                <li><strong><code>.predict(X)</code>:</strong> The "Exam" phase. Applies learned logic to new data.</li>
+            </ul>
+        </div>
+        <pre><code class="language-python"># The entire pipeline learns in one command
+pipe.fit(X_train, y_train)
+
+# Generate guesses (predictions) for the test set
+y_pred = pipe.predict(X_test)</code></pre>
+    </section>
+
+    <!-- Phase 5: Evaluation -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 5: Evaluation & Validation (K-Fold)</h5>
+        <p class="text-sm mb-3"><strong>The Tool:</strong> <code>cross_val_score</code> (from <code>sklearn.model_selection</code>)</p>
+        <p class="text-sm mb-4">Don't trust a single split. <strong>K-Fold Validation</strong> (e.g., <code>cv=5</code>) splits your training data into 5 parts and rotates them, ensuring every row gets a turn to be "tested." This proves your model is <strong>stable</strong>.</p>
+        <pre><code class="language-python">from sklearn.model_selection import cross_val_score
+
+# 1. Quick check on test set
+print("Test Accuracy:", pipe.score(X_test, y_test))
+
+# 2. In-depth K-Fold check (returns 5 scores)
+scores = cross_val_score(pipe, X_train, y_train, cv=5)
+print(f"Mean Accuracy: {scores.mean():.2f}")</code></pre>
+    </section>
+
+    <!-- Phase 6: Optimization -->
+    <section class="p-5 bg-slate-50 dark:bg-slate-800/50 rounded-xl border border-slate-200 dark:border-slate-700">
+        <h5 class="text-lg font-bold text-[#002F6E] dark:text-sky-400 mb-2">Phase 6: Optimization (Hyperparameter Tuning)</h5>
+        <p class="text-sm mb-3"><strong>The Tool:</strong> <code>GridSearchCV</code> (from <code>sklearn.model_selection</code>)</p>
+        <p class="text-sm mb-4">This is an <strong>automated search party</strong>. It tries every combination of settings you define to find the "Best Version" of your model. Setting <code>refit=True</code> automatically retrains the best model on the full training set.</p>
+        <pre><code class="language-python">from sklearn.model_selection import GridSearchCV
+
+# 1. Define settings to try
+params = {'randomforestclassifier__n_estimators': [50, 100, 200]}
+
+# 2. Automated search: tries every combo
+grid = GridSearchCV(pipe, params, cv=5, refit=True)
+grid.fit(X_train, y_train)
+
+print("Best Parameters:", grid.best_params_)</code></pre>
+    </section>
+</div>
+
+
+<h4>sklearn vs the Deep Learning World</h4>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Library</th>
+<th style="text-align: left;">Focus</th>
+<th style="text-align: left;">Data size sweet spot</th>
+<th style="text-align: left;">GPU needed?</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>sklearn</strong></td>
+<td>Classical ML</td>
+<td>Hundreds &ndash; a few million rows</td>
+<td>No</td>
+</tr>
+<tr>
+<td><strong>XGBoost / LightGBM</strong></td>
+<td>Gradient boosting (often beats sklearn)</td>
+<td>Up to ~10&ndash;50 M rows</td>
+<td>Optional</td>
+</tr>
+<tr>
+<td><strong>PyTorch / TensorFlow</strong></td>
+<td>Deep learning</td>
+<td>Millions &ndash; billions of rows/tokens</td>
+<td>Yes</td>
+</tr>
+</tbody>
+</table>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Bottom Line (2027)</strong><br />
+If you are doing anything except deep learning or very large-scale structured data, <strong>sklearn</strong> (often paired with XGBoost or LightGBM) is still the fastest way to get a strong, production-viable model.</div></div>
+
+<hr />
+<h4>Summary Reference: Most-Used Sub-Modules</h4>
+<p>Scikit-learn is built as a collection of <strong>specialized sub-modules</strong>. Unlike Pandas (where almost everything is in <code>pd</code>), sklearn requires you to import exactly what you need from the right place. The pattern is always: <code>from sklearn.submodule import ClassName</code>.</p>
+<p>Keep these imports handy for your labs and projects. They are organized by the phase of the pipeline where they are used:</p>
+<pre><code class="language-python">from sklearn.model_selection  import train_test_split, cross_val_score, GridSearchCV, RandomizedSearchCV
+from sklearn.preprocessing    import StandardScaler, MinMaxScaler, OneHotEncoder, OrdinalEncoder
+from sklearn.impute           import SimpleImputer
+from sklearn.compose          import ColumnTransformer, make_column_selector
+from sklearn.pipeline         import Pipeline, make_pipeline
+
+# --- Models ---
+from sklearn.linear_model     import LogisticRegression
+from sklearn.ensemble         import RandomForestClassifier, GradientBoostingClassifier
+from sklearn.svm              import SVC
+
+# --- Metrics ---
+from sklearn.metrics          import accuracy_score, classification_report, ConfusionMatrixDisplay
+</code></pre>
+<hr />
+<h2>7. Summary</h2>
+<p>We have expanded our toolkit from identifying relationships (Regression) to making choices (Classification).</p>
+<ul>
+<li>
+<p><strong>Logistic Regression</strong> uses the <strong>Sigmoid</strong> function to output probabilities.</p>
+</li>
+<li>
+<p><strong>Decision Trees</strong> use hierarchical questions based on <strong>Information Gain</strong> to split data.</p>
+</li>
+</ul>
+<p>Next week, we will tackle the final paradigm of classical Machine Learning: <strong>Unsupervised Learning</strong>. What happens when we have data but no labels at all?</p>
+<hr />
+<h2>8. Lab Review</h2>
+<p>We have prepared five practical experiments to solidify these concepts using the <strong>6-Phase Workflow</strong>.</p>
+<h3>8.1 Lab 1: Linear Regression Basics</h3>
+<p>Implementing a full regression model using Scikit-Learn. Learn the weight $w$ and bias $b$ adjustment loop.</p>
+<h3>8.2 Lab 2: Advanced Regression & Pipelines</h3>
+<p>Learn to handle multiple features and automate your workflow with <strong>Scikit-Learn Pipelines</strong>.</p>
+<h3>8.3 Lab 3: Logistic Regression</h3>
+<p>Revisit housing data but as a classification problem. Learn how the <strong>Sigmoid function</strong> calculates pass/fail probabilities.</p>
+<h3>8.4 Lab 4: Decision Trees</h3>
+<p>Trace the AI's logic branch by branch using <strong>Entropy</strong> and <strong>Information Gain</strong> to predict if we should play tennis.</p>
+<h3>8.5 Lab 5: Random Forest & Ensemble Learning</h3>
+<p>Discover the <strong>Wisdom of the Crowd</strong>. Build a robust forest of 100 trees to solve complex prediction tasks.</p>
+<p><a id="labs"></a></p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Hands-On Available</strong><br />
+Ready to code? Access the step-by-step lab guides here:</p>
+<ul>
+<li><a href="Module_4_Lab_1_Linear_Regression.html">Lab 1: Linear Regression Basics</a></li>
+<li><a href="Module_4_Lab_2_Linear_Regression_Expansion.html">Lab 2: Advanced Regression & Pipelines</a></li>
+<li><a href="Module_4_Lab_3_Logistic_Regression.html">Lab 3: Logistic Regression</a></li>
+<li><a href="Module_4_Lab_4_Decision_Trees.html">Lab 4: Decision Trees</a></li>
+<li><a href="Module_4_Lab_5_Random_Forest.html">Lab 5: Random Forest & Ensembles</a></li>
+</ul></div></div>
+            
+            
+<div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
+    <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
+    <p class="text-slate-600 dark:text-slate-300 mb-6">Ready to check your understanding of this week's material? Take the interactive quiz now!</p>
+    <a href="Module_4_Quiz.html" class="inline-block px-8 py-3 bg-[#002F6E] hover:bg-[#002355] text-white font-bold rounded-lg transition-colors shadow-md no-underline">
+        Start Quiz
+    </a>
+</div>
+<hr />
+<h2>6. Textbook Companion (Géron Ch. 4, 5 &amp; 7): Regularization, SVMs &amp; Boosting</h2>
+<h3>6.1 Regularized Linear Models (Géron Ch. 4)</h3>
+<p>To prevent high-degree polynomial or wide linear models from overfitting, add a penalty term to the cost function during training:</p>
+<ul>
+    <li><strong>Ridge Regression ($L_2$):</strong> Adds $\alpha \sum \theta_i^2$ — shrinks all weights smoothly toward zero (great default when most features matter).</li>
+    <li><strong>Lasso Regression ($L_1$):</strong> Adds $\alpha \sum |\theta_i|$ — drives irrelevant feature weights to <em>exact zero</em> (automatic feature selection).</li>
+    <li><strong>Elastic Net:</strong> Blends $L_1$ and $L_2$ penalties via mixing ratio $r$.</li>
+</ul>
+<h3>6.2 Support Vector Machines — SVMs (Géron Ch. 5)</h3>
+<p>An SVM finds the <strong>maximum-margin hyperplane</strong> separating classes (large-margin classification). Always scale features with <code>StandardScaler</code> before fitting an SVM! For nonlinear boundaries, the <strong>Kernel Trick</strong> (e.g., RBF kernel <code>SVC(kernel="rbf", gamma=..., C=...)</code>) maps data implicitly into higher dimensions without computing expensive polynomial features explicitly.</p>
+<h3>6.3 Ensemble Learning: Bagging vs. Boosting (Géron Ch. 7)</h3>
+<ul>
+    <li><strong>Bagging &amp; Random Forests:</strong> Train many deep trees in <em>parallel</em> on bootstrap subsets and average/vote to cut <strong>variance</strong>.</li>
+    <li><strong>Boosting (AdaBoost &amp; Gradient Boosting / XGBoost):</strong> Train shallow trees <em>sequentially</em>, where each new tree corrects the residual errors of its predecessor to cut <strong>bias</strong>.</li>
+</ul>
+<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge, Lasso
+from sklearn.svm import SVC
+from sklearn.ensemble import HistGradientBoostingClassifier
+
+# 1. Regularized Regression (Ch. 4)
+ridge = make_pipeline(StandardScaler(), Ridge(alpha=1.0))
+
+# 2. Nonlinear RBF SVM Classifier (Ch. 5)
+rbf_svm = make_pipeline(StandardScaler(), SVC(kernel="rbf", C=5.0, gamma="scale"))
+
+# 3. Fast Gradient Boosting Classifier (Ch. 7)
+gb_clf = HistGradientBoostingClassifier(max_iter=150, learning_rate=0.1, random_state=42)
+</code></pre>
+
+                </article>
+                <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
+                    <nav id="toc-list" class="space-y-0.5"></nav>
+                </aside>
+            </div>
+
+            <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
+                <a href="../module-03/Module_3_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">← Previous</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 3: ML Pipelines & Classification Foundations</div>
+    </a>
+                <a href="../module-05/Module_5_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next →</div>
+        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 5: Dimensionality Reduction & Unsupervised Learning</div>
+    </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="../../assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="../../course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="../../glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="../../assets/site.js"></script>
+</body>
+</html>
