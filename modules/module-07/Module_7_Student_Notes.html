@@ -97,7 +97,7 @@
     </div>
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
         <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
-        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure</a>
         <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
         <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
         <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
@@ -292,21 +292,15 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 2 • MODULE 7</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Géron Ch. 14</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 5</span>
                 <span class="text-xs font-medium text-slate-300">05–09 Apr 2027</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Deep Computer Vision Using CNNs</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Ch. 14: Deep Computer Vision Using CNNs (Conv/Pooling Layers, LeNet/VGG/ResNet-34, Pretrained Transfer Learning, Object Detection & Segmentation)</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_7_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_7_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_7_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_7_Lab_1_LeNet_Keras.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a>
-    </div>
-</div><div class="not-prose mb-6 p-4 rounded-xl bg-blue-50/90 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800 border-l-4 border-l-primary flex items-start gap-3">
-    <div class="w-8 h-8 rounded-lg bg-primary text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">CH</div>
-    <div class="text-xs sm:text-sm">
-        <div class="font-bold text-primary dark:text-sky-300">Prescribed Textbook Reading (Géron, 3rd Ed.): Chapter 14: Deep Computer Vision Using Convolutional Neural Networks</div>
-        <p class="text-slate-600 dark:text-slate-300 m-0 mt-0.5">Covers Visual Cortex, Conv2D & Pooling layers, classic architectures (LeNet-5, VGG), and modern ResNet-34 & Pretrained Transfer Learning below.</p>
     </div>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (AI)<br />
@@ -456,16 +450,16 @@ Our 1D Vector will have a length of 400. This is why you will see <code>layers.F
     </a>
 </div>
 <hr />
-<h2>Textbook Companion (Géron Ch. 14): Modern CNNs (ResNet) &amp; Transfer Learning</h2>
-<p>While <strong>LeNet-5</strong> teaches the core mechanics of convolutions and pooling, real-world engineering vision systems rarely train deep CNNs from scratch. Following <strong>Géron Chapter 14</strong>:</p>
+<h2>Modern CNNs (ResNet) &amp; Transfer Learning</h2>
+<p>While <strong>LeNet-5</strong> teaches the core mechanics of convolutions and pooling, real-world engineering vision systems rarely train deep CNNs from scratch:</p>
 <ul>
     <li><strong>Residual Connections (ResNet):</strong> Adding skip connections ($\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$) lets gradients flow directly through hundreds of layers without vanishing.</li>
     <li><strong>Transfer Learning with Pretrained Backbones:</strong> Load a backbone pretrained on ImageNet (e.g., <code>MobileNetV2</code> for Raspberry Pi / Jetson edge devices, or <code>ResNet50</code> for desktop GPUs), freeze its base layers, train a small classification head, then optionally unfreeze top blocks at a tiny learning rate ($10^{-5}$).</li>
-    <li><strong>Beyond Classification:</strong> Ch. 14 extends CNNs to <strong>Object Detection</strong> (YOLO / SSD — used directly in our Module 10 Raspberry Pi 5 &amp; Jetson Nano labs) and <strong>Semantic Segmentation</strong> (pixel-level masks).</li>
+    <li><strong>Beyond Classification:</strong> Modern vision extends CNNs to <strong>Object Detection</strong> (YOLO / SSD — used directly in our Module 10 Raspberry Pi 5 &amp; Jetson Nano labs) and <strong>Semantic Segmentation</strong> (pixel-level masks).</li>
 </ul>
 <pre><code class="language-python">import tensorflow as tf
 
-# Transfer Learning with MobileNetV2 (Edge-Friendly Backbone — Géron Ch. 14)
+# Transfer Learning with MobileNetV2 (Edge-Friendly Backbone)
 base_model = tf.keras.applications.MobileNetV2(
     input_shape=(224, 224, 3), include_top=False, weights="imagenet"
 )

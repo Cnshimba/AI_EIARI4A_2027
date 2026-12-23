@@ -97,7 +97,7 @@
     </div>
     <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
         <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
-        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure (Géron 3rd Ed.)</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure</a>
         <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
         <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
         <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
@@ -292,21 +292,15 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 1 • MODULE 3</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Géron Ch. 2 & Ch. 3</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 2, ELO 3</span>
                 <span class="text-xs font-medium text-slate-300">15–19 Feb 2027</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">ML Pipelines & Classification Foundations</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Ch. 2 (Transformation Pipelines, Select & Fine-Tune) & Ch. 3: Classification (Binary/Multiclass, CV, Confusion Matrix, Precision/Recall/ROC)</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Scikit-Learn Pipelines, Stratified Train/Val/Test split, Cross-Validation, Confusion Matrix, Precision/Recall/F1 & ROC curves.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_3_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_3_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_3_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_3_Lab_1_ML_Workflow.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 3 – Lab 1: ML Workflow & Pipelines</a>
-    </div>
-</div><div class="not-prose mb-6 p-4 rounded-xl bg-blue-50/90 dark:bg-sky-950/40 border border-blue-200 dark:border-sky-800 border-l-4 border-l-primary flex items-start gap-3">
-    <div class="w-8 h-8 rounded-lg bg-primary text-amber-400 flex items-center justify-center flex-shrink-0 font-bold text-xs mt-0.5">CH</div>
-    <div class="text-xs sm:text-sm">
-        <div class="font-bold text-primary dark:text-sky-300">Prescribed Textbook Reading (Géron, 3rd Ed.): Chapter 1 (Challenges & Validation), Chapter 2 (Pipelines) & Chapter 3: Classification</div>
-        <p class="text-slate-600 dark:text-slate-300 m-0 mt-0.5">Use Géron Ch. 1 for Bias-Variance & Overfitting, Ch. 2 for Scikit-Learn Pipelines, and Ch. 3 for Binary/Multiclass Classification metrics below.</p>
     </div>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (EIARI4A)<br />
@@ -483,8 +477,8 @@ Bayesian reasoning drives the <strong>Naïve Bayes Classifier</strong> — one o
     </a>
 </div>
 <hr />
-<h2>Textbook Companion (Géron Ch. 3): Classification Evaluation Metrics</h2>
-<p>In real engineering systems (such as cybersecurity intrusion detection in <strong>Assignment 1</strong>), raw <strong>accuracy</strong> is misleading whenever classes are imbalanced (e.g., 95% benign traffic, 5% attacks). Following <strong>Géron Chapter 3</strong>, evaluate classifiers using the <strong>Confusion Matrix</strong>, <strong>Precision/Recall Tradeoff</strong>, <strong>F1-Score</strong>, and <strong>ROC / AUC</strong>:</p>
+<h2>Classification Evaluation Metrics</h2>
+<p>In real engineering systems (such as cybersecurity intrusion detection in <strong>Assignment 1</strong>), raw <strong>accuracy</strong> is misleading whenever classes are imbalanced (e.g., 95% benign traffic, 5% attacks). Always evaluate classifiers using the <strong>Confusion Matrix</strong>, <strong>Precision/Recall Tradeoff</strong>, <strong>F1-Score</strong>, and <strong>ROC / AUC</strong>:</p>
 <ul>
     <li><strong>Precision:</strong> $\text{Precision} = \frac{TP}{TP + FP}$ — Of all predicted positives (alerts), how many were true attacks?</li>
     <li><strong>Recall (Sensitivity):</strong> $\text{Recall} = \frac{TP}{TP + FN}$ — Of all actual attacks, how many did our detector catch?</li>
