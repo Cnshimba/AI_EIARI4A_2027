@@ -302,7 +302,20 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_10_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_10_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_10_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_10_Lab_1_ESP32_TinyML.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 10 – Lab 1</a><a href="Module_10_Lab_2_RPi5_Deployment.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Module 10 – Lab 2</a><a href="Module_10_Lab_3_Jetson_GPIO.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 10 – Lab 3</a>
     </div>
-</div><h2>Objective</h2>
+</div><div class="not-prose mb-8 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-primary text-white border border-secondary/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
+        <div>
+            <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Launch in Google Colab to inspect and run cloud-compatible cells, or download <code>.ipynb</code> to run locally with Ollama / Edge hardware.</p>
+        </div>
+    </div>
+    <div class="flex flex-wrap gap-2 flex-shrink-0">
+        <a href="Module_10_Lab_2_RPi5_Deployment.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="#" data-colab-path="modules/module-10/Module_10_Lab_2_RPi5_Deployment.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+    </div>
+</div>
+<h2>Objective</h2>
 <p>In this lab, you will program a **Raspberry Pi 5** (or standard Laptop Simulator) to act as a **Smart IoT Edge Gateway**. The gateway hosts a local background network receiver that listens for incoming UDP event alerts from our low-power ESP32-S3 edge nodes. When a motion alert is received, the Pi 5 gateway dynamically activates its high-resolution camera feed (USB or CSI ribbon camera) and executes a local, high-accuracy object verification model utilizing **Ultralytics YOLOv8** to double-check and profile the target in real-time.</p>
 
 <blockquote>
