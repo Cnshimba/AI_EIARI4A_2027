@@ -342,7 +342,7 @@ print(f&quot;Test data shape: {x_test.shape}&quot;)
 </code></pre>
 <h3>Visualize an Image</h3>
 <p>Let's see what we are working with.</p>
-<pre><code class="language-python">plt.figure(figsize=(2,2))
+<pre data-no-run="colab"><code class="language-python">plt.figure(figsize=(2,2))
 plt.imshow(x_train[0], cmap='gray')
 plt.title(f&quot;Label: {y_train[0]}&quot;)
 plt.axis('off')
@@ -392,7 +392,7 @@ print(f'\nTest accuracy: {test_acc}')
 </code></pre>
 <h2>7. Make Predictions</h2>
 <p>Let's use the model to predict a specific image.</p>
-<pre><code class="language-python">predictions = model.predict(x_test[:1]) # Predict on the first test image
+<pre data-no-run="colab"><code class="language-python">predictions = model.predict(x_test[:1]) # Predict on the first test image
 print(f&quot;Predictions (Probabilities): {predictions}&quot;)
 print(f&quot;Predicted Class: {np.argmax(predictions)}&quot;)
 print(f&quot;True Label: {y_test[0]}&quot;)
@@ -438,5 +438,6 @@ print(f&quot;True Label: {y_test[0]}&quot;)
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

@@ -345,7 +345,7 @@ model.summary()</code></pre>
 
 <h2>2. Sequence Prediction Task</h2>
 <p>We will build a model that predicts the next number in a sine wave. This is the simplest form of <strong>Generative AI</strong>.</p>
-<pre><code class="language-python"># Generate a sine wave
+<pre data-py-setup="import numpy as np"><code class="language-python"># Generate a sine wave
 t = np.linspace(0, 100, 1000)
 data = np.sin(t)
 
@@ -420,5 +420,6 @@ model.fit(x_train, y_train, epochs=10, batch_size=32)</code></pre>
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

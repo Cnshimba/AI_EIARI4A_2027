@@ -334,7 +334,7 @@ We will use the <strong>6-Phase Professional Workflow</strong> and introduce <st
 
 <hr />
 <p>We fetch the Kaggle data from GitHub and split it into <code>X_train</code> and <code>X_test</code>.</p>
-<pre><code class="language-python"># Load data
+<pre data-py-setup="import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LinearRegression"><code class="language-python"># Load data
 url = "https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv"
 df = pd.read_csv(url)
 </code></pre>
@@ -342,7 +342,7 @@ df = pd.read_csv(url)
 <hr />
 <h3> 1.2 Phase 1: Data Splitting</h3>
 <p><strong>Concept</strong>: We never train on the final exam. We split the data into 80% training and 20% testing sets.</p>
-<pre><code class="language-python">X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
+<pre data-py-setup="import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LinearRegression\nif &#x27;X&#x27; not in globals() or &#x27;y&#x27; not in globals():\n    url = &#x27;https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv&#x27;\n    df = pd.read_csv(url)\n    X = df[[&#x27;bmi&#x27;]]\n    y = df[&#x27;charges&#x27;]\nif &#x27;X_train&#x27; not in globals():\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)"><code class="language-python">X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)
 print(f"Training set size: {len(X_train)}")
 print(f"Testing set size: {len(X_test)}")
 </code></pre>
@@ -378,7 +378,7 @@ print(f"Testing set size: {len(X_test)}")
 <p><strong>Concept</strong>: We must scale <code>Age</code> so it's on a leveled mathematical playing field. But scaling the test set using Test Set averages causes <strong>Data Leakage</strong>.</p>
 <p><strong>Solution</strong>: We use a <strong>Pipeline</strong> to tie the scaler and model together seamlessly. This ensures scaling rules from <code>X_train</code> are applied to <code>X_test</code>.</p>
 
-<pre><code class="language-python">workflow = Pipeline([
+<pre data-py-setup="import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LinearRegression\nif &#x27;X&#x27; not in globals() or &#x27;y&#x27; not in globals():\n    url = &#x27;https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv&#x27;\n    df = pd.read_csv(url)\n    X = df[[&#x27;bmi&#x27;]]\n    y = df[&#x27;charges&#x27;]\nif &#x27;X_train&#x27; not in globals():\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)"><code class="language-python">workflow = Pipeline([
     ('scaler', StandardScaler()),
     ('model', LinearRegression())
 ])
@@ -395,7 +395,7 @@ print(f"Learned Scaled Bias (b): {lr_model.intercept_:.2f}")
 <h3> 1.4 Phase 5: Evaluation (Quality Control)</h3>
 <p><strong>Concept</strong>: We evaluate how well the model predicts charges for the test group.</p>
 <p><strong>Solution</strong>: We calculate <strong>RMSE</strong> (penalizes large errors heavily) and <strong>MAE</strong> (gives the plain average error).</p>
-<pre><code class="language-python"># We pass the WHOLE dataset (X, y) into cross_val_score because it handles the splitting!
+<pre data-py-setup="import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LinearRegression\nif &#x27;X&#x27; not in globals() or &#x27;y&#x27; not in globals():\n    url = &#x27;https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv&#x27;\n    df = pd.read_csv(url)\n    X = df[[&#x27;bmi&#x27;]]\n    y = df[&#x27;charges&#x27;]\nif &#x27;X_train&#x27; not in globals():\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nif &#x27;workflow&#x27; not in globals():\n    workflow = Pipeline([(&#x27;scaler&#x27;, StandardScaler()), (&#x27;model&#x27;, LinearRegression())])\n    workflow.fit(X_train, y_train)"><code class="language-python"># We pass the WHOLE dataset (X, y) into cross_val_score because it handles the splitting!
 # Note: Scikit-learn uses negative MSE by default for scoring, so we convert it back.
 scores = cross_val_score(workflow, X, y, scoring='neg_mean_squared_error', cv=5)
 rmse_scores = np.sqrt(-scores)
@@ -418,7 +418,7 @@ print(f"Standard Deviation: ${rmse_scores.std():,.2f} (How much it varies)")
             <strong>Click here for Solution (Try it yourself first!)</strong>
         </summary>
         <div class="mt-4 pl-6 border-l-2 border-slate-200 dark:border-slate-600">
-            <pre><code class="language-python">scores_10 = cross_val_score(workflow, X, y, scoring='neg_mean_squared_error', cv=10)
+            <pre data-py-setup="import numpy as np, pandas as pd\nfrom sklearn.model_selection import train_test_split, cross_val_score\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.pipeline import Pipeline\nfrom sklearn.linear_model import LinearRegression\nif &#x27;X&#x27; not in globals() or &#x27;y&#x27; not in globals():\n    url = &#x27;https://raw.githubusercontent.com/stedy/Machine-Learning-with-R-datasets/master/insurance.csv&#x27;\n    df = pd.read_csv(url)\n    X = df[[&#x27;bmi&#x27;]]\n    y = df[&#x27;charges&#x27;]\nif &#x27;X_train&#x27; not in globals():\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)\nif &#x27;workflow&#x27; not in globals():\n    workflow = Pipeline([(&#x27;scaler&#x27;, StandardScaler()), (&#x27;model&#x27;, LinearRegression())])\n    workflow.fit(X_train, y_train)"><code class="language-python">scores_10 = cross_val_score(workflow, X, y, scoring='neg_mean_squared_error', cv=10)
 rmse_scores_10 = np.sqrt(-scores_10)
 print(f"10-Fold Average CV RMSE: ${rmse_scores_10.mean():,.2f}")</code></pre>
             <p>The average will change slightly, but it should remain in the same ballpark, further proving stability.</p>
@@ -491,5 +491,6 @@ print(f"10-Fold Average CV RMSE: ${rmse_scores_10.mean():,.2f}")</code></pre>
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

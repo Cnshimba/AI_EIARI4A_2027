@@ -317,6 +317,18 @@
     </div>
 </div>
 
+<div id="pyodide-banner" class="not-prose mb-8 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+        <span id="py-kernel-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+        <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
+            <strong class="text-emerald-800 dark:text-emerald-300">In-Browser Python Lab (Pyodide):</strong>
+            Run and edit every lab step directly on this page (including live Matplotlib plots!) — or open the full notebook in Google Colab above.
+            <span id="py-kernel-status" class="block text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Lazy-loaded on first Run (zero page-load delay)</span>
+        </div>
+    </div>
+    <button id="py-kernel-reset" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer transition-colors">↺ Reset Kernel</button>
+</div>
+
 <h2>1. Lab Objectives</h2>
 <ul>
     <li>Understand why fitting a scaler on the entire dataset causes <strong>data leakage</strong>.</li>
@@ -326,27 +338,85 @@
     <li>Validate stability with <strong>5-fold Cross-Validation</strong> before touching the held-out Test Set.</li>
 </ul>
 
-<h2>2. Starter Pipeline Code</h2>
-<pre><code class="language-python">from sklearn.datasets import load_breast_cancer
-from sklearn.model_selection import train_test_split, cross_val_score
+<h2>2. Step 1: Load Dataset &amp; Stratified 60 / 20 / 20 Split</h2>
+<p>Never touch the held-out <strong>Test Set</strong> during feature scaling, model selection, or hyperparameter tuning. Use <code>stratify=y</code> so all splits preserve the original class proportions.</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+
+data = load_breast_cancer()
+X, y = data.data, data.target
+
+# 80% Train+Val / 20% Held-out Test
+X_temp, X_test, y_temp, y_test = train_test_split(
+    X, y, test_size=0.20, random_state=42, stratify=y
+)
+# Split remaining 80% into 60% Train / 20% Validation
+X_train, X_val, y_train, y_val = train_test_split(
+    X_temp, y_temp, test_size=0.25, random_state=42, stratify=y_temp
+)
+
+print(f"Dataset shape: {X.shape} | Classes: {list(data.target_names)}")
+print(f"Train: {len(X_train)} | Val: {len(X_val)} | Test: {len(X_test)}")
+</code></pre>
+
+<h2>3. Step 2: Leak-Free Pipeline &amp; Bias-Variance Tradeoff Plot</h2>
+<p>Wrap <code>StandardScaler()</code> and <code>KNeighborsClassifier</code> inside a <code>Pipeline</code>, then sweep <code>k</code> from <code>1</code> to <code>25</code>. Click <strong>▶ Run</strong> to render the live Bias-Variance curve directly in your browser (try clicking <strong>✎ Edit</strong> to adjust the range of <code>k</code>!).</p>
+<pre data-py-setup="if 'X_train' not in globals():\n    import numpy as np\n    from sklearn.datasets import load_breast_cancer\n    from sklearn.model_selection import train_test_split\n    data = load_breast_cancer()\n    X, y = data.data, data.target\n    X_temp, X_test, y_temp, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)\n    X_train, X_val, y_train, y_val = train_test_split(X_temp, y_temp, test_size=0.25, random_state=42, stratify=y_temp)"><code class="language-python">import matplotlib.pyplot as plt
 from sklearn.preprocessing import StandardScaler
 from sklearn.pipeline import Pipeline
 from sklearn.neighbors import KNeighborsClassifier
 
-data = load_breast_cancer()
-X_temp, X_test, y_temp, y_test = train_test_split(
-    data.data, data.target, test_size=0.20, random_state=42, stratify=data.target
-)
+k_values = list(range(1, 26, 2))
+train_scores, val_scores = [], []
 
-pipe = Pipeline([
-    ("scaler", StandardScaler()),
-    ("knn", KNeighborsClassifier(n_neighbors=5))
-])
-scores = cross_val_score(pipe, X_temp, y_temp, cv=5)
-print(f"5-Fold CV Accuracy: {scores.mean():.4f} +/- {scores.std():.4f}")
+for k in k_values:
+    pipe = Pipeline([
+        ("scaler", StandardScaler()),
+        ("knn", KNeighborsClassifier(n_neighbors=k))
+    ])
+    pipe.fit(X_train, y_train)
+    train_scores.append(pipe.score(X_train, y_train))
+    val_scores.append(pipe.score(X_val, y_val))
+
+best_k = k_values[int(np.argmax(val_scores))]
+print(f"k=1  -> Train Acc: {train_scores[0]:.4f} | Val Acc: {val_scores[0]:.4f} (Overfitting!)")
+print(f"Best k={best_k} -> Val Acc: {max(val_scores):.4f}")
+
+plt.figure(figsize=(8, 4))
+plt.plot(k_values, train_scores, marker="o", label="Train Accuracy")
+plt.plot(k_values, val_scores, marker="s", label="Validation Accuracy")
+plt.xlabel("k (Number of Neighbors)")
+plt.ylabel("Accuracy")
+plt.title("Bias-Variance Tradeoff in KNN (Breast Cancer Dataset)")
+plt.legend()
+plt.grid(True, alpha=0.3)
+plt.show()
 </code></pre>
 
-<h2>3. Reflection Questions (Prep for Assignment 1 &amp; Theory Assessment 1)</h2>
+<h2>4. Step 3: 5-Fold Cross-Validation &amp; Final Unseen Test Evaluation</h2>
+<p>Confirm the stability of your selected <code>k</code> using 5-fold cross-validation on <code>X_temp</code>, then fit once on <code>X_temp</code> and evaluate on the held-out <code>X_test</code>.</p>
+<pre data-py-setup="if 'X_temp' not in globals():\n    import numpy as np\n    from sklearn.datasets import load_breast_cancer\n    from sklearn.model_selection import train_test_split\n    data = load_breast_cancer()\n    X, y = data.data, data.target\n    X_temp, X_test, y_temp, y_test = train_test_split(X, y, test_size=0.20, random_state=42, stratify=y)\nif 'best_k' not in globals():\n    best_k = 5"><code class="language-python">from sklearn.model_selection import cross_val_score
+from sklearn.preprocessing import StandardScaler
+from sklearn.pipeline import Pipeline
+from sklearn.neighbors import KNeighborsClassifier
+from sklearn.metrics import accuracy_score, classification_report
+
+final_pipe = Pipeline([
+    ("scaler", StandardScaler()),
+    ("knn", KNeighborsClassifier(n_neighbors=best_k))
+])
+
+cv_scores = cross_val_score(final_pipe, X_temp, y_temp, cv=5)
+print(f"Selected k={best_k} | 5-Fold CV Accuracy: {cv_scores.mean():.4f} +/- {cv_scores.std():.4f}")
+
+final_pipe.fit(X_temp, y_temp)
+y_pred = final_pipe.predict(X_test)
+print(f"\nFinal Unseen Test Accuracy: {accuracy_score(y_test, y_pred):.4f}\n")
+print(classification_report(y_test, y_pred, target_names=data.target_names))
+</code></pre>
+
+<h2>5. Reflection Questions (Prep for Assignment 1 &amp; Theory Assessment 1)</h2>
 <ol>
     <li>At <code>k = 1</code>, training accuracy is 100%, yet validation accuracy is lower. Explain this using the <strong>Bias-Variance Tradeoff</strong>.</li>
     <li>Why must <code>StandardScaler().fit()</code> run <em>only</em> on training folds inside <code>Pipeline</code> rather than on <code>X</code> before splitting?</li>
@@ -384,5 +454,6 @@ print(f"5-Fold CV Accuracy: {scores.mean():.4f} +/- {scores.std():.4f}")
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

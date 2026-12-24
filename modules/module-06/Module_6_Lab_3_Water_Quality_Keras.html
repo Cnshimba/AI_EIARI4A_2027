@@ -355,7 +355,7 @@ print(f"Training shapes: X={X_train.shape}, y={y_train.shape}")
 <h2>2. Building the Deep Architecture</h2>
 <p>Because environmental tabular data is complex, a simple 1-hidden-layer network might struggle. Here, we define a <strong>Deep Multi-Layer Perceptron</strong> with three hidden layers. We also explicitly use the <strong>Adam</strong> optimizer with a custom <em>learning rate</em> parameter to demonstrate hyperparameter tuning.</p>
 
-<pre><code class="language-python"># Define Hyperparameters to Tune
+<pre data-no-run="colab"><code class="language-python"># Define Hyperparameters to Tune
 LEARNING_RATE = 0.001
 DROPOUT_RATE = 0.3
 
@@ -464,5 +464,6 @@ print(f"Final Test Accuracy: {test_acc:.4f}")
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

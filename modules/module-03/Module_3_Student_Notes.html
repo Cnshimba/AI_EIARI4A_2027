@@ -302,7 +302,19 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_3_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_3_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_3_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_3_Lab_1_ML_Workflow.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 3 – Lab 1: ML Workflow & Pipelines</a>
     </div>
-</div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
+</div>
+<div id="pyodide-banner" class="not-prose mb-6 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-3">
+    <div class="flex items-center gap-2.5 min-w-0">
+        <span id="py-kernel-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0"></span>
+        <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
+            <strong class="text-emerald-800 dark:text-emerald-300">Interactive Python (Pyodide):</strong>
+            Click <span class="font-semibold text-emerald-700 dark:text-emerald-300">▶ Run</span> or <span class="font-semibold">✎ Edit</span> on any code block below to experiment live in your browser.
+            <span id="py-kernel-status" class="block text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Lazy-loaded on first Run (zero page-load delay)</span>
+        </div>
+    </div>
+    <button id="py-kernel-reset" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer transition-colors">↺ Reset Kernel</button>
+</div>
+<div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (EIARI4A)<br />
 <strong>Topic</strong>: The Paradigm Shift: From Programming to Learning<br />
 <strong>Reading Time</strong>: ~90 Minutes</p></div></div>
@@ -356,7 +368,7 @@ print(f&quot;Testing Shape:  {X_test.shape}&quot;)  # (20, 1)
 <h3>3.2 The Scikit-Learn API Pattern</h3>
 <p>The <code>scikit-learn</code> library is the industry standard for classical machine learning because of its consistent, object-oriented API design. Whether you are performing linear regression, support vector classification, or k-means clustering, the code structure remains virtually identical.</p>
 <p>This workflow follows a universal <strong>3-Step Pattern</strong>. First, you <strong>Instantiate</strong> the model class (e.g., <code>model = LinearRegression()</code>), configuring any hyperparameters. Second, you <strong>Fit</strong> the model to your training data (<code>model.fit(X_train, y_train)</code>), which is where the actual learning occurs. Finally, you <strong>Predict</strong> results on new data (<code>model.predict(X_test)</code>), applying the learned rules to generate outputs.</p>
-<pre><code class="language-python">from sklearn.linear_model import LinearRegression
+<pre data-py-setup="if 'X_train' not in globals():\n    import numpy as np\n    from sklearn.model_selection import train_test_split\n    X = np.arange(100).reshape(-1, 1)\n    y = X * 2 + 5\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)"><code class="language-python">from sklearn.linear_model import LinearRegression
 
 # 1. Instantiate
 model = LinearRegression()
@@ -473,9 +485,21 @@ Bayesian reasoning drives the <strong>Naïve Bayes Classifier</strong> — one o
     <li><strong>F1-Score:</strong> Harmonic mean $F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$; penalizes models with poor precision <em>or</em> poor recall.</li>
     <li><strong>ROC Curve &amp; AUC:</strong> Plots True Positive Rate (Recall) against False Positive Rate across decision thresholds; an ideal classifier approaches $\text{AUC} = 1.0$.</li>
 </ul>
-<pre><code class="language-python">from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score, roc_auc_score
+<pre><code class="language-python">from sklearn.datasets import make_classification
+from sklearn.model_selection import train_test_split
+from sklearn.linear_model import LogisticRegression
+from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score, roc_auc_score
 
-# Example evaluation after fitting a binary classifier on validation/test data
+# Simulate imbalanced network traffic (90% benign, 10% attack)
+X_net, y_net = make_classification(
+    n_samples=600, n_features=8, weights=[0.90, 0.10], random_state=42
+)
+X_tr, X_val, y_tr, y_val = train_test_split(
+    X_net, y_net, test_size=0.25, stratify=y_net, random_state=42
+)
+
+# Train & evaluate a binary classifier
+clf = LogisticRegression().fit(X_tr, y_tr)
 y_pred = clf.predict(X_val)
 y_scores = clf.predict_proba(X_val)[:, 1]
 
@@ -529,5 +553,6 @@ print(f"F1-Score:  {f1_score(y_val, y_pred):.3f} | ROC AUC: {roc_auc_score(y_val
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

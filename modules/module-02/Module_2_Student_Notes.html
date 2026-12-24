@@ -594,7 +594,7 @@ flat_again = swapped.flatten()
 <p><strong>Key Feature</strong>: Exclusive of the last element (standard Python slicing).</p>
 </li>
 </ul>
-<pre><code class="language-python"># Create sample data
+<pre data-py-setup="import pandas as pd\nimport numpy as np"><code class="language-python"># Create sample data
 data = {'Name': ['Alice', 'Bob'], 'Age': [25, 30]}
 df = pd.DataFrame(data, index=['A101', 'B202'])
 
@@ -621,7 +621,7 @@ bob_data = df.iloc[1, :]       # Returns 2nd row (Bob)
 <p><code>.agg(['min', 'max'])</code>: Compute multiple statistics at once.</p>
 </li>
 </ul>
-<pre><code class="language-python">df = pd.DataFrame({
+<pre data-py-setup="import pandas as pd\nimport numpy as np"><code class="language-python">df = pd.DataFrame({
     'Dept': ['Sales', 'Sales', 'HR', 'HR'],
     'Salary': [50000, 60000, 45000, 48000]
 })
@@ -654,7 +654,7 @@ stats = df.groupby('Dept')['Salary'].agg(['min', 'max'])
 </ul>
 <h5>4.3.1.2 Merging Syntax</h5>
 <p><code>pd.merge(left, right, on='key', how='inner')</code> is the standard command.</p>
-<pre><code class="language-python">users = pd.DataFrame({'id': [1, 2], 'name': ['Ali', 'Bea']})
+<pre data-py-setup="import pandas as pd\nimport numpy as np"><code class="language-python">users = pd.DataFrame({'id': [1, 2], 'name': ['Ali', 'Bea']})
 logs  = pd.DataFrame({'id': [1, 1, 3], 'action': ['login', 'logout', 'click']})
 
 # Left Join: Keep all logs, attach user names where possible
@@ -681,7 +681,7 @@ merged = pd.merge(logs, users, on='id', how='left')
 <p><strong>Axes</strong>: The actual plot/graph drawn on the canvas. A Figure can have multiple Axes (subplots).</p>
 </li>
 </ul>
-<pre><code class="language-python">import matplotlib.pyplot as plt
+<pre data-py-setup="import numpy as np\nif &#x27;x&#x27; not in globals() or &#x27;y&#x27; not in globals():\n    x = [&#x27;Jan&#x27;, &#x27;Feb&#x27;, &#x27;Mar&#x27;, &#x27;Apr&#x27;, &#x27;May&#x27;, &#x27;Jun&#x27;]\n    y = [120, 145, 160, 190, 215, 260]"><code class="language-python">import matplotlib.pyplot as plt
 
 # The professional way
 fig, ax = plt.subplots(figsize=(10, 6))
@@ -722,7 +722,7 @@ print(df['label'].value_counts()) # Check class balance (Benign vs Suspicious)
 </code></pre>
 <h3>6.2 Data Cleaning (NumPy &amp; Pandas)</h3>
 <p>Real data is messy. We might find missing values (NaN) in the <code>protocol</code> or <code>packet_count</code> columns.</p>
-<pre><code class="language-python"># 1. Drop rows completely missing critical identifiers
+<pre data-py-setup="import pandas as pd, numpy as np\nif &#x27;df&#x27; not in globals() or &#x27;protocol&#x27; not in getattr(df, &#x27;columns&#x27;, []):\n    df = pd.read_csv(&#x27;Week_2_Lab_Data.csv&#x27;)"><code class="language-python"># 1. Drop rows completely missing critical identifiers
 df = df.dropna(subset=['protocol'])
 
 # 2. Fill missing numerical stats with the median (robust to outliers)
@@ -733,7 +733,7 @@ df['packet_count'] = df['packet_count'].fillna(median_pkts)
 <h3>6.3 Analysis (Grouping &amp; Filtering)</h3>
 <p>We want to know: <em>Do attacks send more data than normal traffic?</em><br />
 We apply the <strong>Split-Apply-Combine</strong> pattern.</p>
-<pre><code class="language-python"># Group by Label and calculate average Byte Count
+<pre data-py-setup="import pandas as pd, numpy as np\nif &#x27;df&#x27; not in globals() or &#x27;protocol&#x27; not in getattr(df, &#x27;columns&#x27;, []):\n    df = pd.read_csv(&#x27;Week_2_Lab_Data.csv&#x27;)"><code class="language-python"># Group by Label and calculate average Byte Count
 traffic_analysis = df.groupby('label')['byte_count'].mean()
 print(traffic_analysis)
 
@@ -743,7 +743,7 @@ heavy_attacks = df[(df['label'] == 'suspicious') &amp; (df['byte_count'] &gt; 1_
 </code></pre>
 <h3>6.4 Visualization</h3>
 <p>Numbers are good; charts are better. Let's inspect the relationship between Duration and Volume.</p>
-<pre><code class="language-python"># Comparing classes using Seaborn
+<pre data-py-setup="import pandas as pd, numpy as np\nif &#x27;df&#x27; not in globals() or &#x27;protocol&#x27; not in getattr(df, &#x27;columns&#x27;, []):\n    df = pd.read_csv(&#x27;Week_2_Lab_Data.csv&#x27;)\nimport matplotlib.pyplot as plt\nimport seaborn as sns"><code class="language-python"># Comparing classes using Seaborn
 plt.figure(figsize=(10, 6))
 sns.scatterplot(
     data=df, 
@@ -820,5 +820,6 @@ The plot clearly reveals two distinct circular clusters. The <strong>Orange clus
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

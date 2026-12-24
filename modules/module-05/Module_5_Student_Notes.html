@@ -398,7 +398,7 @@ So far, we have relied on the "Right Answer" (Labels) to train our models. But i
 <p>$$WCSS = \sum_{i=1}^{k} \sum_{x \in C_i} ||x - \mu_i||^2$$</p>
 <p>Where $C_i$ is cluster $i$, $x$ is a data point, and $\mu_i$ is its centroid. As $k$ increases, WCSS decreases. The <strong>elbow point</strong> — where the rate of decrease sharply changes — indicates the optimal $k$.</p>
 
-<pre><code class="language-python">from sklearn.cluster import KMeans
+<pre data-py-setup="if &#x27;X&#x27; not in globals():\n    from sklearn.datasets import make_blobs\n    from sklearn.preprocessing import StandardScaler\n    _Xb, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.8, random_state=42)\n    X = StandardScaler().fit_transform(_Xb)"><code class="language-python">from sklearn.cluster import KMeans
 import matplotlib.pyplot as plt
 
 wcss = []
@@ -433,7 +433,7 @@ plt.show()</code></pre>
     <tr><td><strong>Negative</strong></td><td>Possible misclassification</td></tr>
   </tbody>
 </table>
-<pre><code class="language-python">from sklearn.metrics import silhouette_score
+<pre data-py-setup="if &#x27;X&#x27; not in globals():\n    from sklearn.datasets import make_blobs\n    from sklearn.preprocessing import StandardScaler\n    _Xb, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.8, random_state=42)\n    X = StandardScaler().fit_transform(_Xb)"><code class="language-python">from sklearn.metrics import silhouette_score
 from sklearn.cluster import KMeans
 
 kmeans = KMeans(n_clusters=3, random_state=42)
@@ -488,7 +488,7 @@ Imagine you are classifying people at a stadium as "home fans" or "away fans" ju
   <li>Points on cluster boundaries get <strong>soft probabilities</strong> rather than forced labels</li>
   <li>Can model clusters of <strong>different sizes and shapes</strong></li>
 </ul>
-<pre><code class="language-python">from sklearn.mixture import GaussianMixture
+<pre data-py-setup="if &#x27;X&#x27; not in globals():\n    from sklearn.datasets import make_blobs\n    from sklearn.preprocessing import StandardScaler\n    _Xb, _ = make_blobs(n_samples=300, centers=3, cluster_std=0.8, random_state=42)\n    X = StandardScaler().fit_transform(_Xb)"><code class="language-python">from sklearn.mixture import GaussianMixture
 import numpy as np
 
 # Train a GMM with 3 components (clusters)
@@ -709,7 +709,7 @@ plt.show()</code></pre>
     <li><strong>Explained Variance Ratio:</strong> Inspect <code>pca.explained_variance_ratio_.cumsum()</code> to plot the variance "elbow".</li>
     <li><strong>Important Rule:</strong> Center/scale features with <code>StandardScaler</code> before PCA, and fit PCA <em>only</em> on the training set inside a <code>Pipeline</code>.</li>
 </ul>
-<pre><code class="language-python">from sklearn.pipeline import make_pipeline
+<pre data-py-setup="if &#x27;X_train&#x27; not in globals():\n    from sklearn.datasets import load_digits\n    X_train = load_digits().data"><code class="language-python">from sklearn.pipeline import make_pipeline
 from sklearn.preprocessing import StandardScaler
 from sklearn.decomposition import PCA
 
@@ -756,5 +756,6 @@ print("Original dims:", X_train.shape[1], "-> Retained dims (95% variance):", X_
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

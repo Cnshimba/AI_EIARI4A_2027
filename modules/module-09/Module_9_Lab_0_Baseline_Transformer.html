@@ -342,7 +342,7 @@ print("TensorFlow version:", tf.__version__)</code></pre>
     <li><strong>Feed Forward Dimension:</strong> 512</li>
 </ul>
 
-<pre><code class="language-python">def build_mini_transformer(vocab_size, seq_len=128, embed_dim=128, num_heads=4, ff_dim=512):
+<pre data-no-run="colab"><code class="language-python">def build_mini_transformer(vocab_size, seq_len=128, embed_dim=128, num_heads=4, ff_dim=512):
     inputs = layers.Input(shape=(seq_len,))
     
     # 1. Token Embedding
@@ -413,7 +413,7 @@ model.fit(dataset, epochs=20)</code></pre>
 
 <h2>5. Generative Inference (VUT QA)</h2>
 <p>This function implements the <strong>autoregressive generation loop</strong>. It takes a prompt, predicts the next token, and appends it.</p>
-<pre><code class="language-python">def generate(model, prompt, length=20, seq_len=128):
+<pre data-no-run="colab"><code class="language-python">def generate(model, prompt, length=20, seq_len=128):
     tokens = vectorize_layer([prompt])
     # Pad or truncate to seq_len
     if tokens.shape[1] > seq_len:
@@ -510,5 +510,6 @@ print(generate(model, "Vaal University of Technology offers"))
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

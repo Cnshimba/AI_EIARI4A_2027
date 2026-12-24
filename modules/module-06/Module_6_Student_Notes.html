@@ -505,7 +505,7 @@ print(dy_dx.numpy())  # Output: 6.0 (since 2 * 3 = 6)
 <h3>6.6 Comparison: Linear Regression from Scratch</h3>
 <p>Let's solve a simple linear problem: $y = W \cdot x + b$.<br />
 We will generate synthetic data and train a model to find $W$ and $b$ using raw Tensors.</p>
-<pre><code class="language-python">import matplotlib.pyplot as plt
+<pre data-no-run="colab"><code class="language-python">import matplotlib.pyplot as plt
 
 # 1. Generate Synthetic Data
 TRUE_W = 3.0
@@ -641,7 +641,7 @@ history = model.fit(X_train_full, y_train_full, epochs=30, validation_split=0.1)
 
 <h3>7.4 Making Predictions</h3>
 <p>Finally, we can use our trained network to predict the class of a new image.</p>
-<pre><code class="language-python"># Predict the probabilities for the first 3 images in the test set
+<pre data-no-run="colab"><code class="language-python"># Predict the probabilities for the first 3 images in the test set
 X_new = X_test[:3]
 y_proba = model.predict(X_new)
 print(y_proba.round(2)) # Prints an array of probabilities for each class
@@ -875,5 +875,6 @@ model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="binary_crossentrop
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>
