@@ -224,30 +224,34 @@
 </ul>
 </div>
 <div class="slide">
-<h2>4. The Engineering Workflow</h2>
-<h3>4.1 The Golden Rule: Train/Test Split</h3>
+<h2>4. The Engineering Workflow &amp; Pipelines</h2>
+<h3>4.1 Stratified Train / Val / Test Split</h3>
 <ul>
-<li>
-<p><strong>Problem</strong>: Models love to "memorize" (cheat).</p>
-</li>
-<li>
-<p><strong>Solution</strong>: Hide data from the model.</p>
-</li>
-<li>
-<p><strong>Training Set (80%)</strong>: The Homework (Model learns from this).</p>
-</li>
-<li>
-<p><strong>Test Set (20%)</strong>: The Final Exam (Model is evaluated on this).</p>
-</li>
+<li><p><strong>Train (60–80%)</strong>: Homework — model learns parameters here.</p></li>
+<li><p><strong>Validation / K-Fold CV</strong>: Mock Exam — compare models &amp; tune hyperparameters.</p></li>
+<li><p><strong>Test (20%)</strong>: Final Exam — locked away until final evaluation (<code>stratify=y</code> preserves class ratios).</p></li>
 </ul>
-<h3>4.2 Scikit-Learn Pattern</h3>
-<p>The industry standard library <code>sklearn</code> uses a consistent 3-step process:<br />
-1.  <strong>Instantiate</strong>: <code>model = LinearRegression()</code><br />
-2.  <strong>Fit</strong>: <code>model.fit(X_train, y_train)</code> (The Learning)<br />
-3.  <strong>Predict</strong>: <code>model.predict(X_test)</code> (The Application)</p>
+<h3>4.2 Leak-Free Pipelines &amp; <code>ColumnTransformer</code></h3>
+<ul>
+<li><p><strong>Golden Rule</strong>: Fit <code>SimpleImputer</code>, <code>StandardScaler</code>, and <code>OneHotEncoder</code> <em>only</em> on training folds.</p></li>
+<li><p><strong><code>ColumnTransformer</code> + <code>Pipeline</code></strong>: Bundles preprocessing + estimator into one <code>.fit()</code> / <code>.predict()</code> object.</p></li>
+</ul>
 </div>
 <div class="slide">
-<h2>5. How Learning Happens (Internals)</h2>
+<h2>5. Cross-Validation &amp; Hyperparameter Tuning</h2>
+<h3>5.1 K-Fold Cross-Validation (<code>cross_val_score</code>)</h3>
+<ul>
+<li><p>Splits training data into $K$ folds (e.g., <code>cv=5</code>) and rotates validation across every fold.</p></li>
+<li><p>Reports mean $\pm$ std to prove model stability — refits pipeline transformers inside each fold.</p></li>
+</ul>
+<h3>5.2 Hyperparameter Search</h3>
+<ul>
+<li><p><strong><code>GridSearchCV</code></strong>: Exhaustively tests all combinations in a small grid.</p></li>
+<li><p><strong><code>RandomizedSearchCV</code></strong>: Efficiently samples large or continuous hyperparameter spaces.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>6. How Learning Happens (Internals)</h2>
 <h3>Components of a Model</h3>
 <ol>
 <li><strong>Weights</strong>: How important an input is (Multipliers).</li>
@@ -255,34 +259,32 @@
 <li><strong>Loss Function</strong>: The "Score" (Measure of error).</li>
 <li><strong>Gradient Descent</strong>: The "Hike" (Adjusting weights to lower the error).</li>
 </ol>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base">Learning is simply finding the specific Weights and Biases that minimize the Loss Function.</p></div></div>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base">Learning is simply finding the specific Weights and Biases that minimize the Loss Function (derived in Module 4).</div></div>
 </div>
 <div class="slide">
-<h2>6. Generalization</h2>
+<h2>7. Generalization: Bias–Variance Tradeoff</h2>
 <h3>Overfitting vs Underfitting</h3>
 <ul>
-<li>
-<p><strong>Underfitting (High Bias)</strong>: Model is too stupid.</p>
-</li>
-<li>
-<p><em>Analogy</em>: Using a straight ruler on a race track.</p>
-</li>
-<li>
-<p><em>Fix</em>: Make model more complex.</p>
-</li>
-<li>
-<p><strong>Overfitting (High Variance)</strong>: Model is memorizing noise.</p>
-</li>
-<li>
-<p><em>Analogy</em>: Memorizing exact exam answers but failing similar questions.</p>
-</li>
-<li>
-<p><em>Fix</em>: More data, simpler model, or Regularization.</p>
-</li>
+<li><p><strong>Underfitting (High Bias)</strong>: Model is too simple — fails on both Train and Validation.</p></li>
+<li><p><strong>Overfitting (High Variance)</strong>: Model memorizes noise (e.g., KNN at <code>k=1</code>: 100% Train, lower Val).</p></li>
+<li><p><strong>Fixes</strong>: More data, simpler model, cross-validation, or Regularization (Module 4).</p></li>
 </ul>
 </div>
 <div class="slide">
-<h2>7. Section Checkpoint</h2>
+<h2>8. Probability, Naïve Bayes &amp; Evaluation Metrics</h2>
+<h3>Bayes' Theorem &amp; <code>GaussianNB</code></h3>
+<p>$$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$$</p>
+<p>Drives probabilistic classifiers (<code>GaussianNB</code>) returning calibrated class probabilities via <code>.predict_proba()</code>.</p>
+<h3>Beyond Raw Accuracy (Imbalanced Data)</h3>
+<ul>
+<li><p><strong>Precision</strong> ($\frac{TP}{TP+FP}$): Minimize False Positives (false alarms).</p></li>
+<li><p><strong>Recall</strong> ($\frac{TP}{TP+FN}$): Minimize False Negatives (missed attacks/diagnoses).</p></li>
+<li><p><strong>F1-Score &amp; ROC / PR AUC</strong>: Balanced summary &amp; threshold-independent ranking.</p></li>
+<li><p><strong>Regression Preview</strong>: <strong>RMSE</strong> penalizes large outliers; <strong>MAE</strong> is outlier-robust.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>9. Section Checkpoint</h2>
 <ol>
 <li><strong>Scenario</strong>: You want to predict if a credit card transaction is fraudulent. Is this Regression, Classification, or Clustering?</li>
 <li><strong>Scenario</strong>: You want to group customers by shopping habits. Is this Supervised or Unsupervised?</li>
@@ -297,7 +299,7 @@
 </details>
 </div>
 <div class="slide">
-<h2>8. Summary</h2>
+<h2>10. Summary</h2>
 <table>
 <thead>
 <tr>

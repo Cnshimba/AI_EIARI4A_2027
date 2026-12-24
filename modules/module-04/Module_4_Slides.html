@@ -177,78 +177,17 @@
 <p>This week bridges the gap between pure theory and practical application. We demystify the mathematics of <strong>Linear Regression</strong> and explore the core loop of all ML systems: <strong>Model, Loss Function, and Optimizer</strong>.</p>
 </div>
 <div class="slide">
-<h2>1. What is Machine Learning?</h2>
-<h3>Tom Mitchell's Definition</h3>
-<blockquote>
-<p>A computer program is said to <strong>learn</strong> from experience $E$ with respect to some task $T$ and performance measure $P$, if its performance on $T$, as measured by $P$, improves with experience $E$.</p>
-</blockquote>
-<h3>Traditional vs. Machine Learning</h3>
-<p><strong>Traditional Programming</strong>:</p>
+<h2>1. Building on Module 3</h2>
+<h3>From Pipelines to Supervised Models</h3>
 <ul>
-<li>
-<p>You write the rules</p>
-</li>
-<li>
-<p><code>Data + Rules → Answers</code></p>
-</li>
-</ul>
-<p><strong>Machine Learning</strong>:</p>
-<ul>
-<li>
-<p>The computer learns the rules</p>
-</li>
-<li>
-<p><code>Data + Answers → Rules</code></p>
-</li>
+<li><p><strong>Module 3 Toolkit</strong>: Stratified splits, leak-free <code>ColumnTransformer</code> + <code>Pipeline</code>, 5-fold CV, and evaluation metrics.</p></li>
+<li><p><strong>Module 4 Goal</strong>: Master the core <strong>Supervised Learning algorithms</strong> that plug into those pipelines:</p></li>
+<li><p><strong>Regression</strong>: Linear, Polynomial, Ridge ($L_2$), Lasso ($L_1$) &amp; Elastic Net</p></li>
+<li><p><strong>Classification</strong>: Logistic / Softmax Regression, Support Vector Machines (SVMs), CART Decision Trees, Random Forests &amp; Gradient Boosting</p></li>
 </ul>
 </div>
 <div class="slide">
-<h2>2. Types of Learning</h2>
-<h3>Supervised Learning</h3>
-<ul>
-<li>
-<p><strong>Data</strong>: Input ($X$) + Correct Output ($Y$)</p>
-</li>
-<li>
-<p><strong>Goal</strong>: Learn mapping $X \to Y$</p>
-</li>
-<li>
-<p><strong>Tasks</strong>:</p>
-</li>
-<li>
-<p><strong>Regression</strong>: Predict continuous values (prices, temperatures)</p>
-</li>
-<li>
-<p><strong>Classification</strong>: Predict categories (spam/not spam, cat/dog)</p>
-</li>
-</ul>
-<h3>Unsupervised Learning</h3>
-<ul>
-<li>
-<p><strong>Data</strong>: Input ($X$) only, no labels</p>
-</li>
-<li>
-<p><strong>Goal</strong>: Find hidden structure or patterns</p>
-</li>
-<li>
-<p><strong>Tasks</strong>: Clustering, dimensionality reduction</p>
-</li>
-</ul>
-<h3>Reinforcement Learning</h3>
-<ul>
-<li>
-<p><strong>Data</strong>: Rewards &amp; penalties from environment</p>
-</li>
-<li>
-<p><strong>Goal</strong>: Maximize cumulative reward</p>
-</li>
-<li>
-<p><strong>Example</strong>: Game playing, robotics</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>Section 1: Linear Regression</h2>
+<h2>Section 1: Linear &amp; Regularized Regression</h2>
 </div>
 <div class="slide">
 <h2>3. Linear Regression: The Basics</h2>
@@ -287,6 +226,16 @@
 <li>Take a step (controlled by <strong>learning rate</strong> $\alpha$)</li>
 <li>Repeat until you reach the bottom</li>
 </ol>
+</div>
+<div class="slide">
+<h2>5. Regularized Linear Models</h2>
+<h3>Preventing Overfitting in Polynomial &amp; Wide Models</h3>
+<ul>
+<li><p><strong>Ridge Regression ($L_2$)</strong>: Adds $\alpha \sum \theta_i^2$ — shrinks all weights smoothly toward zero.</p></li>
+<li><p><strong>Lasso Regression ($L_1$)</strong>: Adds $\alpha \sum |\theta_i|$ — drives irrelevant weights to <em>exact zero</em> (automatic feature selection).</p></li>
+<li><p><strong>Elastic Net</strong>: Blends $L_1$ and $L_2$ penalties (great for correlated features).</p></li>
+</ul>
+<p><em>Always pair regularized models with <code>StandardScaler()</code> inside a <code>Pipeline</code>!</em></p>
 </div>
 <div class="slide">
 <h2>Section 1 Checkpoint</h2>
@@ -356,6 +305,16 @@
 <p>The line/surface where $g(z) = 0.5$ separates the two classes</p>
 </div>
 <div class="slide">
+<h2>7.5 Support Vector Machines (SVMs)</h2>
+<h3>Large-Margin Classification</h3>
+<ul>
+<li><p>Finds the <strong>maximum-margin hyperplane</strong> separating classes (defined by edge <strong>support vectors</strong>).</p></li>
+<li><p><strong>Soft Margin (<code>C</code>)</strong>: Smaller <code>C</code> = wider margin (stronger regularization); larger <code>C</code> = tighter fit.</p></li>
+<li><p><strong>Kernel Trick (RBF)</strong>: Handles nonlinear boundaries implicitly without materializing high-degree features.</p></li>
+<li><p><em>Mandatory</em>: Always scale features with <code>StandardScaler()</code> before <code>SVC</code>.</p></li>
+</ul>
+</div>
+<div class="slide">
 <h2>8. Decision Trees</h2>
 <h3>Concept</h3>
 <p>A <strong>flowchart-like structure</strong> for making decisions</p>
@@ -396,6 +355,19 @@
 <li>
 <p><strong>Handles categorical data</strong>: No need for encoding like Logistic Regression</p>
 </li>
+</ul>
+</div>
+<div class="slide">
+<h2>9. Ensemble Learning: Random Forests &amp; Boosting</h2>
+<h3>Bagging &amp; Random Forests (Cut Variance)</h3>
+<ul>
+<li><p>Train many deep trees in <strong>parallel</strong> on bootstrap subsets + random feature splits.</p></li>
+<li><p>Provides free <strong>Out-of-Bag (OOB)</strong> validation and ranked <strong>Feature Importance</strong>.</p></li>
+</ul>
+<h3>Gradient Boosting (Cut Bias)</h3>
+<ul>
+<li><p>Train shallow trees <strong>sequentially</strong> — each tree corrects the residual errors of the previous ensemble.</p></li>
+<li><p><code>HistGradientBoostingClassifier</code> / XGBoost / LightGBM dominate structured tabular problems.</p></li>
 </ul>
 </div>
 <div class="slide">
@@ -458,27 +430,19 @@
 </ol>
 </div>
 <div class="slide">
-<h2>Module 4 Hands-On Labs</h2>
-<p>This week includes <strong>4 practical labs</strong> to reinforce the concepts:</p>
-<h3>Regression Labs</h3>
+<h2>Module 4 Hands-On Labs (5 Labs)</h2>
+<p>This module includes <strong>5 practical labs</strong> using the leak-free Pipeline &amp; CV workflow from Module 3:</p>
+<h3>Regression Labs (Medical Insurance Dataset)</h3>
 <ul>
-<li>
-<p><strong>Lab 1: Simple Linear Regression</strong> - Using Scikit-learn (<code>model.fit(X, y)</code>)</p>
-</li>
-<li>
-<p><strong>Lab 2: Gradient Descent from Scratch</strong> - Manual implementation with NumPy, train/test splits, RMSE evaluation</p>
-</li>
+<li><p><strong>Lab 1: Linear Regression</strong> — Scikit-Learn Pipeline, 5/10-fold CV RMSE &amp; Gradient Descent from scratch</p></li>
+<li><p><strong>Lab 2: Linear Regression Expansion</strong> — Multi-feature <code>ColumnTransformer</code> &amp; vectorized Gradient Descent</p></li>
 </ul>
-<h3>Classification Labs</h3>
+<h3>Classification &amp; Ensemble Labs (Titanic Dataset)</h3>
 <ul>
-<li>
-<p><strong>Lab 3: Logistic Regression</strong> - Binary classification (Rent decision), data normalization, probability outputs</p>
-</li>
-<li>
-<p><strong>Lab 4: Decision Trees</strong> - Play Tennis prediction, handling categorical data, tree visualization with graphviz</p>
-</li>
+<li><p><strong>Lab 3: Logistic Regression</strong> — Sigmoid survival probabilities &amp; 5-fold CV accuracy</p></li>
+<li><p><strong>Lab 4: Decision Trees</strong> — CART rules, tree visualization &amp; variance analysis</p></li>
+<li><p><strong>Lab 5: Random Forest</strong> — 100-tree ensemble &amp; ranked Feature Importance</p></li>
 </ul>
-<p><strong>Key Skills</strong>: You'll learn both the library way <em>and</em> the math way, understanding what happens under the hood.</p>
 </div>
 <div class="slide">
 <h2>Preparing for Module 5</h2>

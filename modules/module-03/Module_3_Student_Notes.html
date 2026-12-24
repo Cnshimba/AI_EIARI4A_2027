@@ -319,12 +319,12 @@
 <strong>Topic</strong>: The Paradigm Shift: From Programming to Learning<br />
 <strong>Reading Time</strong>: ~90 Minutes</p></div></div>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this chapter, you will be able to:<br />
-1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning.<br />
-2.  <strong>Classify</strong> problems as Supervised (Regression/Classification) or Unsupervised (Clustering).<br />
-3.  <strong>Implement</strong> the 3-Step Scikit-Learn Pattern (<code>Instantiate</code>, <code>Fit</code>, <code>Predict</code>).<br />
-4.  <strong>Split</strong> data into Training and Testing sets to simulate real-world performance.<br />
-5.  <strong>Diagnose</strong> Overfitting (High Variance) and Underfitting (High Bias).</p></div></div>
+By the end of this module, you will be able to:<br />
+1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning, and classify Supervised vs. Unsupervised tasks.<br />
+2.  <strong>Split</strong> data properly into stratified Train / Validation / Test sets and prevent <strong>data leakage</strong>.<br />
+3.  <strong>Build</strong> leak-free Scikit-Learn workflows using <code>ColumnTransformer</code>, <code>Pipeline</code>, <code>cross_val_score</code>, and <code>GridSearchCV</code> / <code>RandomizedSearchCV</code>.<br />
+4.  <strong>Diagnose</strong> Overfitting (High Variance) vs. Underfitting (High Bias) using the Bias–Variance Tradeoff.<br />
+5.  <strong>Apply</strong> Bayes' Theorem, a probabilistic <code>GaussianNB</code> classifier, and proper evaluation metrics (Confusion Matrix, Precision, Recall, F1, ROC/AUC, and RMSE vs. MAE).</div></div>
 <!-- break -->
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Chapter Goal</strong><br />
@@ -345,36 +345,80 @@ Up until now, you have been a <strong>Programmer</strong>: you wrote explicit ru
 <p>In Unsupervised Learning, the system acts as an explorer. We provide it with <strong>Features</strong> ($X$) but <strong>No Labels</strong>. Without a teacher to provide correct answers, the model's goal becomes finding hidden structures or intrinsic patterns within the data.</p>
 <p>Common tasks include <strong>Clustering</strong>, which involves grouping similar items together (e.g., segmenting customers based on purchasing history without predefined segments). Another key area is <strong>Dimensionality Reduction</strong>, which simplifies complex, high-dimensional data into fewer components (like Principal Component Analysis) to make it easier to visualize and process.</p>
 <hr />
-<h2>3. The ML Workflow</h2>
-<p>Building a model is a standardized engineering process. We use the library <strong>Scikit-Learn</strong> (<code>sklearn</code>) for almost all classical ML tasks.</p>
-<h3>3.1 The "Exam" Analogy: Train/Test Split</h3>
-<p>Imagine a teacher who gives students the exact questions and answers to the final exam as study material. The students would simply memorize the answers (cheat) rather than learning the underlying concepts. AI models behave the same way; they are prone to memorization.</p>
-<p>To prevent this, we rigorously <strong>split</strong> our data into two distinct sets. The <strong>Training Set</strong> (typically 80%) acts as the "Homework"—the model sees this data, identifies patterns, and learns from it. The <strong>Testing Set</strong> (typically 20%) acts as the "Final Exam."Crucially, the model <em>never</em> sees this data during the training phase. We use it solely to evaluate how well the model generalizes to new, unseen information.</p>
+<h2>3. The ML Workflow &amp; Scikit-Learn Architecture</h2>
+<p>Building a reliable ML system is a standardized engineering workflow. We use <strong>Scikit-Learn</strong> (<code>sklearn</code>) — the industry-standard Python library built on NumPy and SciPy — for almost all classical ML tasks.</p>
+
+<h3>3.1 The "Exam" Analogy: Stratified Train / Validation / Test Splits &amp; Data Leakage</h3>
+<p>Imagine a teacher who gives students the exact questions and answers to the final exam as study material. The students would memorize the answers rather than learning the underlying concepts. ML models behave the same way.</p>
+<p>To measure true generalization, we partition our dataset <strong>before</strong> any scaling, imputation, or model training:</p>
+<ul>
+    <li><strong>Training Set (60–80%):</strong> The "Homework" — the model learns its parameters here.</li>
+    <li><strong>Validation Set (or K-Fold CV):</strong> The "Mock Exam" — used to compare candidate models and tune hyperparameters without peeking at the Test Set.</li>
+    <li><strong>Test Set (20%):</strong> The "Final Exam" — locked in a vault until the very end. Fitting a scaler or tuning hyperparameters on <code>X_test</code> causes <strong>Data Leakage</strong> and produces unrealistically optimistic scores.</li>
+    <li><strong>Stratification (<code>stratify=y</code>):</strong> On imbalanced classification datasets (e.g., 90% benign traffic, 10% attacks), always pass <code>stratify=y</code> so every split preserves the exact original class ratio.</li>
+</ul>
 <pre><code class="language-python">from sklearn.model_selection import train_test_split
 import numpy as np
 
 # Mock Data (X = Study Hours, y = Exam Score)
 X = np.arange(100).reshape(-1, 1)
-y = X * 2 + 5 # The secret rule: y = 2x + 5
+y = X * 2 + 5  # The secret rule: y = 2x + 5
 
-# Split the data
+# Split the data (80% Train, 20% Test)
 X_train, X_test, y_train, y_test = train_test_split(
     X, y, test_size=0.2, random_state=42
 )
 
-print(f&quot;Training Shape: {X_train.shape}&quot;) # (80, 1)
-print(f&quot;Testing Shape:  {X_test.shape}&quot;)  # (20, 1)
+print(f&quot;Training Shape: {X_train.shape}&quot;)  # (80, 1)
+print(f&quot;Testing Shape:  {X_test.shape}&quot;)   # (20, 1)
 </code></pre>
-<h3>3.2 The Scikit-Learn API Pattern</h3>
-<p>The <code>scikit-learn</code> library is the industry standard for classical machine learning because of its consistent, object-oriented API design. Whether you are performing linear regression, support vector classification, or k-means clustering, the code structure remains virtually identical.</p>
-<p>This workflow follows a universal <strong>3-Step Pattern</strong>. First, you <strong>Instantiate</strong> the model class (e.g., <code>model = LinearRegression()</code>), configuring any hyperparameters. Second, you <strong>Fit</strong> the model to your training data (<code>model.fit(X_train, y_train)</code>), which is where the actual learning occurs. Finally, you <strong>Predict</strong> results on new data (<code>model.predict(X_test)</code>), applying the learned rules to generate outputs.</p>
+
+<h3>3.2 The Scikit-Learn API Pattern &amp; Core Object Types</h3>
+<p>Scikit-Learn's superpower is its clean, uniform object-oriented design. Every object in <code>sklearn</code> plays one of four roles:</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Object Type</th>
+<th style="text-align: left;">Role</th>
+<th style="text-align: left;">Core Methods</th>
+<th style="text-align: left;">Examples</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Transformer</strong></td>
+<td>Cleans, imputes, scales, or encodes features</td>
+<td><code>.fit()</code>, <code>.transform()</code></td>
+<td><code>StandardScaler</code>, <code>SimpleImputer</code>, <code>OneHotEncoder</code></td>
+</tr>
+<tr>
+<td><strong>Estimator / Model</strong></td>
+<td>Learns patterns from data and predicts</td>
+<td><code>.fit()</code>, <code>.predict()</code>, <code>.predict_proba()</code></td>
+<td><code>KNeighborsClassifier</code>, <code>GaussianNB</code>, <code>LinearRegression</code></td>
+</tr>
+<tr>
+<td><strong>Pipeline</strong></td>
+<td>Chains Transformers + Estimator into one leak-free object</td>
+<td><code>.fit()</code>, <code>.predict()</code></td>
+<td><code>Pipeline</code>, <code>make_pipeline</code>, <code>ColumnTransformer</code></td>
+</tr>
+<tr>
+<td><strong>Model Selection</strong></td>
+<td>Splits data, validates stability &amp; tunes hyperparameters</td>
+<td>varies</td>
+<td><code>train_test_split</code>, <code>cross_val_score</code>, <code>GridSearchCV</code></td>
+</tr>
+</tbody>
+</table>
+<p>Every supervised model follows the same <strong>3-Step Pattern</strong>: <strong>Instantiate</strong> the model, <strong>Fit</strong> it on training data (<code>.fit(X_train, y_train)</code>), and <strong>Predict</strong> on unseen data (<code>.predict(X_test)</code>). Below is a quick black-box demo (we derive Linear Regression's math in Module 4):</p>
 <pre data-py-setup="if 'X_train' not in globals():\n    import numpy as np\n    from sklearn.model_selection import train_test_split\n    X = np.arange(100).reshape(-1, 1)\n    y = X * 2 + 5\n    X_train, X_test, y_train, y_test = train_test_split(X, y, test_size=0.2, random_state=42)"><code class="language-python">from sklearn.linear_model import LinearRegression
 
 # 1. Instantiate
 model = LinearRegression()
 
 # 2. Fit (Train on the 'Homework' data)
-# The model tries to figure out that y = 2x + 5
+# The model discovers the secret rule: y = 2x + 5
 model.fit(X_train, y_train)
 
 # 3. Predict (Take the 'Final Exam')
@@ -384,60 +428,123 @@ predictions = model.predict(X_test)
 print(&quot;Predictions:&quot;, predictions[:5].flatten())
 print(&quot;Actuals:    &quot;, y_test[:5].flatten())
 </code></pre>
-<h3>3.3 How Learning Actually Happens: Weights, Biases, and Loss</h3>
-<p>When you call <code>.fit()</code> on a model, magic seems to happen—but what really occurs is mathematical optimization. Let’s break it down.</p>
-<h4>3.3.1 Weights and Biases: The Memory of the Model</h4>
-<p>Think of a neural network (or linear regression) as a giant math function. It takes inputs (features) and produces outputs (predictions). But how does it know what numbers to output for any input?<br />
-The answer: <strong>weights</strong> and <strong>biases</strong>.</p>
-<ul>
-<li>
-<p><strong>Weights</strong>: These are multipliers applied to each input. They determine how <em>important</em> each feature is.</p>
-</li>
-<li>
-<p><strong>Biases</strong>: These are extra numbers added to the calculation to allow the model to shift predictions up or down, like an adjustable baseline.</p>
-</li>
-</ul>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Analogy</strong>: Imagine a chef adjusting a recipe. The <strong>weights</strong> are the amounts of each ingredient (sugar, salt), and the <strong>bias</strong> is adding a pinch of extra seasoning to balance the flavor. The combination of weights and biases is what the model "knows" about the data.</p></div></div>
-<h4>3.3.2 The Loss Function: Measuring Mistakes</h4>
-<p>How does the model know if it’s making good predictions? It uses a <strong>Loss Function</strong>.<br />
-The loss is a single number that tells us how far off our predictions are from the true answers.</p>
-<ul>
-<li>
-<p><strong>Mean Squared Error (MSE)</strong>: Common for regression (predicting prices).</p>
-</li>
-<li>
-<p><strong>Cross-Entropy</strong>: Common for classification (predicting Cat/Dog).</p>
-</li>
-</ul>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Analogy</strong>: The loss is like a score in a golf game—lower is better. Your goal is to get it to zero.</p></div></div>
-<h4>3.3.3 Gradient Descent: Learning by Adjusting Weights</h4>
-<p>Training a model means adjusting the weights and biases to <strong>minimize the loss</strong>. This is done using <strong>Gradient Descent</strong>:<br />
-1.  Compute the loss on your current predictions.<br />
-2.  Calculate the <strong>gradient</strong>—the slope of the loss with respect to each weight.<br />
-3.  Update each weight slightly in the direction that <em>reduces</em> the loss.</p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Analogy</strong>: Imagine you are hiking in the fog and want to reach the bottom of a valley (minimum loss). You feel the slope under your feet and take a step downward. Step by step, you reach the lowest point.</p></div></div>
-<p>This process repeats over many iterations, called <strong>epochs</strong>, until the model performs well on the training data.</p>
-<h4>3.3.4 Hyperparameters: The Rules of Learning</h4>
-<p>Not all numbers are learned. <strong>Hyperparameters</strong> control the learning process itself, such as:</p>
-<ul>
-<li>
-<p><strong>Learning Rate</strong>: How big a step we take down the slope.</p>
-</li>
-<li>
-<p><strong>Number of Epochs</strong>: How many times we loop over the training data.</p>
-</li>
-<li>
-<p><strong>Model Complexity</strong>: Number of neurons/layers, regularization strength.</p>
-</li>
-</ul>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Analogy</strong>: Hyperparameters are like the rules you set for cooking (temperature, time). They aren’t part of the dish ingredients, but they control <em>how</em> you cook.</p></div></div>
-<!-- break -->
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 3.3</strong><br />
-*   The model’s <strong>knowledge</strong> is stored in <strong>weights and biases</strong>.<br />
-*   The <strong>loss function</strong> tells the model how wrong it is.<br />
-*   <strong>Gradient descent</strong> adjusts weights to reduce loss.<br />
-*   <strong>Hyperparameters</strong> are the "knobs" that guide learning, but are not learned from data.</p></div></div>
+<h3>3.3 From Pandas to Production: <code>ColumnTransformer</code> &amp; <code>Pipeline</code></h3>
+<p>In Module 2 we used <strong>Pandas</strong> for data exploration and cleaning. Where does Pandas end and Scikit-Learn begin? The rule of thumb: <strong>Pandas is for discovery and structural cleaning (before splitting); Scikit-Learn Pipelines are for learned transformations (after splitting).</strong></p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Task</th>
+<th style="text-align: left;">Use <strong>Pandas</strong> (Before Split)</th>
+<th style="text-align: left;">Use <strong>Scikit-Learn Pipeline</strong> (After Split)</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Missing Values</strong></td>
+<td>Dropping broken ID rows or impossible negatives</td>
+<td>Filling missing values with learned training median/mode (<code>SimpleImputer</code>)</td>
+</tr>
+<tr>
+<td><strong>Categorical Data</strong></td>
+<td>Inspecting unique labels &amp; normalizing casing</td>
+<td>Converting categories to model inputs (<code>OneHotEncoder</code>, <code>OrdinalEncoder</code>)</td>
+</tr>
+<tr>
+<td><strong>Feature Scaling</strong></td>
+<td>Never (scaling on the full DataFrame causes data leakage!)</td>
+<td>Always (<code>StandardScaler</code>, <code>MinMaxScaler</code>, <code>RobustScaler</code> fit only on train folds)</td>
+</tr>
+</tbody>
+</table>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>The Tailor vs. T-Shirt Mental Model &amp; The Golden Rule</strong><br />
+An <code>sklearn</code> Transformer learns parameters (like training mean $\mu$ and std $\sigma$) during <code>.fit()</code> and reuses those exact saved statistics during <code>.transform()</code> on validation/test data. Wrapping a <code>ColumnTransformer</code> (which routes numeric columns to a scaler and categorical columns to an encoder) inside a <code>Pipeline</code> guarantees zero data leakage — even during cross-validation!</div></div>
+
+<pre><code class="language-python">import numpy as np
+import pandas as pd
+from sklearn.model_selection import train_test_split
+from sklearn.compose import ColumnTransformer
+from sklearn.pipeline import make_pipeline
+from sklearn.impute import SimpleImputer
+from sklearn.preprocessing import StandardScaler, OneHotEncoder
+from sklearn.neighbors import KNeighborsClassifier
+
+# Create a realistic mixed-type dataset (numeric + categorical + ID + missing values)
+rng = np.random.default_rng(42)
+n = 150
+X_df = pd.DataFrame({
+    "customer_id": range(n),
+    "age": rng.integers(18, 65, n).astype(float),
+    "income": rng.normal(50000, 12000, n),
+    "plan": rng.choice(["basic", "pro", "enterprise"], n)
+})
+X_df.loc[0:5, "age"] = np.nan  # Simulate missing values
+y_cls = ((X_df["income"] &gt; 50000).astype(int) ^ (X_df["plan"] == "basic").astype(int)).values
+
+# Phase 1: Stratified Train/Test Split (preserves class balance)
+X_tr_df, X_te_df, y_tr_cls, y_te_cls = train_test_split(
+    X_df, y_cls, test_size=0.20, random_state=42, stratify=y_cls
+)
+
+# Phase 2: ColumnTransformer routes each column type to its own mini-pipeline
+preprocessor = ColumnTransformer(transformers=[
+    ("num", make_pipeline(SimpleImputer(strategy="median"), StandardScaler()), ["age", "income"]),
+    ("cat", make_pipeline(SimpleImputer(strategy="most_frequent"), OneHotEncoder(handle_unknown="ignore")), ["plan"]),
+    ("drop_id", "drop", ["customer_id"])
+])
+
+# Phase 3: Glue preprocessor + classifier into one leak-free Pipeline
+pipe = make_pipeline(preprocessor, KNeighborsClassifier(n_neighbors=5))
+pipe.fit(X_tr_df, y_tr_cls)
+print(f"Leak-Free Pipeline Test Accuracy: {pipe.score(X_te_df, y_te_cls):.2%}")
+</code></pre>
+
+<h3>3.4 Cross-Validation &amp; Hyperparameter Tuning (<code>cross_val_score</code>, <code>GridSearchCV</code> &amp; <code>RandomizedSearchCV</code>)</h3>
+<p>A single train/validation split can be lucky or unlucky. <strong>K-Fold Cross-Validation</strong> (e.g., <code>cv=5</code>) partitions the training set into $K$ folds, trains on $K-1$ folds and validates on the remaining fold $K$ times, and reports the mean $\pm$ standard deviation. Passing a <code>Pipeline</code> into <code>cross_val_score</code> automatically refits the imputer and scaler <em>inside every fold</em> — preventing leakage.</p>
+<p>Once your pipeline is solid, tune its hyperparameters systematically on training folds (never on <code>X_test</code>!):</p>
+<ul>
+    <li><strong><code>GridSearchCV</code>:</strong> Exhaustively tests every combination in a small parameter grid (great for 1–3 hyperparameters).</li>
+    <li><strong><code>RandomizedSearchCV</code>:</strong> Samples a fixed number of random combinations (e.g., <code>n_iter=30</code>) — far more efficient when you have many hyperparameters or wide continuous ranges.</li>
+</ul>
+<pre data-py-setup="if 'pipe' not in globals() or 'X_tr_df' not in globals():\n    import numpy as np, pandas as pd\n    from sklearn.model_selection import train_test_split\n    from sklearn.compose import ColumnTransformer\n    from sklearn.pipeline import make_pipeline\n    from sklearn.impute import SimpleImputer\n    from sklearn.preprocessing import StandardScaler, OneHotEncoder\n    from sklearn.neighbors import KNeighborsClassifier\n    rng = np.random.default_rng(42)\n    n = 150\n    X_df = pd.DataFrame({'customer_id': range(n), 'age': rng.integers(18, 65, n).astype(float), 'income': rng.normal(50000, 12000, n), 'plan': rng.choice(['basic', 'pro', 'enterprise'], n)})\n    X_df.loc[0:5, 'age'] = np.nan\n    y_cls = ((X_df['income'] &gt; 50000).astype(int) ^ (X_df['plan'] == 'basic').astype(int)).values\n    X_tr_df, X_te_df, y_tr_cls, y_te_cls = train_test_split(X_df, y_cls, test_size=0.20, random_state=42, stratify=y_cls)\n    preprocessor = ColumnTransformer([('num', make_pipeline(SimpleImputer(strategy='median'), StandardScaler()), ['age', 'income']), ('cat', make_pipeline(SimpleImputer(strategy='most_frequent'), OneHotEncoder(handle_unknown='ignore')), ['plan']), ('drop_id', 'drop', ['customer_id'])])\n    pipe = make_pipeline(preprocessor, KNeighborsClassifier(n_neighbors=5))"><code class="language-python">from sklearn.model_selection import cross_val_score, GridSearchCV
+
+# 1. 5-Fold Cross-Validation (refits preprocessing inside every fold!)
+cv_scores = cross_val_score(pipe, X_tr_df, y_tr_cls, cv=5)
+print(f"5-Fold CV Accuracy: {cv_scores.mean():.3f} +/- {cv_scores.std():.3f}")
+
+# 2. Automated Hyperparameter Tuning (notice 'stepname__param' syntax)
+param_grid = {"kneighborsclassifier__n_neighbors": [1, 3, 5, 7, 11]}
+grid = GridSearchCV(pipe, param_grid, cv=5, refit=True)
+grid.fit(X_tr_df, y_tr_cls)
+
+print("Best Hyperparameters:", grid.best_params_)
+print(f"Best CV Accuracy:     {grid.best_score_:.3f}")
+print(f"Final Test Accuracy:  {grid.score(X_te_df, y_te_cls):.3f}")
+</code></pre>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Scikit-Learn vs. Deep Learning Libraries</strong><br />
+Use <strong>Scikit-Learn</strong> (plus XGBoost/LightGBM) for structured tabular data up to millions of rows (no GPU required). We switch to <strong>PyTorch / TensorFlow</strong> in Unit 2 (Modules 6–10) for unstructured data like images, audio, and natural language.</div></div>
+
+<h3>3.5 How Learning Actually Happens: Weights, Biases, and Loss</h3>
+<p>When you call <code>.fit()</code> on a parametric model, mathematical optimization runs under the hood (we will derive and code the full equations in Module 4). At an intuitive level, four pieces work together:</p>
+<h4>3.5.1 Weights and Biases: The Memory of the Model</h4>
+<p>Think of a model as a parameterized math function that maps inputs (features) to outputs (predictions). What it "learns" is stored in <strong>weights</strong> and <strong>biases</strong>:</p>
+<ul>
+<li><p><strong>Weights</strong>: Multipliers applied to each input that determine how <em>important</em> each feature is.</p></li>
+<li><p><strong>Biases</strong>: Baseline offsets added to shift predictions up or down.</p></li>
+</ul>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Analogy</strong>: Imagine a chef adjusting a recipe. The <strong>weights</strong> are the amounts of each ingredient (sugar, salt), and the <strong>bias</strong> is a pinch of extra seasoning to balance the baseline flavor.</div></div>
+<h4>3.5.2 The Loss Function: Measuring Mistakes</h4>
+<p>The model measures how wrong its predictions are using a <strong>Loss Function</strong> (e.g., <strong>Mean Squared Error</strong> for regression or <strong>Cross-Entropy</strong> for classification) — like a golf score where lower is better.</p>
+<h4>3.5.3 Gradient Descent: Learning by Adjusting Weights</h4>
+<p>Training adjusts weights and biases to <strong>minimize the loss</strong> using <strong>Gradient Descent</strong>: compute the loss, calculate the slope (gradient) with respect to each weight, and take a small step downhill — repeating across iterations (<strong>epochs</strong>) until convergence.</p>
+<h4>3.5.4 Hyperparameters: The Rules of Learning</h4>
+<p>Unlike weights (learned from data), <strong>Hyperparameters</strong> are chosen by the engineer <em>before</em> training — such as the number of neighbors $k$ in KNN, the learning rate $\alpha$, or tree depth — and are tuned using Cross-Validation / <code>GridSearchCV</code>.</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 3.5</strong><br />
+• The model's <strong>knowledge</strong> is stored in <strong>weights and biases</strong>.<br />
+• The <strong>loss function</strong> measures how wrong predictions are; <strong>gradient descent</strong> nudges weights downhill to reduce loss.<br />
+• <strong>Hyperparameters</strong> are the engineer's control knobs tuned via validation/CV (never on the test set).</div></div>
 <hr />
 <h2>4. Generalization: Overfitting vs. Underfitting</h2>
 <p>The goal of ML is not to do well on the <em>Training</em> data. It is to do well on the <em>Testing</em> data. This ability to perform on new, unseen data is called <strong>Generalization</strong>.</p>
@@ -499,17 +606,20 @@ print(f"Estimated Spam Probability: {spam_prob:.2%}")
 
 
 <hr />
-<h2>6. Classification Evaluation Metrics</h2>
-<p>In real engineering systems (such as cybersecurity intrusion detection in <strong>Assignment 1</strong>), raw <strong>accuracy</strong> is misleading whenever classes are imbalanced (e.g., 95% benign traffic, 5% attacks). Always evaluate classifiers using the <strong>Confusion Matrix</strong>, <strong>Precision/Recall Tradeoff</strong>, <strong>F1-Score</strong>, and <strong>ROC / AUC</strong>:</p>
+<h2>6. Model Evaluation Metrics (Classification &amp; Regression)</h2>
+<h3>6.1 Classification Evaluation Metrics</h3>
+<p>In real engineering systems (such as cybersecurity intrusion detection in <strong>Assignment 1</strong>), raw <strong>accuracy</strong> is misleading whenever classes are imbalanced (e.g., 95% benign traffic, 5% attacks — a dummy model predicting "benign" for everything gets 95% accuracy while catching 0% of attacks!). Always evaluate classifiers using the <strong>Confusion Matrix</strong>, <strong>Precision/Recall Tradeoff</strong>, <strong>F1-Score</strong>, and <strong>ROC / AUC</strong>:</p>
 <ul>
-    <li><strong>Precision:</strong> $\text{Precision} = \frac{TP}{TP + FP}$ — Of all predicted positives (alerts), how many were true attacks?</li>
-    <li><strong>Recall (Sensitivity):</strong> $\text{Recall} = \frac{TP}{TP + FN}$ — Of all actual attacks, how many did our detector catch?</li>
+    <li><strong>Precision:</strong> $\text{Precision} = \frac{TP}{TP + FP}$ — Of all predicted positives (alerts), how many were true attacks? Maximize Precision when False Positives are costly (e.g., blocking safe content).</li>
+    <li><strong>Recall (Sensitivity):</strong> $\text{Recall} = \frac{TP}{TP + FN}$ — Of all actual attacks, how many did our detector catch? Maximize Recall when False Negatives are dangerous (e.g., missed medical diagnoses or airport security threats).</li>
     <li><strong>F1-Score:</strong> Harmonic mean $F_1 = \frac{2 \cdot \text{Precision} \cdot \text{Recall}}{\text{Precision} + \text{Recall}}$; penalizes models with poor precision <em>or</em> poor recall.</li>
-    <li><strong>ROC Curve &amp; AUC:</strong> Plots True Positive Rate (Recall) against False Positive Rate across decision thresholds; an ideal classifier approaches $\text{AUC} = 1.0$.</li>
+    <li><strong>ROC Curve &amp; AUC (vs. PR Curve):</strong> ROC plots True Positive Rate against False Positive Rate across decision thresholds ($\text{AUC} \to 1.0$ is ideal). When the positive class is extremely rare (&lt;1%), also inspect the <strong>Precision-Recall (PR) Curve</strong>.</li>
 </ul>
 <pre><code class="language-python">from sklearn.datasets import make_classification
 from sklearn.model_selection import train_test_split
-from sklearn.linear_model import LogisticRegression
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.naive_bayes import GaussianNB
 from sklearn.metrics import confusion_matrix, precision_score, recall_score, f1_score, roc_auc_score
 
 # Simulate imbalanced network traffic (90% benign, 10% attack)
@@ -520,8 +630,8 @@ X_tr, X_val, y_tr, y_val = train_test_split(
     X_net, y_net, test_size=0.25, stratify=y_net, random_state=42
 )
 
-# Train & evaluate a binary classifier
-clf = LogisticRegression().fit(X_tr, y_tr)
+# Combine our Module 3 Pipeline + GaussianNB classifier
+clf = make_pipeline(StandardScaler(), GaussianNB()).fit(X_tr, y_tr)
 y_pred = clf.predict(X_val)
 y_scores = clf.predict_proba(X_val)[:, 1]
 
@@ -530,10 +640,22 @@ print(f"Precision: {precision_score(y_val, y_pred):.3f} | Recall: {recall_score(
 print(f"F1-Score:  {f1_score(y_val, y_pred):.3f} | ROC AUC: {roc_auc_score(y_val, y_scores):.3f}")
 </code></pre>
 
+<h3>6.2 Regression Metrics Preview: RMSE vs. MAE</h3>
+<p>When evaluating regression models (predicting continuous numbers), we compare two primary error measures (derived mathematically in Module 4 Section 1.2):</p>
+<ul>
+    <li><strong>RMSE (Root Mean Squared Error, $\ell_2$ norm):</strong> Squares errors before averaging, so it <strong>heavily penalizes large outliers</strong>. Preferred when large slip-ups are unacceptable.</li>
+    <li><strong>MAE (Mean Absolute Error, $\ell_1$ norm):</strong> Averages absolute errors linearly, making it <strong>robust when a dataset contains extreme outliers</strong>.</li>
+</ul>
+
 <hr />
 <h2>7. Summary</h2>
-<p>We have established the foundational philosophy of Machine Learning: it is a shift from hard-coded rules to data-driven learning. We distinguished between <strong>Supervised Learning</strong> (learning from labeled data like a teacher) and <strong>Unsupervised Learning</strong> (extracting patterns from unlabeled data like an explorer).</p>
-<p>We also introduced the critical engineering workflow: <strong>Splitting</strong> data into training and testing sets to prevent the "cheating" of <strong>Overfitting</strong>, and utilizing the standardized <strong>Scikit-Learn API</strong> (<code>fit</code> / <code>predict</code>) to build our models. This framework will be the template for every algorithm we implement going forward.</p>
+<p>We have built the complete engineering foundation for classical Machine Learning:</p>
+<ul>
+    <li><strong>Stratified Train / Validation / Test Splitting</strong> and leak-free <strong>Scikit-Learn Pipelines</strong> (<code>ColumnTransformer</code> + <code>Pipeline</code>) keep test data isolated from preprocessing.</li>
+    <li><strong>K-Fold Cross-Validation</strong> (<code>cross_val_score</code>) and automated hyperparameter search (<code>GridSearchCV</code> / <code>RandomizedSearchCV</code>) validate generalization stability and diagnose the <strong>Bias–Variance Tradeoff</strong>.</li>
+    <li><strong>Bayes' Theorem &amp; Naïve Bayes</strong> (<code>GaussianNB</code>) show probabilistic classification in action, evaluated properly with Confusion Matrices, Precision, Recall, F1, and ROC/AUC.</li>
+</ul>
+<p>With your pipeline and evaluation toolkit ready, <strong>Module 4</strong> plugs in the core industry supervised algorithms — Linear &amp; Regularized Regression, Logistic Regression, Support Vector Machines, Decision Trees, Random Forests, and Gradient Boosting.</p>
             
             
 
