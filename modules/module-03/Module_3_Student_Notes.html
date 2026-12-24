@@ -320,7 +320,7 @@
 <strong>Reading Time</strong>: ~90 Minutes</p></div></div>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
 By the end of this module, you will be able to:<br />
-1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning, and classify Supervised vs. Unsupervised tasks.<br />
+1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning, and classify Supervised, Unsupervised, and Reinforcement Learning tasks.<br />
 2.  <strong>Split</strong> data properly into stratified Train / Validation / Test sets and prevent <strong>data leakage</strong>.<br />
 3.  <strong>Build</strong> leak-free Scikit-Learn workflows using <code>ColumnTransformer</code>, <code>Pipeline</code>, <code>cross_val_score</code>, and <code>GridSearchCV</code> / <code>RandomizedSearchCV</code>.<br />
 4.  <strong>Diagnose</strong> Overfitting (High Variance) vs. Underfitting (High Bias) using the Bias–Variance Tradeoff.<br />
@@ -343,7 +343,40 @@ Up until now, you have been a <strong>Programmer</strong>: you wrote explicit ru
 <p>This domain is split into two main categories. <strong>Regression</strong> involves predicting a continuous number, such as forecasting house prices or stock values. <strong>Classification</strong>, on the other hand, involves predicting a discrete category, such as determining if an email is "Spam" or "Not Spam," or diagnosing a medical condition as "Positive" or "Negative."</p>
 <h3>2.2 Unsupervised Learning (The "Explorer" Approach)</h3>
 <p>In Unsupervised Learning, the system acts as an explorer. We provide it with <strong>Features</strong> ($X$) but <strong>No Labels</strong>. Without a teacher to provide correct answers, the model's goal becomes finding hidden structures or intrinsic patterns within the data.</p>
-<p>Common tasks include <strong>Clustering</strong>, which involves grouping similar items together (e.g., segmenting customers based on purchasing history without predefined segments). Another key area is <strong>Dimensionality Reduction</strong>, which simplifies complex, high-dimensional data into fewer components (like Principal Component Analysis) to make it easier to visualize and process.</p>
+<p>Common tasks include <strong>Clustering</strong>, which involves grouping similar items together (e.g., segmenting customers based on purchasing history without predefined segments). Another key area is <strong>Dimensionality Reduction</strong>, which simplifies complex, high-dimensional data into fewer components (like Principal Component Analysis) to make it easier to visualize and process. We dive deeply into Unsupervised Learning in <strong>Module 5</strong>.</p>
+<h3>2.3 Reinforcement Learning (The "Trial-and-Error" Approach)</h3>
+<p>In <strong>Reinforcement Learning (RL)</strong>, an <strong>Agent</strong> interacts with an <strong>Environment</strong> rather than learning from a static dataset. At each step, the agent observes the current <strong>State</strong>, takes an <strong>Action</strong>, and receives feedback in the form of a numerical <strong>Reward</strong> (for good actions) or <strong>Penalty</strong> (for bad ones). Over many episodes of trial and error, the agent learns a <strong>Policy</strong> — a strategy that maximizes cumulative long-term reward.</p>
+<p>Classic engineering applications include autonomous robot locomotion and navigation, adaptive industrial process control, game-playing AI (such as DeepMind's AlphaGo), and fine-tuning modern Large Language Models via <em>Reinforcement Learning from Human Feedback (RLHF)</em>.</p>
+<table>
+<thead>
+<tr>
+<th style="text-align: left;">Paradigm</th>
+<th style="text-align: left;">Feedback Signal</th>
+<th style="text-align: left;">Typical Tasks</th>
+<th style="text-align: left;">Where Expanded in EIARI4A</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td><strong>Supervised Learning</strong></td>
+<td>Labeled data ($X, y$)</td>
+<td>Regression, Classification</td>
+<td>Module 4 &amp; Unit 2 (Modules 6–9)</td>
+</tr>
+<tr>
+<td><strong>Unsupervised Learning</strong></td>
+<td>Unlabeled data ($X$ only)</td>
+<td>Clustering, PCA, Anomaly Detection</td>
+<td>Module 5</td>
+</tr>
+<tr>
+<td><strong>Reinforcement Learning</strong></td>
+<td>Rewards &amp; Penalties from Environment</td>
+<td>Robotics control, Autonomous agents, RLHF</td>
+<td>Module 9 (RLHF) &amp; PGDip (EISIS5A)</td>
+</tr>
+</tbody>
+</table>
 <hr />
 <h2>3. The ML Workflow &amp; Scikit-Learn Architecture</h2>
 <p>Building a reliable ML system is a standardized engineering workflow. We use <strong>Scikit-Learn</strong> (<code>sklearn</code>) — the industry-standard Python library built on NumPy and SciPy — for almost all classical ML tasks.</p>
