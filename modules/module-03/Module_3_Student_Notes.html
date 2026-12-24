@@ -472,8 +472,30 @@ p_word = (p_word_given_spam * p_spam) + (p_word_given_ham * 0.6)
 p_spam_given_word = (p_word_given_spam * p_spam) / p_word
 print(f"Chance of Spam: {p_spam_given_word:.2%}")  # → 84.21%
 </code></pre>
-<p><strong>3. AI Application</strong><br />
-Bayesian reasoning drives the <strong>Naïve Bayes Classifier</strong> — one of the fastest text classifiers. It is also fundamental to Generative AI and Robotics (Kalman Filters), where agents must constantly update their world model based on sensor readings.</p>
+<p><strong>3. AI Application: A Live Naïve Bayes Classifier</strong><br />
+Bayesian reasoning drives the <strong>Naïve Bayes Classifier</strong> — one of the fastest probabilistic classifiers in Machine Learning (and also underpins Kalman Filters in robotics). Notice how it follows the exact same <strong>3-Step Scikit-Learn Pattern</strong> (<code>Instantiate</code> → <code>Fit</code> → <code>Predict</code>) from Section 3.2, plus <code>.predict_proba()</code> to show the model's confidence. Try clicking <strong>✎ Edit</strong> to change <code>new_email</code> and see the predicted probability update live:</p>
+<pre><code class="language-python">import numpy as np
+from sklearn.naive_bayes import GaussianNB
+
+# Features: [suspicious_links, all_caps_words]  |  Labels: 0 = Ham (Normal), 1 = Spam
+X_emails = np.array([
+    [0, 0], [1, 1], [0, 2], [2, 2],   # Normal emails (Ham)
+    [3, 5], [5, 8], [7, 10], [4, 6]   # Spam emails
+])
+y_labels = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+
+# 1. Instantiate &amp; 2. Fit
+nb_clf = GaussianNB()
+nb_clf.fit(X_emails, y_labels)
+
+# 3. Predict class &amp; probability for a new email (try editing [2, 4] -&gt; [1, 2] or [5, 7]!)
+new_email = np.array([[2, 4]])
+pred = nb_clf.predict(new_email)[0]
+spam_prob = nb_clf.predict_proba(new_email)[0, 1]
+
+print("Prediction:", "Spam" if pred == 1 else "Normal (Ham)")
+print(f"Estimated Spam Probability: {spam_prob:.2%}")
+</code></pre>
 
 
 <hr />
