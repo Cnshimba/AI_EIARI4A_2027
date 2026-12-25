@@ -406,30 +406,7 @@ conda list
 <h2>3. NumPy: The Engine of AI</h2>
 <p>Standard Python lists are flexible—they can hold integers, strings, and objects in the same list. But this flexibility comes at a cost: memory and speed. Every element in a Python list is a full object with a pointer/reference.</p>
 <p><strong>NumPy</strong> (Numerical Python) introduces the <code>ndarray</code>. These are dense, fixed-type arrays (e.g., a block of 1,000,000 <code>int32</code> numbers packed next to each other in memory).</p>
-<h3>3.1 Pythonic Thinking: From Loops to List Comprehensions</h3>
-<p>In C or Java, you are trained to write loops. In Python, specifically for Data Science, explicit loops are often a "code smell" (an indicator of poor design). They are verbose and often slower.</p>
-<p><strong>The Old Way (Loop):</strong></p>
-<pre><code class="language-python">squares = []
-for x in range(10):
-    squares.append(x**2)
-</code></pre>
-<p><strong>The Pythonic Way (List Comprehension):</strong></p>
-<pre><code class="language-python">squares = [x**2 for x in range(10)]
-</code></pre>
-<p>This is not just syntactic sugar; it is often faster because the iteration logic is handled in C rather than Python byte-code.</p>
-
-<div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (List Comprehension):</strong> A greenhouse telemetry node recorded six Celsius readings in <code>temps_c</code>. Write a <strong>single list comprehension</strong> that keeps only readings <code>&gt;= 25</code> and converts each to Fahrenheit using <code>c * 9 / 5 + 32</code>, then print the resulting list.</p>
-<pre data-py-exercise="true" data-py-expected="[87.8, 84.2, 95.0]" data-py-hint="Combine filtering and transformation in one expression: [c * 9 / 5 + 32 for c in temps_c if c &gt;= 25]." data-py-solution="temps_c = [18, 22, 31, 29, 15, 35]\nhot_f = [c * 9 / 5 + 32 for c in temps_c if c &gt;= 25]\nprint(hot_f)"><code class="language-python">temps_c = [18, 22, 31, 29, 15, 35]
-
-# TODO: Filter temps &gt;= 25 and convert to Fahrenheit using one list comprehension
-hot_f = []
-
-print(hot_f)
-</code></pre>
-</div>
-
-<h3>3.2 Memory Layout &amp; Performance</h3>
+<h3>3.1 Memory Layout &amp; Performance</h3>
 <p>Because NumPy arrays are <strong>C-Contiguous</strong> (stored sequentially in RAM), the CPU can fetch them efficiently into its cache. More importantly, it allows for <strong>SIMD (Single Instruction, Multiple Data)</strong>.</p>
 <ul>
 <li>
@@ -440,7 +417,7 @@ print(hot_f)
 </li>
 </ul>
 <p>This is why NumPy is often <strong>50x to 100x faster</strong> than pure Python loops. It leverages CPU vectorization and cache-friendly memory layouts to process data in blocks rather than individually.</p>
-<h3>3.3 Broadcasting Rules</h3>
+<h3>3.2 Broadcasting Rules</h3>
 <p>One of NumPy's most powerful (and confusing) features is <strong>Broadcasting</strong>. It allows you to perform arithmetic on arrays of different shapes, provided they are compatible.</p>
 <p><strong>The Rules:</strong><br />
 1.  If dimensions differ, left-pad the smaller shape with 1s.<br />
@@ -467,7 +444,7 @@ final_scores = scores + curve
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (NumPy Broadcasting):</strong> Three dual-channel sensors produced a <code>(3, 2)</code> matrix <code>readings</code>, and each channel has a calibration offset in <code>offsets</code>. Use NumPy <strong>broadcasting</strong> (no loops!) to subtract <code>offsets</code> from every row, then compute the column-wise mean (<code>axis=0</code>) rounded to 2 decimals.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (NumPy Broadcasting):</strong> Three dual-channel sensors produced a <code>(3, 2)</code> matrix <code>readings</code>, and each channel has a calibration offset in <code>offsets</code>. Use NumPy <strong>broadcasting</strong> (no loops!) to subtract <code>offsets</code> from every row, then compute the column-wise mean (<code>axis=0</code>) rounded to 2 decimals.</p>
 <pre data-py-exercise="true" data-py-expected="[10.5, 22.5]" data-py-hint="Subtract offsets directly (calibrated = readings - offsets), then compute np.round(calibrated.mean(axis=0), 2).tolist()." data-py-solution="import numpy as np\n\nreadings = np.array([[10.0, 20.0], [14.0, 24.0], [12.0, 22.0]])\noffsets = np.array([1.5, -0.5])\n\ncalibrated = readings - offsets\nchannel_means = np.round(calibrated.mean(axis=0), 2).tolist()\nprint(channel_means)"><code class="language-python">import numpy as np
 
 readings = np.array([[10.0, 20.0], [14.0, 24.0], [12.0, 22.0]])
@@ -480,36 +457,36 @@ channel_means = []
 print(channel_means)
 </code></pre>
 </div>
-<h3>3.4 Essential NumPy Operations</h3>
+<h3>3.3 Essential NumPy Operations</h3>
 <p>To harness the full power of NumPy, you must master the following five core pillars:</p>
-<h4>3.4.1 Array Creation</h4>
+<h4>3.3.1 Array Creation</h4>
 <p>While <code>np.array()</code> converts existing lists, we rarely type data by hand in deep learning. Instead, we generate it.</p>
-<h5>3.4.1.1 Placeholders (<code>zeros</code> / <code>ones</code>)</h5>
+<h5>3.3.1.1 Placeholders (<code>zeros</code> / <code>ones</code>)</h5>
 <p>When you build a Neural Network from scratch, you often need to initialize weights. <code>np.zeros((3,3))</code> creates a 3x3 matrix of pure zeros (useful for biases), while <code>np.ones((2,2))</code> creates a matrix of ones. This pre-allocates memory, which is faster than appending to a growing list.</p>
 <pre><code class="language-python"># Create a 2x3 matrix of zeros
 biases = np.zeros((2, 3)) 
 # Create a 2x2 matrix of ones
 mask = np.ones((2, 2))
 </code></pre>
-<h5>3.4.1.2 Integer Sequences (<code>arange</code>)</h5>
+<h5>3.3.1.2 Integer Sequences (<code>arange</code>)</h5>
 <p><code>np.arange(start, stop, step)</code> is the list-generating cousin of Python's <code>range()</code>. Use this when you need disjoint integer steps, such as iterating over loop indices or creating time-steps for a discrete simulation.</p>
 <pre><code class="language-python"># Generate even numbers from 0 to 18
 steps = np.arange(0, 20, 2) 
 # Result: [ 0,  2,  4,  6,  8, 10, 12, 14, 16, 18]
 </code></pre>
-<h5>3.4.1.3 Continuous Data (<code>linspace</code>)</h5>
+<h5>3.3.1.3 Continuous Data (<code>linspace</code>)</h5>
 <p>This is the champion of plotting. Unlike <code>arange</code> (which steps by a fixed amount), <code>np.linspace(start, stop, num_points)</code> guarantees perfectly aligned data points. Use this when plotting smooth functions (like Sine waves) to ensure you have enough resolution.</p>
 <pre><code class="language-python"># Generate 5,000 points between 0 and 1 for a smooth graph
 x_axis = np.linspace(0, 1, 5000)
 # Result: [0.0000, 0.0002, ... , 1.0000]
 </code></pre>
-<h4>3.4.2 Inspection (Attributes)</h4>
+<h4>3.3.2 Inspection (Attributes)</h4>
 <p>In standard Python, you often have to print a list to guess its structure. In NumPy, the array object carries its metadata with it.</p>
-<h5>3.4.2.1 The Shape (<code>.shape</code>)</h5>
+<h5>3.3.2.1 The Shape (<code>.shape</code>)</h5>
 <p>This is arguably the most important attribute. It returns a tuple representing the dimensions (e.g., <code>(100, 3)</code> means 100 rows, 3 columns). Deep Learning debugging is 90% checking if your matrix shapes match. If you try to multiply a <code>(3, 4)</code> matrix by a <code>(5, 2)</code> matrix, <code>.shape</code> is how you diagnose the error.</p>
-<h5>3.4.2.2 Data Type (<code>.dtype</code>)</h5>
+<h5>3.3.2.2 Data Type (<code>.dtype</code>)</h5>
 <p>Unlike Python lists which can hold integers and strings mixed together, NumPy arrays are homogeneous. <code>.dtype</code> tells you exactly what is inside (e.g., <code>float32</code>, <code>int64</code>, <code>uint8</code>). Knowing this is critical for memory management; an image storing pixels as <code>float64</code> takes 8x more RAM than one using <code>uint8</code>.</p>
-<h5>3.4.2.3 Dimensions (<code>.ndim</code>)</h5>
+<h5>3.3.2.3 Dimensions (<code>.ndim</code>)</h5>
 <p>This tells you the rank of the tensor: 1 for a Vector (list of numbers), 2 for a Matrix (spreadsheet), 3 for a Volume (cube of data like an RGB image).</p>
 <pre><code class="language-python">img = np.zeros((1080, 1920, 3)) # HD Image container
 
@@ -517,13 +494,13 @@ print(img.shape)  # Output: (1080, 1920, 3)
 print(img.ndim)   # Output: 3 (Volume/Tensor)
 print(img.dtype)  # Output: float64 (Default)
 </code></pre>
-<h4>3.4.3 Indexing &amp; Slicing</h4>
+<h4>3.3.3 Indexing &amp; Slicing</h4>
 <p>Accessing data in NumPy is both familiar and unexpectedly powerful.</p>
-<h5>3.4.3.1 Coordinate Access</h5>
+<h5>3.3.3.1 Coordinate Access</h5>
 <p>You can access specific elements using <code>[row, col]</code> syntax. Unlike Python lists where you might do <code>matrix[row][col]</code>, NumPy allows the cleaner <code>arr[0, 5]</code> to select specific data points.</p>
-<h5>3.4.3.2 Slicing (Views)</h5>
+<h5>3.3.3.2 Slicing (Views)</h5>
 <p>You can extract sub-sections of matrices using the colon operator. <code>arr[0:5, :]</code> says "Give me rows 0 to 4, and ALL columns". Crucially, in NumPy, slicing usually returns a <strong>View</strong>, not a copy. This means if you change the slice, you change the original array—perfect for manipulating patches of an image without duplicating memory.</p>
-<h5>3.4.3.3 Boolean Masks (Querying)</h5>
+<h5>3.3.3.3 Boolean Masks (Querying)</h5>
 <p>This feature allows you to select data based on conditions rather than position. It acts like a SQL <code>WHERE</code> clause.</p>
 <pre><code class="language-python">data = np.array([1, 10, 3, 20])
 mask = data &gt; 5            # Creates [False, True, False, True]
@@ -543,7 +520,7 @@ big_vals = arr[arr &gt; 35] # [40, 50, 60]
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Boolean Masking):</strong> A router logged packet latencies (in ms) in <code>latencies</code>. Use a NumPy <strong>Boolean mask</strong> to keep only normal packets (<code>&lt;= 50</code> ms), then print their count and mean formatted as <code>Count=..., Mean=...</code> (2 decimal places).</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Boolean Masking):</strong> A router logged packet latencies (in ms) in <code>latencies</code>. Use a NumPy <strong>Boolean mask</strong> to keep only normal packets (<code>&lt;= 50</code> ms), then print their count and mean formatted as <code>Count=..., Mean=...</code> (2 decimal places).</p>
 <pre data-py-exercise="true" data-py-expected="Count=5, Mean=22.40" data-py-hint="Create normal = latencies[latencies &lt;= 50], then print len(normal) and normal.mean()." data-py-solution="import numpy as np\n\nlatencies = np.array([12, 45, 8, 120, 33, 95, 14, 210])\nnormal = latencies[latencies &lt;= 50]\nprint(f'Count={len(normal)}, Mean={normal.mean():.2f}')"><code class="language-python">import numpy as np
 
 latencies = np.array([12, 45, 8, 120, 33, 95, 14, 210])
@@ -554,13 +531,13 @@ normal = latencies
 print(f"Count={len(normal)}, Mean={normal.mean():.2f}")
 </code></pre>
 </div>
-<h4>3.4.4 Math &amp; Aggregation</h4>
+<h4>3.3.4 Math &amp; Aggregation</h4>
 <p>We don't use NumPy just to store numbers; we use it to crunch them.</p>
-<h5>3.4.4.1 Element-wise Operations</h5>
+<h5>3.3.4.1 Element-wise Operations</h5>
 <p>If you write <code>A + B</code> or <code>A * B</code>, NumPy assumes you want to perform the operation on each corresponding cell. This is useful for scaling data (e.g., <code>image * 1.2</code> to increase brightness by 20%).</p>
-<h5>3.4.4.2 Matrix Multiplication (Linear Algebra)</h5>
+<h5>3.3.4.2 Matrix Multiplication (Linear Algebra)</h5>
 <p>When you need "Row times Column" dot products—the fundamental operation of neural networks—you use the <code>@</code> operator or <code>np.dot(A, B)</code>.</p>
-<h5>3.4.4.3 Aggregations (Collapsing Dimensions)</h5>
+<h5>3.3.4.3 Aggregations (Collapsing Dimensions)</h5>
 <p>Often we want to summarize data.</p>
 <ul>
 <li>
@@ -585,13 +562,13 @@ final_grades = np.dot(scores, weights)
 # Aggregation: Average score for each student (Row-wise)
 student_avgs = scores.mean(axis=1) 
 </code></pre>
-<h4>3.4.5 Reshaping</h4>
+<h4>3.3.5 Reshaping</h4>
 <p>Neural Networks represent data as tensors of specific shapes. A dense layer might expect a flat vector, while a Convolutional layer expects a grid.</p>
-<h5>3.4.5.1 Molding Data (<code>reshape</code>)</h5>
+<h5>3.3.5.1 Molding Data (<code>reshape</code>)</h5>
 <p><code>arr.reshape(rows, cols)</code> allows you to re-interpret the same raw data in a new configuration. It doesn't move memory; it just changes how NumPy reads it.</p>
-<h5>3.4.5.2 Flattening</h5>
+<h5>3.3.5.2 Flattening</h5>
 <p><code>arr.flatten()</code> is the standard tool for transitioning from a 2D image (processed by a CNN) to a 1D vector (fed into a classifier).</p>
-<h5>3.4.5.3 Transposing (<code>arr.T</code>)</h5>
+<h5>3.3.5.3 Transposing (<code>arr.T</code>)</h5>
 <p>Sometimes your data is "sideways". You might have rows of features and columns of samples, but your library expects the reverse. <code>arr.T</code> swaps the axes instantly.</p>
 <pre><code class="language-python"># Create a flat array of 12 numbers
 flat = np.arange(12) 
@@ -678,7 +655,7 @@ stats = df.groupby('Dept')['Salary'].agg(['min', 'max'])
 <p>Under the hood, Pandas optimizes this to avoid creating millions of tiny temporary dataframes.</p>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 4 (Pandas Split-Apply-Combine):</strong> Given campus solar inverter readings in <code>solar_df</code>, group by <code>"zone"</code> to calculate the mean <code>"power_kw"</code> per zone, then print the best-performing zone name and its mean rounded to 1 decimal place.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Pandas Split-Apply-Combine):</strong> Given campus solar inverter readings in <code>solar_df</code>, group by <code>"zone"</code> to calculate the mean <code>"power_kw"</code> per zone, then print the best-performing zone name and its mean rounded to 1 decimal place.</p>
 <pre data-py-exercise="true" data-py-expected="Best Zone=South, Mean=6.1" data-py-hint="Compute zone_avg = solar_df.groupby('zone')['power_kw'].mean(), then use zone_avg.idxmax() and zone_avg.max()." data-py-solution="import pandas as pd\n\nsolar_df = pd.DataFrame({\n    'inverter': ['INV-1', 'INV-2', 'INV-3', 'INV-4', 'INV-5', 'INV-6'],\n    'zone': ['North', 'North', 'South', 'South', 'East', 'East'],\n    'power_kw': [4.2, 5.0, 6.4, 5.8, 3.9, 4.5]\n})\n\nzone_avg = solar_df.groupby('zone')['power_kw'].mean()\nprint(f'Best Zone={zone_avg.idxmax()}, Mean={zone_avg.max():.1f}')"><code class="language-python">import pandas as pd
 
 solar_df = pd.DataFrame({
@@ -751,7 +728,7 @@ plt.show()
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 5 (Live Matplotlib Plot):</strong> Complete the Object-Oriented Matplotlib code below to plot <code>loss</code> vs. <code>epochs</code> with circular markers (<code>marker='o'</code>), title <code>"Training Loss Curve"</code>, axis labels, and call <code>plt.show()</code> so your chart renders right below the editor.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 4 (Live Matplotlib Plot):</strong> Complete the Object-Oriented Matplotlib code below to plot <code>loss</code> vs. <code>epochs</code> with circular markers (<code>marker='o'</code>), title <code>"Training Loss Curve"</code>, axis labels, and call <code>plt.show()</code> so your chart renders right below the editor.</p>
 <pre data-py-exercise="true" data-py-expected="Final loss=0.16" data-py-require-plot="true" data-py-hint="Call ax.plot(epochs, loss, marker='o'), set ax.set_title('Training Loss Curve'), ax.set_xlabel('Epoch'), ax.set_ylabel('Loss'), and finish with plt.show()." data-py-solution="import matplotlib.pyplot as plt\n\nepochs = [1, 2, 3, 4, 5]\nloss = [0.92, 0.64, 0.41, 0.25, 0.16]\n\nfig, ax = plt.subplots(figsize=(7, 3.5))\nax.plot(epochs, loss, marker='o')\nax.set_title('Training Loss Curve')\nax.set_xlabel('Epoch')\nax.set_ylabel('Loss')\nax.grid(True, alpha=0.3)\nplt.show()\nprint(f'Final loss={loss[-1]:.2f}')"><code class="language-python">import matplotlib.pyplot as plt
 
 epochs = [1, 2, 3, 4, 5]
@@ -813,7 +790,7 @@ heavy_attacks = df[(df['label'] == 'suspicious') &amp; (df['byte_count'] &gt; 1_
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 6 (Real Dataset — <code>Week_2_Lab_Data.csv</code>):</strong> In the raw network log, protocol names have inconsistent casing (<code>'TCP'</code>, <code>'Tcp'</code>, <code>'tcp'</code>). Load <code>Week_2_Lab_Data.csv</code>, normalize the <code>protocol</code> column to uppercase, filter rows where <code>label == 'suspicious'</code> AND <code>protocol == 'TCP'</code>, and print the total count.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 5 (Real Dataset — <code>Week_2_Lab_Data.csv</code>):</strong> In the raw network log, protocol names have inconsistent casing (<code>'TCP'</code>, <code>'Tcp'</code>, <code>'tcp'</code>). Load <code>Week_2_Lab_Data.csv</code>, normalize the <code>protocol</code> column to uppercase, filter rows where <code>label == 'suspicious'</code> AND <code>protocol == 'TCP'</code>, and print the total count.</p>
 <pre data-py-exercise="true" data-py-expected="Suspicious TCP flows=316" data-py-hint="Normalize with df['protocol'] = df['protocol'].str.upper(), then filter using (df['label'] == 'suspicious') &amp; (df['protocol'] == 'TCP')." data-py-solution="import pandas as pd\n\ndf = pd.read_csv('Week_2_Lab_Data.csv')\ndf['protocol'] = df['protocol'].str.upper()\nsusp_tcp = df[(df['label'] == 'suspicious') &amp; (df['protocol'] == 'TCP')]\nprint(f'Suspicious TCP flows={len(susp_tcp)}')"><code class="language-python">import pandas as pd
 
 df = pd.read_csv("Week_2_Lab_Data.csv")
