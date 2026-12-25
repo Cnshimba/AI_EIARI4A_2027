@@ -3,22 +3,20 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 10 Slides - Slides</title>
+    <title>Module 10 Slides - Embedded &amp; Edge AI</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
         body {
             font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
             background: #1a1a2e;
             color: #ffffff;
             padding: 40px 20px;
         }
-        
         .slide {
             min-height: 100vh;
             max-width: 1200px;
             margin: 0 auto 40px auto;
-            padding: 80px 100px;
+            padding: 70px 90px;
             background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
             border-radius: 20px;
             box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
@@ -26,213 +24,250 @@
             flex-direction: column;
             justify-content: center;
         }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        code {
-            font-family: 'Courier New', monospace;
-            background: rgba(0, 0, 0, 0.3);
-            color: #f472b6;
-            padding: 2px 8px;
-            border-radius: 4px;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 20px;
-            border-radius: 5px;
-            margin: 20px 0;
-            overflow-x: auto;
-        }
-        
-        pre code {
-            color: #38bdf8;
-            background: none;
-            padding: 0;
-        }
-        
-        .footer-note {
-            margin-top: auto;
-            text-align: center;
-            font-size: 0.9em;
-            opacity: 0.6;
-            color: #c9984a;
-        }
-        
-        .grid-2 {
-            display: grid;
-            grid-template-columns: 1fr 1fr;
-            gap: 40px;
-        }
-        
-        .back-link {
-            display: inline-block;
-            color: #c9984a;
-            text-decoration: none;
-            margin-bottom: 20px;
-            font-weight: bold;
-        }
-        
-        .back-link:hover {
-            color: #ffffff;
-        }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
+        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
+        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.45em; color: #ffffff; }
+        h2 { font-size: 2.5em; color: #c9984a; margin-bottom: 30px; border-bottom: 4px solid #c9984a; padding-bottom: 16px; }
+        h3 { font-size: 1.75em; color: #38bdf8; margin-top: 20px; margin-bottom: 14px; }
+        p { font-size: 1.35em; line-height: 1.7; margin-bottom: 18px; }
+        ul, ol { font-size: 1.32em; margin-left: 42px; margin-bottom: 20px; line-height: 1.7; }
+        li { margin-bottom: 12px; }
+        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
+        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 18px; border-radius: 6px; margin: 16px 0; overflow-x: auto; font-size: 1.05em; }
+        pre code { color: #38bdf8; background: none; padding: 0; }
+        .footer-note { margin-top: auto; padding-top: 20px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 36px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 22px; }
+        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
+        .back-link:hover { color: #ffffff; }
+        table { width: 100%; border-collapse: collapse; margin: 14px 0; font-size: 1.15em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 12px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 12px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
     <script>
-        window.MathJax = {
-            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] }
-        };
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
 
     <div class="slide title-slide">
-        <a href="Module_10_Student_Notes.html" class="back-link">← Back to Student Notes</a>
+        <a href="Module_10_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
         <h1>Module 10: Embedded AI &amp; Edge Deployment</h1>
-        <p><em>From Notebook to the Real World: Running AI on Hardware</em></p>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <p><em>TinyML on Microcontrollers, Raspberry Pi 5 Gateways &amp; Jetson TensorRT</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
     </div>
 
     <div class="slide">
-        <h2>Why Edge AI?</h2>
-        <p>In classical engineering systems, streaming massive sensor bandwidth to the cloud introduces several bottlenecks:</p>
+        <h2>1. Why Edge AI &amp; TinyML?</h2>
+        <p>Cloud clusters train foundation models, but real-world engineering systems face four hard barriers:</p>
         <ul>
-            <li><strong>Latency</strong>: Real-time decision systems need low-microsecond reactions.</li>
-            <li><strong>Connectivity</strong>: Bandwidth is expensive and internet connections can drop out in the field.</li>
-            <li><strong>Data Privacy</strong>: Regulations mandate local data residency.</li>
+            <li><strong>Hard Real-Time Latency:</strong> Robotics &amp; safety interlocks need &lt;35 ms reaction times—impossible over a 120 ms cloud round-trip.</li>
+            <li><strong>Connectivity &amp; Bandwidth:</strong> Mines, substations, and farms face outages; raw 640&times;480 video consumes ~27.6 MB/s.</li>
+            <li><strong>Privacy &amp; POPIA Compliance:</strong> Infer locally in SRAM and discard raw camera/mic frames immediately.</li>
+            <li><strong>Power Economics:</strong> Local MCU inference burns <strong>10&times;–100&times; less energy</strong> than streaming raw data over Wi-Fi/4G!</li>
         </ul>
-        <p><strong>Solution</strong>: Edge Inference runs trained neural networks locally on microcontrollers, systems-on-chips, and ASICs.</p>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+
     <div class="slide">
-        <h2>Hardware Platform Landscape</h2>
+        <h2>2. Right-Sizing the Embedded Compute Tier</h2>
+        <table>
+            <thead>
+                <tr><th>Tier</th><th>Hardware &amp; Memory</th><th>Power</th><th>Runtime</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>ESP32-S3 (TinyML)</strong></td><td>Dual LX7 (240 MHz) + SIMD, 512 KB SRAM</td><td>&lt;0.4 W (sleep µW)</td><td>TFLite Micro (C++11)</td></tr>
+                <tr><td><strong>Raspberry Pi 5</strong></td><td>Quad Cortex-A76 (2.4 GHz), 4–8 GB RAM</td><td>5–15 W</td><td>ONNX, TFLite, YOLOv8, Ollama</td></tr>
+                <tr><td><strong>NVIDIA Jetson</strong></td><td>ARM + 128–1024 CUDA Cores, 4–8 GB</td><td>5–15 W</td><td>TensorRT, GStreamer NVMM, ROS2</td></tr>
+            </tbody>
+        </table>
+        <p><strong>Golden Rule:</strong> Match compute to constraints—never deploy a 15 W SBC where a 0.2 W MCU suffices, and never squeeze HD multi-object tracking into 512 KB SRAM.</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>3. Practical ESP32-S3 TinyML Applications</h2>
         <div class="grid-2">
-            <div>
-                <h3>1. Gateway Nodes</h3>
+            <div class="card">
+                <h3>Industrial &amp; Energy</h3>
                 <ul>
-                    <li><strong>Raspberry Pi 5</strong>: High-performance general-purpose CPU. Perfect for local servers, coordinating node sockets, and hosting MQTT brokers.</li>
-                    <li><strong>NVIDIA Jetson Nano</strong>: GPU-parallelized vector processor (128 CUDA cores). Tailored for high-throughput local computer vision and TensorRT.</li>
+                    <li><strong>Predictive Maintenance:</strong> IMU vibration FFT + 1D-CNN detecting motor/pump bearing wear (~20 KB Flash, &lt;5 ms).</li>
+                    <li><strong>Smart Grid &amp; Solar:</strong> Current/voltage anomaly triggers for off-grid inverters (~15 KB Flash).</li>
+                    <li><strong>Analogue Gauge Reader:</strong> 96&times;96 camera digitizing legacy substation dial meters.</li>
                 </ul>
             </div>
-            <div>
-                <h3>2. Low-Power Edge Nodes</h3>
+            <div class="card">
+                <h3>Audio, Safety &amp; Field IoT</h3>
                 <ul>
-                    <li><strong>ESP32-S3 (TinyML)</strong>: Dual-core microcontroller with custom vector instructions. Runs neural networks in &lt;512KB RAM at sub-watt power budgets.</li>
-                    <li><strong>Active Sensors</strong>: Captures direct physical feeds (camera, sound) locally at the source, sleeping until alerts trigger.</li>
+                    <li><strong>Audio Keyword &amp; Arc-Fault:</strong> I2S mic + MFCC spectrogram (~30 KB Flash) for hands-free commands or arcing/glass-break alerts.</li>
+                    <li><strong>Wearable Man-Down / Gestures:</strong> Accelerometer fall detection with BLE/LoRa SOS.</li>
+                    <li><strong>Visual Wake Words:</strong> 96&times;96 person guard waking a gateway via 48-byte UDP (Lab 1).</li>
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
     <div class="slide">
-        <h2>Physical Camera Pipelines</h2>
+        <h2>4. Practical Raspberry Pi 5 Edge AI Applications</h2>
         <div class="grid-2">
-            <div>
-                <h3>Raspberry Pi 5</h3>
+            <div class="card">
+                <h3>Vision &amp; Automation</h3>
                 <ul>
-                    <li><strong>libcamera Framework</strong>: Modern media controller driver architecture (replaces legacy <code>raspistill</code>).</li>
-                    <li>Supports V4L2 standard USB webcams and CSI camera modules directly.</li>
+                    <li><strong>Cascading IoT Gateway (Lab 2):</strong> Aggregates ESP32 UDP/MQTT alerts &amp; verifies via YOLOv8n.</li>
+                    <li><strong>PCB &amp; Factory Quality Station:</strong> ONNX Runtime / MobileNetV2 defect inspection with HDMI UI.</li>
+                    <li><strong>ANPR &amp; Smart Access:</strong> <code>libcamera</code> + YOLOv8 plate detector + OCR + boom-gate relay.</li>
                 </ul>
             </div>
-            <div>
-                <h3>NVIDIA Jetson Nano</h3>
+            <div class="card">
+                <h3>GenAI, SCADA &amp; AgriTech</h3>
                 <ul>
-                    <li><strong>GStreamer Acceleration</strong>: Directs raw CSI frames to NVMM hardware GPU buffers.</li>
-                    <li>Avoids CPU bottlenecks with direct GPU formatting and BGR conversions inside OpenCV.</li>
+                    <li><strong>Offline Local SLM Kiosk:</strong> Ollama (Phi-3 / Llama-3.2-3B) + Whisper + local PDF RAG (POPIA-safe!).</li>
+                    <li><strong>Substation SCADA Hub:</strong> Modbus telemetry + Scikit-Learn/ONNX load forecasting &amp; drift alerts.</li>
+                    <li><strong>Smart Greenhouse Controller:</strong> Leaf-disease CNN + Grad-CAM + automated irrigation relays.</li>
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
     <div class="slide">
-        <h2>Smart IoT Edge Gateways</h2>
-        <p>Instead of continuous power-hungry high-res processing, we deploy a **Hierarchical Alert Network**:</p>
+        <h2>5. Inside TensorFlow Lite for Microcontrollers (TFLM)</h2>
+        <p>Why standard TensorFlow/PyTorch cannot run on an MCU—and how TFLM solves it:</p>
         <ul>
-            <li><strong>Low-Power Guards (ESP32-S3)</strong>: Process local 96x96 grayscale feeds. When motion is classified, wakes radio to emit a 48-byte UDP flag.</li>
-            <li><strong>Smart Gateway (RPi5 / Jetson)</strong>: Standard standby mode. When UDP socket triggers occur, starts active high-res YOLOv8 verification.</li>
-            <li><strong>Optimizes Bandwidth &amp; Power</strong>: Reduces continuous network utilization by over 99%!</li>
+            <li><strong>No OS or Filesystem:</strong> Convert <code>.tflite</code> into a C byte array via <code>xxd -i</code> compiled straight into Flash.</li>
+            <li><strong>Zero-Copy FlatBuffers:</strong> Interpreter reads weights directly from Flash—no JSON/protobuf unpacking into SRAM!</li>
+            <li><strong>No <code>malloc()</code> / Heap Fragmentation:</strong> Pre-allocate one static <code>alignas(16) uint8_t tensor_arena[N]</code>; <code>AllocateTensors()</code> plans and reuses activation buffers once at startup.</li>
+            <li><strong>OpResolver Pruning:</strong> Replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver&lt;N&gt;</code> registering only the layers your model uses—saving 100+ KB of Flash.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
     <div class="slide">
-        <h2>Model Optimization: Quantization</h2>
-        <p>Quantization maps continuous 32-bit floating point weights (FP32) to smaller discrete values, typically 8-bit integers (INT8):</p>
-        <pre><code>q = round(r / S) + Z</code></pre>
-        <p>Where mathematical components represent:</p>
+        <h2>6. Model Optimization: Affine INT8 Quantization</h2>
+        <p>Maps FP32 weights &amp; activations $[r_{\min}, r_{\max}]$ into compact 8-bit integers $[q_{\min}, q_{\max}]$:</p>
+        <pre><code>q = clip(round(r / S) + Z, -128, 127)    |    r_hat = S * (q - Z)</code></pre>
         <ul>
-            <li><strong>$r$</strong>: Original FP32 float weight.</li>
-            <li><strong>$S$</strong>: Scale factor (maps range onto integer grid).</li>
-            <li><strong>$Z$</strong>: Zero-point offset.</li>
+            <li><strong>Scale $S$</strong> = $(r_{\max} - r_{\min}) / (q_{\max} - q_{\min})$; <strong>Zero-Point $Z$</strong> keeps real $0.0$ exact (critical for Conv2D zero-padding!).</li>
+            <li><strong>Dynamic Range PTQ:</strong> Weights INT8 only (easiest for Pi 5 CPU).</li>
+            <li><strong>Full-Integer INT8 PTQ:</strong> Weights + Activations + I/O in INT8 using a <code>representative_dataset</code> (required for ESP32-S3 / NPUs!).</li>
+            <li><strong>Quantization-Aware Training (QAT):</strong> Simulates rounding noise during fine-tuning if PTQ drops accuracy &gt;1–2%.</li>
         </ul>
-        <p><strong>Impact</strong>: Reduces memory size exactly <strong>4&times;</strong>, speeds up mathematical computing, and allows high throughput execution on INT8-only ASICs.</p>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
     <div class="slide">
-        <h2>Practical Laboratories</h2>
+        <h2>7. Pruning &amp; Depthwise Separable Convolutions</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Pruning</h3>
+                <ul>
+                    <li><strong>Unstructured Pruning:</strong> Zeroes individual small weights ($|W_{ij}| &lt; \tau$)—shrinks compressed OTA size, needs sparse kernels for speedup.</li>
+                    <li><strong>Structured Channel Pruning:</strong> Removes entire filters—immediately speeds up dense CPU/GPU execution.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Depthwise Separable Conv2D</h3>
+                <ul>
+                    <li>Splits a $3\times 3$ Conv into a <strong>spatial depthwise filter</strong> ($K^2 C_{\text{in}}$) + <strong>$1\times 1$ pointwise mixer</strong> ($C_{\text{in}} C_{\text{out}}$).</li>
+                    <li>Cuts parameters &amp; MACs by <strong>8&times;–9&times;</strong>—making MobileNetV1/V2 fit inside ESP32-S3!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>8. Embedded Budgeting: Flash vs. Peak Activation SRAM</h2>
+        <p>Checking only the <code>.tflite</code> file size (Flash) is a classic trap—<strong>Peak Activation RAM</strong> inside the Tensor Arena often breaks deployments first!</p>
+        <pre><code>Layer Working SRAM ≈ Bytes(Input Tensor) + Bytes(Output Tensor)</code></pre>
         <ul>
-            <li><strong>Lab 1: ESP32-S3 TinyML Node</strong>: Flash/simulate a local person classification loop on a 96x96 grayscale camera stream and emit UDP trigger packets.</li>
-            <li><strong>Lab 2: RPi 5 Smart Gateway</strong>: Listen on background UDP sockets. Upon node triggers, launch local YOLOv8 visual double-checks.</li>
-            <li><strong>Lab 3: Jetson Nano Hub</strong>: Compile ONNX models into accelerated TensorRT GPU engine files, utilize GStreamer pipes, and actuate physical LEDs.</li>
+            <li><strong>Early-Layer Bottleneck:</strong> A $96\times 96\times 16$ INT8 feature map takes <strong>144 KB SRAM</strong>! Adding <code>stride=2</code> in Conv1 cuts it 4&times; to 36 KB.</li>
+            <li><strong>Ballpark Targets:</strong> IMU/Audio (~20 KB Flash / ~15 KB RAM) &bull; 96&times;96 Person Detection (~250 KB / ~100 KB) &bull; YOLOv8n (~3–6 MB / ~100 MB RAM).</li>
+            <li><strong>Latency:</strong> Estimate from total MACs &amp; clock rate; benchmark <strong>P95 tail latency</strong>, not just average FPS.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology - AI Module 2027</div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>9. Energy Economics, Duty Cycling &amp; Cascading Design</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Where Battery Power Goes</h3>
+                <ul>
+                    <li>MCU Deep Sleep: <strong>~0.01 mW</strong></li>
+                    <li>ESP32-S3 Active Inference: <strong>~100–250 mW</strong></li>
+                    <li>Camera Sensor (OV2640): <strong>~150 mW</strong></li>
+                    <li>Wi-Fi / 4G TX Radio: <strong>500–1,200 mW</strong></li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Two Power Multipliers</h3>
+                <ul>
+                    <li><strong>Duty Cycling:</strong> Sleep 900 ms, wake 100 ms &rarr; ~9&times; longer battery life.</li>
+                    <li><strong>Cascading Architecture:</strong> ESP32-S3 guard runs 24/7 with Wi-Fi OFF; wakes RPi 5 / Jetson YOLOv8 via 48-byte UDP only on detection (&gt;99.9% bandwidth saved!).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>10. Camera Pipelines, TensorRT &amp; Safe GPIO Actuation</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Vision Acceleration</h3>
+                <ul>
+                    <li><strong>RPi 5 (<code>libcamera</code>):</strong> Modern Linux media controller for CSI &amp; V4L2 USB webcams.</li>
+                    <li><strong>Jetson Nano (GStreamer NVMM):</strong> Direct GPU YUV&rarr;BGR conversion saves 70% CPU.</li>
+                    <li><strong>ONNX &rarr; TensorRT:</strong> Layer fusion + FP16/INT8 CUDA kernels (40+ FPS).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Physical Control Safety</h3>
+                <ul>
+                    <li><strong>3.3 V GPIO Logic ONLY:</strong> Direct 5 V destroys ESP32/RPi/Jetson pins—use opto-isolated relays!</li>
+                    <li><strong>Temporal Debouncing:</strong> Require high confidence across <em>N</em> consecutive frames before firing solenoids/alarms.</li>
+                    <li><strong>ROS2 Loops:</strong> Publish detections cleanly to control subscribers.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>11. Debugging Hardware Drops &amp; POPIA Privacy-by-Design</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Why 95% in Colab Drops to 50% on Device</h3>
+                <ul>
+                    <li><strong>Preprocessing Mismatch (#1 bug):</strong> BGR vs. RGB, <code>0..255</code> vs. <code>-128..127</code> INT8 shift, or wrong FFT rate.</li>
+                    <li><strong>Golden Test Vectors:</strong> Match desktop Python TFLite output before flashing C++.</li>
+                    <li><strong>Arena / Thermal / Drift:</strong> Check <code>AllocateTensors()</code>, heatsinks, and field confidence drift.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Privacy &amp; Embedded Security</h3>
+                <ul>
+                    <li><strong>On-Device Disposal (POPIA):</strong> Overwrite raw video/audio in SRAM milliseconds after inference; emit only anonymous event flags.</li>
+                    <li><strong>Hardware Security:</strong> Enable Flash Read-Out Protection / Encryption, Secure Boot, and signed OTA updates.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>12. Practical Laboratories (Weeks 12 &ndash; 13)</h2>
+        <ul>
+            <li><strong>Lab 1: ESP32-S3 TinyML Node &amp; INT8 Export:</strong> Build &amp; INT8-quantize a Depthwise-Separable CNN in Colab, generate C byte array (<code>xxd</code>), inspect <code>MicroMutableOpResolver</code> firmware, and run the 96&times;96 UDP trigger node.</li>
+            <li><strong>Lab 2: Raspberry Pi 5 Smart Gateway:</strong> Listen on background UDP sockets; upon ESP32 triggers, wake CSI/USB camera and execute local YOLOv8-nano verification.</li>
+            <li><strong>Lab 3: Jetson Nano Perceptual Hub:</strong> Compile ONNX &rarr; TensorRT GPU engine, stream via GStreamer NVMM, and actuate GPIO safely with debouncing.</li>
+        </ul>
+        <p><strong>Reminder:</strong> Submit <strong>Practical Assignment 2 (20%)</strong> in Week 13 &amp; complete the Module 10 Interactive Quiz ahead of Week 14 Theory Assessment 2!</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
 <script src="../../assets/slides.js"></script>

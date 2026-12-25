@@ -302,111 +302,483 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_10_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_10_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_10_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_10_Lab_1_ESP32_TinyML.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 10 – Lab 1</a><a href="Module_10_Lab_2_RPi5_Deployment.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 10 – Lab 2</a><a href="Module_10_Lab_3_Jetson_GPIO.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 10 – Lab 3</a>
     </div>
-</div><h2>Introduction to Edge AI</h2>
-<p>Modern machine learning models are typically trained on heavy cloud clusters featuring clusters of power-hungry NVIDIA A100 or H100 GPUs. While the cloud offers massive compute capabilities, deploying model inference in the cloud is not always feasible for real-world engineering systems due to three critical barriers:</p>
+</div><h2>1. Introduction to Edge AI &amp; Microcontroller Engineering</h2>
+<p>Modern machine learning models are typically trained on cloud clusters equipped with power-hungry NVIDIA A100 or H100 GPUs (300–700 W per card). While cloud clusters excel at training, running continuous inference in the cloud fails in many real-world electrical and computer systems engineering environments due to four hard constraints:</p>
 <ul>
-    <li><strong>Latency</strong>: An autonomous drone traveling at 15 m/s cannot afford a 100ms network round-trip to the cloud to identify an obstacle.</li>
-    <li><strong>Bandwidth &amp; Connectivity</strong>: Systems operating in remote fields, mines, or offshore sites often face limited or non-existent internet connections.</li>
-    <li><strong>Privacy &amp; Data Security</strong>: Streaming live video feeds or sensitive medical/industrial sensor telemetry to third-party servers raises legal and compliance issues.</li>
+    <li><strong>Hard Real-Time Latency:</strong> An autonomous drone flying at 15 m/s or a factory conveyor diverter with a 35 ms safety window cannot tolerate an 80–250 ms cellular/Wi-Fi round-trip to a remote server.</li>
+    <li><strong>Bandwidth &amp; Intermittent Connectivity:</strong> Underground mines, remote solar substations, and agricultural fields in South Africa often have zero or unreliable internet access—and streaming raw HD video consumes gigabytes per hour.</li>
+    <li><strong>Privacy &amp; POPIA Compliance:</strong> Streaming live security cameras, workplace audio, or patient telemetry to third-party cloud servers creates major legal and data-governance risks. Running inference locally lets you discard raw sensor frames immediately.</li>
+    <li><strong>Power &amp; Energy Economics:</strong> Battery- or solar-powered field sensors operate on milliwatt budgets. Running local inference on a microcontroller uses <strong>10&times; to 100&times; less energy</strong> than powering a Wi-Fi/4G radio to continuously stream raw sensor data.</li>
 </ul>
-<p><strong>Edge AI</strong> solves this by running inference locally on hardware embedded within the system itself.</p>
+<p><strong>Edge AI</strong> brings neural network inference directly onto embedded hardware—ranging from ultra-low-power microcontrollers (<strong>TinyML</strong>, &lt;0.5 W) up to Linux single-board computers (<strong>Raspberry Pi 5</strong>, ~5–15 W) and GPU edge hubs (<strong>NVIDIA Jetson</strong>, ~5–15 W).</p>
 
 <div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-700 my-6">
-    <h4 class="mt-0 font-bold text-primary dark:text-sky-400">Jargon Buster: Module 10 Key Terms</h4>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
+    <h4 class="mt-0 font-bold text-primary dark:text-sky-400">Jargon Buster: Module 10 Embedded AI Terms</h4>
+    <div class="grid grid-cols-1 md:grid-cols-2 gap-3 text-xs">
         <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Edge Inference</strong>: Running predictions locally on low-power device processors instead of cloud servers.
+            <strong>TinyML (TFLite Micro):</strong> Running quantized neural networks directly on bare-metal microcontrollers with kilobytes of RAM and milliwatt power budgets.
         </div>
         <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Model Optimization</strong>: Techniques to make model sizes smaller and computation faster with minimal accuracy loss.
+            <strong>Quantization (INT8):</strong> Mapping 32-bit floating-point weights and activations into 8-bit integers, shrinking model size 4&times; and accelerating integer SIMD math.
         </div>
         <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Quantization</strong>: Mapping continuous 32-bit floating point weights to lower precision integers (such as 8-bit).
+            <strong>FlatBuffers:</strong> Zero-copy binary serialization format used by <code>.tflite</code> files so an MCU can read model weights straight out of Flash without parsing into RAM.
         </div>
         <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Pruning</strong>: Systematically removing weights or entire connection channels that have minimal impact on predictions.
+            <strong>Tensor Arena:</strong> A fixed, pre-allocated byte array in SRAM used by TFLite Micro for input, output, and intermediate activation buffers—eliminating dynamic <code>malloc()</code>.
+        </div>
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>OpResolver Pruning:</strong> Registering only the specific mathematical layers (e.g., Conv2D, DepthwiseConv2D, Softmax) your model needs to slash firmware binary size.
+        </div>
+        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
+            <strong>Cascading Architecture:</strong> Pairing a milliwatt always-on MCU guard (ESP32-S3) that wakes a higher-power gateway (Raspberry Pi 5 / Jetson) only when an event occurs.
         </div>
     </div>
 </div>
 
-<h2>Embedded Hardware Platforms</h2>
-<p>Deploying AI to the edge requires specialized hardware tailored for parallel vector math under constrained power and memory budgets. Instead of high-level cloud abstractions, we work with three physical targets:</p>
+<h2>2. Embedded Hardware Platforms &amp; Real-World Applications</h2>
+<p>Good embedded AI engineering starts with <strong>right-sizing the compute tier</strong>: never put a 15 W Linux computer where a 0.2 W microcontroller will run for months on a battery, and never try to force a multi-stream HD object detector into 512 KB of SRAM.</p>
 
 <table class="w-full text-sm border-collapse my-6">
     <thead>
         <tr class="bg-primary text-white">
-            <th class="p-3 border text-left">Platform</th>
+            <th class="p-3 border text-left">Platform Tier</th>
             <th class="p-3 border text-left">Processor &amp; Memory</th>
             <th class="p-3 border text-left">Power Budget</th>
-            <th class="p-3 border text-left">Role in Smart IoT Gateways</th>
+            <th class="p-3 border text-left">Typical Inference Runtime</th>
+            <th class="p-3 border text-left">Sweet-Spot AI Workload</th>
         </tr>
     </thead>
     <tbody>
         <tr class="bg-white dark:bg-slate-800">
-            <td class="p-3 border font-bold">Raspberry Pi 5</td>
-            <td class="p-3 border">Quad-core ARM Cortex-A76 CPU (2.4GHz), 4GB/8GB RAM</td>
-            <td class="p-3 border">~15 Watts</td>
-            <td class="p-3 border"><strong>Smart Central Gateway</strong>: Collects low-power sensor alerts, verifies threats using YOLOv8, and hosts MQTT brokers/Web API services.</td>
+            <td class="p-3 border font-bold">ESP32-S3 (TinyML MCU)</td>
+            <td class="p-3 border">Xtensa LX7 Dual-Core (240 MHz) + Vector SIMD, 512 KB SRAM, 4–16 MB Flash (+ optional PSRAM)</td>
+            <td class="p-3 border">0.01 mW (sleep) – 0.4 W (active)</td>
+            <td class="p-3 border">TFLite Micro (C++11), ESP-DL, Edge Impulse C++ SDK</td>
+            <td class="p-3 border">Vibration/motor anomaly, keyword spotting, 96&times;96 person/gauge wake-word triggers, IMU gestures</td>
         </tr>
         <tr class="bg-slate-50 dark:bg-slate-900">
-            <td class="p-3 border font-bold">NVIDIA Jetson Nano</td>
-            <td class="p-3 border">ARM CPU + 128-core Maxwell GPU, 4GB RAM</td>
-            <td class="p-3 border">5–10 Watts</td>
-            <td class="p-3 border"><strong>GPU-Accelerated Perception Hub</strong>: Compiles high-speed TensorRT models, processes multi-stream feeds at 40+ FPS, and controls robotics.</td>
+            <td class="p-3 border font-bold">Raspberry Pi 5 (Linux SBC)</td>
+            <td class="p-3 border">Quad-core ARM Cortex-A76 (2.4 GHz), 4 GB / 8 GB LPDDR4X RAM, PCIe (optional AI HAT+ NPU)</td>
+            <td class="p-3 border">~5 – 15 W</td>
+            <td class="p-3 border">ONNX Runtime, TFLite, OpenCV, PyTorch CPU, Ollama (3B SLMs)</td>
+            <td class="p-3 border">Smart IoT gateways, YOLOv8n inspection, ANPR, local RAG/SLM kiosks, SCADA forecasting hubs</td>
         </tr>
         <tr class="bg-white dark:bg-slate-800">
-            <td class="p-3 border font-bold">ESP32-S3 (TinyML)</td>
-            <td class="p-3 border">Xtensa 32-bit LX7 Dual-Core with Vector Instructions, 512KB SRAM</td>
-            <td class="p-3 border">&lt; 0.5 Watts</td>
-            <td class="p-3 border"><strong>Intelligent Edge Trigger</strong>: Battery-powered camera (ESP-EYE) running continuous 5-FPS local person detection, streaming UDP alert flags.</td>
+            <td class="p-3 border font-bold">NVIDIA Jetson Nano / Orin Nano</td>
+            <td class="p-3 border">ARM CPU + 128-core Maxwell (or 1024-core Ampere) CUDA GPU, 4–8 GB Unified RAM</td>
+            <td class="p-3 border">5 – 15 W</td>
+            <td class="p-3 border">NVIDIA TensorRT (FP16/INT8), DeepStream, GStreamer NVMM, ROS2</td>
+            <td class="p-3 border">Multi-stream 30–60 FPS video analytics, robotics SLAM/navigation, real-time safety GPIO actuation</td>
         </tr>
     </tbody>
 </table>
 
-<h3>Real-World Engineering Scenario: Multi-Node Smart Gateway Network</h3>
-<p>To fully appreciate how embedded AI is changing engineering, let's examine exactly how these three boards work together in a cohesive, practical industrial security or automated agricultural network:</p>
+<h3>2.1 What Can You Build with an ESP32-S3? (Practical TinyML Applications)</h3>
+<p>Many students assume microcontrollers are "too weak for AI." In reality, the ESP32-S3 includes <strong>hardware vector/SIMD instructions</strong> specifically designed to accelerate 8-bit integer neural networks. Because it costs under R250 and sleeps in microamps, it unlocks industrial applications where a Linux computer is completely impractical:</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6 not-prose">
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">1. Industrial Predictive Maintenance</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Motor &amp; Pump Bearing Fault Detection</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Attach a 3-axis IMU (MPU6050/LSM6DS3) to an HVAC fan, conveyor motor, or water pump. Run FFT + a tiny 1D-CNN or Autoencoder directly on the ESP32-S3 to detect bearing wear, cavitation, or shaft imbalance weeks before catastrophic failure.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~15–25 KB Flash • ~12 KB RAM • &lt;5 ms</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">2. Audio &amp; Acoustic AI</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Keyword Spotting &amp; Arc-Fault Listening</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Connect an I2S MEMS microphone (INMP441) and convert 1-second audio windows into MFCC spectrograms. Classify offline voice commands (<em>"Stop"</em>, <em>"Inspect"</em>), glass breaks, electrical arcing, or chainsaw sounds in protected forests.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~20–40 KB Flash • ~18 KB RAM • ~15 ms</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">3. Ultra-Low-Power Vision</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Visual Wake Words &amp; Analogue Gauge Reader</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Pair an ESP32-S3 Sense / ESP-EYE (OV2640 camera) with a 96&times;96 grayscale MobileNetV1 to detect human presence at a remote fence, count foot traffic, or digitize legacy analogue pressure/substation dial meters automatically.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~200–300 KB Flash • ~100 KB RAM • ~150 ms</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">4. Smart Grid &amp; Solar Telemetry</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Inverter &amp; Power-Line Anomaly Trigger</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Sample current transformers (CTs), panel voltage, and heatsink temperature to classify shading vs. string-fuse failure or abnormal load spikes—sending compact MQTT/LoRa alerts only when anomalies occur.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~10–20 KB Flash • ~8 KB RAM • &lt;2 ms</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">5. Wearables &amp; Worker Safety</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Gesture Control &amp; Man-Down Fall Detection</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Run a tiny 1D-CNN on 3-axis accelerometer windows worn on a hard hat or wrist to distinguish normal walking from a worker fall or hand gesture—triggering an instant BLE/LoRa SOS beacon.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~18 KB Flash • ~10 KB RAM • ~3 ms</div>
+    </div>
+    <div class="bg-white dark:bg-slate-800 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-secondary mb-1">6. Precision Agriculture &amp; Environmental</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-sky-400 m-0 mb-1.5">Smart Soil, Gas &amp; Wildlife Traps</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0 mb-2">Fuse soil moisture, temperature, and VOC/gas sensor arrays (BME688) to classify crop water stress, early fire smoke, or livestock acoustic distress—operating for months off a small solar panel.</p>
+        <div class="text-[11px] font-mono text-emerald-700 dark:text-emerald-400">~12 KB Flash • ~8 KB RAM • &lt;2 ms</div>
+    </div>
+</div>
+
+<h3>2.2 Real-World Raspberry Pi 5 Edge AI Applications</h3>
+<p>With its quad-core Cortex-A76 CPU (2.4 GHz), 4–8 GB RAM, full Linux OS, dual CSI camera ports, Gigabit Ethernet, and PCIe lane (supporting an optional Hailo-8L AI HAT+ NPU at 13–26 TOPS), the <strong>Raspberry Pi 5</strong> bridges microcontroller fleets and heavy industrial AI. Beyond Lab 2's security gateway, engineers deploy Pi 5 systems for:</p>
+
+<div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4 my-6 not-prose">
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">1. Cascading IoT Hub (Lab 2)</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Multi-Node Verification Gateway</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Hosts an MQTT/UDP broker aggregating dozens of ESP32-S3 field nodes. Stays idle until triggered, then executes YOLOv8n/ONNX verification on high-resolution CSI/USB feeds and logs verified snapshots.</p>
+    </div>
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">2. Factory Automation</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Visual PCB &amp; Product Quality Inspection</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Mounted over an assembly bench with a CSI macro lens running quantized MobileNetV2/YOLOv8n via ONNX Runtime to flag missing PCB components, cracked bottles, or fruit defects with a live HDMI dashboard.</p>
+    </div>
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">3. Privacy-First GenAI (Links to Mod 9)</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Offline Local SLM &amp; Voice Assistant Kiosk</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Runs 4-bit quantized Small Language Models (Phi-3-mini / Llama-3.2-3B via Ollama) + Whisper speech-to-text + local RAG over PDF manuals for air-gapped factory floors, clinics, or campus helpdesks (100% POPIA compliant).</p>
+    </div>
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">4. Smart Campus &amp; Access Control</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Automated Number Plate Recognition (ANPR)</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Combines <code>libcamera</code> CSI capture + YOLOv8 plate detector + lightweight OCR to verify authorized vehicles in SQLite, log timestamps, and actuate a boom-gate relay through isolated GPIO.</p>
+    </div>
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">5. Energy &amp; SCADA Analytics</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Substation Load Forecasting &amp; Drift Hub</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Reads Modbus/RS-485 smart meters, runs Scikit-Learn / ONNX short-term load forecasting and anomaly detection (Track B4), serves a local FastAPI dashboard, and monitors deployed models for sensor drift.</p>
+    </div>
+    <div class="bg-slate-50 dark:bg-slate-800/80 p-4 rounded-xl border border-slate-200 dark:border-slate-700 shadow-sm">
+        <div class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400 mb-1">6. Smart Greenhouse &amp; Assistive Tech</div>
+        <h4 class="text-sm font-extrabold text-primary dark:text-white m-0 mb-1.5">Crop Disease Diagnostics &amp; Relay Control</h4>
+        <p class="text-xs text-slate-600 dark:text-slate-300 m-0">Classifies leaf blight using Transfer Learning (MobileNetV2 + Grad-CAM XAI) while simultaneously controlling ventilation fans and drip-irrigation valves based on sensor fusion—even with zero internet.</p>
+    </div>
+</div>
+
+<h3>2.3 Putting All Three Tiers Together: Our Multi-Node Smart Gateway Network</h3>
+<p>Across Labs 1–3, you will connect all three platforms into a single <strong>Hierarchical Cascading Alert Network</strong> used in modern industrial security and smart-facility monitoring:</p>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
     <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
         <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">1. ESP32-S3 — Low-Power Edge Guard</h4>
-        <p class="text-sm"><strong>The Hardware Setup:</strong> A compact, solar-recharged ESP32-S3 module featuring an on-board ESP-EYE camera lens, bolted above a remote walkway boundary.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> The ESP32-S3 runs an ultra-compact binary person classifier in 250KB of memory. To conserve its battery, the module keeps its Wi-Fi radio off. When local inference detects a person with &gt;85% confidence, it instantly wakes its transceiver and broadcasts a tiny 48-byte UDP packet: <code>{"alert": true, "confidence": 0.89}</code> to the central gateway IP.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 1</strong> builds this local TinyML capture loop and UDP socket emitter.</p>
+        <p class="text-sm"><strong>Hardware Setup:</strong> A compact, solar-recharged ESP32-S3 module with an on-board camera lens bolted above a remote walkway boundary.</p>
+        <p class="text-sm"><strong>Edge AI Role:</strong> Runs a quantized 96&times;96 binary person classifier inside &lt;250 KB SRAM with Wi-Fi off. Only when local confidence exceeds 85% does it wake its radio to emit a 48-byte UDP flag: <code>{"alert": true, "confidence": 0.89}</code>.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 1</strong> converts a model to INT8 TFLite + C array and runs the local TinyML UDP node.</p>
     </div>
 
     <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
         <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">2. Raspberry Pi 5 — Smart Verification Gateway</h4>
-        <p class="text-sm"><strong>The Hardware Setup:</strong> A central Raspberry Pi 5 gateway connected to a mains power line, running a background network socket receiver thread.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> The Pi 5 gateway operates in a low-compute state. When it receives a UDP alert from an ESP32 edge node, it triggers a local high-performance YOLOv8-nano verification model to process its own high-resolution CSI/USB camera feed. This double-checks the event (e.g. checking for authorized staff vs. an intruder) and logs the verified security frame.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 2</strong> implements this background thread receiver and YOLOv8 camera verification script.</p>
+        <p class="text-sm"><strong>Hardware Setup:</strong> A mains-powered central Raspberry Pi 5 running a background UDP/MQTT listener thread and CSI/USB camera.</p>
+        <p class="text-sm"><strong>Edge AI Role:</strong> Stays in low-compute standby until an ESP32 trigger arrives, then wakes a high-resolution YOLOv8-nano verification model to confirm the event and log verified security frames locally.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 2</strong> builds the threaded UDP receiver and YOLOv8 verification service.</p>
     </div>
 
     <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">3. Jetson Nano — Perceptual Control & Actuation Hub</h4>
-        <p class="text-sm"><strong>The Hardware Setup:</strong> A heavy-duty industrial perception node equipped with a wide-angle CSI ribbon camera and direct GPIO cabling connected to alert buzzers.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> The Jetson Nano processes incoming visual feeds and streams from multiple remote nodes. Running a GPU-accelerated TensorRT engine at 45 FPS, the system verifies critical high-risk events (e.g. a person stepping into an active forklift runway). On verification, it instantly asserts a physical GPIO pin HIGH, triggering a warning siren and lighting a red warning strobe.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 3</strong> compiles optimized TensorRT engines and controls breadboard LED/actuators via BCM GPIO Pin 18.</p>
+        <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">3. Jetson Nano — Perceptual Actuation Hub</h4>
+        <p class="text-sm"><strong>Hardware Setup:</strong> An industrial perception hub with a wide-angle CSI camera and isolated GPIO cabling to warning strobes/relays.</p>
+        <p class="text-sm"><strong>Edge AI Role:</strong> Runs a GPU-accelerated TensorRT engine at 40+ FPS with temporal debouncing; upon confirming a high-risk intrusion in an active forklift zone, asserts GPIO Pin 18 HIGH to trigger safety interlocks.</p>
+        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 3</strong> compiles TensorRT engines and drives physical GPIO actuators safely.</p>
     </div>
 </div>
 
-<h2>Physical Camera Interfaces &amp; Vision Pipelines</h2>
-<p>To acquire visual data at the edge, developers must understand the technical differences between camera interfaces and their hardware acceleration pipelines on the Pi 5 and Jetson platforms:</p>
+<h2>3. Inside TensorFlow Lite for Microcontrollers (TFLM Architecture)</h2>
+<p>Standard TensorFlow (~200+ MB) and even mobile TensorFlow Lite (~500 KB–2 MB) cannot run on a bare-metal microcontroller like the ESP32-S3 or ARM Cortex-M4. <strong>TensorFlow Lite for Microcontrollers (TFLM)</strong> was engineered from scratch around four strict embedded constraints:</p>
+<ol>
+    <li><strong>No Operating System or Filesystem:</strong> Microcontrollers often run bare-metal firmware or a minimal RTOS with no disk or file APIs.</li>
+    <li><strong>No Dynamic Memory Allocation (<code>malloc</code> / <code>new</code>):</strong> Industrial nodes must run continuously for months or years without rebooting. Repeated heap allocations fragment limited SRAM and eventually cause sudden out-of-memory crashes.</li>
+    <li><strong>No Guaranteed Floating-Point Unit (FPU):</strong> Core kernels are written for <strong>8-bit integer arithmetic</strong> so even ultra-cheap MCUs without hardware FPUs execute fast.</li>
+    <li><strong>Minimal Binary Footprint (&lt;20 KB Core):</strong> Avoids heavy C/C++ standard library linker dependencies (even <code>sprintf()</code> alone can consume 20 KB of Flash!).</li>
+</ol>
 
-<h3>1. Raspberry Pi 5 CSI and USB Camera Configurations</h3>
-<p>Modern Raspberry Pi kernels (running Bookworm OS) have deprecated the legacy camera libraries (such as <code>raspistill</code> and legacy PiCamera). They now run on the modern <strong>libcamera</strong> framework, which implements a standard Linux media controller API:</p>
-<ul>
-    <li><strong>Standard USB Cameras</strong>: Registered as a standard V4L2 device file (e.g. <code>/dev/video0</code>). Standard OpenCV <code>cv2.VideoCapture(0)</code> reads BGR frame buffers out of the box.</li>
-    <li><strong>CSI Ribbon Cameras</strong>: Requires enabling the overlay in <code>/boot/firmware/config.txt</code> (e.g. <code>dtoverlay=imx219</code> for the standard Camera Module V2). Test connections in the terminal:
-        <pre><code class="language-bash"># Check if camera driver is active and responsive
-libcamera-hello --list-cameras
+<h3>3.1 Zero-Copy FlatBuffers &amp; C Byte Arrays (<code>xxd -i</code>)</h3>
+<p>Because an MCU has no filesystem to call <code>open("model.tflite")</code>, we convert the compiled <code>.tflite</code> binary directly into a C/C++ source file containing a <code>const unsigned char</code> byte array using the Unix <code>xxd</code> utility:</p>
+
+<pre><code class="language-bash"># Convert quantized .tflite FlatBuffer into a C array compiled directly into MCU Flash
+xxd -i person_detect_int8.tflite > model_data.cc
 </code></pre>
-    </li>
+
+<p>The model uses Google's <strong>FlatBuffers</strong> serialization format, which is <strong>zero-copy</strong>: weights and graph metadata sit permanently inside read-only <strong>Flash (ROM)</strong> with memory alignment (<code>alignas(16)</code>), and the interpreter reads them directly in place without unpacking or copying them into precious SRAM!</p>
+
+<h3>3.2 The Static Tensor Arena &amp; <code>MicroMutableOpResolver</code></h3>
+<ul>
+    <li><strong>Static Tensor Arena (<code>uint8_t tensor_arena[N]</code>):</strong> Instead of calling <code>malloc()</code> during inference, the engineer reserves one fixed, contiguous byte array in SRAM at compile time. When <code>interpreter.AllocateTensors()</code> runs once during <code>setup()</code>, TFLM's memory planner maps every input, output, and temporary intermediate activation tensor into this arena—and <em>reuses</em> memory slots across sequential layers whose lifetimes do not overlap. If the arena is too small, <code>AllocateTensors()</code> fails immediately at startup rather than crashing randomly weeks later.</li>
+    <li><strong>OpResolver Pruning (<code>MicroMutableOpResolver</code> vs. <code>AllOpsResolver</code>):</strong> During prototyping, <code>AllOpsResolver</code> pulls in every neural network operator in the library, bloating firmware Flash by 100–300 KB. For production firmware, always switch to <code>tflite::MicroMutableOpResolver&lt;N&gt;</code> and register <em>only</em> the exact operations your model uses (e.g., <code>AddConv2D()</code>, <code>AddDepthwiseConv2D()</code>, <code>AddFullyConnected()</code>, <code>AddSoftmax()</code>).</li>
 </ul>
 
-<h3>2. NVIDIA Jetson Nano CSI Acceleration &amp; GStreamer Pipelines</h3>
-<p>Reading camera feeds on NVIDIA Jetson boards requires hardware acceleration to avoid overwhelming the CPU. CSI ribbon cameras stream raw YUV pixel blocks directly into Jetson's dedicated **NVMM** (NVIDIA Memory Management) hardware memory. We must use a specialized **GStreamer pipeline** string inside OpenCV to convert these raw buffers into BGR frame tensors using the GPU rather than the CPU:</p>
+<h3>3.3 Complete Annotated TFLM C++11 Inference Lifecycle</h3>
+<pre><code class="language-cpp">#include "tensorflow/lite/micro/micro_interpreter.h"
+#include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+#include "tensorflow/lite/schema/schema_generated.h"
+#include "model_data.h" // Generated via: xxd -i model_int8.tflite > model_data.cc
 
-<pre data-no-run="hardware"><code class="language-python"># GStreamer pipeline string for high-speed, GPU-accelerated CSI frames
+// 1. Pre-allocate static working SRAM (no malloc / zero heap fragmentation)
+constexpr int kTensorArenaSize = 80 * 1024; // 80 KB (tune down until AllocateTensors fails)
+alignas(16) uint8_t tensor_arena[kTensorArenaSize];
+
+void run_tinyml_inference(const int8_t* sensor_features, int num_features) {
+    // 2. Zero-copy map FlatBuffer directly from Flash
+    const tflite::Model* model = tflite::GetModel(g_model_data);
+    if (model->version() != TFLITE_SCHEMA_VERSION) return;
+
+    // 3. Register ONLY the ops this model uses (saves 100+ KB Flash vs AllOpsResolver)
+    static tflite::MicroMutableOpResolver<4> resolver;
+    resolver.AddConv2D();
+    resolver.AddDepthwiseConv2D();
+    resolver.AddFullyConnected();
+    resolver.AddSoftmax();
+
+    // 4. Build interpreter & plan all intermediate tensor offsets once
+    static tflite::MicroInterpreter interpreter(model, resolver, tensor_arena, kTensorArenaSize);
+    if (interpreter.AllocateTensors() != kTfLiteOk) return; // Arena too small!
+
+    // 5. Populate quantized INT8 input tensor (flattened row-major layout)
+    TfLiteTensor* input = interpreter.input(0);
+    for (int i = 0; i < num_features; ++i) {
+        input->data.int8[i] = sensor_features[i];
+    }
+
+    // 6. Execute forward pass (deterministic latency, zero dynamic allocation)
+    if (interpreter.Invoke() != kTfLiteOk) return;
+
+    // 7. Read & dequantize output score using tensor quantization params
+    TfLiteTensor* output = interpreter.output(0);
+    float prob = (output->data.int8[1] - output->params.zero_point) * output->params.scale;
+}
+</code></pre>
+
+<h2>4. Model Optimization &amp; Compression Engineering</h2>
+<p>Before a trained neural network ever touches an ESP32-S3, Raspberry Pi 5, or Jetson Nano, engineers shrink its memory footprint and compute operations (MACs) using three complementary techniques: <strong>Quantization</strong>, <strong>Pruning</strong>, and <strong>Efficient Architectures</strong>.</p>
+
+<h3>4.1 Affine Quantization Math (FP32 &rarr; INT8)</h3>
+<p>Standard deep learning weights and activations are stored as 32-bit floats (FP32 = 4 bytes/value). <strong>Quantization</strong> maps a real continuous interval $[r_{\min}, r_{\max}]$ onto compact 8-bit integers $[q_{\min}, q_{\max}]$ (signed INT8 $[-128, 127]$ or unsigned UINT8 $[0, 255]$):</p>
+
+$$ q = \text{clip}\!\left(\text{round}\!\left(\frac{r}{S}\right) + Z,\; q_{\min},\; q_{\max}\right), \qquad \hat{r} = S \cdot (q - Z) $$
+
+<ul>
+    <li>$S = \dfrac{r_{\max} - r_{\min}}{q_{\max} - q_{\min}}$ is the positive FP32 <strong>Scale</strong> (step size between adjacent integer codes).</li>
+    <li>$Z = \text{round}\!\left(\dfrac{-r_{\min}}{S}\right) + q_{\min}$ is the integer <strong>Zero-Point</strong> ensuring real zero ($r = 0.0$) is represented <em>exact</em> (critical for zero-padding in Conv2D layers!).</li>
+</ul>
+
+<p>Run the live Python cell below to observe INT8 affine quantization, dequantization reconstruction error, and the exact <strong>4&times; memory reduction</strong> directly in your browser:</p>
+
+<pre><code class="language-python">import numpy as np
+
+# Simulate a layer's FP32 weights (10,000 parameters)
+rng = np.random.default_rng(42)
+w_fp32 = rng.normal(loc=0.0, scale=0.35, size=10_000).astype(np.float32)
+
+# Compute asymmetric INT8 [-128, 127] scale S and zero-point Z
+q_min, q_max = -128, 127
+r_min, r_max = float(w_fp32.min()), float(w_fp32.max())
+S = (r_max - r_min) / (q_max - q_min)
+Z = int(np.round(-r_min / S)) + q_min
+
+# Quantize -> Store as int8 -> Dequantize back to float32
+w_int8 = np.clip(np.round(w_fp32 / S) + Z, q_min, q_max).astype(np.int8)
+w_dequant = (w_int8.astype(np.float32) - Z) * S
+
+mse = np.mean((w_fp32 - w_dequant) ** 2)
+max_err = np.max(np.abs(w_fp32 - w_dequant))
+
+print(f"FP32 Size : {w_fp32.nbytes:,} bytes ({w_fp32.nbytes/1024:.2f} KB)")
+print(f"INT8 Size : {w_int8.nbytes:,} bytes ({w_int8.nbytes/1024:.2f} KB) -> {w_fp32.nbytes/w_int8.nbytes:.1f}x smaller")
+print(f"Scale S   : {S:.6f} | Zero-Point Z : {Z}")
+print(f"Max Error : {max_err:.6f} | Quantization MSE : {mse:.8f}")
+</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Symmetric INT8 Quantization):</strong> Quantize the FP32 sensor-filter weights <code>w</code> using <strong>symmetric INT8</strong> (<code>scale = max(|w|) / 127.0</code>, <code>Z = 0</code>) into <code>np.int8</code> array <code>q</code>, reconstruct <code>w_hat = q.astype(np.float32) * scale</code>, and print the compression ratio (<code>w.nbytes // q.nbytes</code>) and maximum absolute error rounded to 4 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Ratio=4x MaxErr=0.0029" data-py-hint="Compute scale = np.max(np.abs(w)) / 127.0, q = np.round(w / scale).astype(np.int8), w_hat = q.astype(np.float32) * scale, and max_err = np.max(np.abs(w - w_hat))." data-py-solution="import numpy as np\nw = np.array([-0.85, -0.32, 0.0, 0.44, 0.91, -0.17], dtype=np.float32)\nscale = np.max(np.abs(w)) / 127.0\nq = np.round(w / scale).astype(np.int8)\nw_hat = q.astype(np.float32) * scale\nmax_err = float(np.max(np.abs(w - w_hat)))\nprint(f'Ratio={w.nbytes // q.nbytes}x MaxErr={max_err:.4f}')"><code class="language-python">import numpy as np
+
+w = np.array([-0.85, -0.32, 0.0, 0.44, 0.91, -0.17], dtype=np.float32)
+
+# TODO: Compute symmetric INT8 scale, quantized int8 array q, and max reconstruction error
+scale = 1.0
+q = np.zeros_like(w, dtype=np.int8)
+w_hat = q.astype(np.float32) * scale
+max_err = float(np.max(np.abs(w - w_hat)))
+
+print(f"Ratio={w.nbytes // q.nbytes}x MaxErr={max_err:.4f}")
+</code></pre>
+</div>
+
+<h3>4.2 Quantization Modes: Dynamic Range vs. Full Integer PTQ vs. QAT</h3>
+<table class="w-full text-sm border-collapse my-6">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-3 border text-left">Quantization Mode</th>
+            <th class="p-3 border text-left">What Is Quantized?</th>
+            <th class="p-3 border text-left">Calibration / Retraining?</th>
+            <th class="p-3 border text-left">Target Hardware</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Dynamic Range PTQ</td>
+            <td class="p-3 border">Weights &rarr; INT8; Activations stay FP32 (quantized on the fly)</td>
+            <td class="p-3 border">None (easiest 1-line flag)</td>
+            <td class="p-3 border">Raspberry Pi 5 / Mobile CPU</td>
+        </tr>
+        <tr class="bg-slate-50 dark:bg-slate-900">
+            <td class="p-3 border font-bold">Full Integer INT8 PTQ</td>
+            <td class="p-3 border"><strong>Weights + Activations + I/O &rarr; INT8</strong></td>
+            <td class="p-3 border">Requires 100–500 sample <code>representative_dataset</code> to calibrate activation min/max</td>
+            <td class="p-3 border"><strong>ESP32-S3 (TFLM)</strong>, Edge TPUs, NPUs, Integer-only MCUs</td>
+        </tr>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Quantization-Aware Training (QAT)</td>
+            <td class="p-3 border">Weights + Activations simulated in INT8 <em>during</em> fine-tuning</td>
+            <td class="p-3 border">Fine-tunes with fake-quantization nodes so weights adapt to rounding noise</td>
+            <td class="p-3 border">Tiny/sensitive CNNs where PTQ drops accuracy &gt;1–2%</td>
+        </tr>
+    </tbody>
+</table>
+
+<h4>Production Full-Integer INT8 Conversion Pipeline (Keras &rarr; <code>.tflite</code> &rarr; C Array)</h4>
+<p>Notice that a bare <code>TFLiteConverter.from_keras_model(model).convert()</code> produces an <strong>unquantized FP32</strong> file! To deploy onto an ESP32-S3 or NPU, you must pass a <strong>representative calibration dataset</strong> and enforce INT8 operations:</p>
+
+<pre data-no-run="colab"><code class="language-python">import tensorflow as tf
+import numpy as np
+
+# 1. Load trained Keras model (e.g., 96x96 grayscale person detector or IMU CNN)
+model = tf.keras.models.load_model("tiny_model_fp32.keras")
+
+# 2. Representative dataset generator (100-300 real training samples calibrate activation ranges S & Z)
+def representative_data_gen():
+    for sample in X_train[:200]:
+        yield [np.expand_dims(sample, axis=0).astype(np.float32)]
+
+# 3. Configure Full-Integer INT8 Post-Training Quantization
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_data_gen
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+
+tflite_int8_model = converter.convert()
+
+# 4. Save binary FlatBuffer & inspect compression ratio
+with open("tiny_model_int8.tflite", "wb") as f:
+    f.write(tflite_int8_model)
+
+print(f"INT8 TFLite Model Size: {len(tflite_int8_model) / 1024:.2f} KB")
+# 5. Next step in terminal/Colab: !xxd -i tiny_model_int8.tflite > model_data.cc
+</code></pre>
+
+<h3>4.3 Pruning &amp; Depthwise Separable Convolutions</h3>
+<ul>
+    <li><strong>Magnitude Pruning:</strong> Removes redundant weights whose magnitude falls below a threshold ($M_{ij} = 0$ if $|W_{ij}| &lt; \tau$). <em>Unstructured pruning</em> zeroes individual scattered weights (shrinks compressed ZIP/OTA size, but standard CPUs still multiply zeros); <em>Structured channel pruning</em> removes entire filters, shrinking dense tensor dimensions for immediate wall-clock speedup on Raspberry Pi and Jetson!</li>
+    <li><strong>Depthwise Separable Convolutions (MobileNet Secret):</strong> A standard $K \times K$ Conv2D taking $C_{\text{in}}$ channels to $C_{\text{out}}$ channels performs $K^2 \cdot C_{\text{in}} \cdot C_{\text{out}}$ MACs per output pixel. A <strong>Depthwise Separable Conv2D</strong> splits this into (1) a per-channel $K \times K$ spatial filter ($K^2 \cdot C_{\text{in}}$) followed by (2) a $1 \times 1$ pointwise channel mixer ($C_{\text{in}} \cdot C_{\text{out}}$)—cutting compute and parameters by <strong>8&times; to 9&times;</strong> for a $3 \times 3$ kernel!</li>
+</ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Depthwise Separable Speedup):</strong> For a $3 \times 3$ convolution layer with <code>C_in = 32</code> input channels and <code>C_out = 64</code> output channels (ignoring biases), compute the parameter count for a <strong>Standard Conv2D</strong> (<code>std_params</code>), a <strong>Depthwise Separable Conv2D</strong> (<code>dw_sep_params</code>), and the reduction factor (<code>speedup = std_params / dw_sep_params</code>).</p>
+<pre data-py-exercise="true" data-py-expected="Std=18432 DWSep=2336 Reduction=7.9x" data-py-hint="std_params = K * K * C_in * C_out; dw_sep_params = (K * K * C_in) + (C_in * C_out); speedup = std_params / dw_sep_params." data-py-solution="K, C_in, C_out = 3, 32, 64\nstd_params = K * K * C_in * C_out\ndw_sep_params = (K * K * C_in) + (C_in * C_out)\nspeedup = std_params / dw_sep_params\nprint(f'Std={std_params} DWSep={dw_sep_params} Reduction={speedup:.1f}x')"><code class="language-python">K, C_in, C_out = 3, 32, 64
+
+# TODO: Compute standard Conv2D params, Depthwise Separable params, and reduction ratio
+std_params = 0
+dw_sep_params = 0
+speedup = 0.0
+
+print(f"Std={std_params} DWSep={dw_sep_params} Reduction={speedup:.1f}x")
+</code></pre>
+</div>
+
+<h2>5. Embedded Resource Budgeting: Memory, Latency &amp; Energy</h2>
+<p>Deploying successfully to an MCU or SBC is an <strong>engineering budgeting exercise</strong>. Even if your model hits 98% accuracy in Colab, it fails completely if it exceeds Flash, overflows SRAM, misses its latency deadline, or kills the battery in 4 hours.</p>
+
+<h3>5.1 Memory Budgeting: Flash (ROM) vs. Peak Activation SRAM</h3>
+<p>A common beginner mistake is checking only the <code>.tflite</code> file size (which lives in <strong>Flash</strong>) and forgetting <strong>Peak Activation RAM</strong> (which lives in <strong>SRAM</strong> inside the Tensor Arena). During a layer's execution, SRAM must hold <em>both</em> that layer's input tensor and its output tensor simultaneously:</p>
+
+$$ \text{Layer Working SRAM} \approx \text{Bytes}(\text{Input Tensor}) + \text{Bytes}(\text{Output Tensor}) $$
+
+<p>Because early CNN layers operate on large spatial feature maps (e.g., $96 \times 96 \times 16$ bytes = 144 KB!), <strong>Layer 1 often dictates your entire Tensor Arena size</strong>—even if the model's total weights are only 30 KB! Using <code>stride=2</code> in the first convolution immediately cuts early activation RAM by 4&times;.</p>
+
+<table class="w-full text-sm border-collapse my-6">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-3 border text-left">Application Class</th>
+            <th class="p-3 border text-left">Typical Input</th>
+            <th class="p-3 border text-left">INT8 Flash (Model)</th>
+            <th class="p-3 border text-left">Peak SRAM (Arena)</th>
+            <th class="p-3 border text-left">Minimum Hardware</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Vibration / Sensor Anomaly</td>
+            <td class="p-3 border">128-sample 3-axis IMU</td>
+            <td class="p-3 border">~15 – 25 KB</td>
+            <td class="p-3 border">~8 – 15 KB</td>
+            <td class="p-3 border">ESP32-S3 / Cortex-M4</td>
+        </tr>
+        <tr class="bg-slate-50 dark:bg-slate-900">
+            <td class="p-3 border font-bold">Audio Keyword Spotting</td>
+            <td class="p-3 border">49&times;40 MFCC Spectrogram</td>
+            <td class="p-3 border">~20 – 50 KB</td>
+            <td class="p-3 border">~15 – 30 KB</td>
+            <td class="p-3 border">ESP32-S3 / Cortex-M4</td>
+        </tr>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Person / Gauge Detection</td>
+            <td class="p-3 border">96&times;96&times;1 Grayscale</td>
+            <td class="p-3 border">~200 – 300 KB</td>
+            <td class="p-3 border">~80 – 130 KB</td>
+            <td class="p-3 border">ESP32-S3 (512 KB SRAM)</td>
+        </tr>
+        <tr class="bg-slate-50 dark:bg-slate-900">
+            <td class="p-3 border font-bold">Multi-Class YOLOv8n Vision</td>
+            <td class="p-3 border">640&times;640&times;3 RGB</td>
+            <td class="p-3 border">~3.2 – 6.5 MB</td>
+            <td class="p-3 border">~80 – 200 MB</td>
+            <td class="p-3 border">Raspberry Pi 5 / Jetson</td>
+        </tr>
+    </tbody>
+</table>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (ESP32-S3 Peak SRAM Arena Feasibility):</strong> An INT8 96&times;96 grayscale CNN has three sequential tensor shapes (in bytes, 1 byte/element): <code>Input (96, 96, 1)</code> &rarr; <code>Conv1_s2 (48, 48, 16)</code> &rarr; <code>Conv2_s2 (24, 24, 32)</code>. Compute the working SRAM (input + output bytes) for each layer transition, find the <strong>peak working SRAM in KB</strong> (divide by 1024), and check whether it fits inside a <code>100 KB</code> Tensor Arena budget.</p>
+<pre data-py-exercise="true" data-py-expected="PeakKB=54.0 Fits=True" data-py-hint="Multiply dimensions for each tensor size in bytes, compute layer1 = s0 + s1 and layer2 = s1 + s2, then peak_kb = max(layer1, layer2) / 1024.0." data-py-solution="s0 = 96 * 96 * 1\ns1 = 48 * 48 * 16\ns2 = 24 * 24 * 32\npeak_bytes = max(s0 + s1, s1 + s2)\npeak_kb = peak_bytes / 1024.0\nfits = peak_kb <= 100.0\nprint(f'PeakKB={peak_kb:.1f} Fits={fits}')"><code class="language-python">s0 = 96 * 96 * 1    # Input tensor bytes (INT8)
+s1 = 48 * 48 * 16   # After Conv1 (stride=2) bytes (INT8)
+s2 = 24 * 24 * 32   # After Conv2 (stride=2) bytes (INT8)
+
+# TODO: Compute peak working SRAM across adjacent layers (s0+s1 vs s1+s2) in KB
+peak_kb = 0.0
+fits = False
+
+print(f"PeakKB={peak_kb:.1f} Fits={fits}")
+</code></pre>
+</div>
+
+<h3>5.2 Latency Estimation (MACs &amp; Tail Latency)</h3>
+<p>Every convolution and matrix multiplication boils down to <strong>Multiply-Accumulate operations (MACs)</strong>. As an engineering rule of thumb, an embedded CPU with SIMD executes roughly 1–4 INT8 MACs per clock cycle; on a 240 MHz ESP32-S3, a 5-million-MAC model takes ~40–100 ms (~10–25 FPS). On Linux edge boards (Raspberry Pi 5 / Jetson), background OS tasks cause frame-to-frame jitter—so always benchmark <strong>P95 / P99 tail latency</strong> (the slowest 5% of frames) rather than just average FPS!</p>
+
+<h3>5.3 Energy Optimization: Duty Cycling &amp; Cascading Wake-Up</h3>
+<p>When designing battery or solar field hardware, look at where energy actually goes:</p>
+<ul>
+    <li><strong>MCU Deep Sleep:</strong> ~0.01 – 0.05 mW (microamps)</li>
+    <li><strong>MCU Active Inference (ESP32-S3):</strong> ~80 – 250 mW</li>
+    <li><strong>Active Camera Sensor (OV2640):</strong> ~120 – 160 mW</li>
+    <li><strong>Wi-Fi / Cellular Radio Transmitting:</strong> ~500 – 1,200 mW (by far the biggest battery killer!)</li>
+</ul>
+<p>Two design patterns multiply battery life from hours to months:</p>
+<ol>
+    <li><strong>Duty Cycling:</strong> Sleep for 900 ms, wake for 100 ms to capture one sample and run inference (10% duty cycle cuts average power by ~9&times;).</li>
+    <li><strong>Cascading Architecture:</strong> Use a cheap, ultra-low-power Stage-1 detector (e.g., ESP32-S3 running a tiny binary wake-word/person model with Wi-Fi OFF) to wake an expensive Stage-2 verifier (Wi-Fi radio + Raspberry Pi 5 YOLOv8) <em>only</em> when a candidate event is detected.</li>
+</ol>
+
+<h2>6. Physical Camera Pipelines, TensorRT &amp; Closed-Loop Actuation</h2>
+<p>To acquire visual data at high frame rates on Linux edge boards, engineers must bypass slow CPU pixel-format conversions and talk directly to hardware camera pipelines:</p>
+
+<h3>6.1 Raspberry Pi 5 CSI &amp; USB Cameras (<code>libcamera</code>)</h3>
+<p>Modern Raspberry Pi OS (Bookworm) replaced legacy <code>raspistill</code>/PiCamera with the Linux <strong>libcamera</strong> media controller API:</p>
+<ul>
+    <li><strong>USB Webcams:</strong> Exposed as V4L2 devices (<code>/dev/video0</code>) and readable directly via OpenCV <code>cv2.VideoCapture(0)</code>.</li>
+    <li><strong>CSI Ribbon Cameras:</strong> Use <code>Picamera2</code> in Python or verify drivers in the terminal via <code>libcamera-hello --list-cameras</code> (configured in <code>/boot/firmware/config.txt</code>, e.g. <code>dtoverlay=imx219</code>).</li>
+</ul>
+
+<h3>6.2 NVIDIA Jetson Nano GStreamer NVMM &amp; TensorRT Acceleration</h3>
+<p>On NVIDIA Jetson boards, CSI cameras stream raw YUV pixels into dedicated <strong>NVMM</strong> (NVIDIA Memory Management) GPU memory. Using a hardware-accelerated <strong>GStreamer pipeline</strong> avoids burning 70% of the CPU on color conversion, while compiling models via <strong>PyTorch/Keras &rarr; ONNX &rarr; NVIDIA TensorRT (<code>.engine</code>)</strong> fuses Conv+BatchNorm+ReLU layers and selects optimal FP16/INT8 CUDA kernels:</p>
+
+<pre data-no-run="hardware"><code class="language-python"># GStreamer pipeline string for high-speed, GPU-accelerated CSI frames on Jetson
 def get_jetson_gstreamer_pipeline(width=640, height=480, fps=30):
     return (
         "nvarguscamerasrc ! "
@@ -420,73 +792,32 @@ def get_jetson_gstreamer_pipeline(width=640, height=480, fps=30):
 # Feed GStreamer pipe directly into OpenCV
 cap = cv2.VideoCapture(get_jetson_gstreamer_pipeline(), cv2.CAP_GSTREAMER)
 </code></pre>
-<p>Without this GStreamer hardware acceleration, the CPU would spend over 70% of its resources converting YUV formats, leaving almost no cycles for neural network inference!</p>
 
-<h2>Model Optimization Mathematics</h2>
-<p>To fit modern neural networks into these memory-constrained hardware platforms, we apply two primary mathematical optimizations: Quantization and Pruning.</p>
+<h3>6.3 Safe Physical Actuation (GPIO &amp; ROS2)</h3>
+<div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 text-sm">
+    <strong>Hardware &amp; Control Safety Rules:</strong>
+    <ul class="mt-1 mb-0">
+        <li><strong>3.3 V Logic Level Warning:</strong> ESP32-S3, Raspberry Pi 5, and Jetson Nano all use <strong>3.3 V GPIO</strong>. Connecting 5 V directly to an input pin permanently destroys the SoC—always use level shifters or opto-isolated relay modules!</li>
+        <li><strong>Temporal Debouncing (Hysteresis):</strong> Never fire an industrial solenoid or alarm off a single noisy frame. Require high confidence (e.g., <code>conf &ge; 0.85</code>) across <em>N</em> consecutive frames before actuating.</li>
+    </ul>
+</div>
 
-<h3>1. Quantization Math</h3>
-<p>Standard deep learning weights are stored as 32-bit floating point numbers (FP32), allowing values in a wide continuous spectrum. Quantization maps these FP32 values onto a compact set of integers, usually 8-bit integers (INT8), mapping the range of values $[r_{\min}, r_{\max}]$ to integer values $[q_{\min}, q_{\max}]$:</p>
+<p>In robotics and autonomous vehicles, edge perception nodes publish detections into <strong>ROS2 (Robot Operating System)</strong> topics to close the Sense &rarr; Infer &rarr; Actuate loop:</p>
 
-$$ q = \text{round}\left(\frac{r}{S}\right) + Z $$
-
-<p>Where the parameters are defined as:</p>
-<ul>
-    <li>$r$ is the continuous FP32 real value.</li>
-    <li>$q$ is the resulting INT8 quantized value.</li>
-    <li>$S$ is the Scale factor (a positive FP32 scale factor):</li>
-    $$ S = \frac{r_{\max} - r_{\min}}{q_{\max} - q_{\min}} $$
-    <li>$Z$ is the Zero-point (an integer offset representing the value 0 in real space):</li>
-    $$ Z = \text{round}\left(\frac{-r_{\min}}{S}\right) + q_{\min} $$
-</ul>
-
-<p>This allows memory footprints to shrink by exactly **4&times;** and speed up calculation on CPUs that feature vector-parallelized integer math instructions.</p>
-
-<h3>2. Pruning</h3>
-<p>Neural networks are often heavily overparameterized. **Pruning** sets redundant connection weights to exactly zero, effectively removing synapses from the network. Magnitude-based pruning calculates the $L_1$ norm of each weight tensor and prunes the lowest $P\%$ of weights:</p>
-
-$$ \text{Pruning Mask: } M_{ij} = \begin{cases} 0 & \text{if } |W_{ij}| < \text{Threshold} \\ 1 & \text{otherwise} \end{cases} $$
-
-<p>Pruned networks can then be saved using compressed sparse matrices to reduce the disk space footprint.</p>
-
-<h2>Converting Models: TensorFlow Lite (TFLite)</h2>
-<p>The standard model file (`.h5` or `.pth`) is not optimized for deployment. We use specialized runtime conversions, such as converting to TensorFlow Lite (`.tflite`):</p>
-
-<pre><code class="language-python">import tensorflow as tf
-
-# Load baseline trained Keras model
-model = tf.keras.models.load_model('model_baseline.h5')
-
-# Convert model to TFLite format
-converter = tf.lite.TFLiteConverter.from_keras_model(model)
-tflite_model = converter.convert()
-
-# Write optimized model to disk
-with open('model_optimized.tflite', 'wb') as f:
-    f.write(tflite_model)
-</code></pre>
-
-<h2>Autonomous Edge Applications: ROS2</h2>
-<p>In advanced engineering projects, we connect our optimized models to the physical world using **ROS2 (Robot Operating System)**. AI models act as perception components inside control feedback loops:</p>
-
-<pre><code class="language-python"># Simple ROS2 Subscriber Node that runs local model inference on camera frames
+<pre data-no-run="hardware"><code class="language-python"># Minimal ROS2 Subscriber Node executing local edge inference on incoming camera frames
 import rclpy
 from rclpy.node import Node
 from sensor_msgs.msg import Image
-import cv2
 
 class EdgeVisionNode(Node):
     def __init__(self):
         super().__init__('edge_vision_node')
         self.subscription = self.create_subscription(
-            Image,
-            '/camera/image_raw',
-            self.listener_callback,
-            10)
-        self.get_logger().info('Vision Node Started')
+            Image, '/camera/image_raw', self.listener_callback, 10)
+        self.get_logger().info('Edge Vision Node Started')
 
     def listener_callback(self, msg):
-        # Frame extraction and conversion would be handled here
+        # Convert ROS Image -> NumPy -> ONNX/TensorRT inference -> publish control command
         self.get_logger().info('Inference triggered on new frame')
 
 def main(args=None):
@@ -495,15 +826,34 @@ def main(args=None):
     rclpy.spin(node)
     rclpy.shutdown()
 </code></pre>
-<h2 id="labs">Hands-On Practical Laboratories</h2>
-<p>To apply these embedded AI concepts, students will build and run a multi-device smart IoT edge vision network. The exercises are structured into three progressive labs:</p>
+
+<h2>7. Debugging On-Device Deployments &amp; Privacy/Security by Design</h2>
+
+<h3>7.1 Why a 95% Colab Model Drops to 50% on Hardware (Debugging Checklist)</h3>
+<p>The #1 frustration in embedded AI is seeing a model score 95% in Python yet output garbage once flashed to hardware. Diagnose failures systematically in this order:</p>
+<ol>
+    <li><strong>Preprocessing &amp; Channel Mismatch (80% of bugs!):</strong> OpenCV captures <strong>BGR</strong> while Pillow/TensorFlow trained on <strong>RGB</strong>; or training normalized pixels to <code>[0, 1]</code> / <code>[-1, 1]</code> while firmware passed raw <code>uint8 [0, 255]</code> or forgot to subtract <code>128</code> for signed <code>int8</code>! Similarly, audio/IMU models fail if sample rates or FFT window lengths differ by even 10%.</li>
+    <li><strong>Validate with Golden Test Vectors First:</strong> Never debug model math directly on an MCU via blinking LEDs. Capture 5 real sensor samples, run them through the desktop Python <code>tf.lite.Interpreter</code>, record the exact expected INT8 input/output arrays, and assert your C++ firmware matches within <code>&plusmn;1</code> integer step before going live.</li>
+    <li><strong>Tensor Arena, Stack &amp; Thermal Issues:</strong> Undersized arenas fail <code>AllocateTensors()</code>; tight MCU stacks silently corrupt sensor buffers; and uncooled Raspberry Pi 5 / Jetson boards thermally throttle after 5 minutes, spiking P95 latency.</li>
+    <li><strong>Field Data Drift (MLOps):</strong> Real lighting, camera angles, seasonal dust, and motor wear drift over months—log anonymized confidence histograms so you know when to recalibrate or retrain.</li>
+</ol>
+
+<h3>7.2 Privacy &amp; Security by Design (POPIA Alignment)</h3>
+<p>Under South Africa's <strong>POPIA (Protection of Personal Information Act)</strong>, Edge AI provides a uniquely powerful engineering advantage: <strong>on-device raw data disposal</strong>. Because inference happens locally inside SRAM, raw video frames or microphone audio are overwritten milliseconds later—only a non-personal 48-byte event alert (<code>{"zone": "Gate_2", "person": true}</code>) ever leaves the sensor.</p>
+<ul>
+    <li><strong>Privacy Design Checklist:</strong> Minimize data collected (e.g., use 96&times;96 grayscale instead of identifiable 4K video whenever possible), process and discard raw buffers in volatile RAM, provide visible signage/LED indicators when cameras or mics are active, and encrypt any stored audit logs.</li>
+    <li><strong>Embedded Model Security:</strong> Unprotected MCU Flash memory can be dumped via JTAG/UART to steal proprietary weights. Production devices enable <strong>Flash Read-Out Protection / Flash Encryption</strong>, <strong>Secure Boot</strong>, and cryptographically <strong>signed Over-The-Air (OTA)</strong> updates.</li>
+</ul>
+
+<h2 id="labs">8. Hands-On Practical Laboratories</h2>
+<p>To apply these embedded AI concepts, students will build and run a multi-device smart IoT edge vision network across three progressive labs:</p>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
     <div class="bg-card dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 1</span>
-            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">ESP32-S3 TinyML Visual Node</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Deploy an ultra-compact binary person classifier on the ESP32-S3 microcontroller. Learn to handle camera buffers and broadcast lightweight event alert packets over UDP sockets.</p>
+            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">ESP32-S3 TinyML Node &amp; INT8 TFLite Export</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Convert a trained Keras model into a calibrated INT8 <code>.tflite</code> FlatBuffer and C byte array (<code>xxd -i</code>), verify its SRAM Tensor Arena, and run the 96&times;96 low-power UDP vision node.</p>
         </div>
         <a href="Module_10_Lab_1_ESP32_TinyML.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 1 &rarr;</a>
     </div>
@@ -512,7 +862,7 @@ def main(args=None):
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 2</span>
             <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Raspberry Pi 5 Smart Gateway</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Build a central Pi 5 gateway service that listens for ESP32 triggers. Upon receiving a warning, it wakes its camera feed and runs a high-performance YOLOv8-nano verification model.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Build a central Pi 5 gateway service that listens for ESP32 UDP triggers, wakes its camera feed, and runs a high-performance YOLOv8-nano verification model.</p>
         </div>
         <a href="Module_10_Lab_2_RPi5_Deployment.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 2 &rarr;</a>
     </div>
@@ -521,7 +871,7 @@ def main(args=None):
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 3</span>
             <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Jetson Nano Perceptual Hub</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Compile models into hardware-accelerated TensorRT GPU engines. Run real-time CSI ribbon camera inference at 45 FPS and actuate physical LEDs using GPIO expansion headers.</p>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Compile models into hardware-accelerated TensorRT GPU engines, run real-time CSI GStreamer inference at 40+ FPS, and safely actuate physical LEDs/relays via GPIO.</p>
         </div>
         <a href="Module_10_Lab_3_Jetson_GPIO.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 3 &rarr;</a>
     </div>

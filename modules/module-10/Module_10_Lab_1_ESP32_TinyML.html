@@ -316,24 +316,77 @@
     </div>
 </div>
 <h2>Objective</h2>
-<p>In this lab, you will program a low-power **ESP32-S3 microcontroller** (or model it using local **Laptop Simulation Mode**) to act as a smart visual sensor node. The edge node will run a highly optimized, quantized TinyML neural network (MobileNet-SSD or lightweight custom CNN) inside limited SRAM (&lt;512KB) to classify frames from an active camera feed. Rather than streaming heavy raw video over Wi-Fi, the node runs local inference and broadcasts extremely small, lightweight event alerts over a local UDP socket, implementing a highly efficient, battery-conserving perception node.</p>
+<p>In this lab, you will build the complete <strong>TinyML microcontroller pipeline</strong> for an <strong>ESP32-S3</strong> (using Google Colab for INT8 quantization &amp; C-array export, plus local <strong>Laptop Simulation Mode</strong> or physical ESP32-S3 hardware). Rather than streaming heavy raw video over Wi-Fi, the edge node executes an INT8 quantized Depthwise-Separable CNN inside limited SRAM (&lt;512 KB) and wakes its radio only to emit a compact UDP event trigger—implementing Stage 1 of our Cascading Alert Network.</p>
 
 <blockquote>
-    <p><strong>💡 Laptop Simulation Mode</strong><br />
-    If you do not have a physical ESP32-S3 board with an ESP-EYE camera shield, you will run the **ESP32-S3 Visual Simulator** code on your laptop. The simulator captures live video from your webcam, downsamples frames to the exact 96&times;96 resolution matching TinyML constraints, runs inference, and broadcasts real UDP JSON packages to gateway ports locally.</p>
+    <p><strong>&#128161; Laptop Simulation &amp; Colab Mode</strong><br />
+    Run <strong>Part B</strong> in Google Colab (or locally with TensorFlow) to produce a real calibrated INT8 <code>.tflite</code> FlatBuffer and C byte array (<code>model_data.cc</code>). If you do not have a physical ESP32-S3 Sense / ESP-EYE board on your desk, run <strong>Part C</strong> on your laptop to simulate the exact 96&times;96 grayscale INT8 preprocessing and broadcast live UDP JSON alerts to your Lab 2 gateway.</p>
 </blockquote>
 
-<h2>Part A: The Physics &amp; Architecture of low-power Vision Nodes</h2>
-<p>Streaming a single raw 640&times;480 BGR video stream at 30 FPS requires massive bandwidth and power:</p>
+<h2>Part A: Bandwidth &amp; Energy Physics of Low-Power Vision Nodes</h2>
+<p>Streaming a raw 640&times;480 BGR video stream at 30 FPS requires massive radio bandwidth and power:</p>
 
-$$ \text{Data Rate} = 640 \times 480 \text{ pixels} \times 3 \text{ bytes/pixel} \times 30 \text{ FPS} \approx 27.6 \text{ Megabytes/second} $$
+$$ \text{Data Rate} = 640 \times 480 \text{ pixels} \times 3 \text{ bytes/pixel} \times 30 \text{ FPS} \approx 27.6 \text{ MB/second} $$
 
-<p>Continuously running the ESP32 Wi-Fi module to stream this video drains a standard lithium battery in less than 3 hours. Edge AI changes this: the ESP32 keeps its radio off, captures frames locally, runs tiny quantized networks, and wakes its Wi-Fi module only when a target is detected to send a tiny 48-byte UDP packet: <code>{"alert": true, "confidence": 0.91}</code>. This allows the node to run for months on a single charge.</p>
+<p>Keeping an ESP32-S3 Wi-Fi transmitter active continuously (~500–800 mW) drains a 2,000 mAh lithium cell in under 3 hours. With <strong>TinyML + Duty Cycling</strong>, the MCU keeps Wi-Fi off, runs local inference on 96&times;96 grayscale frames (~9 KB input), and wakes its radio only when confidence &gt;80% to transmit a tiny ~58-byte UDP packet—cutting network traffic by <strong>&gt;99.99%</strong> and preserving privacy by discarding raw frames immediately in RAM.</p>
 
-<h2>Part B: The ESP32-S3 Vision Node Simulator</h2>
-<p>Create a python file `esp32_vision_node.py`. This script simulates the ESP32-S3 edge processor. It opens your webcam, downsamples the frame to a 96&times;96 grayscale matrix (matching standard TinyML image inputs), simulates a lightweight person detection neural network, and streams UDP alert flags to local port `50051` when a target is verified.</p>
+<h2>Part B: Train, Full-Integer INT8 Quantize &amp; Export C Byte Array (Colab)</h2>
+<p>First, build a lightweight Depthwise-Separable CNN in Keras, calibrate it with a <strong>representative dataset</strong> for Full-Integer INT8 TFLite conversion, compare FP32 vs. INT8 FlatBuffer sizes, and inspect the generated C byte array (equivalent to running <code>xxd -i esp32_person_int8.tflite &gt; model_data.cc</code>):</p>
 
-<pre><code class="language-python"># esp32_vision_node.py
+<pre data-no-run="colab"><code class="language-python"># Part B: Build, INT8-Quantize & Export a TinyML Model to a C Byte Array (Colab / TensorFlow)
+import numpy as np
+import tensorflow as tf
+
+# 1. Synthetic 96x96 grayscale presence dataset (stand-in for ESP-EYE camera frames)
+rng = np.random.default_rng(42)
+X_train = rng.uniform(0.0, 1.0, size=(200, 96, 96, 1)).astype(np.float32)
+y_train = (X_train.mean(axis=(1, 2, 3)) > 0.50).astype(np.int32)
+
+# 2. Compact Depthwise-Separable TinyCNN (stride=2 early to keep Peak SRAM low!)
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(96, 96, 1)),
+    tf.keras.layers.Conv2D(8, 3, strides=2, padding="same", activation="relu"),
+    tf.keras.layers.DepthwiseConv2D(3, strides=2, padding="same", activation="relu"),
+    tf.keras.layers.Conv2D(16, 1, activation="relu"),
+    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Dense(2, activation="softmax"),
+])
+model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+model.fit(X_train, y_train, epochs=3, batch_size=32, verbose=1)
+
+# 3. Full-Integer INT8 Post-Training Quantization with Representative Calibration Dataset
+def representative_dataset():
+    for sample in X_train[:100]:
+        yield [np.expand_dims(sample, axis=0)]
+
+# Save unquantized FP32 TFLite for size comparison
+fp32_tflite = tf.lite.TFLiteConverter.from_keras_model(model).convert()
+
+converter = tf.lite.TFLiteConverter.from_keras_model(model)
+converter.optimizations = [tf.lite.Optimize.DEFAULT]
+converter.representative_dataset = representative_dataset
+converter.target_spec.supported_ops = [tf.lite.OpsSet.TFLITE_BUILTINS_INT8]
+converter.inference_input_type = tf.int8
+converter.inference_output_type = tf.int8
+int8_tflite = converter.convert()
+
+with open("esp32_person_int8.tflite", "wb") as f:
+    f.write(int8_tflite)
+
+print(f"FP32 TFLite Size : {len(fp32_tflite):,} bytes ({len(fp32_tflite)/1024:.2f} KB)")
+print(f"INT8 TFLite Size : {len(int8_tflite):,} bytes ({len(int8_tflite)/1024:.2f} KB)")
+
+# 4. Generate C byte array header directly in Python (equivalent to `xxd -i`)
+hex_bytes = ", ".join(f"0x{b:02x}" for b in int8_tflite[:16])
+print(f"\nC Array Preview (first 16 bytes of {len(int8_tflite)}):")
+print(f"alignas(16) const unsigned char g_model_data[] = {{ {hex_bytes}, ... }};")
+print(f"const unsigned int g_model_data_len = {len(int8_tflite)};")
+</code></pre>
+
+<h2>Part C: The ESP32-S3 Vision Node Simulator (Local Webcam + UDP)</h2>
+<p>Save the script below as <code>esp32_vision_node.py</code> and run it locally alongside Lab 2's Raspberry Pi / Gateway listener. Notice how it downsamples frames to 96&times;96 grayscale, shifts pixel values by <code>-128</code> to match signed INT8 input tensors, and emits compact JSON UDP alerts on port <code>50051</code>:</p>
+
+<pre data-no-run="hardware"><code class="language-python"># esp32_vision_node.py (Run locally on workstation/laptop with webcam)
 import cv2
 import time
 import socket
@@ -341,9 +394,9 @@ import json
 import numpy as np
 
 # 1. Configure the Local Network Socket
-GATEWAY_IP = "127.0.0.1"  # Broadcast locally for simulator
-GATEWAY_PORT = 50051      # Port standard for our IoT network
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM) # UDP socket
+GATEWAY_IP = "127.0.0.1"  # Broadcast locally for simulator (or RPi 5 LAN IP)
+GATEWAY_PORT = 50051      # Standard port for our cascading IoT network
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # UDP socket
 
 print(f"[ESP32] Initializing UDP Socket Client -> {GATEWAY_IP}:{GATEWAY_PORT}")
 
@@ -354,59 +407,52 @@ if not cap.isOpened():
     exit()
 
 print("[ESP32] Active local camera feed connected.")
-print("[ESP32] Running local TinyML 96x96 grayscale inference...")
+print("[ESP32] Running local TinyML 96x96 grayscale inference (5 FPS duty cycle)...")
 print("Press 'q' in the window to shut down the node.\n")
 
 while True:
     ret, frame = cap.read()
     if not ret:
         break
-        
+
     # --- SIMULATE TINYML IMAGE CONSTRAINTS ---
     # Convert frame to grayscale and resize to standard 96x96 TinyML footprint
     gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
     tinyml_input = cv2.resize(gray, (96, 96))
-    
-    # --- RUN SIMULATED INFERENCE ---
-    # We simulate a quantized CNN by checking for basic visual activity
-    # In a physical ESP32, this is handled by tf.lite.Interpreter(model_data)
-    average_brightness = np.mean(tinyml_input)
-    movement_delta = np.std(tinyml_input)
-    
-    # Determine alert state based on visual movement/variance
+
+    # --- SIMULATE QUANTIZED INT8 INPUT SHIFT (-128..127) & INFERENCE ---
+    # In physical firmware, TFLite Micro runs interpreter.Invoke() on this 96x96 int8 tensor
+    int8_input = (tinyml_input.astype(np.int16) - 128).astype(np.int8)
+    movement_delta = float(np.std(int8_input))
+
     person_detected = False
     confidence = 0.0
-    
-    if movement_delta > 35.0: # Simulates movement trigger
+
+    if movement_delta > 35.0:  # Simulates positive visual wake-word trigger
         person_detected = True
         confidence = float(np.clip(0.70 + (movement_delta / 200.0), 0.70, 0.98))
-        
-    # --- SIMULATE LOW-POWER SLEEP & BROADCAST ---
+
+    # --- SIMULATE LOW-POWER RADIO WAKE & 58-BYTE UDP BROADCAST ---
     if person_detected and confidence > 0.80:
-        # Build compact, lightweight JSON payload
         alert_payload = {
             "node_id": "ESP32_CAM_01",
             "motion_alert": True,
             "confidence": round(confidence, 2)
         }
-        
-        # Broadcast compact string via UDP socket
-        payload_bytes = json.dumps(alert_payload).encode('utf-8')
+        payload_bytes = json.dumps(alert_payload).encode("utf-8")
         sock.sendto(payload_bytes, (GATEWAY_IP, GATEWAY_PORT))
         print(f"[ESP32 BROADCAST] Target Detected! Alert sent -> Size: {len(payload_bytes)} bytes")
-        
-        # Draw ALERT indicator on simulated display
-        cv2.putText(frame, "ALERT: SENDING TRIGGER", (15, 40),
+
+        cv2.putText(frame, "ALERT: SENDING UDP TRIGGER", (15, 40),
                     cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-    
-    # Render simulated screen views
+
     cv2.imshow("Simulated ESP32 Cam View (640x480 Raw)", frame)
     cv2.imshow("ESP32 TinyML Input (96x96 Grayscale)", tinyml_input)
-    
-    # Sleep to simulate 5-FPS low-power frame processing
+
+    # Sleep 200 ms to simulate 5-FPS duty-cycled microcontroller loop
     time.sleep(0.2)
-    
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
         break
 
 cap.release()
@@ -415,39 +461,50 @@ sock.close()
 print("[ESP32] Node safely shut down. UDP socket released.")
 </code></pre>
 
-<h2>Part C: Running on Physical Hardware (ESP32-S3 Camera Setup)</h2>
-<p>If you own an ESP32-S3 Sense or ESP-EYE board, you can compile native C++ code within the Arduino IDE or ESP-IDF framework to flash the board. The system utilizes standard libraries to load model byte arrays directly into memory:</p>
+<h2>Part D: Production C++11 Firmware (TFLite Micro + <code>MicroMutableOpResolver</code>)</h2>
+<p>When flashing a physical ESP32-S3 Sense or ESP-EYE in Arduino IDE or ESP-IDF, replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver</code> to register only the layers in your Part B model—saving over 100 KB of Flash—and allocate a static 16-byte-aligned <code>tensor_arena</code> in SRAM:</p>
 
-<pre><code class="language-cpp">// Native C++ snippet loading model into ESP32 SRAM
+<pre><code class="language-cpp">// Native C++11 TFLite Micro firmware loading calibrated INT8 model straight from Flash
 #include "tensorflow/lite/micro/micro_interpreter.h"
-#include "tensorflow/lite/micro/all_ops_resolver.h"
-#include "model_data.h" // Quantized model byte array
+#include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
+#include "tensorflow/lite/schema/schema_generated.h"
+#include "model_data.h" // Generated from esp32_person_int8.tflite via xxd -i
 
-// Allocate tensor arena in SRAM (e.g. 80KB)
-const int tensor_arena_size = 80 * 1024;
-uint8_t tensor_arena[tensor_arena_size];
+// Pre-allocate static Tensor Arena in SRAM (no malloc / zero heap fragmentation)
+constexpr int kTensorArenaSize = 80 * 1024;
+alignas(16) uint8_t tensor_arena[kTensorArenaSize];
+
+tflite::MicroInterpreter* interpreter = nullptr;
 
 void setup() {
-    // 1. Load model array
-    model = tflite::GetModel(g_model_data);
-    
-    // 2. Setup TF Lite Micro Interpreter
+    // 1. Zero-copy map FlatBuffer directly from Flash
+    const tflite::Model* model = tflite::GetModel(g_model_data);
+    if (model-&gt;version() != TFLITE_SCHEMA_VERSION) return;
+
+    // 2. Register ONLY the exact ops used by our Part B CNN (OpResolver pruning!)
+    static tflite::MicroMutableOpResolver&lt;5&gt; resolver;
+    resolver.AddConv2D();
+    resolver.AddDepthwiseConv2D();
+    resolver.AddMean();           // GlobalAveragePooling2D lowers to MEAN
+    resolver.AddFullyConnected();
+    resolver.AddSoftmax();
+
+    // 3. Build MicroInterpreter &amp; allocate static tensor buffers once
     static tflite::MicroInterpreter static_interpreter(
-        model, resolver, tensor_arena, tensor_arena_size);
-    interpreter = &static_interpreter;
-    
-    // Allocate tensors
-    interpreter->AllocateTensors();
+        model, resolver, tensor_arena, kTensorArenaSize);
+    interpreter = &amp;static_interpreter;
+    if (interpreter-&gt;AllocateTensors() != kTfLiteOk) return;
 }
 </code></pre>
 
 <h2>Lab Deliverables</h2>
 <ul>
-    <li><strong>Simulation Screenshots</strong>: Take screenshots of both open windows (`640x480 Raw` and `96x96 Grayscale`) when the system triggers an active alert.</li>
-    <li><strong>Networking and Bandwidth Calculation</strong>:
+    <li><strong>INT8 Quantization &amp; C-Array Verification (Part B):</strong> Record your FP32 vs. INT8 <code>.tflite</code> byte sizes from Google Colab and explain why very small models may show less than a full 4&times; reduction (FlatBuffer graph overhead vs. weight size).</li>
+    <li><strong>Simulation Screenshots (Part C):</strong> Capture both open windows (<code>640x480 Raw</code> and <code>96x96 Grayscale</code>) when an active UDP alert triggers.</li>
+    <li><strong>Networking, Memory &amp; Protocol Analysis:</strong>
         <ol>
-            <li>Calculate the total data savings (in %) achieved by sending a 58-byte UDP packet once every 2 seconds rather than streaming a raw 640&times;480 YUV feed (1.5 bytes per pixel) at 10 FPS over Wi-Fi.</li>
-            <li>Explain why **UDP** is selected over **TCP** as the communication protocol for low-power edge triggers.</li>
+            <li>Calculate the percentage data reduction achieved by sending one 58-byte UDP packet every 2 seconds instead of streaming a raw 640&times;480 YUV feed (1.5 bytes/pixel) at 10 FPS over Wi-Fi.</li>
+            <li>Explain why <strong>UDP</strong> is preferred over <strong>TCP</strong> for low-power wake-up alerts, and why <code>MicroMutableOpResolver</code> is preferred over <code>AllOpsResolver</code> in ESP32-S3 firmware.</li>
         </ol>
     </li>
 </ul>
