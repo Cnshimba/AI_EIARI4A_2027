@@ -446,6 +446,110 @@ html.dark .q-step-pill.current { color: #facc15; }
     border: 1px solid rgba(56, 189, 248, 0.35);
     letter-spacing: 0.05em;
 }
+.py-exercise-pill {
+    font-size: 0.62rem;
+    font-weight: 800;
+    padding: 0.08rem 0.48rem;
+    border-radius: 999px;
+    background: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+    border: 1px solid rgba(245, 158, 11, 0.48);
+    letter-spacing: 0.06em;
+}
+.py-exercise-wrapper {
+    border-left-color: #10b981 !important;
+    border-color: rgba(16, 185, 129, 0.35);
+}
+.py-hint-btn.active, .py-sol-btn.active {
+    background: rgba(245, 158, 11, 0.22);
+    color: #fbbf24;
+    border-color: rgba(245, 158, 11, 0.5);
+}
+.py-hint-drawer {
+    padding: 0.65rem 1.05rem;
+    background: #1c1917;
+    border-bottom: 1px solid rgba(245, 158, 11, 0.35);
+    color: #fde68a;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.8rem;
+    line-height: 1.5;
+}
+.py-sol-drawer {
+    background: #09131c;
+    border-bottom: 1px solid rgba(56, 189, 248, 0.3);
+}
+.py-sol-header {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 0.4rem 0.95rem;
+    background: #0f2133;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.72rem;
+    font-weight: 700;
+    color: #7dd3fc;
+    text-transform: uppercase;
+    letter-spacing: 0.05em;
+}
+.py-load-sol-btn {
+    padding: 0.18rem 0.6rem;
+    border-radius: 0.35rem;
+    background: rgba(56, 189, 248, 0.18);
+    color: #e0f2fe;
+    border: 1px solid rgba(56, 189, 248, 0.4);
+    font-size: 0.7rem;
+    font-weight: 600;
+    cursor: pointer;
+    text-transform: none;
+    letter-spacing: normal;
+}
+.py-load-sol-btn:hover {
+    background: #0284c7;
+    color: #ffffff;
+}
+.py-sol-pre {
+    margin: 0 !important;
+    padding: 0.85rem 1.2rem !important;
+    background: transparent !important;
+    border: none !important;
+    color: #bae6fd !important;
+    font-family: 'JetBrains Mono', 'Fira Code', 'Consolas', monospace !important;
+    font-size: 0.82rem !important;
+    line-height: 1.5 !important;
+    overflow-x: auto !important;
+}
+.py-check-banner {
+    padding: 0.6rem 1.1rem;
+    font-family: 'Inter', system-ui, sans-serif;
+    font-size: 0.78rem;
+    font-weight: 600;
+    border-top: 1px solid #1e293b;
+}
+.py-check-banner.passed {
+    background: rgba(16, 185, 129, 0.16);
+    color: #6ee7b7;
+    border-top-color: rgba(16, 185, 129, 0.35);
+}
+.py-check-banner.retry {
+    background: rgba(245, 158, 11, 0.14);
+    color: #fcd34d;
+    border-top-color: rgba(245, 158, 11, 0.35);
+}
+.py-exercise-box {
+    margin: 1.4rem 0 1.8rem;
+    padding: 1.1rem 1.25rem 0.4rem;
+    border-radius: 0.9rem;
+    border: 1px solid rgba(16, 185, 129, 0.32);
+    background: rgba(16, 185, 129, 0.05);
+}
+html.dark .py-exercise-box {
+    background: rgba(16, 185, 129, 0.08);
+    border-color: rgba(16, 185, 129, 0.3);
+}
+.py-exercise-box .code-block-wrapper {
+    margin-top: 0.75rem;
+    margin-bottom: 0.75rem;
+}
 .py-code-actions {
     display: inline-flex;
     align-items: center;

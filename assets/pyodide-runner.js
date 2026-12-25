@@ -275,35 +275,66 @@ except Exception:
         }
 
         const setupCode = decodeSetupAttr(pre.getAttribute("data-py-setup") || codeEl.getAttribute("data-py-setup") || "");
+        const isExercise = pre.getAttribute("data-py-exercise") === "true" || codeEl.getAttribute("data-py-exercise") === "true";
+        const expectedOut = decodeSetupAttr(pre.getAttribute("data-py-expected") || codeEl.getAttribute("data-py-expected") || "");
+        const requirePlot = (pre.getAttribute("data-py-require-plot") || codeEl.getAttribute("data-py-require-plot") || "") === "true";
+        const hintText = decodeSetupAttr(pre.getAttribute("data-py-hint") || codeEl.getAttribute("data-py-hint") || "");
+        const solutionCode = decodeSetupAttr(pre.getAttribute("data-py-solution") || codeEl.getAttribute("data-py-solution") || "");
+
         let currentCode = originalCode;
         let isEditing = false;
 
+        if (isExercise) {
+            wrapper.classList.add("py-exercise-wrapper");
+        }
+
         if (langSpan) {
             langSpan.className = "py-lang-label";
-            langSpan.innerHTML = `<span class="py-status-dot" aria-hidden="true"></span><span>PYTHON</span><span class="py-live-pill">LIVE</span>`;
+            langSpan.innerHTML = isExercise
+                ? `<span class="py-status-dot" aria-hidden="true"></span><span>PYTHON</span><span class="py-exercise-pill">EXERCISE</span>`
+                : `<span class="py-status-dot" aria-hidden="true"></span><span>PYTHON</span><span class="py-live-pill">LIVE</span>`;
         }
 
         const existingCopy = header.querySelector(".copy-code-btn");
         const actions = document.createElement("div");
         actions.className = "py-code-actions";
 
+        let hintBtn = null;
+        let solBtn = null;
+        if (isExercise && hintText) {
+            hintBtn = document.createElement("button");
+            hintBtn.type = "button";
+            hintBtn.className = "py-action-btn py-hint-btn";
+            hintBtn.title = "Toggle hint";
+            hintBtn.innerHTML = `<span>💡 Hint</span>`;
+            actions.appendChild(hintBtn);
+        }
+        if (isExercise && solutionCode) {
+            solBtn = document.createElement("button");
+            solBtn.type = "button";
+            solBtn.className = "py-action-btn py-sol-btn";
+            solBtn.title = "Reveal model solution";
+            solBtn.innerHTML = `<span>Solution</span>`;
+            actions.appendChild(solBtn);
+        }
+
         const editBtn = document.createElement("button");
         editBtn.type = "button";
-        editBtn.className = "py-action-btn py-edit-btn";
+        editBtn.className = "py-action-btn py-edit-btn" + (isExercise ? " hidden" : "");
         editBtn.title = "Edit code (Ctrl+Enter to run)";
         editBtn.innerHTML = `<svg width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M12 20h9"/><path d="M16.5 3.5a2.121 2.121 0 0 1 3 3L7 19l-4 1 1-4L16.5 3.5z"/></svg><span>Edit</span>`;
 
         const resetBtn = document.createElement("button");
         resetBtn.type = "button";
-        resetBtn.className = "py-action-btn py-reset-btn hidden";
-        resetBtn.title = "Reset to original example";
+        resetBtn.className = "py-action-btn py-reset-btn" + (isExercise ? "" : " hidden");
+        resetBtn.title = "Reset to starter code";
         resetBtn.innerHTML = `<span>↺ Reset</span>`;
 
         const runBtn = document.createElement("button");
         runBtn.type = "button";
         runBtn.className = "py-run-btn";
-        runBtn.title = "Run Python in browser (Ctrl+Enter)";
-        runBtn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>Run</span>`;
+        runBtn.title = isExercise ? "Run and check your solution (Ctrl+Enter)" : "Run Python in browser (Ctrl+Enter)";
+        runBtn.innerHTML = `<svg width="11" height="11" viewBox="0 0 24 24" fill="currentColor"><polygon points="6 4 20 12 6 20 6 4"/></svg><span>${isExercise ? "Run & Check" : "Run"}</span>`;
 
         actions.appendChild(editBtn);
         actions.appendChild(resetBtn);
@@ -322,10 +353,56 @@ except Exception:
         textarea.value = originalCode;
         const hintBar = document.createElement("div");
         hintBar.className = "py-editor-hint";
-        hintBar.innerHTML = `<span>Editing live Python • Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run • <kbd>Tab</kbd> indents 4 spaces</span>`;
+        hintBar.innerHTML = isExercise
+            ? `<span>Interactive Exercise • Replace <code># TODO</code> with your code, then press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> or click <strong>Run &amp; Check</strong> • <kbd>Tab</kbd> indents 4 spaces</span>`
+            : `<span>Editing live Python • Press <kbd>Ctrl</kbd>+<kbd>Enter</kbd> to run • <kbd>Tab</kbd> indents 4 spaces</span>`;
         editorWrap.appendChild(textarea);
         editorWrap.appendChild(hintBar);
         pre.insertAdjacentElement("afterend", editorWrap);
+
+        // Optional Hint & Solution drawers for exercise cards
+        let hintDrawer = null;
+        if (isExercise && hintText) {
+            hintDrawer = document.createElement("div");
+            hintDrawer.className = "py-hint-drawer hidden";
+            hintDrawer.innerHTML = `<strong>Hint:</strong> `;
+            const span = document.createElement("span");
+            span.textContent = hintText;
+            hintDrawer.appendChild(span);
+            editorWrap.insertAdjacentElement("afterend", hintDrawer);
+            hintBtn.addEventListener("click", () => {
+                hintDrawer.classList.toggle("hidden");
+                hintBtn.classList.toggle("active", !hintDrawer.classList.contains("hidden"));
+            });
+        }
+
+        let solDrawer = null;
+        if (isExercise && solutionCode) {
+            solDrawer = document.createElement("div");
+            solDrawer.className = "py-sol-drawer hidden";
+            solDrawer.innerHTML = `
+                <div class="py-sol-header">
+                    <span>Model Solution</span>
+                    <button type="button" class="py-load-sol-btn">Load into Editor</button>
+                </div>
+                <pre class="py-sol-pre"></pre>
+            `;
+            solDrawer.querySelector(".py-sol-pre").textContent = solutionCode;
+            const anchor = hintDrawer || editorWrap;
+            anchor.insertAdjacentElement("afterend", solDrawer);
+            solBtn.addEventListener("click", () => {
+                solDrawer.classList.toggle("hidden");
+                solBtn.classList.toggle("active", !solDrawer.classList.contains("hidden"));
+            });
+            solDrawer.querySelector(".py-load-sol-btn").addEventListener("click", () => {
+                currentCode = solutionCode;
+                textarea.value = solutionCode;
+                codeEl.textContent = solutionCode;
+                autoSizeTextarea(textarea);
+                solDrawer.classList.add("hidden");
+                solBtn.classList.remove("active");
+            });
+        }
 
         const outPanel = document.createElement("div");
         outPanel.className = "py-output-panel hidden";
@@ -339,12 +416,14 @@ except Exception:
             </div>
             <pre class="py-output-stdout"></pre>
             <div class="py-plot-area hidden"></div>
+            <div class="py-check-banner hidden"></div>
         `;
         wrapper.appendChild(outPanel);
 
         const outStdout = outPanel.querySelector(".py-output-stdout");
         const outPlots = outPanel.querySelector(".py-plot-area");
         const outTiming = outPanel.querySelector(".py-output-timing");
+        const checkBanner = outPanel.querySelector(".py-check-banner");
         const clearBtn = outPanel.querySelector(".py-clear-btn");
 
         function syncCodeElement() {
@@ -353,7 +432,9 @@ except Exception:
             if (window.hljs && typeof window.hljs.highlightElement === "function") {
                 window.hljs.highlightElement(codeEl);
             }
-            resetBtn.classList.toggle("hidden", currentCode === originalCode);
+            if (!isExercise) {
+                resetBtn.classList.toggle("hidden", currentCode === originalCode);
+            }
         }
 
         function setEditing(editing) {
@@ -365,7 +446,7 @@ except Exception:
                 editBtn.classList.add("active");
                 editBtn.querySelector("span").textContent = "Done";
                 autoSizeTextarea(textarea);
-                textarea.focus();
+                if (!isExercise) textarea.focus();
             } else {
                 currentCode = textarea.value;
                 syncCodeElement();
@@ -376,12 +457,20 @@ except Exception:
             }
         }
 
+        // Exercises open directly in editable mode for zero-friction typing!
+        if (isExercise) {
+            setEditing(true);
+            setTimeout(() => autoSizeTextarea(textarea), 50);
+        }
+
         editBtn.addEventListener("click", () => setEditing(!isEditing));
 
         textarea.addEventListener("input", () => {
             currentCode = textarea.value;
             codeEl.textContent = currentCode;
-            resetBtn.classList.toggle("hidden", currentCode === originalCode);
+            if (!isExercise) {
+                resetBtn.classList.toggle("hidden", currentCode === originalCode);
+            }
             autoSizeTextarea(textarea);
         });
 
@@ -396,7 +485,9 @@ except Exception:
                 textarea.value = textarea.value.substring(0, start) + "    " + textarea.value.substring(end);
                 textarea.selectionStart = textarea.selectionEnd = start + 4;
                 currentCode = textarea.value;
-                resetBtn.classList.toggle("hidden", currentCode === originalCode);
+                if (!isExercise) {
+                    resetBtn.classList.toggle("hidden", currentCode === originalCode);
+                }
             }
         });
 
@@ -405,6 +496,7 @@ except Exception:
             textarea.value = originalCode;
             syncCodeElement();
             if (isEditing) autoSizeTextarea(textarea);
+            if (checkBanner) checkBanner.classList.add("hidden");
         });
 
         clearBtn.addEventListener("click", () => {
@@ -412,6 +504,7 @@ except Exception:
             outStdout.textContent = "";
             outPlots.innerHTML = "";
             outPlots.classList.add("hidden");
+            if (checkBanner) checkBanner.classList.add("hidden");
         });
 
         async function executeCell() {
@@ -422,6 +515,7 @@ except Exception:
             outPanel.classList.remove("has-error");
             outPlots.innerHTML = "";
             outPlots.classList.add("hidden");
+            if (checkBanner) checkBanner.classList.add("hidden");
             outTiming.textContent = "";
             outStdout.classList.remove("hidden");
             outStdout.textContent = pyodide
@@ -509,16 +603,33 @@ except Exception:
                     outStdout.textContent = "(Executed cleanly — no printed output)";
                     outStdout.classList.remove("hidden");
                 }
+
+                // Auto-check interactive exercises
+                if (isExercise && checkBanner && (expectedOut || requirePlot)) {
+                    const outMatch = !expectedOut || combinedOut.replace(/\s+/g, " ").includes(expectedOut.replace(/\s+/g, " "));
+                    const plotMatch = !requirePlot || plots.length > 0;
+                    const passed = outMatch && plotMatch;
+                    checkBanner.className = "py-check-banner " + (passed ? "passed" : "retry");
+                    checkBanner.textContent = passed
+                        ? "✓ Exercise Passed! Your solution produced the expected result."
+                        : (requirePlot && !plotMatch
+                            ? "Plot not detected yet — make sure you call plt.show() after plotting, or click Hint."
+                            : "Not quite yet — review your printed output or click 💡 Hint for guidance.");
+                }
             } catch (err) {
                 outPanel.classList.add("has-error");
                 outStdout.classList.remove("hidden");
                 outStdout.textContent = String(err);
                 const elapsed = ((performance.now() - t0) / 1000).toFixed(2);
                 outTiming.textContent = `Error • ${elapsed}s`;
+                if (isExercise && checkBanner) {
+                    checkBanner.className = "py-check-banner retry";
+                    checkBanner.textContent = "Fix the Python error above and click Run & Check again (or click 💡 Hint).";
+                }
             } finally {
                 runBtn.disabled = false;
                 runBtn.classList.remove("running");
-                runBtn.querySelector("span").textContent = "Run";
+                runBtn.querySelector("span").textContent = isExercise ? "Run & Check" : "Run";
             }
         }
 
