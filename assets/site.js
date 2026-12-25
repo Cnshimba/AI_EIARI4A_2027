@@ -7,6 +7,8 @@ window.EIARI4A_CONFIG = {
 (function () {
     const PROGRESS_KEY = "eiari4a_2027_completed";
     const QUIZ_KEY = "eiari4a_2027_quizzes";
+    const LEFT_SIDEBAR_KEY = "eiari4a_2027_hide_left_sidebar";
+    const RIGHT_TOC_KEY = "eiari4a_2027_right_toc_pref";
 
     function getRootPrefix() {
         return document.documentElement.getAttribute("data-root") || "./";
@@ -61,7 +63,7 @@ window.EIARI4A_CONFIG = {
             mobileBtn.addEventListener("click", () => mobileMenu.classList.toggle("hidden"));
         }
 
-        // Left Course Sidebar Drawer (mobile/tablet)
+        // Left Course Sidebar Drawer (mobile/tablet) + Desktop Left/Right Sidebar Toggles
         const drawerOpen = document.getElementById("open-sidebar-btn");
         const drawerClose = document.getElementById("close-sidebar-btn");
         const sidebar = document.getElementById("course-sidebar");
@@ -74,6 +76,53 @@ window.EIARI4A_CONFIG = {
         if (drawerOpen) drawerOpen.addEventListener("click", () => setDrawer(true));
         if (drawerClose) drawerClose.addEventListener("click", () => setDrawer(false));
         if (overlay) overlay.addEventListener("click", () => setDrawer(false));
+
+        // Desktop Left Course Sidebar toggle (persisted in localStorage)
+        if (sidebar) {
+            const syncLeftState = (hidden) => {
+                html.classList.toggle("sidebar-left-hidden", hidden);
+                try { localStorage.setItem(LEFT_SIDEBAR_KEY, hidden ? "1" : "0"); } catch (e) {}
+                const desktopBtn = document.getElementById("toggle-left-sidebar-btn");
+                if (desktopBtn) {
+                    desktopBtn.classList.toggle("is-active", !hidden);
+                    desktopBtn.setAttribute("aria-pressed", String(!hidden));
+                    desktopBtn.title = hidden ? "Show Course Modules menu" : "Hide Course Modules menu";
+                    const lbl = desktopBtn.querySelector("span");
+                    if (lbl) lbl.textContent = hidden ? "Show Menu" : "Hide Menu";
+                }
+            };
+
+            // Add subtle collapse button in desktop sidebar header
+            const sidebarHeader = sidebar.querySelector(":scope > div:first-child");
+            if (sidebarHeader && !document.getElementById("collapse-left-sidebar-btn")) {
+                const colBtn = document.createElement("button");
+                colBtn.id = "collapse-left-sidebar-btn";
+                colBtn.type = "button";
+                colBtn.className = "hidden lg:inline-flex items-center justify-center p-1 rounded-lg text-slate-400 hover:text-primary dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer transition-colors";
+                colBtn.title = "Hide Course Modules menu";
+                colBtn.setAttribute("aria-label", "Hide Course Modules menu");
+                colBtn.innerHTML = `<svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M11 19l-7-7 7-7m8 14l-7-7 7-7"/></svg>`;
+                colBtn.addEventListener("click", () => syncLeftState(true));
+                sidebarHeader.appendChild(colBtn);
+            }
+
+            // Inject desktop toggle button in the top breadcrumb bar right beside mobile open-sidebar-btn
+            if (drawerOpen && drawerOpen.parentNode && !document.getElementById("toggle-left-sidebar-btn")) {
+                const leftBtn = document.createElement("button");
+                leftBtn.id = "toggle-left-sidebar-btn";
+                leftBtn.type = "button";
+                leftBtn.className = "hidden lg:inline-flex sidebar-toggle-btn no-print";
+                leftBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/><line x1="9" y1="4" x2="9" y2="20" stroke-width="2"/></svg><span>Hide Menu</span>`;
+                leftBtn.addEventListener("click", () => {
+                    syncLeftState(!html.classList.contains("sidebar-left-hidden"));
+                });
+                drawerOpen.insertAdjacentElement("afterend", leftBtn);
+            }
+
+            let savedLeftHidden = false;
+            try { savedLeftHidden = localStorage.getItem(LEFT_SIDEBAR_KEY) === "1"; } catch (e) {}
+            syncLeftState(savedLeftHidden);
+        }
     }
 
     /* 2. Reading Progress Bar + Back-to-Top */
@@ -244,6 +293,84 @@ window.EIARI4A_CONFIG = {
             });
         }, { rootMargin: "-90px 0px -70% 0px", threshold: 0.01 });
         headings.forEach((h) => observer.observe(h));
+
+        // Right "On This Page" TOC Sidebar toggle (persisted in localStorage)
+        if (tocSidebar) {
+            const html = document.documentElement;
+            if (tocSidebar.parentElement) {
+                tocSidebar.parentElement.id = "toc-sidebar-layout";
+            }
+
+            const isRightVisible = () => {
+                if (html.classList.contains("sidebar-right-hidden")) return false;
+                if (html.classList.contains("sidebar-right-shown")) return true;
+                return window.innerWidth >= 1536; // Tailwind 2xl default
+            };
+
+            const applyRightPref = (pref) => {
+                // pref: "hide" | "show" | "" (default responsive)
+                html.classList.toggle("sidebar-right-hidden", pref === "hide");
+                html.classList.toggle("sidebar-right-shown", pref === "show");
+                try {
+                    if (pref) localStorage.setItem(RIGHT_TOC_KEY, pref);
+                    else localStorage.removeItem(RIGHT_TOC_KEY);
+                } catch (e) {}
+
+                const rightBtn = document.getElementById("toggle-right-toc-btn");
+                if (rightBtn) {
+                    const visible = isRightVisible();
+                    rightBtn.classList.toggle("is-active", visible);
+                    rightBtn.setAttribute("aria-pressed", String(visible));
+                    rightBtn.title = visible ? "Hide right On This Page menu" : "Show right On This Page menu";
+                    const lbl = rightBtn.querySelector("span");
+                    if (lbl) lbl.textContent = visible ? "Hide TOC" : "Show TOC";
+                }
+            };
+
+            // Add collapse button inside the right TOC header
+            const tocHeader = tocSidebar.querySelector(":scope > div:first-child");
+            if (tocHeader && !document.getElementById("collapse-right-toc-btn")) {
+                tocHeader.className = "flex items-center justify-between gap-2 mb-3";
+                const titleText = tocHeader.textContent.trim();
+                tocHeader.innerHTML = `<span class="text-xs font-bold uppercase tracking-wider text-slate-400">${titleText}</span>`;
+                const closeTocBtn = document.createElement("button");
+                closeTocBtn.id = "collapse-right-toc-btn";
+                closeTocBtn.type = "button";
+                closeTocBtn.className = "p-1 rounded-lg text-slate-400 hover:text-primary dark:hover:text-amber-400 hover:bg-slate-200/70 dark:hover:bg-slate-800 cursor-pointer transition-colors";
+                closeTocBtn.title = "Hide On This Page menu";
+                closeTocBtn.setAttribute("aria-label", "Hide On This Page menu");
+                closeTocBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 5l7 7-7 7M5 5l7 7-7 7"/></svg>`;
+                closeTocBtn.addEventListener("click", () => applyRightPref("hide"));
+                tocHeader.appendChild(closeTocBtn);
+            }
+
+            // Add desktop toggle button in the top-right action bar (beside Mark Complete / PDF)
+            const doneBtn = document.getElementById("mark-done-btn");
+            const actionBar = doneBtn ? doneBtn.parentElement : null;
+            if (actionBar && !document.getElementById("toggle-right-toc-btn")) {
+                const rightBtn = document.createElement("button");
+                rightBtn.id = "toggle-right-toc-btn";
+                rightBtn.type = "button";
+                rightBtn.className = "hidden lg:inline-flex sidebar-toggle-btn no-print";
+                rightBtn.innerHTML = `<svg class="w-3.5 h-3.5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><rect x="3" y="4" width="18" height="16" rx="2" stroke-width="2"/><line x1="15" y1="4" x2="15" y2="20" stroke-width="2"/></svg><span>Hide TOC</span>`;
+                rightBtn.addEventListener("click", () => {
+                    applyRightPref(isRightVisible() ? "hide" : "show");
+                });
+                actionBar.appendChild(rightBtn);
+            }
+
+            let savedRightPref = "";
+            try { savedRightPref = localStorage.getItem(RIGHT_TOC_KEY) || ""; } catch (e) {}
+            applyRightPref(savedRightPref);
+            window.addEventListener("resize", () => {
+                const rightBtn = document.getElementById("toggle-right-toc-btn");
+                if (!rightBtn) return;
+                const visible = isRightVisible();
+                rightBtn.classList.toggle("is-active", visible);
+                const lbl = rightBtn.querySelector("span");
+                if (lbl) lbl.textContent = visible ? "Hide TOC" : "Show TOC";
+            });
+        }
     }
 
     /* 6. Page Completion Toggle, Sidebar Dots & Dashboard Progress */

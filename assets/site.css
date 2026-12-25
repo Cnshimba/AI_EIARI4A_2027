@@ -262,6 +262,62 @@ html.dark .toc-link.active {
 }
 #course-sidebar-overlay.open { display: block; }
 
+/* Collapsible Left & Right Sidebars (Desktop Toggle) */
+@media (min-width: 1024px) {
+    html.sidebar-left-hidden #course-sidebar {
+        display: none !important;
+    }
+    html.sidebar-right-hidden #toc-sidebar {
+        display: none !important;
+    }
+    html.sidebar-right-shown #toc-sidebar {
+        display: block !important;
+    }
+    html.sidebar-right-shown #mobile-toc {
+        display: none !important;
+    }
+    /* Ensure article + right TOC sit side-by-side when user explicitly enables right TOC on lg/xl screens */
+    html.sidebar-right-shown #toc-sidebar-layout {
+        flex-direction: row !important;
+    }
+}
+.sidebar-toggle-btn {
+    align-items: center;
+    gap: 0.35rem;
+    padding: 0.35rem 0.65rem;
+    border-radius: 0.5rem;
+    font-size: 0.75rem;
+    font-weight: 600;
+    cursor: pointer;
+    transition: all 0.16s ease;
+    border: 1px solid #e2e8f0;
+    background: #ffffff;
+    color: #334155;
+}
+html.dark .sidebar-toggle-btn {
+    background: #1e293b;
+    border-color: #334155;
+    color: #e2e8f0;
+}
+.sidebar-toggle-btn:hover {
+    border-color: #c9984a;
+    color: #002F6E;
+}
+html.dark .sidebar-toggle-btn:hover {
+    border-color: #c9984a;
+    color: #facc15;
+}
+.sidebar-toggle-btn.is-active {
+    background: rgba(0, 47, 110, 0.08);
+    border-color: rgba(0, 47, 110, 0.35);
+    color: #002F6E;
+}
+html.dark .sidebar-toggle-btn.is-active {
+    background: rgba(56, 189, 248, 0.14);
+    border-color: rgba(56, 189, 248, 0.4);
+    color: #38bdf8;
+}
+
 /* Search Modal */
 #search-modal {
     display: none;
