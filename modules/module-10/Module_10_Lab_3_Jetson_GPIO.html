@@ -316,98 +316,110 @@
     </div>
 </div>
 <h2>Objective</h2>
-<p>In this lab, you will program an **NVIDIA Jetson Nano** (or Laptop Simulator) to act as a **GPU-Accelerated Perception Hub &amp; Actuator Control**. You will learn how to interface a physical CSI Ribbon Camera, write hardware-accelerated **GStreamer pipelines** for OpenCV, and run highly optimized models. The hub runs a background socket receiver thread to capture remote alerts from ESP32-S3 nodes. When a threat is detected by either local GPU vision or by connected nodes, the Jetson Nano acts immediately by asserting a **physical GPIO pin HIGH** to light an LED indicator / sound a breadboard buzzer.</p>
+<p>In this lab, you will build <strong>Stage 3 of our Predictive Maintenance &amp; Industrial Automation Network</strong> on an <strong>NVIDIA Jetson Nano</strong> (or Laptop MockGPIO Simulator): a <strong>High-Speed Conveyor Quality Control &amp; Safety Interlock Hub</strong>. You will export a vision model through <strong>ONNX &rarr; TensorRT (FP16)</strong>, capture GPU-accelerated CSI camera frames using <strong>GStreamer NVMM</strong>, apply <strong>confidence gating + 3-frame temporal debouncing</strong> to prevent false mechanical chatter, and safely drive physical <strong>3.3 V GPIO Pin 18</strong> to actuate a reject diverter relay / warning LED.</p>
 
 <blockquote>
-    <p><strong>💡 Laptop Simulation Mode</strong><br />
-    If you do not have an NVIDIA Jetson board or breadboard/LED components, this lab features an automatic **Mock GPIO simulation mode**. The Python script will detect if it is running on a non-Jetson machine and gracefully fallback to simulating LED states and active warnings inside the terminal console.</p>
+    <p><strong>&#128161; Automatic MockGPIO Laptop Fallback</strong><br />
+    If you run this script on a Windows/macOS/Linux laptop without Jetson hardware, it automatically switches to <code>MockGPIO</code> mode and logs every Pin 18 state transition cleanly in the terminal while using your standard webcam.</p>
 </blockquote>
 
-<h2>Step 1: Physical CSI Camera Connection</h2>
-<p>Interfacing CSI Ribbon cameras (like the Raspberry Pi Camera Module V2 / Sony IMX219) on Jetson Nano requires physical ribbon insertion:</p>
-<ol>
-    <li>Locate the **CAM0** 15-pin ribbon socket on the Jetson Nano board (between the barrel jack and the heatsink).</li>
-    <li>Gently slide the plastic lock tab UP.</li>
-    <li>Insert the camera ribbon cable (ensure the **silver contacts** face the **heatsink**).</li>
-    <li>Press the plastic lock tab DOWN to lock the ribbon in place.</li>
-    <li>Power on the Jetson Nano and test connection in the terminal:
-        <pre><code class="language-bash">ls -l /dev/video0  # Device file should be listed
+<h2>Step 1: Confidence Gating &amp; 3-Frame Temporal Debouncing (Live In-Browser Demo)</h2>
+<p>Before touching physical relays or solenoids, verify why engineers NEVER fire actuators off a single raw frame. Click <strong>&#9654; Run</strong> to watch our 3-frame debouncer reject a noisy <code>0.54</code> glitch frame and fire Pin 18 cleanly only on 3 consecutive high-confidence defect frames:</p>
+
+<pre><code class="language-python"># Live In-Browser Demo: Confidence Gating + 3-Frame Temporal Debouncing for GPIO Safety
+# Prevents a single noisy camera glitch from firing a physical conveyor rejector relay!
+
+frames = [
+    ("ok",     0.98),
+    ("defect", 0.54),  # Single noisy low-confidence glitch -> MUST BE IGNORED
+    ("ok",     0.97),
+    ("defect", 0.91),  # Frame 1 of real defective component
+    ("defect", 0.89),  # Frame 2 of real defective component
+    ("defect", 0.94),  # Frame 3 -> CONFIRMED! Assert GPIO Pin 18 HIGH
+    ("ok",     0.96),  # Cleared -> GPIO Pin 18 LOW
+]
+
+CONF_THRESHOLD = 0.85
+REQUIRED_CONSECUTIVE = 3
+streak = 0
+
+for idx, (label, conf) in enumerate(frames, 1):
+    if label == "defect" and conf >= CONF_THRESHOLD:
+        streak += 1
+    else:
+        streak = 0
+    gpio_high = streak >= REQUIRED_CONSECUTIVE
+    state = "PIN 18 HIGH [REJECT RELAY FIRED!]" if gpio_high else "PIN 18 LOW  [CONVEYOR NORMAL]"
+    print(f"Frame {idx}: ({label:6s}, conf={conf:.2f}) | streak={streak} -> {state}")
+</code></pre>
+
+<h2>Step 2: Export ONNX &rarr; TensorRT Engine &amp; Wire 3.3 V GPIO Circuit</h2>
+<ul>
+    <li><strong>TensorRT Compilation (on Jetson Nano):</strong> Fuse Conv+BatchNorm+ReLU layers into a hardware-tuned FP16 GPU engine:
+        <pre><code class="language-bash"># Export YOLOv8-nano to TensorRT FP16 engine directly on Jetson Nano
+yolo export model=yolov8n.pt format=engine half=True imgsz=640
 </code></pre>
     </li>
-</ol>
-
-<h2>Step 2: Connect the breadboard Actuator Circuit</h2>
-<p>Connect a physical LED or buzzer to your Jetson Nano expansion header:</p>
-<ul>
-    <li>Connect the **Anode** (longer leg of LED) to **Pin 18** (GPIO Pin 18 / BCM 24).</li>
-    <li>Connect a **220-ohm resistor** in series.</li>
-    <li>Connect the **Cathode** (shorter leg of LED) to **Pin 6** (GND / Ground).</li>
+    <li><strong>CSI Camera &amp; Breadboard Circuit (3.3 V Logic ONLY!):</strong> Insert the IMX219 CSI ribbon into <code>CAM0</code> (silver contacts facing the heatsink; verify via <code>ls -l /dev/video0</code>). Wire the LED anode (or opto-isolated relay input) to <strong>Board Pin 18 (BCM 24)</strong> &rarr; <strong>220 &Omega; resistor</strong> &rarr; <strong>Pin 6 (GND)</strong>. Never feed 5 V back into a 3.3 V Jetson GPIO pin!</li>
 </ul>
 
-<h2>Step 3: The Perception-Actuation Gateway Script</h2>
-<p>Create a python file `jetson_perceptual_hub.py`. This script runs a background thread receiving ESP32 triggers and opens the local CSI camera stream using a GStreamer pipeline. It feeds frames into the vision model, and upon a verified match from either source, drives Pin 18 HIGH:</p>
+<h2>Step 3: High-Speed Conveyor QC &amp; Debounced GPIO Script</h2>
+<p>Save the script below as <code>jetson_qc_hub.py</code>. It combines GStreamer NVMM capture (with laptop webcam fallback), TensorRT/YOLOv8 inference, 3-frame temporal debouncing, and safe <code>finally: GPIO.cleanup()</code> shutdown:</p>
 
-<pre><code class="language-python"># jetson_perceptual_hub.py
+<pre data-no-run="hardware"><code class="language-python"># jetson_qc_hub.py (Run on NVIDIA Jetson Nano or Laptop Simulation Mode!)
 import cv2
 import time
 import socket
 import json
 import threading
+from ultralytics import YOLO
 
-# Detect environment and handle GPIO mapping
+# 1. Detect Jetson hardware vs. Laptop MockGPIO fallback
 try:
     import Jetson.GPIO as GPIO
     SIMULATION_MODE = False
-    print("[SYSTEM] Running on native NVIDIA Jetson hardware.")
+    print("[JETSON HUB] Native NVIDIA Jetson.GPIO detected.")
 except ImportError:
     SIMULATION_MODE = True
-    print("[SYSTEM] Jetson.GPIO not found. Entering Simulation Mode (Laptop Mode).")
-    # Mock GPIO implementation
+    print("[JETSON HUB] Jetson.GPIO not found -> Entering Laptop MockGPIO Simulation Mode.")
     class MockGPIO:
-        BOARD = "BOARD"
-        OUT = "OUT"
-        HIGH = "HIGH"
-        LOW = "LOW"
+        BOARD, OUT, HIGH, LOW = "BOARD", "OUT", 1, 0
         def setmode(self, mode): pass
         def setup(self, pin, mode): pass
         def output(self, pin, state):
-            state_label = "ON [LED GLOWS]" if state == 1 else "OFF [LED DARK]"
-            print(f"  [MOCK GPIO] Pin {pin} state changed -> {state_label}")
+            tag = "HIGH [REJECTOR RELAY / ALARM ON]" if state == 1 else "LOW  [STANDBY]"
+            print(f"  [MOCK GPIO] Board Pin {pin} -> {tag}")
         def cleanup(self): pass
     GPIO = MockGPIO()
 
-# Configure board pins
-LED_PIN = 18  # Pin 18 on physical board
+# SAFETY WARNING: Jetson Nano GPIO is strictly 3.3 V logic — drive relays via opto-isolator/transistor!
+ACTUATOR_PIN = 18  # Physical Board Pin 18 (BCM 24)
 GPIO.setmode(GPIO.BOARD)
-GPIO.setup(LED_PIN, GPIO.OUT)
+GPIO.setup(ACTUATOR_PIN, GPIO.OUT)
+GPIO.output(ACTUATOR_PIN, GPIO.LOW)
 
-# Global variables for network alerts
-esp32_alert_active = False
-last_alert_time = 0
+# 2. Optional background listener for critical ESP32-S3 plant emergency overrides (UDP 50052)
+plant_emergency = False
+last_emergency_time = 0.0
 
-# Background Network Receiver Thread
-def socket_receiver_thread():
-    global esp32_alert_active, last_alert_time
+def emergency_listener():
+    global plant_emergency, last_emergency_time
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    sock.bind(("0.0.0.0", 50051))
-    
+    sock.bind(("0.0.0.0", 50052))
     while True:
         try:
             data, addr = sock.recvfrom(1024)
-            payload = json.loads(data.decode('utf-8'))
-            if payload.get("motion_alert"):
-                esp32_alert_active = True
-                last_alert_time = time.time()
-                print(f"\n[NET ACTION] Alert trigger packet received from Node: {addr[0]}")
-        except Exception as e:
-            print(f"[SOCKET ERROR] {e}")
+            payload = json.loads(data.decode("utf-8"))
+            if payload.get("fault_alert"):
+                plant_emergency = True
+                last_emergency_time = time.time()
+                print(f"[EMERGENCY OVERRIDE] Plant fault from {addr[0]}: {payload.get('asset_id')}")
+        except Exception:
             break
 
-# Start background thread
-recv_thread = threading.Thread(target=socket_receiver_thread, daemon=True)
-recv_thread.start()
+threading.Thread(target=emergency_listener, daemon=True).start()
 
-# GStreamer pipeline compiler for Jetson hardware-accelerated CSI
+# 3. Hardware-accelerated GStreamer NVMM pipeline for Jetson CSI camera
 def get_gstreamer_pipeline(width=640, height=480, fps=30):
     return (
         "nvarguscamerasrc ! "
@@ -418,78 +430,88 @@ def get_gstreamer_pipeline(width=640, height=480, fps=30):
         "video/x-raw, format=BGR ! appsink" % (fps, width, height)
     )
 
-# Set up camera feed
 if not SIMULATION_MODE:
-    # Use GPU hardware-accelerated GStreamer feed on NVIDIA Jetson
-    print("Initializing Jetson CSI camera via GStreamer...")
     cap = cv2.VideoCapture(get_gstreamer_pipeline(), cv2.CAP_GSTREAMER)
+    # On Jetson Nano, load compiled TensorRT engine (`yolov8n.engine`) for 40+ FPS!
+    model = YOLO("yolov8n.engine")
 else:
-    # Standard webcam index fallback on laptop simulation
-    print("Initializing standard USB/integrated camera feed...")
     cap = cv2.VideoCapture(0)
     cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
     cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+    model = YOLO("yolov8n.pt")
 
-# Load local vision verifier
-from ultralytics import YOLO
-print("Loading model...")
-model = YOLO('yolov8n.pt')
+# 4. High-Speed Conveyor QC / Safety Interlock Loop with 3-Frame Temporal Debouncing
+CONF_THRESHOLD = 0.75
+REQUIRED_STREAK = 3
+TARGET_CLASSES = {"bottle", "cell phone", "cup"}  # Stand-in test items representing conveyor defects
+defect_streak = 0
+last_pin_state = GPIO.LOW
 
-print("\n--- Jetson Perception-Actuation Loop Started ---")
-print("Target alert class: 'cell phone' or 'person'")
-print("Press 'q' in video feed to exit.\n")
+print("\n--- Jetson High-Speed QC & Debounced GPIO Hub Active ---")
+print(f"Hold a test item ({', '.join(sorted(TARGET_CLASSES))}) in view for {REQUIRED_STREAK} frames to trigger Pin 18. Press 'q' to exit.\n")
 
 try:
     while True:
         ret, frame = cap.read()
         if not ret:
             break
-            
-        current_time = time.time()
-        
-        # Standing down triggers after 5 seconds of inactivity
-        if esp32_alert_active and (current_time - last_alert_time > 5.0):
-            esp32_alert_active = False
-            print("[HUB] Standing down node alert triggers.")
-            
-        # Run local vision inference
-        results = model(frame, verbose=False)
-        local_detection = False
-        
-        for r in results:
-            annotated_frame = r.plot()
-            for box in r.boxes:
-                cls_id = int(box.cls[0])
-                label = model.names[cls_id]
-                
-                # Check for critical target classes
-                if label in ['person', 'cell phone']:
-                    local_detection = True
-                    break
-                    
-        # Check combined trigger conditions
-        system_alert = esp32_alert_active or local_detection
-        
-        # Actuate physical GPIO hardware pin based on prediction
-        if system_alert:
-            GPIO.output(LED_PIN, 1)
-            cv2.putText(annotated_frame, "SYSTEM THREAT CRITICAL: Pin 18 HIGH!", (15, 60),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 0, 255), 2)
-        else:
-            GPIO.output(LED_PIN, 0)
-            cv2.putText(annotated_frame, "SYSTEM SECURE", (15, 30),
-                        cv2.FONT_HERSHEY_SIMPLEX, 0.7, (0, 255, 0), 2)
-            
-        cv2.imshow("Jetson Accelerated Hub Loop", annotated_frame)
-        
-        if cv2.waitKey(1) & 0xFF == ord('q'):
-            break
 
+        if plant_emergency and (time.time() - last_emergency_time > 5.0):
+            plant_emergency = False
+
+        t0 = time.perf_counter()
+        results = list(model(frame, verbose=False))
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        annotated = results[0].plot()
+
+        # Check confidence-gated detections
+        frame_defect = False
+        for box in results[0].boxes:
+            cls_name = model.names[int(box.cls[0])]
+            conf = float(box.conf[0])
+            if cls_name in TARGET_CLASSES and conf >= CONF_THRESHOLD:
+                frame_defect = True
+                break
+
+        defect_streak = defect_streak + 1 if frame_defect else 0
+        trigger_active = plant_emergency or (defect_streak >= REQUIRED_STREAK)
+
+        new_state = GPIO.HIGH if trigger_active else GPIO.LOW
+        if new_state != last_pin_state:
+            GPIO.output(ACTUATOR_PIN, new_state)
+            last_pin_state = new_state
+
+        if trigger_active:
+            cv2.putText(annotated, f"REJECT / INTERLOCK ACTIVE: PIN 18 HIGH (streak={defect_streak})",
+                        (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (0, 0, 255), 2)
+        else:
+            cv2.putText(annotated, f"CONVEYOR QC NORMAL | {latency_ms:.1f} ms | streak={defect_streak}/{REQUIRED_STREAK}",
+                        (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (0, 255, 0), 2)
+
+        cv2.imshow("Jetson High-Speed Conveyor QC & GPIO Hub", annotated)
+        if cv2.waitKey(1) & 0xFF == ord("q"):
+            break
 finally:
     cap.release()
     cv2.destroyAllWindows()
+    GPIO.output(ACTUATOR_PIN, GPIO.LOW)
     GPIO.cleanup()
-    print("GPIO resources safely cleaned up and released.")
+    print("[JETSON HUB] GPIO safely reset to LOW and cleaned up.")
+</code></pre>
+
+<h2>Lab Deliverables &amp; Domain Adaptation</h2>
+<ul>
+    <li><strong>Debounced Actuation Proof:</strong> Capture a screenshot showing <code>REJECT / INTERLOCK ACTIVE: PIN 18 HIGH (streak=3)</code> alongside terminal <code>Pin 18 -&gt; HIGH</code> output (or physical LED illuminated on Jetson).</li>
+    <li><strong>Latency &amp; Safety Analysis:</strong> Explain how GStreamer <code>NVMM</code> + TensorRT FP16 boosts FPS on Jetson Nano, why <code>finally: GPIO.cleanup()</code> is mandatory for industrial safety, and how 3-frame debouncing trades a small ~60–100 ms delay for near-zero false rejects.</li>
+    <li><strong>Domain Adaptation Challenge (Scenarios 2 &amp; 3):</strong> Describe which detection classes and GPIO actuator you would swap into <code>jetson_qc_hub.py</code> to convert it into either a <strong>Substation PPE Helmet/Vest Interlock</strong> (Scenario 2) or an <strong>Agricultural Precision Weed Spot-Sprayer Solenoid</strong> (Scenario 3).</li>
+</ul>
+
+                         <div class="mt-8 flex justify-center">
+                            <a href="Module_10_Student_Notes.html#labs" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 shadow-sm transition-colors no-underline">
+                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m7 7l-7-7 7-7"></path></svg>
+                                Back to Chapter Labs
+                            </a>
+                         </div>
                 </article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
@@ -521,5 +543,6 @@ finally:
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

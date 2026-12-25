@@ -316,179 +316,215 @@
     </div>
 </div>
 <h2>Objective</h2>
-<p>In this lab, you will program a **Raspberry Pi 5** (or standard Laptop Simulator) to act as a **Smart IoT Edge Gateway**. The gateway hosts a local background network receiver that listens for incoming UDP event alerts from our low-power ESP32-S3 edge nodes. When a motion alert is received, the Pi 5 gateway dynamically activates its high-resolution camera feed (USB or CSI ribbon camera) and executes a local, high-accuracy object verification model utilizing **Ultralytics YOLOv8** to double-check and profile the target in real-time.</p>
+<p>In this lab, you will build <strong>Stage 2 of our Predictive Maintenance Network</strong> on a <strong>Raspberry Pi 5</strong> (or Laptop Simulator): a <strong>Plant Diagnostics &amp; Telemetry Gateway</strong>. Rather than running heavy vision continuously, the Pi 5 stays in low-power standby listening on UDP port <code>50051</code> for bearing-wear alerts from your ESP32-S3 vibration nodes (Lab 1). On receiving a fault alert, the gateway (1) logs the telemetry record into a local <strong>SQLite database</strong> (<code>plant_telemetry.db</code>) so zero diagnostics are lost during internet outages, and (2) wakes its CSI/USB camera running <strong>YOLOv8-nano</strong> to visually inspect the flagged pump bay for leaks, obstructions, or nearby personnel.</p>
 
 <blockquote>
-    <p><strong>💡 Laptop Simulation Mode</strong><br />
-    If you do not have a physical Raspberry Pi 5 board or separate camera hardware, this lab runs in **Simulation Mode** on your laptop. You will run both the ESP32 simulator (Lab 1) and this Gateway receiver script in separate terminals on your computer. They communicate locally via local ports!</p>
+    <p><strong>&#128161; Laptop Simulation Mode</strong><br />
+    No physical Raspberry Pi 5 on your desk? Run <code>rpi_plant_gateway.py</code> in Terminal 1 and Lab 1's <code>esp32_vibration_node.py</code> in Terminal 2 on the same laptop. They communicate over localhost UDP port <code>50051</code> and write real rows to <code>plant_telemetry.db</code>!</p>
 </blockquote>
 
-<h2>Step 1: Install OpenCV and Ultralytics YOLOv8</h2>
-<p>On your target machine (Raspberry Pi 5 or your laptop), set up a virtual environment and install the required dependencies:</p>
+<h2>Step 1: Local SQLite Telemetry Persistence (Live In-Browser Demo)</h2>
+<p>Production Raspberry Pi gateways never rely solely on cloud APIs—they persist sensor alerts locally first. Click <strong>&#9654; Run</strong> to test the exact SQLite schema and aggregation query used by our Plant Diagnostics Gateway right in your browser:</p>
 
-<pre><code class="language-bash"># Set up clean virtual environment
-python -m venv edge_env
-source edge_env/bin/activate  # On Linux/macOS
-# OR: edge_env\Scripts\activate  # On Windows
+<pre><code class="language-python">import sqlite3
+import json
 
-# Install libraries
+# In-memory SQLite preview of the Raspberry Pi 5 Plant Telemetry Logger (runs live in Pyodide!)
+conn = sqlite3.connect(":memory:")
+cur = conn.cursor()
+cur.execute("""
+    CREATE TABLE telemetry_events (
+        id INTEGER PRIMARY KEY AUTOINCREMENT,
+        ts TEXT NOT NULL,
+        node_id TEXT NOT NULL,
+        asset_id TEXT NOT NULL,
+        fault_type TEXT NOT NULL,
+        anomaly_score REAL NOT NULL,
+        rms_g REAL NOT NULL,
+        visual_status TEXT NOT NULL
+    )
+""")
+
+sample_events = [
+    ("2027-05-04 08:12:05", "ESP32_MOTOR_01", "COOLING_PUMP_A", "bearing_wear", 0.91, 4.72, "VISUAL_CHECK_OK"),
+    ("2027-05-04 08:15:22", "ESP32_MOTOR_02", "HVAC_FAN_B",     "bearing_wear", 0.88, 3.95, "OPERATOR_NEARBY"),
+    ("2027-05-04 08:19:40", "ESP32_MOTOR_01", "COOLING_PUMP_A", "bearing_wear", 0.95, 5.18, "HAZARD_CONFIRMED"),
+]
+cur.executemany(
+    "INSERT INTO telemetry_events (ts, node_id, asset_id, fault_type, anomaly_score, rms_g, visual_status) VALUES (?,?,?,?,?,?,?)",
+    sample_events
+)
+conn.commit()
+
+print("Asset Fault Summary (stored locally even if internet backhaul drops):")
+for row in cur.execute("SELECT asset_id, COUNT(*), ROUND(AVG(anomaly_score), 2), MAX(rms_g) FROM telemetry_events GROUP BY asset_id"):
+    print(f"  Asset={row[0]:15s} | Alerts={row[1]} | MeanScore={row[2]} | PeakRMS={row[3]}g")
+conn.close()
+</code></pre>
+
+<h2>Step 2: Environment &amp; Physical Camera Setup (Raspberry Pi 5)</h2>
+<p>On your Raspberry Pi 5 (Bookworm OS) or laptop, create a virtual environment and verify your camera driver:</p>
+<pre><code class="language-bash">python -m venv edge_env
+source edge_env/bin/activate   # Windows: edge_env\Scripts\activate
 pip install opencv-python ultralytics
+
+# On physical Raspberry Pi 5: verify CSI (libcamera) or USB (V4L2) camera
+libcamera-hello --list-cameras
+ls /dev/video*
 </code></pre>
 
-<h2>Step 2: Physical Camera Configurations (For Raspberry Pi 5)</h2>
-<p>If you are working on a physical Raspberry Pi 5, follow these driver configurations to enable your camera module:</p>
-<ul>
-    <li><strong>USB Webcam</strong>: Plug the webcam into a blue USB 3.0 port. Verify that the OS registers the media device file:
-        <pre><code class="language-bash">ls /dev/video*  # Should list /dev/video0 and others
-</code></pre>
-    </li>
-    <li><strong>CSI Ribbon Camera</strong>: Power off the Pi, insert the camera ribbon into the 22-pin camera port, and lock the tab. Enable the sensor overlay by editing the boot config:
-        <pre><code class="language-bash">sudo nano /boot/firmware/config.txt
-# Ensure dtoverlay matches your sensor, e.g., dtoverlay=imx219
-sudo reboot
-</code></pre>
-    </li>
-</ul>
+<h2>Step 3: The Plant Diagnostics Gateway Script</h2>
+<p>Save the script below as <code>rpi_plant_gateway.py</code>. It combines a background UDP telemetry listener, local SQLite logging, and on-demand YOLOv8-nano visual confirmation with real-time latency and FPS measurement:</p>
 
-<h2>Step 3: The Smart Gateway Receiver Script</h2>
-<p>Create a python file `rpi_smart_gateway.py`. This script starts a background thread running a UDP socket listener on port `50051`. When an ESP32 alert is captured, it sets a global flag, triggering the main camera feed to capture frames and run local YOLOv8 classification to verify if a `person` is indeed present:</p>
-
-<pre><code class="language-python"># rpi_smart_gateway.py
+<pre data-no-run="hardware"><code class="language-python"># rpi_plant_gateway.py (Run on Raspberry Pi 5 or Laptop Simulator alongside Lab 1!)
 import cv2
 import time
 import socket
 import json
+import sqlite3
 import threading
+from datetime import datetime
 from ultralytics import YOLO
 
-# Global alert variables accessed across threads
-esp32_alert_active = False
-esp32_node_info = ""
-last_alert_time = 0
+DB_PATH = "plant_telemetry.db"
 
-# 1. Background Network Receiver Thread
+# 1. Initialize local SQLite database (zero data loss during factory/substation backhaul outages)
+def init_db():
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS telemetry_events (
+            id INTEGER PRIMARY KEY AUTOINCREMENT,
+            ts TEXT NOT NULL,
+            node_id TEXT NOT NULL,
+            asset_id TEXT NOT NULL,
+            fault_type TEXT NOT NULL,
+            anomaly_score REAL NOT NULL,
+            rms_g REAL NOT NULL,
+            visual_status TEXT NOT NULL
+        )
+    """)
+    conn.commit()
+    conn.close()
+
+def log_event(payload, visual_status):
+    conn = sqlite3.connect(DB_PATH)
+    conn.execute(
+        "INSERT INTO telemetry_events (ts, node_id, asset_id, fault_type, anomaly_score, rms_g, visual_status) VALUES (?,?,?,?,?,?,?)",
+        (
+            datetime.now().strftime("%Y-%m-%d %H:%M:%S"),
+            payload.get("node_id", "UNKNOWN"),
+            payload.get("asset_id", "UNKNOWN"),
+            payload.get("fault_type", "anomaly"),
+            float(payload.get("anomaly_score", 0.0)),
+            float(payload.get("rms_g", 0.0)),
+            visual_status,
+        ),
+    )
+    conn.commit()
+    conn.close()
+
+init_db()
+
+# Shared alert state across listener thread and vision verification loop
+active_alert = None
+last_alert_time = 0.0
+alert_logged_visual = False
+
+# 2. Background UDP Telemetry Receiver Thread
 def socket_receiver_thread():
-    global esp32_alert_active, esp32_node_info, last_alert_time
-    
-    # Setup UDP listener
+    global active_alert, last_alert_time, alert_logged_visual
     sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
     sock.bind(("0.0.0.0", 50051))
-    print("[GATEWAY SERVER] UDP Listener bound to port 50051. Waiting for node packets...")
-    
+    print("[RPi5 GATEWAY] Listening for ESP32-S3 vibration alerts on UDP port 50051...")
+
     while True:
         try:
             data, addr = sock.recvfrom(1024)
-            payload = json.loads(data.decode('utf-8'))
-            
-            # Extract alert fields
-            if payload.get("motion_alert"):
-                esp32_alert_active = True
-                esp32_node_info = f"Node: {payload.get('node_id')} | Conf: {payload.get('confidence')}"
+            payload = json.loads(data.decode("utf-8"))
+            if payload.get("fault_alert") or payload.get("motion_alert"):
+                active_alert = payload
                 last_alert_time = time.time()
-                print(f"\n[NETWORK TRIGGER] Alert received from {addr[0]} -> {esp32_node_info}")
+                alert_logged_visual = False
+                print(
+                    f"\n[ALERT RX] From {addr[0]} | Asset={payload.get('asset_id')} "
+                    f"| Fault={payload.get('fault_type')} | Score={payload.get('anomaly_score')}"
+                )
         except Exception as e:
             print(f"[SOCKET ERROR] {e}")
             break
 
-# Start the background receiver thread
-recv_thread = threading.Thread(target=socket_receiver_thread, daemon=True)
-recv_thread.start()
+threading.Thread(target=socket_receiver_thread, daemon=True).start()
 
-# 2. Initialize high-performance verification model
-print("Loading high-accuracy YOLOv8 verification model...")
-model = YOLO('yolov8n.pt')
-
-# 3. Setup central gateway camera feed
-print("Initializing gateway camera stream...")
-cap = cv2.VideoCapture(0)  # Standard camera device index
+# 3. Load YOLOv8-nano for on-demand visual plant inspection & open CSI/USB camera
+print("[RPi5 GATEWAY] Loading YOLOv8-nano verification model...")
+model = YOLO("yolov8n.pt")
+cap = cv2.VideoCapture(0)
 cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
 cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
 
-print("\n--- Smart Gateway Vision Verification Active ---")
-print("Waiting for ESP32 triggers (Run esp32_vision_node.py in another terminal)...")
-print("Press 'q' to shut down gateway.\n")
+print("\n--- Plant Diagnostics Gateway Active (Standby until ESP32 Trigger) ---")
+print("Run `python esp32_vibration_node.py` in a second terminal. Press 'q' to quit.\n")
 
 while True:
     ret, frame = cap.read()
     if not ret:
         break
-        
-    current_time = time.time()
-    
-    # Auto-reset trigger state after 5 seconds of inactivity
-    if esp32_alert_active and (current_time - last_alert_time > 5.0):
-        esp32_alert_active = False
-        print("[GATEWAY] No recent node triggers. Verification loop standing down.")
-        
-    # --- ACTIVE GATEWAY VERIFICATION LOOP ---
-    if esp32_alert_active:
-        # Run YOLO inference
-        start_inference = time.perf_counter()
-        results = model(frame, stream=True, verbose=False)
-        end_inference = time.perf_counter()
-        
-        latency = (end_inference - start_inference) * 1000
-        fps = 1.0 / (end_inference - start_inference)
-        
-        verified = False
-        
-        for r in enumerate(results):
-            annotated_frame = r[1].plot()
-            
-            # Check bounding box classes for verification
-            for box in r[1].boxes:
-                cls_id = int(box.cls[0])
-                label = model.names[cls_id]
-                
-                # Double-check if the edge trigger was indeed a person
-                if label == 'person':
-                    verified = True
-                    
-        # Overlay alert verification metadata onto stream window
-        status_text = "VERIFIED PERSON" if verified else "MOTION ALERT - PROFILING..."
-        color = (0, 255, 0) if verified else (0, 165, 255) # Green vs. Orange
-        
-        cv2.putText(annotated_frame, f"STATUS: {status_text}", (15, 30),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, color, 2)
-        cv2.putText(annotated_frame, f"ESP32 Signal -> {esp32_node_info}", (15, 60),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (255, 255, 255), 2)
-        cv2.putText(annotated_frame, f"Latency: {latency:.1f}ms | FPS: {fps:.1f}", (15, 90),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 0), 1)
-        
-        cv2.imshow("Smart Gateway Verification Screen", annotated_frame)
+
+    now = time.time()
+    # Stand down camera inference 6 seconds after last ESP32 anomaly packet
+    if active_alert and (now - last_alert_time > 6.0):
+        print("[RPi5 GATEWAY] Inspection window complete. Returning to low-compute standby.")
+        active_alert = None
+
+    if active_alert:
+        t0 = time.perf_counter()
+        results = list(model(frame, verbose=False))
+        latency_ms = (time.perf_counter() - t0) * 1000.0
+        fps = 1000.0 / max(latency_ms, 0.1)
+
+        annotated = results[0].plot()
+        detected_labels = {model.names[int(b.cls[0])] for b in results[0].boxes}
+        visual_status = "OPERATOR_OR_OBSTRUCTION" if ("person" in detected_labels or "bottle" in detected_labels) else "AREA_CLEAR_LOGGED"
+
+        if not alert_logged_visual:
+            log_event(active_alert, visual_status)
+            alert_logged_visual = True
+            print(f"[SQLITE LOGGED] Asset={active_alert.get('asset_id')} | Visual={visual_status} -> {DB_PATH}")
+
+        banner = f"FAULT: {active_alert.get('asset_id')} ({active_alert.get('fault_type')}) | {visual_status}"
+        cv2.putText(annotated, banner, (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 0, 255), 2)
+        cv2.putText(
+            annotated,
+            f"Score={active_alert.get('anomaly_score')} RMS={active_alert.get('rms_g')}g | {latency_ms:.1f}ms ({fps:.1f} FPS)",
+            (12, 58), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (255, 255, 0), 1
+        )
+        cv2.imshow("RPi 5 Plant Diagnostics Gateway", annotated)
     else:
-        # Display idle standing screen when no node trigger is active
-        idle_frame = frame.copy()
-        cv2.putText(idle_frame, "SYSTEM STATUS: GATEWAY STANDBY - NO NODE TRIGGER", (15, 30),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.6, (0, 255, 0), 2)
-        cv2.imshow("Smart Gateway Verification Screen", idle_frame)
-        
-    if cv2.waitKey(1) & 0xFF == ord('q'):
+        standby = frame.copy()
+        cv2.putText(standby, "PLANT GATEWAY STANDBY - WAITING FOR ESP32 VIBRATION ALERTS", (12, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.55, (0, 255, 0), 2)
+        cv2.imshow("RPi 5 Plant Diagnostics Gateway", standby)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
         break
 
 cap.release()
 cv2.destroyAllWindows()
-print("[GATEWAY] Safe shutdown complete.")
+print(f"[RPi5 GATEWAY] Shut down cleanly. Inspect logged rows in {DB_PATH}.")
 </code></pre>
 
-<h2>Step 4: Run the Complete IoT System</h2>
+<h2>Step 4: Run the Multi-Modal ESP32 &rarr; Raspberry Pi 5 System</h2>
 <ol>
-    <li>Open a terminal and run the Smart Gateway receiver:
-        <pre><code class="language-bash">python rpi_smart_gateway.py
-</code></pre>
-        The gateway should display `GATEWAY STANDBY` in its feed.
-    </li>
-    <li>Open a **second terminal** and launch the simulated ESP32-S3 edge node (Lab 1):
-        <pre><code class="language-bash">python esp32_vision_node.py
-</code></pre>
-    </li>
-    <li>Trigger the ESP32 node by moving your hand or holding an object in front of its webcam. Observe the gateway terminal and screen instant transition to `MOTION ALERT - PROFILING` and finally `VERIFIED PERSON` as the high-accuracy YOLOv8 model confirms your presence!</li>
+    <li>Open <strong>Terminal 1</strong> and launch the gateway: <code>python rpi_plant_gateway.py</code> (window shows <code>PLANT GATEWAY STANDBY</code>).</li>
+    <li>Open <strong>Terminal 2</strong> and launch Lab 1's vibration node: <code>python esp32_vibration_node.py</code>.</li>
+    <li>When Cycle 4 injects a simulated bearing-wear fault, watch the gateway immediately wake YOLOv8-nano, overlay the motor anomaly score &amp; RMS acceleration, and log a verified row into <code>plant_telemetry.db</code>!</li>
 </ol>
 
-<h2>Lab Deliverables</h2>
+<h2>Lab Deliverables &amp; Domain Adaptation</h2>
 <ul>
-    <li><strong>Verified Event Screenshot</strong>: Capture a screenshot of the gateway verification window displaying the red/green `VERIFIED PERSON` status, showing the `ESP32 Signal` trigger overlay metadata at the same time.</li>
-    <li><strong>Hierarchical Architecture Reflection</strong>: Explain the core benefit of **Hierarchical Edge AI** (running a tiny, low-power model on the edge node to trigger a larger, high-power model on a gateway only when needed) compared to running high-power models continuously.</li>
+    <li><strong>Diagnostics Verification Screenshot:</strong> Capture the active gateway window showing the <code>FAULT: COOLING_PUMP_A (bearing_wear)</code> overlay, latency/FPS readout, and terminal <code>[SQLITE LOGGED]</code> confirmation.</li>
+    <li><strong>SQLite Audit Dump:</strong> Query <code>plant_telemetry.db</code> and include at least 3 logged alert rows in your lab report.</li>
+    <li><strong>Cascading Architecture &amp; Adaptation Reflection:</strong> Explain why waking YOLOv8-nano only on ESP32 triggers reduces Pi 5 CPU heat/power, and describe how this exact SQLite + on-demand vision gateway adapts to <strong>Scenario 2 (Substation offline SCADA logging)</strong> or <strong>Scenario 3 (Greenhouse soil-node hub + leaf-disease inspection)</strong>.</li>
 </ul>
 
                          <div class="mt-8 flex justify-center">

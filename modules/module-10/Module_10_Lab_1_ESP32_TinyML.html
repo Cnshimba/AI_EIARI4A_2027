@@ -316,50 +316,89 @@
     </div>
 </div>
 <h2>Objective</h2>
-<p>In this lab, you will build the complete <strong>TinyML microcontroller pipeline</strong> for an <strong>ESP32-S3</strong> (using Google Colab for INT8 quantization &amp; C-array export, plus local <strong>Laptop Simulation Mode</strong> or physical ESP32-S3 hardware). Rather than streaming heavy raw video over Wi-Fi, the edge node executes an INT8 quantized Depthwise-Separable CNN inside limited SRAM (&lt;512 KB) and wakes its radio only to emit a compact UDP event trigger—implementing Stage 1 of our Cascading Alert Network.</p>
+<p>In this lab, you will build <strong>Stage 1 of our Predictive Maintenance &amp; Industrial Asset Monitoring Network</strong> on an <strong>ESP32-S3 microcontroller</strong> (using in-browser Pyodide + Google Colab + local Laptop Simulation Mode or physical ESP32-S3 hardware). Mounted on a cooling pump or HVAC motor, the node runs an ultra-compact <strong>INT8 1D-CNN vibration anomaly detector</strong> (&lt;25 KB Flash, ~16 KB SRAM) on FFT accelerometer spectra. While the motor is healthy, the ESP32-S3 keeps its Wi-Fi radio OFF in deep sleep; only when bearing-wear harmonics appear does it transmit a ~110-byte UDP alert to our Raspberry Pi 5 Plant Diagnostics Gateway (Lab 2).</p>
 
 <blockquote>
-    <p><strong>&#128161; Laptop Simulation &amp; Colab Mode</strong><br />
-    Run <strong>Part B</strong> in Google Colab (or locally with TensorFlow) to produce a real calibrated INT8 <code>.tflite</code> FlatBuffer and C byte array (<code>model_data.cc</code>). If you do not have a physical ESP32-S3 Sense / ESP-EYE board on your desk, run <strong>Part C</strong> on your laptop to simulate the exact 96&times;96 grayscale INT8 preprocessing and broadcast live UDP JSON alerts to your Lab 2 gateway.</p>
+    <p><strong>&#128161; Why Time-Series TinyML First?</strong><br />
+    Running vibration/FFT inference on an ESP32-S3 teaches you <em>when a microcontroller shines</em>: continuous 24/7 milliwatt monitoring where streaming raw 512 Hz multi-axis sensor data over Wi-Fi would drain batteries and flood industrial networks. You do <strong>not</strong> need a physical motor or webcam to run this lab!</p>
 </blockquote>
 
-<h2>Part A: Bandwidth &amp; Energy Physics of Low-Power Vision Nodes</h2>
-<p>Streaming a raw 640&times;480 BGR video stream at 30 FPS requires massive radio bandwidth and power:</p>
+<h2>Part A: FFT Spectral Signatures of Bearing Wear (Live In-Browser Demo)</h2>
+<p>A healthy 50 Hz AC motor vibrates primarily at its fundamental shaft rotation frequency. Early bearing wear introduces high-frequency impact harmonics (100–250 Hz). Click <strong>&#9654; Run</strong> below to inspect how FFT spectral energy separates healthy vs. faulty vibration signals:</p>
 
-$$ \text{Data Rate} = 640 \times 480 \text{ pixels} \times 3 \text{ bytes/pixel} \times 30 \text{ FPS} \approx 27.6 \text{ MB/second} $$
+<pre><code class="language-python">import numpy as np
 
-<p>Keeping an ESP32-S3 Wi-Fi transmitter active continuously (~500–800 mW) drains a 2,000 mAh lithium cell in under 3 hours. With <strong>TinyML + Duty Cycling</strong>, the MCU keeps Wi-Fi off, runs local inference on 96&times;96 grayscale frames (~9 KB input), and wakes its radio only when confidence &gt;80% to transmit a tiny ~58-byte UDP packet—cutting network traffic by <strong>&gt;99.99%</strong> and preserving privacy by discarding raw frames immediately in RAM.</p>
+# Simulate 1-second 1D accelerometer signal sampled at 512 Hz on a 50 Hz industrial pump motor
+fs = 512
+t = np.linspace(0, 1.0, fs, endpoint=False)
+rng = np.random.default_rng(42)
 
-<h2>Part B: Train, Full-Integer INT8 Quantize &amp; Export C Byte Array (Colab)</h2>
-<p>First, build a lightweight Depthwise-Separable CNN in Keras, calibrate it with a <strong>representative dataset</strong> for Full-Integer INT8 TFLite conversion, compare FP32 vs. INT8 FlatBuffer sizes, and inspect the generated C byte array (equivalent to running <code>xxd -i esp32_person_int8.tflite &gt; model_data.cc</code>):</p>
+# Healthy motor: clean 50 Hz fundamental + tiny Gaussian noise
+healthy_sig = 1.0 * np.sin(2 * np.pi * 50 * t) + rng.normal(0, 0.15, fs)
 
-<pre data-no-run="colab"><code class="language-python"># Part B: Build, INT8-Quantize & Export a TinyML Model to a C Byte Array (Colab / TensorFlow)
+# Bearing wear fault: 50 Hz fundamental + strong 145 Hz & 210 Hz impact harmonics
+faulty_sig = (
+    1.0 * np.sin(2 * np.pi * 50 * t)
+    + 0.75 * np.sin(2 * np.pi * 145 * t)
+    + 0.55 * np.sin(2 * np.pi * 210 * t)
+    + rng.normal(0, 0.20, fs)
+)
+
+def extract_vibration_features(sig, fs=512):
+    rms_g = float(np.sqrt(np.mean(sig ** 2)))
+    freqs = np.fft.rfftfreq(len(sig), d=1.0 / fs)
+    mag = np.abs(np.fft.rfft(sig)) / len(sig)
+    # High-frequency bearing band energy (100-250 Hz) vs fundamental band (40-60 Hz)
+    fund_energy = float(np.sum(mag[(freqs >= 40) & (freqs <= 60)] ** 2))
+    hf_energy = float(np.sum(mag[(freqs >= 100) & (freqs <= 250)] ** 2))
+    hf_ratio = hf_energy / (fund_energy + 1e-8)
+    return rms_g, hf_ratio
+
+h_rms, h_ratio = extract_vibration_features(healthy_sig)
+f_rms, f_ratio = extract_vibration_features(faulty_sig)
+print(f"Healthy Motor -> RMS={h_rms:.2f} g | High-Freq/Fund Energy Ratio={h_ratio:.3f}")
+print(f"Bearing Fault -> RMS={f_rms:.2f} g | High-Freq/Fund Energy Ratio={f_ratio:.3f}")
+print(f"Separation Factor: {f_ratio / (h_ratio + 1e-8):.1f}x higher high-frequency energy!")
+</code></pre>
+
+<h2>Part B: Train, Full-Integer INT8 Quantize &amp; Export C Byte Array (Google Colab)</h2>
+<p>Launch the companion notebook in Google Colab to train a compact 1D-CNN on 64-bin FFT vibration spectra, calibrate it with a <strong>representative dataset</strong> for Full-Integer INT8 conversion, compare FP32 vs. INT8 sizes, and preview the C byte array header (equivalent to <code>xxd -i esp32_vibration_int8.tflite &gt; model_data.cc</code>):</p>
+
+<pre data-no-run="colab"><code class="language-python"># Part B: Train & INT8-Quantize a Vibration Anomaly TinyML Model -> C Byte Array (Colab / TF)
 import numpy as np
 import tensorflow as tf
 
-# 1. Synthetic 96x96 grayscale presence dataset (stand-in for ESP-EYE camera frames)
+# 1. Generate synthetic FFT spectral dataset (64 frequency bins, 0=Healthy, 1=Bearing Wear)
 rng = np.random.default_rng(42)
-X_train = rng.uniform(0.0, 1.0, size=(200, 96, 96, 1)).astype(np.float32)
-y_train = (X_train.mean(axis=(1, 2, 3)) > 0.50).astype(np.int32)
+N = 400
+X_healthy = rng.uniform(0.0, 0.15, size=(N // 2, 64, 1)).astype(np.float32)
+X_healthy[:, 12:16, 0] += rng.uniform(0.7, 1.0, size=(N // 2, 4))  # 50 Hz fundamental
 
-# 2. Compact Depthwise-Separable TinyCNN (stride=2 early to keep Peak SRAM low!)
+X_fault = rng.uniform(0.05, 0.25, size=(N // 2, 64, 1)).astype(np.float32)
+X_fault[:, 12:16, 0] += rng.uniform(0.7, 1.0, size=(N // 2, 4))
+X_fault[:, 34:46, 0] += rng.uniform(0.5, 0.9, size=(N // 2, 12))  # Bearing harmonic band
+
+X_train = np.concatenate([X_healthy, X_fault], axis=0)
+y_train = np.array([0] * (N // 2) + [1] * (N // 2), dtype=np.int32)
+perm = rng.permutation(N)
+X_train, y_train = X_train[perm], y_train[perm]
+
+# 2. Compact 1D-CNN tailored for ESP32-S3 (<25 KB Flash, <16 KB Tensor Arena!)
 model = tf.keras.Sequential([
-    tf.keras.layers.Input(shape=(96, 96, 1)),
-    tf.keras.layers.Conv2D(8, 3, strides=2, padding="same", activation="relu"),
-    tf.keras.layers.DepthwiseConv2D(3, strides=2, padding="same", activation="relu"),
-    tf.keras.layers.Conv2D(16, 1, activation="relu"),
-    tf.keras.layers.GlobalAveragePooling2D(),
+    tf.keras.layers.Input(shape=(64, 1)),
+    tf.keras.layers.Conv1D(8, 3, strides=2, padding="same", activation="relu"),
+    tf.keras.layers.Conv1D(16, 3, strides=2, padding="same", activation="relu"),
+    tf.keras.layers.GlobalAveragePooling1D(),
     tf.keras.layers.Dense(2, activation="softmax"),
 ])
 model.compile(optimizer="adam", loss="sparse_categorical_crossentropy", metrics=["accuracy"])
-model.fit(X_train, y_train, epochs=3, batch_size=32, verbose=1)
+model.fit(X_train, y_train, epochs=8, batch_size=32, validation_split=0.2, verbose=1)
 
 # 3. Full-Integer INT8 Post-Training Quantization with Representative Calibration Dataset
 def representative_dataset():
-    for sample in X_train[:100]:
+    for sample in X_train[:150]:
         yield [np.expand_dims(sample, axis=0)]
 
-# Save unquantized FP32 TFLite for size comparison
 fp32_tflite = tf.lite.TFLiteConverter.from_keras_model(model).convert()
 
 converter = tf.lite.TFLiteConverter.from_keras_model(model)
@@ -370,143 +409,125 @@ converter.inference_input_type = tf.int8
 converter.inference_output_type = tf.int8
 int8_tflite = converter.convert()
 
-with open("esp32_person_int8.tflite", "wb") as f:
+with open("esp32_vibration_int8.tflite", "wb") as f:
     f.write(int8_tflite)
 
-print(f"FP32 TFLite Size : {len(fp32_tflite):,} bytes ({len(fp32_tflite)/1024:.2f} KB)")
+print(f"\nFP32 TFLite Size : {len(fp32_tflite):,} bytes ({len(fp32_tflite)/1024:.2f} KB)")
 print(f"INT8 TFLite Size : {len(int8_tflite):,} bytes ({len(int8_tflite)/1024:.2f} KB)")
 
-# 4. Generate C byte array header directly in Python (equivalent to `xxd -i`)
+# 4. Preview C byte array header (equivalent to `xxd -i esp32_vibration_int8.tflite > model_data.cc`)
 hex_bytes = ", ".join(f"0x{b:02x}" for b in int8_tflite[:16])
-print(f"\nC Array Preview (first 16 bytes of {len(int8_tflite)}):")
+print(f"\nC Array Preview (first 16 of {len(int8_tflite)} bytes):")
 print(f"alignas(16) const unsigned char g_model_data[] = {{ {hex_bytes}, ... }};")
 print(f"const unsigned int g_model_data_len = {len(int8_tflite)};")
 </code></pre>
 
-<h2>Part C: The ESP32-S3 Vision Node Simulator (Local Webcam + UDP)</h2>
-<p>Save the script below as <code>esp32_vision_node.py</code> and run it locally alongside Lab 2's Raspberry Pi / Gateway listener. Notice how it downsamples frames to 96&times;96 grayscale, shifts pixel values by <code>-128</code> to match signed INT8 input tensors, and emits compact JSON UDP alerts on port <code>50051</code>:</p>
+<h2>Part C: The ESP32-S3 Vibration Anomaly Node Simulator (Local UDP Emitter)</h2>
+<p>Save the script below as <code>esp32_vibration_node.py</code> and run it locally alongside Lab 2's Raspberry Pi 5 Plant Diagnostics Gateway. Every 5th cycle injects bearing-wear harmonics, triggering a compact JSON UDP alert on port <code>50051</code> while keeping the radio asleep during healthy cycles:</p>
 
-<pre data-no-run="hardware"><code class="language-python"># esp32_vision_node.py (Run locally on workstation/laptop with webcam)
-import cv2
+<pre data-no-run="hardware"><code class="language-python"># esp32_vibration_node.py (Run locally on workstation — pairs with Lab 2 RPi 5 Gateway!)
 import time
 import socket
 import json
 import numpy as np
 
-# 1. Configure the Local Network Socket
-GATEWAY_IP = "127.0.0.1"  # Broadcast locally for simulator (or RPi 5 LAN IP)
-GATEWAY_PORT = 50051      # Standard port for our cascading IoT network
-sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)  # UDP socket
+GATEWAY_IP = "127.0.0.1"   # Use Raspberry Pi 5 LAN IP when running on separate hardware
+GATEWAY_PORT = 50051       # Shared UDP telemetry port for our Plant Monitoring Network
+NODE_ID = "ESP32_MOTOR_01"
+ASSET_ID = "COOLING_PUMP_A"
 
-print(f"[ESP32] Initializing UDP Socket Client -> {GATEWAY_IP}:{GATEWAY_PORT}")
+sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
+rng = np.random.default_rng(7)
+fs = 512
+t = np.linspace(0, 1.0, fs, endpoint=False)
 
-# 2. Open local camera stream (Webcam)
-cap = cv2.VideoCapture(0)
-if not cap.isOpened():
-    print("[ERROR] Camera not available. Cannot initialize ESP32 node.")
-    exit()
+print(f"[{NODE_ID}] Vibration TinyML Node active -> Gateway {GATEWAY_IP}:{GATEWAY_PORT}")
+print("Simulating 1 Hz duty-cycled IMU windows (fault injected every 5th cycle). Press Ctrl+C to stop.\n")
 
-print("[ESP32] Active local camera feed connected.")
-print("[ESP32] Running local TinyML 96x96 grayscale inference (5 FPS duty cycle)...")
-print("Press 'q' in the window to shut down the node.\n")
+cycle = 0
+try:
+    while True:
+        cycle += 1
+        # Inject simulated bearing-wear harmonics every 5th & 6th cycle
+        inject_fault = (cycle % 6 in (4, 5))
 
-while True:
-    ret, frame = cap.read()
-    if not ret:
-        break
+        sig = 1.0 * np.sin(2 * np.pi * 50 * t) + rng.normal(0, 0.15, fs)
+        if inject_fault:
+            sig += 0.80 * np.sin(2 * np.pi * 145 * t) + 0.55 * np.sin(2 * np.pi * 210 * t)
 
-    # --- SIMULATE TINYML IMAGE CONSTRAINTS ---
-    # Convert frame to grayscale and resize to standard 96x96 TinyML footprint
-    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
-    tinyml_input = cv2.resize(gray, (96, 96))
+        # Compute FFT features locally (on ESP32-S3 this runs via esp-dsp + TFLite Micro)
+        rms_g = float(np.sqrt(np.mean(sig ** 2)))
+        freqs = np.fft.rfftfreq(fs, d=1.0 / fs)
+        mag = np.abs(np.fft.rfft(sig)) / fs
+        fund_e = float(np.sum(mag[(freqs >= 40) & (freqs <= 60)] ** 2))
+        hf_e = float(np.sum(mag[(freqs >= 100) & (freqs <= 250)] ** 2))
+        anomaly_score = float(np.clip((hf_e / (fund_e + 1e-8)) * 0.95, 0.02, 0.99))
 
-    # --- SIMULATE QUANTIZED INT8 INPUT SHIFT (-128..127) & INFERENCE ---
-    # In physical firmware, TFLite Micro runs interpreter.Invoke() on this 96x96 int8 tensor
-    int8_input = (tinyml_input.astype(np.int16) - 128).astype(np.int8)
-    movement_delta = float(np.std(int8_input))
+        if anomaly_score >= 0.75:
+            # Wake Wi-Fi radio ONLY on verified anomaly -> emit compact JSON UDP alert
+            payload = {
+                "node_id": NODE_ID,
+                "asset_id": ASSET_ID,
+                "fault_alert": True,
+                "fault_type": "bearing_wear",
+                "anomaly_score": round(anomaly_score, 2),
+                "rms_g": round(rms_g, 2)
+            }
+            packet = json.dumps(payload).encode("utf-8")
+            sock.sendto(packet, (GATEWAY_IP, GATEWAY_PORT))
+            print(f"[CYCLE {cycle:02d}] FAULT! score={anomaly_score:.2f} rms={rms_g:.2f}g -> UDP sent ({len(packet)} bytes)")
+        else:
+            # Healthy cycle: Wi-Fi stays OFF (deep sleep saves >95% battery!)
+            print(f"[CYCLE {cycle:02d}] Healthy (score={anomaly_score:.2f}, rms={rms_g:.2f}g) -> Wi-Fi OFF / Deep Sleep")
 
-    person_detected = False
-    confidence = 0.0
-
-    if movement_delta > 35.0:  # Simulates positive visual wake-word trigger
-        person_detected = True
-        confidence = float(np.clip(0.70 + (movement_delta / 200.0), 0.70, 0.98))
-
-    # --- SIMULATE LOW-POWER RADIO WAKE & 58-BYTE UDP BROADCAST ---
-    if person_detected and confidence > 0.80:
-        alert_payload = {
-            "node_id": "ESP32_CAM_01",
-            "motion_alert": True,
-            "confidence": round(confidence, 2)
-        }
-        payload_bytes = json.dumps(alert_payload).encode("utf-8")
-        sock.sendto(payload_bytes, (GATEWAY_IP, GATEWAY_PORT))
-        print(f"[ESP32 BROADCAST] Target Detected! Alert sent -> Size: {len(payload_bytes)} bytes")
-
-        cv2.putText(frame, "ALERT: SENDING UDP TRIGGER", (15, 40),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.8, (0, 0, 255), 2)
-
-    cv2.imshow("Simulated ESP32 Cam View (640x480 Raw)", frame)
-    cv2.imshow("ESP32 TinyML Input (96x96 Grayscale)", tinyml_input)
-
-    # Sleep 200 ms to simulate 5-FPS duty-cycled microcontroller loop
-    time.sleep(0.2)
-
-    if cv2.waitKey(1) & 0xFF == ord("q"):
-        break
-
-cap.release()
-cv2.destroyAllWindows()
-sock.close()
-print("[ESP32] Node safely shut down. UDP socket released.")
+        time.sleep(1.5)
+except KeyboardInterrupt:
+    print(f"\n[{NODE_ID}] Cleanly shut down.")
+finally:
+    sock.close()
 </code></pre>
 
 <h2>Part D: Production C++11 Firmware (TFLite Micro + <code>MicroMutableOpResolver</code>)</h2>
-<p>When flashing a physical ESP32-S3 Sense or ESP-EYE in Arduino IDE or ESP-IDF, replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver</code> to register only the layers in your Part B model—saving over 100 KB of Flash—and allocate a static 16-byte-aligned <code>tensor_arena</code> in SRAM:</p>
+<p>When flashing a physical ESP32-S3 wired to an I2C/SPI accelerometer (MPU6050 / LSM6DS3), notice how small our static <code>tensor_arena</code> is (<strong>16 KB</strong> vs. 100+ KB for vision) and how <code>MicroMutableOpResolver&lt;4&gt;</code> links only the 4 operations our 1D-CNN needs:</p>
 
-<pre><code class="language-cpp">// Native C++11 TFLite Micro firmware loading calibrated INT8 model straight from Flash
+<pre><code class="language-cpp">// Native C++11 TFLite Micro firmware for ESP32-S3 + IMU (MPU6050 / LSM6DS3)
 #include "tensorflow/lite/micro/micro_interpreter.h"
 #include "tensorflow/lite/micro/micro_mutable_op_resolver.h"
 #include "tensorflow/lite/schema/schema_generated.h"
-#include "model_data.h" // Generated from esp32_person_int8.tflite via xxd -i
+#include "model_data.h" // Generated from esp32_vibration_int8.tflite via xxd -i
 
-// Pre-allocate static Tensor Arena in SRAM (no malloc / zero heap fragmentation)
-constexpr int kTensorArenaSize = 80 * 1024;
+// 1D-CNN vibration model needs only ~16 KB static SRAM (zero malloc / zero heap fragmentation!)
+constexpr int kTensorArenaSize = 16 * 1024;
 alignas(16) uint8_t tensor_arena[kTensorArenaSize];
 
 tflite::MicroInterpreter* interpreter = nullptr;
 
 void setup() {
-    // 1. Zero-copy map FlatBuffer directly from Flash
+    // 1. Zero-copy map FlatBuffer directly from ESP32-S3 Flash
     const tflite::Model* model = tflite::GetModel(g_model_data);
     if (model-&gt;version() != TFLITE_SCHEMA_VERSION) return;
 
-    // 2. Register ONLY the exact ops used by our Part B CNN (OpResolver pruning!)
-    static tflite::MicroMutableOpResolver&lt;5&gt; resolver;
-    resolver.AddConv2D();
-    resolver.AddDepthwiseConv2D();
-    resolver.AddMean();           // GlobalAveragePooling2D lowers to MEAN
+    // 2. Register ONLY the exact layers used by our Part B 1D-CNN (OpResolver pruning!)
+    static tflite::MicroMutableOpResolver&lt;4&gt; resolver;
+    resolver.AddConv2D();         // Keras Conv1D lowers to Conv2D in TFLite
+    resolver.AddMean();           // GlobalAveragePooling1D lowers to MEAN
     resolver.AddFullyConnected();
     resolver.AddSoftmax();
 
-    // 3. Build MicroInterpreter &amp; allocate static tensor buffers once
+    // 3. Allocate static working buffers once at boot
     static tflite::MicroInterpreter static_interpreter(
         model, resolver, tensor_arena, kTensorArenaSize);
-    interpreter = &amp;static_interpreter;
+    interpreter = &static_interpreter;
     if (interpreter-&gt;AllocateTensors() != kTfLiteOk) return;
 }
 </code></pre>
 
-<h2>Lab Deliverables</h2>
+<h2>Lab Deliverables &amp; Domain Adaptation</h2>
 <ul>
-    <li><strong>INT8 Quantization &amp; C-Array Verification (Part B):</strong> Record your FP32 vs. INT8 <code>.tflite</code> byte sizes from Google Colab and explain why very small models may show less than a full 4&times; reduction (FlatBuffer graph overhead vs. weight size).</li>
-    <li><strong>Simulation Screenshots (Part C):</strong> Capture both open windows (<code>640x480 Raw</code> and <code>96x96 Grayscale</code>) when an active UDP alert triggers.</li>
-    <li><strong>Networking, Memory &amp; Protocol Analysis:</strong>
-        <ol>
-            <li>Calculate the percentage data reduction achieved by sending one 58-byte UDP packet every 2 seconds instead of streaming a raw 640&times;480 YUV feed (1.5 bytes/pixel) at 10 FPS over Wi-Fi.</li>
-            <li>Explain why <strong>UDP</strong> is preferred over <strong>TCP</strong> for low-power wake-up alerts, and why <code>MicroMutableOpResolver</code> is preferred over <code>AllOpsResolver</code> in ESP32-S3 firmware.</li>
-        </ol>
-    </li>
+    <li><strong>INT8 Quantization &amp; C-Array Verification (Part B):</strong> Record FP32 vs. INT8 <code>.tflite</code> byte sizes from Google Colab and explain why very tiny models (&lt;10 KB) show less than a full 4&times; reduction (FlatBuffer graph overhead vs. weight bytes).</li>
+    <li><strong>Node Telemetry Capture (Part C):</strong> Capture terminal output showing both <code>Healthy -&gt; Wi-Fi OFF / Deep Sleep</code> cycles and <code>FAULT! -&gt; UDP sent</code> alert packets received by Lab 2.</li>
+    <li><strong>Power &amp; Bandwidth Analysis:</strong> Calculate the daily data reduction (%) achieved by sending one 110-byte UDP fault alert per hour versus continuously streaming raw 3-axis 16-bit accelerometer data at 512 Hz over Wi-Fi.</li>
+    <li><strong>Domain Adaptation Challenge (Scenarios 2 &amp; 3):</strong> Briefly state what sensor inputs and sampling rate you would substitute in Part A/C to repurpose this exact ESP32-S3 pipeline for either <strong>Grid/Substation 50 Hz current-harmonic monitoring</strong> or <strong>Smart Agriculture soil-moisture &amp; microclimate anomaly detection</strong>.</li>
 </ul>
 
                          <div class="mt-8 flex justify-center">

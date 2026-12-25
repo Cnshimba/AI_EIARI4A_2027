@@ -452,31 +452,68 @@
     </div>
 </div>
 
-<h3>2.3 Putting All Three Tiers Together: Our Multi-Node Smart Gateway Network</h3>
-<p>Across Labs 1–3, you will connect all three platforms into a single <strong>Hierarchical Cascading Alert Network</strong> used in modern industrial security and smart-facility monitoring:</p>
+<h3>2.3 Flagship Multi-Modal Architecture (Labs 1&ndash;3): Predictive Maintenance &amp; Industrial Asset Monitoring</h3>
+<p>Rather than repeating the same "detect a person" task on all three boards, our Module 10 laboratories split the workload across <strong>three distinct engineering modalities</strong>—teaching you exactly when to deploy a microcontroller, a Linux gateway, or an embedded GPU:</p>
 
-<div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">1. ESP32-S3 — Low-Power Edge Guard</h4>
-        <p class="text-sm"><strong>Hardware Setup:</strong> A compact, solar-recharged ESP32-S3 module with an on-board camera lens bolted above a remote walkway boundary.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> Runs a quantized 96&times;96 binary person classifier inside &lt;250 KB SRAM with Wi-Fi off. Only when local confidence exceeds 85% does it wake its radio to emit a 48-byte UDP flag: <code>{"alert": true, "confidence": 0.89}</code>.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 1</strong> converts a model to INT8 TFLite + C array and runs the local TinyML UDP node.</p>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-6">
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-secondary">Stage 1 &bull; Time-Series / FFT TinyML</span>
+        <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">1. ESP32-S3 &mdash; Motor Vibration &amp; Acoustic Node</h4>
+        <p class="text-sm"><strong>Hardware Role:</strong> Mounted on a cooling pump, conveyor motor, or fan housing with an IMU accelerometer.</p>
+        <p class="text-sm"><strong>Edge AI Task:</strong> Computes 512 Hz FFT vibration features and runs an INT8 1D-CNN (&lt;25 KB Flash, ~16 KB SRAM) to catch bearing-wear harmonics. Wi-Fi stays OFF during healthy cycles; only verified anomalies wake the radio to send a ~110-byte UDP alert.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-0"><em>Lab Connection:</em> <strong>Lab 1</strong> trains/quantizes the INT8 1D-CNN, exports the C byte array, and runs the UDP vibration node.</p>
     </div>
 
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">2. Raspberry Pi 5 — Smart Verification Gateway</h4>
-        <p class="text-sm"><strong>Hardware Setup:</strong> A mains-powered central Raspberry Pi 5 running a background UDP/MQTT listener thread and CSI/USB camera.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> Stays in low-compute standby until an ESP32 trigger arrives, then wakes a high-resolution YOLOv8-nano verification model to confirm the event and log verified security frames locally.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 2</strong> builds the threaded UDP receiver and YOLOv8 verification service.</p>
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-sky-600 dark:text-sky-400">Stage 2 &bull; Telemetry Hub + On-Demand Vision</span>
+        <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">2. Raspberry Pi 5 &mdash; Plant Diagnostics Gateway</h4>
+        <p class="text-sm"><strong>Hardware Role:</strong> Central mains-powered gateway aggregating UDP/MQTT alerts from multiple ESP32-S3 plant nodes.</p>
+        <p class="text-sm"><strong>Edge AI Task:</strong> Persists every fault packet into a local <strong>SQLite database</strong> (<code>plant_telemetry.db</code>) so zero diagnostics are lost during backhaul outages, then wakes <strong>YOLOv8-nano</strong> on its CSI/USB camera to visually inspect the flagged pump bay for leaks, smoke, or personnel.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-0"><em>Lab Connection:</em> <strong>Lab 2</strong> builds the threaded UDP receiver, SQLite logger, and on-demand YOLOv8 inspection service.</p>
     </div>
 
-    <div class="bg-white dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
-        <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-0 mb-3">3. Jetson Nano — Perceptual Actuation Hub</h4>
-        <p class="text-sm"><strong>Hardware Setup:</strong> An industrial perception hub with a wide-angle CSI camera and isolated GPIO cabling to warning strobes/relays.</p>
-        <p class="text-sm"><strong>Edge AI Role:</strong> Runs a GPU-accelerated TensorRT engine at 40+ FPS with temporal debouncing; upon confirming a high-risk intrusion in an active forklift zone, asserts GPIO Pin 18 HIGH to trigger safety interlocks.</p>
-        <p class="text-sm text-slate-500 dark:text-slate-400"><em>Lab Connection:</em> <strong>Lab 3</strong> compiles TensorRT engines and drives physical GPIO actuators safely.</p>
+    <div class="bg-white dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm">
+        <span class="text-[11px] font-bold uppercase tracking-wider text-emerald-600 dark:text-emerald-400">Stage 3 &bull; GPU TensorRT + Real-Time GPIO</span>
+        <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">3. Jetson Nano &mdash; High-Speed QC &amp; Safety Hub</h4>
+        <p class="text-sm"><strong>Hardware Role:</strong> GPU-accelerated perception hub wired via CSI GStreamer NVMM and opto-isolated 3.3 V GPIO Pin 18.</p>
+        <p class="text-sm"><strong>Edge AI Task:</strong> Runs a compiled <strong>TensorRT FP16/INT8</strong> model at 40+ FPS over a fast-moving conveyor or safety zone, applying confidence gating + <strong>3-frame temporal debouncing</strong> before firing a physical reject diverter relay or safety interlock.</p>
+        <p class="text-xs text-slate-500 dark:text-slate-400 mb-0"><em>Lab Connection:</em> <strong>Lab 3</strong> compiles TensorRT engines and drives debounced GPIO Pin 18 actuation (with Laptop MockGPIO).</p>
     </div>
 </div>
+
+<h3>2.4 Alternative Multi-Node Industry Blueprints (Assignment 2 &amp; Capstone Reference)</h3>
+<p>The exact same <strong>MCU &rarr; Linux Gateway &rarr; Embedded GPU</strong> architecture transfers cleanly across major South African engineering sectors. Use these blueprints when adapting Labs 1&ndash;3 or scoping your Unit 3 Capstone:</p>
+
+<table class="w-full text-sm border-collapse my-6">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-3 border text-left">Engineering Sector</th>
+            <th class="p-3 border text-left">ESP32-S3 (Ultra-Low-Power Node)</th>
+            <th class="p-3 border text-left">Raspberry Pi 5 (Smart Gateway)</th>
+            <th class="p-3 border text-left">Jetson Nano (Real-Time GPU + GPIO)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Grid / Substation Monitoring &amp; PPE Safety</td>
+            <td class="p-3 border">Reads CT current/load harmonics or enclosure tamper sensor to detect tripped breakers or abnormal loads.</td>
+            <td class="p-3 border">Logs offline SCADA telemetry to SQLite during backhaul outages and confirms physical substation status via YOLOv8n.</td>
+            <td class="p-3 border">Verifies technician PPE (hard hat &amp; high-vis vest) in real time before enabling a simulated GPIO bay interlock relay.</td>
+        </tr>
+        <tr class="bg-slate-50 dark:bg-slate-900">
+            <td class="p-3 border font-bold">Smart Agriculture &amp; Spot-Spraying</td>
+            <td class="p-3 border">Solar field node running a compact soil-moisture / crop-stress anomaly classifier, waking radio only on stress alerts.</td>
+            <td class="p-3 border">Greenhouse hub aggregating field alerts, running leaf-disease MobileNetV2 classification, and managing irrigation APIs.</td>
+            <td class="p-3 border">Rover/gantry CSI camera running TensorRT weed/ripeness detection at 30+ FPS to fire a precision GPIO solenoid sprayer.</td>
+        </tr>
+        <tr class="bg-white dark:bg-slate-800">
+            <td class="p-3 border font-bold">Smart Traffic, Parking &amp; Warehouse Safety</td>
+            <td class="p-3 border">Low-power bay or doorway occupancy/motion wake trigger emitting 48-byte UDP presence packets.</td>
+            <td class="p-3 border">Zone analytics gateway verifying alerts, counting vehicles/personnel with YOLOv8n, and serving a live dashboard.</td>
+            <td class="p-3 border">Monitors active forklift hazard lanes at 30&ndash;45 FPS via GStreamer NVMM, asserting GPIO Pin 18 strobe/siren immediately on intrusion.</td>
+        </tr>
+    </tbody>
+</table>
 
 <h2>3. Inside TensorFlow Lite for Microcontrollers (TFLM Architecture)</h2>
 <p>Standard TensorFlow (~200+ MB) and even mobile TensorFlow Lite (~500 KB–2 MB) cannot run on a bare-metal microcontroller like the ESP32-S3 or ARM Cortex-M4. <strong>TensorFlow Lite for Microcontrollers (TFLM)</strong> was engineered from scratch around four strict embedded constraints:</p>
@@ -845,33 +882,33 @@ def main(args=None):
     <li><strong>Embedded Model Security:</strong> Unprotected MCU Flash memory can be dumped via JTAG/UART to steal proprietary weights. Production devices enable <strong>Flash Read-Out Protection / Flash Encryption</strong>, <strong>Secure Boot</strong>, and cryptographically <strong>signed Over-The-Air (OTA)</strong> updates.</li>
 </ul>
 
-<h2 id="labs">8. Hands-On Practical Laboratories</h2>
-<p>To apply these embedded AI concepts, students will build and run a multi-device smart IoT edge vision network across three progressive labs:</p>
+<h2 id="labs">8. Hands-On Practical Laboratories (Multi-Modal Predictive Maintenance Pipeline)</h2>
+<p>Across Labs 1&ndash;3, you will build and connect all three stages of our <strong>Predictive Maintenance &amp; Industrial Asset Monitoring</strong> pipeline (with explicit adaptation challenges for Grid/Substation and Smart Agriculture):</p>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-6 my-8">
     <div class="bg-card dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 1</span>
-            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">ESP32-S3 TinyML Node &amp; INT8 TFLite Export</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Convert a trained Keras model into a calibrated INT8 <code>.tflite</code> FlatBuffer and C byte array (<code>xxd -i</code>), verify its SRAM Tensor Arena, and run the 96&times;96 low-power UDP vision node.</p>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 1 &bull; Time-Series TinyML</span>
+            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">ESP32-S3 Motor Vibration Anomaly Node</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Extract FFT bearing-wear signatures live in Pyodide, train &amp; INT8-quantize a 1D-CNN to a C byte array (<code>xxd -i</code>), and run the low-power UDP anomaly emitter.</p>
         </div>
         <a href="Module_10_Lab_1_ESP32_TinyML.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 1 &rarr;</a>
     </div>
 
     <div class="bg-card dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 2</span>
-            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Raspberry Pi 5 Smart Gateway</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Build a central Pi 5 gateway service that listens for ESP32 UDP triggers, wakes its camera feed, and runs a high-performance YOLOv8-nano verification model.</p>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 2 &bull; Telemetry &amp; Vision Hub</span>
+            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Raspberry Pi 5 Plant Diagnostics Gateway</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Receive ESP32-S3 vibration triggers over UDP, log every event into local SQLite (<code>plant_telemetry.db</code>), and wake YOLOv8-nano for on-demand visual bay confirmation.</p>
         </div>
         <a href="Module_10_Lab_2_RPi5_Deployment.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 2 &rarr;</a>
     </div>
 
     <div class="bg-card dark:bg-slate-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 3</span>
-            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Jetson Nano Perceptual Hub</h4>
-            <p class="text-sm text-slate-600 dark:text-slate-300">Compile models into hardware-accelerated TensorRT GPU engines, run real-time CSI GStreamer inference at 40+ FPS, and safely actuate physical LEDs/relays via GPIO.</p>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest text-[#c9984a]">Lab 3 &bull; TensorRT &amp; GPIO</span>
+            <h4 class="text-lg font-bold text-primary dark:text-sky-400 mt-1 mb-3">Jetson Nano Conveyor QC &amp; Safety Hub</h4>
+            <p class="text-sm text-slate-600 dark:text-slate-300">Compile ONNX &rarr; TensorRT FP16, test 3-frame temporal debouncing live in Pyodide, stream CSI NVMM frames, and safely drive physical 3.3 V GPIO Pin 18 actuation.</p>
         </div>
         <a href="Module_10_Lab_3_Jetson_GPIO.html" class="inline-block mt-4 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary dark:hover:text-secondary transition-colors no-underline">Start Lab 3 &rarr;</a>
     </div>

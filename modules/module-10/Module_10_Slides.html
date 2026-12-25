@@ -134,6 +134,23 @@
     </div>
 
     <div class="slide">
+        <h2>4b. Multi-Modal Flagship &amp; Industry Blueprints</h2>
+        <p>Don't repeat one task on three boards—assign each tier its optimal engineering modality:</p>
+        <table>
+            <thead>
+                <tr><th>Scenario</th><th>ESP32-S3 (mW Node)</th><th>Raspberry Pi 5 (Gateway)</th><th>Jetson Nano (GPU + GPIO)</th></tr>
+            </thead>
+            <tbody>
+                <tr><td><strong>1. Predictive Maint. (Labs 1&ndash;3)</strong></td><td>Motor IMU FFT + INT8 1D-CNN anomaly alert</td><td>SQLite logger + on-demand YOLOv8 bay check</td><td>40+ FPS conveyor defect QC + debounced GPIO rejector</td></tr>
+                <tr><td><strong>2. Grid / Substation &amp; PPE</strong></td><td>CT current/harmonic &amp; breaker anomaly node</td><td>Offline SCADA SQLite + intrusion verification</td><td>Real-time helmet/vest PPE check + interlock relay</td></tr>
+                <tr><td><strong>3. Smart Agriculture</strong></td><td>Solar soil/crop-stress anomaly trigger</td><td>Greenhouse hub + leaf-disease MobileNetV2</td><td>Rover TensorRT weed detector + sprayer solenoid</td></tr>
+                <tr><td><strong>4. Warehouse Safety</strong></td><td>Bay/doorway presence wake trigger</td><td>Zone analytics &amp; vehicle/staff counting</td><td>Forklift hazard-lane guard + Pin 18 strobe/siren</td></tr>
+            </tbody>
+        </table>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
         <h2>5. Inside TensorFlow Lite for Microcontrollers (TFLM)</h2>
         <p>Why standard TensorFlow/PyTorch cannot run on an MCU—and how TFLM solves it:</p>
         <ul>
@@ -260,11 +277,11 @@
     </div>
 
     <div class="slide">
-        <h2>12. Practical Laboratories (Weeks 12 &ndash; 13)</h2>
+        <h2>12. Practical Laboratories (Weeks 12 &ndash; 13: Predictive Maintenance)</h2>
         <ul>
-            <li><strong>Lab 1: ESP32-S3 TinyML Node &amp; INT8 Export:</strong> Build &amp; INT8-quantize a Depthwise-Separable CNN in Colab, generate C byte array (<code>xxd</code>), inspect <code>MicroMutableOpResolver</code> firmware, and run the 96&times;96 UDP trigger node.</li>
-            <li><strong>Lab 2: Raspberry Pi 5 Smart Gateway:</strong> Listen on background UDP sockets; upon ESP32 triggers, wake CSI/USB camera and execute local YOLOv8-nano verification.</li>
-            <li><strong>Lab 3: Jetson Nano Perceptual Hub:</strong> Compile ONNX &rarr; TensorRT GPU engine, stream via GStreamer NVMM, and actuate GPIO safely with debouncing.</li>
+            <li><strong>Lab 1: ESP32-S3 Motor Vibration Node:</strong> Extract FFT bearing-wear harmonics in Pyodide, INT8-quantize a 1D-CNN to a C byte array (<code>xxd</code>), inspect <code>MicroMutableOpResolver</code> firmware, and emit UDP fault alerts.</li>
+            <li><strong>Lab 2: Raspberry Pi 5 Plant Diagnostics Gateway:</strong> Receive ESP32 vibration alerts, persist every event in local <strong>SQLite</strong> (<code>plant_telemetry.db</code>), and wake YOLOv8-nano for visual confirmation.</li>
+            <li><strong>Lab 3: Jetson Nano Conveyor QC &amp; Safety Hub:</strong> Compile ONNX &rarr; TensorRT FP16, apply <strong>3-frame temporal debouncing</strong>, and actuate 3.3 V GPIO Pin 18 safely (with Laptop MockGPIO).</li>
         </ul>
         <p><strong>Reminder:</strong> Submit <strong>Practical Assignment 2 (20%)</strong> in Week 13 &amp; complete the Module 10 Interactive Quiz ahead of Week 14 Theory Assessment 2!</p>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
