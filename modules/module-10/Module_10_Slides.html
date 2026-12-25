@@ -151,6 +151,33 @@
     </div>
 
     <div class="slide">
+        <h2>4c. Autonomous Inspection Drone (UAV) &amp; 3 Levels of Intelligence</h2>
+        <p><em>"Edge AI means placing the appropriate level of intelligence as close as possible to the data source."</em></p>
+        <div class="grid-2">
+            <div class="card">
+                <h3>3-Tier UAV Mapping</h3>
+                <ul>
+                    <li><strong>ESP32-S3 (TinyML):</strong> Motor/propeller vibration &amp; temp anomaly via windowed FFT (<strong>NOT</strong> YOLO!).</li>
+                    <li><strong>Jetson Nano (Edge AI):</strong> 40+ FPS TensorRT obstacle avoidance &amp; solar defect vision &rarr; MAVROS/ROS2.</li>
+                    <li><strong>Raspberry Pi 5 (GCS):</strong> Mission SQLite logging &amp; supervisory verification.</li>
+                    <li><strong>ArduPilot / PX4:</strong> Independent real-time flight controller.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>ESP32-S3 Feasibility Check</h3>
+                <ul>
+                    <li>Vibration / Bearing Wear: <strong>YES</strong></li>
+                    <li>Temperature / Acoustic Fault: <strong>YES</strong></li>
+                    <li>Camera Obstacle Avoidance: <strong>Generally NO</strong></li>
+                    <li>YOLO Object Detection: <strong>NO</strong> (use Pi 5 / Jetson)</li>
+                    <li><em>Key Rule:</em> Always buffer a time window + extract features (FFT/RMS)!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
         <h2>5. Inside TensorFlow Lite for Microcontrollers (TFLM)</h2>
         <p>Why standard TensorFlow/PyTorch cannot run on an MCU—and how TFLM solves it:</p>
         <ul>
@@ -277,13 +304,14 @@
     </div>
 
     <div class="slide">
-        <h2>12. Practical Laboratories (Weeks 12 &ndash; 13: Predictive Maintenance)</h2>
+        <h2>12. Practical Laboratories (5 Embedded, Edge &amp; UAV Labs)</h2>
         <ul>
-            <li><strong>Lab 1: ESP32-S3 Motor Vibration Node:</strong> Extract FFT bearing-wear harmonics in Pyodide, INT8-quantize a 1D-CNN to a C byte array (<code>xxd</code>), inspect <code>MicroMutableOpResolver</code> firmware, and emit UDP fault alerts.</li>
-            <li><strong>Lab 2: Raspberry Pi 5 Plant Diagnostics Gateway:</strong> Receive ESP32 vibration alerts, persist every event in local <strong>SQLite</strong> (<code>plant_telemetry.db</code>), and wake YOLOv8-nano for visual confirmation.</li>
-            <li><strong>Lab 3: Jetson Nano Conveyor QC &amp; Safety Hub:</strong> Compile ONNX &rarr; TensorRT FP16, apply <strong>3-frame temporal debouncing</strong>, and actuate 3.3 V GPIO Pin 18 safely (with Laptop MockGPIO).</li>
+            <li><strong>Lab 1 (ESP32-S3 TinyML):</strong> Motor vibration FFT + INT8 1D-CNN C-array export + UDP anomaly alerts.</li>
+            <li><strong>Lab 2 (Raspberry Pi 5 Gateway):</strong> SQLite telemetry logging + on-demand YOLOv8n + cross-hardware FPS benchmark.</li>
+            <li><strong>Lab 3 (Jetson Nano GPU + GPIO):</strong> TensorRT FP16 + 3-frame debounced GPIO Pin 18 (+ Drone RTH Interlock bonus).</li>
+            <li><strong>Lab 4 (Distributed Edge VLM):</strong> Moondream2 over Jetson/RPi LAN for offline PCB/equipment inspection.</li>
+            <li><strong>Lab 5 (Drone PySimVerse):</strong> MediaPipe 3D hand landmarks commanding a 3D UAV in PySimVerse.</li>
         </ul>
-        <p><strong>Reminder:</strong> Submit <strong>Practical Assignment 2 (20%)</strong> in Week 13 &amp; complete the Module 10 Interactive Quiz ahead of Week 14 Theory Assessment 2!</p>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
