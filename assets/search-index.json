@@ -656,28 +656,11 @@
     "text": "Transformers, Hugging Face & Generative AI Self-attention, Transformer architecture, Hugging Face fine-tuning, Autoencoders/VAEs, GANs, Diffusion models & local SLMs (Ollama/Phi/Whisper). Course: Computer Systems Engineering Module: Artificial Intelligence (AI) Topic: Large Language Models (LLMs) & Transformers Estimated Reading Time: 35 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the limitations of RNNs and the advantages of the Transformer architecture. 2. Describe the mechanism of Self-Attention (Query, Key, Value). 3. Contrast Pre-training (Next-Token Prediction) and Alignment (RLHF). 4. Deploy a Quantized LLM for local inference using Python. Module 9 Goal: Earlier in the course, we trained a small custom model on 20 sentences—an educational exercise, but not how real-world AI works today. We're now in the era of foundation models : massive neural networks pre-trained on vast internet-scale data (Wikipedia, books, Reddit, code, and more) by companies like OpenAI, Meta, Anthropic, and Google. Models like GPT-4o, Llama 3.1, Cla"
   },
   {
-    "title": "Module 9 – Lab 0: VUT Transformer Fine-Tuning",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-09/Module_9_Lab_0_Baseline_Transformer.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Lab Goal Explore a sm",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Lab Goal Explore a small Transformer architecture and perform fine-tuning on the VUT Prospectus 2027 . This demonstrates how a generative model can learn domain-specific information even at a 1-million parameter scale. 1. Setup and Imports We use TensorFlow's Keras API, consistent with the models developed earlier in the course (Module 8). import tensorflow as tf from tensorflow.keras import layers import numpy as np import os print(\"TensorFlow version:\", tf.__version__) 2. Building the 1M Parameter Architecture This model uses a Decod"
-  },
-  {
-    "title": "Module 9 – Lab 1: Edge SLM (Phi-3 / Ollama)",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-09/Module_9_Lab_1_Edge_SLM.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Deploy a Small Language Model (SLM) locally using Ollama . You will measure performance differences between hardware tiers (Laptop CPU vs Raspberry Pi 5 vs Jetson) and master CLI management. Part 1: Setting up Ollama Ollama is the standard tool for running quantized models locally. It abstracts the complexity of llama.cpp . 1.1 Installation Windows/Mac : Download the installer from ollama.com . Linux / Raspberry Pi 5 : Run this command in your terminal: curl -fsSL https://ollama.com/"
-  },
-  {
-    "title": "Module 9 – Lab 2: Local AI Assistant",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-09/Module_9_Lab_2_Local_Assistant.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Connect your local Ollama instance to **VS Code** (using the Continue extension) to create a free, private, and 100% offline alternative to GitHub Copilot. Part 1: Setup Continue Continue is an open-source extension for VS Code that allows you to use any LLM for code autocomplete and chat. Open VS Code . Go to the Extensions tab (Ctrl+Shift+X). Search for \"Continue\" and install it. Part 2: Configuring the Local Provider We need to tell Continue to talk to our local Ollama server inst"
+    "title": "Module 9 – Lab 1: Local Coding LLM & Offline VS Code Assistant (Ollama + Continue)",
+    "url": "modules/module-09/Module_9_Lab_1_Local_Coding_LLM.html",
+    "module": "Module 9",
+    "type": "Lab",
+    "keywords": "ollama qwen2.5-coder vs code continue local coding llm offline quantized gguf api benchmark"
   },
   {
     "title": "Module 10 – Lab 4: Distributed Edge Vision (Moondream LAN)",
@@ -696,14 +679,6 @@
     "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
     "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Transform your webcam into a physical control interface. You will use Google's MediaPipe to map 3D hand landmarks in real-time, interpreting gestures (like \"Index Finger Up\" or \"Fist\") to simulate sending commands to a drone, robot arm, or smart home system. Part 1: The MediaPipe Architecture While models like YOLO detect where an object is (a bounding box), models like MediaPipe Hands detect the exact structural skeleton of the object. It outputs exactly 21 3D coordinates (landmarks",
     "module": "Module 10"
-  },
-  {
-    "title": "Module 9 – Lab 3: Local Voice Assistant (Whisper + Ollama)",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-09/Module_9_Lab_3_Voice_Assistant.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Ollama is strictly designed for Text and Vision models, meaning it cannot natively \"hear\" audio. To build a voice assistant, we must architect a pipeline. In this lab, we will capture your microphone, use OpenAI's open-source Whisper model to transcribe the speech offline, and feed that text into Ollama to generate a smart response. Part 1: The Voice Architecture Modern AI systems rarely rely on a single monolithic model. A state-of-the-art voice assistant relies on three distinct AI"
   },
   {
     "title": "Module 9 Slides: Transformers, Hugging Face & Generative AI",

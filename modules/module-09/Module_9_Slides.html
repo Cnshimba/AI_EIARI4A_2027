@@ -167,9 +167,9 @@
 <ol>
 <li><strong>Explain</strong> the Transformer Architecture (Attention is All You Need).</li>
 <li><strong>Describe</strong> the Pre-training vs. Alignment pipeline.</li>
-<li><strong>Implement</strong> a 1M Parameter Transformer Baseline (Lab 0).</li>
+<li><strong>Deploy</strong> a lightweight local coding LLM via Ollama and configure it inside VS Code (Lab 1).</li>
 <li><strong>Compare</strong> Local vs. Cloud Deployment strategies.</li>
-<li><strong>Deploy</strong> Llama 3 for local inference.</li>
+<li><strong>Evaluate</strong> 4-bit GGUF quantization trade-offs and POPIA privacy benefits of offline AI.</li>
 </ol>
 </div>
 <div class="slide">
@@ -249,30 +249,26 @@ Not anymore. Enter <strong>Quantization</strong>.</p>
 </ul>
 </div>
 <div class="slide">
-<h2>7. Lab 0: VUT Transformer Fine-Tuning</h2>
-<h3>Bridging the Gap</h3>
-<p>Before we use the "giants," we build a mini-engine and train it on the <strong>VUT Prospectus 2027</strong>. This lab uses Keras to implement:</p>
+<h2>7. Hands-On Lab: Local Coding LLM + VS Code</h2>
+<h3>One Practical End-to-End Local AI Stack</h3>
 <ul>
-<li><strong>TextVectorization</strong> (Vocabulary building).</li>
-<li><strong>Multi-Head Attention</strong> (The core logic).</li>
-<li><strong>Prospectus Training</strong> (Teaching the model university facts).</li>
+<li><strong>Step 1 (Install Ollama):</strong> Local GGUF inference server on <code>http://localhost:11434</code>.</li>
+<li><strong>Step 2 (Lightweight Coding Model):</strong> <code>ollama pull qwen2.5-coder:1.5b</code> (~986 MB, runs smoothly on 8 GB laptop CPUs!).</li>
+<li><strong>Step 3 (Python API Benchmark):</strong> Query local HTTP endpoint &amp; measure tokens/sec.</li>
+<li><strong>Step 4 (VS Code Continue):</strong> Wire <code>qwen2.5-coder:1.5b</code> for offline Chat (<code>Ctrl+L</code>), Inline Edit (<code>Ctrl+I</code>), and Autocomplete — then turn Wi-Fi OFF!</li>
 </ul>
-<blockquote>
-    <strong>Goal</strong>: See how a model "learns" domain-specific information (like admission requirements) through next-token prediction.
-</blockquote>
 </div>
 <div class="slide">
-<h2>8. The Stack</h2>
-<p>We will use <strong>Python + ctransformers</strong> or <strong>llama-cpp-python</strong>.</p>
-<pre><code class="language-python">from ctransformers import AutoModelForCausalLM
-
-llm = AutoModelForCausalLM.from_pretrained(
-    &quot;TheBloke/Llama-2-7b-Chat-GGUF&quot;, 
-    model_type=&quot;llama&quot;
-)
-
-print(llm(&quot;Explain AI to a 5 year old.&quot;))
+<h2>8. Local API &amp; VS Code Config</h2>
+<pre><code class="language-python">import requests
+resp = requests.post("http://localhost:11434/api/generate", json={
+    "model": "qwen2.5-coder:1.5b",
+    "prompt": "Write a NumPy function to compute RMSE.",
+    "stream": False
+})
+print(resp.json()["response"])
 </code></pre>
+<p><strong>Continue (VS Code):</strong> Set <code>provider: ollama</code>, <code>model: qwen2.5-coder:1.5b</code>, <code>apiBase: http://localhost:11434</code>.</p>
 </div>
 <div class="slide">
 <h2>9. Summary</h2>
