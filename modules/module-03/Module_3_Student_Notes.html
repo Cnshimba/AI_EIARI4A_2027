@@ -406,6 +406,21 @@ print(f&quot;Training Shape: {X_train.shape}&quot;)  # (80, 1)
 print(f&quot;Testing Shape:  {X_test.shape}&quot;)   # (20, 1)
 </code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Stratified Splitting):</strong> An imbalanced sensor dataset has 160 normal rows (<code>0</code>) and 40 fault rows (<code>1</code>). Split <code>X, y</code> into 75% Train and 25% Test with <code>stratify=y</code> and <code>random_state=42</code>, then print how many positive fault cases landed in <code>y_test</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Test positives=10" data-py-hint="Call train_test_split(X, y, test_size=0.25, stratify=y, random_state=42) and sum y_te." data-py-solution="import numpy as np\nfrom sklearn.model_selection import train_test_split\n\nX = np.arange(200).reshape(-1, 1)\ny = np.array([0] * 160 + [1] * 40)\n\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.25, stratify=y, random_state=42)\nprint(f'Test positives={int(y_te.sum())}')"><code class="language-python">import numpy as np
+from sklearn.model_selection import train_test_split
+
+X = np.arange(200).reshape(-1, 1)
+y = np.array([0] * 160 + [1] * 40)
+
+# TODO: Perform a stratified 75/25 train/test split (random_state=42)
+y_te = np.array([0])
+
+print(f"Test positives={int(y_te.sum())}")
+</code></pre>
+</div>
+
 <h3>3.2 The Scikit-Learn API Pattern &amp; Core Object Types</h3>
 <p>Scikit-Learn's superpower is its clean, uniform object-oriented design. Every object in <code>sklearn</code> plays one of four roles:</p>
 <table>
@@ -533,6 +548,26 @@ pipe.fit(X_tr_df, y_tr_cls)
 print(f"Leak-Free Pipeline Test Accuracy: {pipe.score(X_te_df, y_te_cls):.2%}")
 </code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Leak-Free Pipeline):</strong> Load Scikit-Learn's <code>load_iris()</code> dataset (already split 80/20 stratified below). Build a <code>make_pipeline</code> combining <code>StandardScaler()</code> and <code>KNeighborsClassifier(n_neighbors=3)</code>, fit on the training split, and print the test accuracy to 2 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Test Accuracy=0.93" data-py-hint="Create pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=3)), call pipe.fit(X_tr, y_tr), and evaluate pipe.score(X_te, y_te)." data-py-solution="from sklearn.datasets import load_iris\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\n\niris = load_iris()\nX_tr, X_te, y_tr, y_te = train_test_split(iris.data, iris.target, test_size=0.2, stratify=iris.target, random_state=42)\n\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=3))\npipe.fit(X_tr, y_tr)\nprint(f'Test Accuracy={pipe.score(X_te, y_te):.2f}')"><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+X_tr, X_te, y_tr, y_te = train_test_split(
+    iris.data, iris.target, test_size=0.2, stratify=iris.target, random_state=42
+)
+
+# TODO: Build a Pipeline with StandardScaler + KNeighborsClassifier(n_neighbors=3) and fit it
+acc = 0.0
+
+print(f"Test Accuracy={acc:.2f}")
+</code></pre>
+</div>
+
 <h3>3.4 Cross-Validation &amp; Hyperparameter Tuning (<code>cross_val_score</code>, <code>GridSearchCV</code> &amp; <code>RandomizedSearchCV</code>)</h3>
 <p>A single train/validation split can be lucky or unlucky. <strong>K-Fold Cross-Validation</strong> (e.g., <code>cv=5</code>) partitions the training set into $K$ folds, trains on $K-1$ folds and validates on the remaining fold $K$ times, and reports the mean $\pm$ standard deviation. Passing a <code>Pipeline</code> into <code>cross_val_score</code> automatically refits the imputer and scaler <em>inside every fold</em> — preventing leakage.</p>
 <p>Once your pipeline is solid, tune its hyperparameters systematically on training folds (never on <code>X_test</code>!):</p>
@@ -555,6 +590,24 @@ print("Best Hyperparameters:", grid.best_params_)
 print(f"Best CV Accuracy:     {grid.best_score_:.3f}")
 print(f"Final Test Accuracy:  {grid.score(X_te_df, y_te_cls):.3f}")
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (5-Fold Cross-Validation):</strong> Wrap <code>StandardScaler()</code> and <code>KNeighborsClassifier(n_neighbors=5)</code> in a pipeline and evaluate it on the full <code>load_iris()</code> dataset using <code>cross_val_score(..., cv=5)</code>, then print the mean accuracy to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Mean CV=0.960" data-py-hint="Use scores = cross_val_score(pipe, iris.data, iris.target, cv=5) and print scores.mean()." data-py-solution="from sklearn.datasets import load_iris\nfrom sklearn.model_selection import cross_val_score\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.neighbors import KNeighborsClassifier\n\niris = load_iris()\npipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))\nscores = cross_val_score(pipe, iris.data, iris.target, cv=5)\nprint(f'Mean CV={scores.mean():.3f}')"><code class="language-python">from sklearn.datasets import load_iris
+from sklearn.model_selection import cross_val_score
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.neighbors import KNeighborsClassifier
+
+iris = load_iris()
+pipe = make_pipeline(StandardScaler(), KNeighborsClassifier(n_neighbors=5))
+
+# TODO: Run 5-fold cross_val_score on (iris.data, iris.target) and compute the mean
+mean_cv = 0.0
+
+print(f"Mean CV={mean_cv:.3f}")
+</code></pre>
+</div>
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Scikit-Learn vs. Deep Learning Libraries</strong><br />
 Use <strong>Scikit-Learn</strong> (plus XGBoost/LightGBM) for structured tabular data up to millions of rows (no GPU required). We switch to <strong>PyTorch / TensorFlow</strong> in Unit 2 (Modules 6–10) for unstructured data like images, audio, and natural language.</div></div>
@@ -637,6 +690,22 @@ print("Prediction:", "Spam" if pred == 1 else "Normal (Ham)")
 print(f"Estimated Spam Probability: {spam_prob:.2%}")
 </code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 4 (Naïve Bayes Classifier):</strong> A server monitor logs <code>[cpu_percent, error_rate]</code> labeled <code>0</code> (Normal) or <code>1</code> (Overload). Instantiate and fit <code>GaussianNB()</code> on <code>X_srv, y_srv</code>, then predict the class for a new server reading <code>[[75, 9]]</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Class=1" data-py-hint="Fit nb = GaussianNB().fit(X_srv, y_srv), then call nb.predict(sample)[0]." data-py-solution="import numpy as np\nfrom sklearn.naive_bayes import GaussianNB\n\nX_srv = np.array([[20, 1], [35, 2], [28, 0], [40, 3], [85, 14], [92, 18], [78, 10], [88, 15]])\ny_srv = np.array([0, 0, 0, 0, 1, 1, 1, 1])\n\nnb = GaussianNB().fit(X_srv, y_srv)\nsample = np.array([[75, 9]])\npred = int(nb.predict(sample)[0])\nprob = nb.predict_proba(sample)[0, 1]\nprint(f'Class={pred}, Overload Prob={prob:.2%}')"><code class="language-python">import numpy as np
+from sklearn.naive_bayes import GaussianNB
+
+X_srv = np.array([[20, 1], [35, 2], [28, 0], [40, 3], [85, 14], [92, 18], [78, 10], [88, 15]])
+y_srv = np.array([0, 0, 0, 0, 1, 1, 1, 1])
+sample = np.array([[75, 9]])
+
+# TODO: Instantiate and fit GaussianNB, then predict the class for sample
+pred = 0
+
+print(f"Class={pred}")
+</code></pre>
+</div>
+
 
 <hr />
 <h2>6. Model Evaluation Metrics (Classification &amp; Regression)</h2>
@@ -672,6 +741,20 @@ print("Confusion Matrix:\n", confusion_matrix(y_val, y_pred))
 print(f"Precision: {precision_score(y_val, y_pred):.3f} | Recall: {recall_score(y_val, y_pred):.3f}")
 print(f"F1-Score:  {f1_score(y_val, y_pred):.3f} | ROC AUC: {roc_auc_score(y_val, y_scores):.3f}")
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 5 (Precision, Recall &amp; F1):</strong> Given the ground-truth labels <code>y_true</code> and model predictions <code>y_pred</code> from a small intrusion test batch, compute <strong>Precision</strong>, <strong>Recall</strong>, and <strong>F1-Score</strong> using Scikit-Learn and print them to 2 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Precision=0.75, Recall=0.75, F1=0.75" data-py-hint="Call precision_score(y_true, y_pred), recall_score(y_true, y_pred), and f1_score(y_true, y_pred)." data-py-solution="from sklearn.metrics import precision_score, recall_score, f1_score\n\ny_true = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]\ny_pred = [1, 1, 1, 0, 1, 0, 0, 0, 0, 0]\n\np = precision_score(y_true, y_pred)\nr = recall_score(y_true, y_pred)\nf1 = f1_score(y_true, y_pred)\nprint(f'Precision={p:.2f}, Recall={r:.2f}, F1={f1:.2f}')"><code class="language-python">from sklearn.metrics import precision_score, recall_score, f1_score
+
+y_true = [1, 1, 1, 1, 0, 0, 0, 0, 0, 0]
+y_pred = [1, 1, 1, 0, 1, 0, 0, 0, 0, 0]
+
+# TODO: Compute precision, recall, and F1 score
+p, r, f1 = 0.0, 0.0, 0.0
+
+print(f"Precision={p:.2f}, Recall={r:.2f}, F1={f1:.2f}")
+</code></pre>
+</div>
 
 <h3>6.2 Regression Metrics Preview: RMSE vs. MAE</h3>
 <p>When evaluating regression models (predicting continuous numbers), we compare two primary error measures (derived mathematically in Module 4 Section 1.2):</p>

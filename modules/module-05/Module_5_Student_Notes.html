@@ -442,6 +442,21 @@ labels = kmeans.fit_predict(X)
 score = silhouette_score(X, labels)
 print("Silhouette Score:", score)</code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (K-Means &amp; Silhouette Evaluation):</strong> Cluster the 4-cluster synthetic dataset <code>Xb</code> using <code>KMeans(n_clusters=4, random_state=42, n_init="auto")</code>, then compute and print its <strong>Silhouette Score</strong> to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Silhouette=0.795" data-py-hint="Run labels = KMeans(n_clusters=4, random_state=42, n_init='auto').fit_predict(Xb), then score = silhouette_score(Xb, labels)." data-py-solution="from sklearn.datasets import make_blobs\nfrom sklearn.cluster import KMeans\nfrom sklearn.metrics import silhouette_score\n\nXb, _ = make_blobs(n_samples=200, centers=4, random_state=42)\nlabels = KMeans(n_clusters=4, random_state=42, n_init='auto').fit_predict(Xb)\nscore = silhouette_score(Xb, labels)\nprint(f'Silhouette={score:.3f}')"><code class="language-python">from sklearn.datasets import make_blobs
+from sklearn.cluster import KMeans
+from sklearn.metrics import silhouette_score
+
+Xb, _ = make_blobs(n_samples=200, centers=4, random_state=42)
+
+# TODO: Fit KMeans(n_clusters=4, random_state=42, n_init="auto") and compute silhouette_score
+score = 0.0
+
+print(f"Silhouette={score:.3f}")
+</code></pre>
+</div>
+
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>🔍 Code Walkthrough — Silhouette Score</strong><br />
 <strong>Lines 1–2</strong>: We import <code>silhouette_score</code> (the evaluator) and <code>KMeans</code> (the model).<br />
 <strong>Line 4</strong>: We build a KMeans model with <strong>3 clusters</strong> and set <code>random_state=42</code> for reproducibility.<br />
@@ -501,6 +516,20 @@ labels = gmm.predict(X)
 # Soft probability assignment (more informative)
 probs = gmm.predict_proba(X)
 print("Cluster probabilities for first point:", probs[0])</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (GMM Soft Probabilities):</strong> Fit a <code>GaussianMixture(n_components=3, random_state=42)</code> on <code>Xg</code>, call <code>predict_proba(Xg)</code>, and print the number of components plus the sum of probabilities for sample 0 (confirming soft cluster assignments form a valid probability distribution).</p>
+<pre data-py-exercise="true" data-py-expected="Components=3, ProbSum=1.00" data-py-hint="Fit gmm = GaussianMixture(n_components=3, random_state=42).fit(Xg), then get probs = gmm.predict_proba(Xg) and inspect probs.shape[1] and probs[0].sum()." data-py-solution="from sklearn.datasets import make_blobs\nfrom sklearn.mixture import GaussianMixture\n\nXg, _ = make_blobs(n_samples=150, centers=3, random_state=42)\ngmm = GaussianMixture(n_components=3, random_state=42).fit(Xg)\nprobs = gmm.predict_proba(Xg)\nprint(f'Components={probs.shape[1]}, ProbSum={probs[0].sum():.2f}')"><code class="language-python">from sklearn.datasets import make_blobs
+from sklearn.mixture import GaussianMixture
+
+Xg, _ = make_blobs(n_samples=150, centers=3, random_state=42)
+
+# TODO: Fit GaussianMixture(n_components=3, random_state=42) and compute predict_proba(Xg)
+n_comp, prob_sum = 0, 0.0
+
+print(f"Components={n_comp}, ProbSum={prob_sum:.2f}")
+</code></pre>
+</div>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>🔍 Code Walkthrough — GMM</strong><br />
 <strong>Line 3</strong>: We initialise a GMM with <code>n_components=3</code>, analogous to <code>n_clusters=3</code> in K-Means.<br />
 <strong>Line 4</strong>: <code>.fit(X)</code> trains the model — it uses the <strong>Expectation-Maximisation (EM)</strong> algorithm internally (similar in spirit to K-Means' Assign → Update loop).<br />
@@ -687,22 +716,7 @@ plt.show()</code></pre>
 </ol>
 
 <hr />
-<h2>9. Summary</h2>
-<p>Unsupervised Learning is powerful because Unlabeled Data is cheap and abundant, while Labeled Data is expensive.</p>
-<ul>
-<li>
-<p><strong>Clustering</strong> allows us to find structure in chaos.</p>
-</li>
-<li>
-<p><strong>K-Means</strong> uses a simple loop of <strong>Assign $\rightarrow$ Update</strong> to group similar items.</p>
-</li>
-</ul>
-<p>Next week, we leave "Classical Machine Learning" behind. We will enter the modern era of AI: <strong>Deep Learning</strong>, where we build Neural Networks to solve problems far too complex for simple lines or clusters.</p>
-            
-            
-
-<hr />
-<h2>Curse of Dimensionality &amp; Principal Component Analysis (PCA)</h2>
+<h2>9. Curse of Dimensionality &amp; Principal Component Analysis (PCA)</h2>
 <p>High-dimensional datasets (hundreds of network flow features or thousands of pixels) suffer from the <strong>Curse of Dimensionality</strong>: data points become sparse, distances lose meaning, and models overfit. <strong>Principal Component Analysis (PCA)</strong> projects data onto orthogonal axes (principal components) that preserve the maximum variance.</p>
 <ul>
     <li><strong>Choosing Dimensions Automatically:</strong> Pass a float such as <code>n_components=0.95</code> in Scikit-Learn to retain 95% of dataset variance automatically.</li>
@@ -717,6 +731,35 @@ pca_pipe = make_pipeline(StandardScaler(), PCA(n_components=0.95, random_state=4
 X_reduced = pca_pipe.fit_transform(X_train)
 print("Original dims:", X_train.shape[1], "-> Retained dims (95% variance):", X_reduced.shape[1])
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (PCA Dimensionality Reduction):</strong> Compress the 64-feature <code>load_digits()</code> dataset using a <code>make_pipeline(StandardScaler(), PCA(n_components=0.90, random_state=42))</code> so 90% of variance is retained, and print how many dimensions remain.</p>
+<pre data-py-exercise="true" data-py-expected="Retained=31" data-py-hint="Build pca_pipe = make_pipeline(StandardScaler(), PCA(n_components=0.90, random_state=42)), call X_red = pca_pipe.fit_transform(digits.data), and check X_red.shape[1]." data-py-solution="from sklearn.datasets import load_digits\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.decomposition import PCA\n\ndigits = load_digits()\npca_pipe = make_pipeline(StandardScaler(), PCA(n_components=0.90, random_state=42))\nX_red = pca_pipe.fit_transform(digits.data)\nprint(f'Retained={X_red.shape[1]}')"><code class="language-python">from sklearn.datasets import load_digits
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.decomposition import PCA
+
+digits = load_digits()
+
+# TODO: Scale and compress digits.data to retain 90% variance using PCA in a Pipeline
+retained_dims = digits.data.shape[1]
+
+print(f"Retained={retained_dims}")
+</code></pre>
+</div>
+
+<hr />
+<h2>10. Summary</h2>
+<p>Unsupervised Learning is powerful because Unlabeled Data is cheap and abundant, while Labeled Data is expensive.</p>
+<ul>
+<li>
+<p><strong>Clustering</strong> (K-Means &amp; GMM) discovers natural groupings without labels, evaluated with the Elbow Method and Silhouette Score.</p>
+</li>
+<li>
+<p><strong>PCA</strong> compresses high-dimensional features while preserving variance inside a leak-free <code>StandardScaler</code> pipeline.</p>
+</li>
+</ul>
+<p>In <strong>Module 6 (Unit 2)</strong>, we leave Classical Machine Learning behind and enter <strong>Deep Learning</strong>, building Neural Networks to tackle complex vision, sequence, and edge problems.</p>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>

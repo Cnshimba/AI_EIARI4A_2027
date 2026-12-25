@@ -772,7 +772,7 @@ print(f"Water Quality Prediction: {prediction}  (confidence: {output[0][0]:.2%})
 <hr />
 <h2>8. Summary</h2>
 <p>Neural Networks are built from layers of perceptrons. Activation functions such as ReLU give these networks the power to model complex patterns. Forward propagation is how the network makes predictions, while backpropagation is how it learns from its mistakes.</p>
-<p>Next week, we introduce the power tools: PyTorch and Convolutional Neural Networks (CNNs).</p>
+<p>In <strong>Module 7</strong>, we expand into Deep Computer Vision with Convolutional Neural Networks (CNNs).</p>
             
             
 <hr />
@@ -796,6 +796,17 @@ for step in range(20):
     x    = x - lr * grad  # Step downhill
     print(f"Step {step+1}: x = {x:.4f}")
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Gradient Descent Update Loop):</strong> Minimize $f(x) = (x - 4)^2$ (whose gradient is $2(x - 4)$) starting from <code>x = 12.0</code> with learning rate <code>lr = 0.2</code> for <strong>15 steps</strong>, then print <code>Final x=...</code> to 4 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Final x=4.0038" data-py-hint="In each iteration of range(15), compute grad = 2 * (x - 4) and update x = x - lr * grad." data-py-solution="x = 12.0\nlr = 0.2\nfor _ in range(15):\n    grad = 2 * (x - 4)\n    x = x - lr * grad\nprint(f'Final x={x:.4f}')"><code class="language-python">x = 12.0
+lr = 0.2
+
+# TODO: Run 15 Gradient Descent steps on f(x) = (x - 4)^2
+
+print(f"Final x={x:.4f}")
+</code></pre>
+</div>
 <p><strong>3. AI Application</strong><br />
 Gradient Descent is how <strong>ALL</strong> neural networks learn. Training iterates: forward pass → measure loss → compute gradient → nudge weights downhill. After millions of steps the model "arrives" at a good solution.</p>
 

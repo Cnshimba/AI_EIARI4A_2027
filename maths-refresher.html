@@ -311,6 +311,21 @@ z = np.dot(w, x) + b               # Linear combination = 1.5
 print(f"Neuron pre-activation z = {z:.2f}")
 </code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Neuron Dot Product + ReLU):</strong> Given inputs <code>x = np.array([1.5, 2.0, -1.0])</code>, weights <code>w = np.array([0.4, 0.5, 0.2])</code>, and bias <code>b = 0.3</code>, compute the linear combination <code>z = np.dot(w, x) + b</code>, apply ReLU (<code>max(0.0, z)</code>), and print <code>Output=...</code> to 2 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Output=1.70" data-py-hint="Compute z = float(np.dot(w, x) + b), then apply out = max(0.0, z)." data-py-solution="import numpy as np\n\nx = np.array([1.5, 2.0, -1.0])\nw = np.array([0.4, 0.5, 0.2])\nb = 0.3\nz = float(np.dot(w, x) + b)\nout = max(0.0, z)\nprint(f'Output={out:.2f}')"><code class="language-python">import numpy as np
+
+x = np.array([1.5, 2.0, -1.0])
+w = np.array([0.4, 0.5, 0.2])
+b = 0.3
+
+# TODO: Compute z = np.dot(w, x) + b and apply ReLU: max(0.0, z)
+out = 0.0
+
+print(f"Output={out:.2f}")
+</code></pre>
+</div>
+
 <h2>2. Probability &amp; Bayes' Theorem</h2>
 <p>Machine learning models reason under uncertainty. <strong>Bayes' Theorem</strong> updates our belief about a hypothesis $A$ (e.g., <em>Malicious Traffic</em>) after observing evidence $B$ (e.g., <em>High Packet Rate</em>):</p>
 <p>$$P(A \mid B) = \frac{P(B \mid A) \cdot P(A)}{P(B)}$$</p>
@@ -334,6 +349,17 @@ for step in range(1, 21):
     w -= lr * grad
 print(f"Converged weight w = {w:.4f} (true minimum = 3.0)")
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (1D Gradient Descent):</strong> Minimize the quadratic loss $L(w) = (w - 5)^2$ (whose derivative is $2(w - 5)$) starting from <code>w = 0.0</code> with learning rate <code>lr = 0.1</code> for <strong>25 steps</strong>, then print <code>w=...</code> to 2 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="w=4.98" data-py-hint="Inside a loop of range(25), compute grad = 2 * (w - 5) and update w -= lr * grad." data-py-solution="w = 0.0\nlr = 0.1\nfor _ in range(25):\n    grad = 2 * (w - 5)\n    w -= lr * grad\nprint(f'w={w:.2f}')"><code class="language-python">w = 0.0
+lr = 0.1
+
+# TODO: Run 25 steps of Gradient Descent on L(w) = (w - 5)^2
+
+print(f"w={w:.2f}")
+</code></pre>
+</div>
 
                 </article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">

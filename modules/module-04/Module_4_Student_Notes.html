@@ -507,6 +507,21 @@ mae = mean_absolute_error(y_true, y_pred)
 print(f"MSE:  {mse:,.2f}")
 print(f"RMSE: {rmse:,.2f}  # Off by about R50k")
 print(f"MAE:  {mae:,.2f}  # Off by R32.5k")</code></pre>
+
+    <div class="py-exercise-box">
+        <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (RMSE vs. MAE with an Outlier):</strong> Given four predicted load readings where the last sample has a large spike error (<code>150</code> vs. <code>210</code>), compute both <strong>RMSE</strong> and <strong>MAE</strong> to 2 decimal places and observe how much harder RMSE penalizes the outlier.</p>
+<pre data-py-exercise="true" data-py-expected="RMSE=30.14, MAE=17.25" data-py-hint="Use rmse = np.sqrt(mean_squared_error(y_true, y_pred)) and mae = mean_absolute_error(y_true, y_pred)." data-py-solution="import numpy as np\nfrom sklearn.metrics import mean_squared_error, mean_absolute_error\n\ny_true = [100, 120, 130, 150]\ny_pred = [102, 118, 125, 210]\n\nrmse = np.sqrt(mean_squared_error(y_true, y_pred))\nmae = mean_absolute_error(y_true, y_pred)\nprint(f'RMSE={rmse:.2f}, MAE={mae:.2f}')"><code class="language-python">import numpy as np
+from sklearn.metrics import mean_squared_error, mean_absolute_error
+
+y_true = [100, 120, 130, 150]
+y_pred = [102, 118, 125, 210]
+
+# TODO: Compute RMSE and MAE
+rmse, mae = 0.0, 0.0
+
+print(f"RMSE={rmse:.2f}, MAE={mae:.2f}")
+</code></pre>
+    </div>
 </div>
 <p><img alt="Visualizing Mean Squared Error Residuals" src="images/mse_residuals.webp" /><br />
 <em>Figure 3: Visualizing the Error. The Red Lines are the residuals (Equation 1), and the Red Squares represent the Squared Error (Equation 2).</em></p>
@@ -537,6 +552,24 @@ For small feature sets, the closed-form Normal Equation ($\hat{\theta} = (X^T X)
     <li><strong>Lasso Regression ($L_1$ Penalty):</strong> Adds $\alpha \sum |\theta_i|$ — drives irrelevant feature weights to <em>exact zero</em>, performing automatic <strong>feature selection</strong> on wide datasets.</li>
     <li><strong>Elastic Net:</strong> Blends $L_1$ and $L_2$ penalties via mixing ratio $r$ (ideal when features are strongly correlated).</li>
 </ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Regularized Ridge Pipeline):</strong> Build a <code>make_pipeline</code> combining <code>StandardScaler()</code> and <code>Ridge(alpha=1.0)</code> on the regression dataset below, fit on the training split, and print the test $R^2$ score to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="R2=0.993" data-py-hint="Create pipe = make_pipeline(StandardScaler(), Ridge(alpha=1.0)), fit on (X_tr, y_tr), then call pipe.score(X_te, y_te)." data-py-solution="from sklearn.datasets import make_regression\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.linear_model import Ridge\n\nX, y = make_regression(n_samples=200, n_features=10, noise=15.0, random_state=42)\nX_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)\n\npipe = make_pipeline(StandardScaler(), Ridge(alpha=1.0))\npipe.fit(X_tr, y_tr)\nprint(f'R2={pipe.score(X_te, y_te):.3f}')"><code class="language-python">from sklearn.datasets import make_regression
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.linear_model import Ridge
+
+X, y = make_regression(n_samples=200, n_features=10, noise=15.0, random_state=42)
+X_tr, X_te, y_tr, y_te = train_test_split(X, y, test_size=0.2, random_state=42)
+
+# TODO: Build a StandardScaler + Ridge(alpha=1.0) pipeline, fit it, and compute test R2
+r2 = 0.0
+
+print(f"R2={r2:.3f}")
+</code></pre>
+</div>
 <hr />
 <h2>3. Logistic Regression (Probabilistic Classification)</h2>
 <p>Recall from Module 3 that <strong>Regression</strong> predicts continuous numbers (e.g., house prices) while <strong>Classification</strong> predicts discrete categories (e.g., Fraud vs. Legal, Benign vs. Malignant — see <strong>Figure 4</strong>). Despite its name, <strong>Logistic Regression</strong> is a foundational <em>classification</em> algorithm.</p>
@@ -667,6 +700,20 @@ forest.fit(X_train, y_train)
 print(f"OOB Accuracy:  {forest.oob_score_:.2%}")
 print(f"Test Accuracy: {forest.score(X_test, y_test):.2%}")</code></pre>
 
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Random Forest &amp; Out-of-Bag Score):</strong> Train a <code>RandomForestClassifier(n_estimators=50, oob_score=True, random_state=42)</code> on Scikit-Learn's <code>load_wine()</code> dataset and print its built-in Out-of-Bag validation score (<code>rf.oob_score_</code>) to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="OOB=0.989" data-py-hint="Instantiate rf = RandomForestClassifier(n_estimators=50, oob_score=True, random_state=42), call rf.fit(wine.data, wine.target), and read rf.oob_score_." data-py-solution="from sklearn.datasets import load_wine\nfrom sklearn.ensemble import RandomForestClassifier\n\nwine = load_wine()\nrf = RandomForestClassifier(n_estimators=50, oob_score=True, random_state=42)\nrf.fit(wine.data, wine.target)\nprint(f'OOB={rf.oob_score_:.3f}')"><code class="language-python">from sklearn.datasets import load_wine
+from sklearn.ensemble import RandomForestClassifier
+
+wine = load_wine()
+
+# TODO: Fit RandomForestClassifier(n_estimators=50, oob_score=True, random_state=42) and read oob_score_
+oob = 0.0
+
+print(f"OOB={oob:.3f}")
+</code></pre>
+</div>
+
 <h3>6.2 Boosting: Sequential Error Correction (Bias Reduction)</h3>
 <p>Whereas Bagging / Random Forests train deep trees in <em>parallel</em> to reduce variance, <strong>Boosting</strong> (AdaBoost, Gradient Boosting, <code>HistGradientBoostingClassifier</code>, XGBoost, LightGBM) trains shallow trees <em>sequentially</em> — each new tree focuses specifically on correcting the <strong>residual errors</strong> of its predecessors, cutting <strong>bias</strong> and frequently achieving state-of-the-art accuracy on structured tabular datasets.</p>
 
@@ -696,6 +743,26 @@ for name, clf in models.items():
     scores = cross_val_score(clf, X_bench, y_bench, cv=5)
     print(f"{name:20s} -> 5-Fold CV Accuracy: {scores.mean():.3f} +/- {scores.std():.3f}")
 </code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 4 (Scaled RBF SVM Pipeline):</strong> Remember that SVMs require scaled features! Build a <code>make_pipeline(StandardScaler(), SVC(kernel="rbf", C=2.0, random_state=42))</code> on the Breast Cancer dataset below, fit on <code>(X_tr, y_tr)</code>, and print test accuracy to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="SVM Acc=0.982" data-py-hint="Use svm_pipe = make_pipeline(StandardScaler(), SVC(kernel='rbf', C=2.0, random_state=42)), fit it, and call svm_pipe.score(X_te, y_te)." data-py-solution="from sklearn.datasets import load_breast_cancer\nfrom sklearn.model_selection import train_test_split\nfrom sklearn.pipeline import make_pipeline\nfrom sklearn.preprocessing import StandardScaler\nfrom sklearn.svm import SVC\n\nbc = load_breast_cancer()\nX_tr, X_te, y_tr, y_te = train_test_split(bc.data, bc.target, test_size=0.2, stratify=bc.target, random_state=42)\n\nsvm_pipe = make_pipeline(StandardScaler(), SVC(kernel='rbf', C=2.0, random_state=42))\nsvm_pipe.fit(X_tr, y_tr)\nprint(f'SVM Acc={svm_pipe.score(X_te, y_te):.3f}')"><code class="language-python">from sklearn.datasets import load_breast_cancer
+from sklearn.model_selection import train_test_split
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
+from sklearn.svm import SVC
+
+bc = load_breast_cancer()
+X_tr, X_te, y_tr, y_te = train_test_split(
+    bc.data, bc.target, test_size=0.2, stratify=bc.target, random_state=42
+)
+
+# TODO: Build a StandardScaler + SVC(kernel="rbf", C=2.0, random_state=42) pipeline and score on X_te
+acc = 0.0
+
+print(f"SVM Acc={acc:.3f}")
+</code></pre>
+</div>
 
 <hr />
 <h2>8. Lab Review (Module 4 Labs 1–5)</h2>
