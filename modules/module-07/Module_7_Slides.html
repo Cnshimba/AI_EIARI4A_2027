@@ -259,7 +259,16 @@
 </details>
 </div>
 <div class="slide">
-<h2>9. Summary</h2>
+<h2>9. Modern CNNs (ResNet) &amp; Transfer Learning</h2>
+<h3>Standing on the Shoulders of Giants</h3>
+<ul>
+<li><p><strong>ResNet Skip Connections</strong>: Adding $x + F(x)$ lets gradients flow smoothly through 50–150+ layers without vanishing.</p></li>
+<li><p><strong>Transfer Learning (MobileNetV2)</strong>: Load ImageNet-pretrained convolutional base, freeze early edge/texture layers, and train a new classification head on your custom dataset.</p></li>
+<li><p><strong>Why It Matters</strong>: High accuracy with small datasets and edge-friendly speed.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>10. Summary</h2>
 <ul>
 <li>
 <p><strong>TensorFlow/Keras</strong>: Handles gradient math via <code>model.compile()</code> and <code>model.fit()</code>.</p>

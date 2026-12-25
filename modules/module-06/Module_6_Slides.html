@@ -163,7 +163,7 @@
 </div>
 <div class="slide">
 <h2>1. Learning Outcomes</h2>
-<p>By the end of this week, you will be able to:</p>
+<p>By the end of this module, you will be able to:</p>
 <ol>
 <li><strong>Explain</strong> the anatomy of a perceptron (weights, bias, activation).</li>
 <li><strong>Differentiate</strong> between Sigmoid and ReLU activation functions.</li>
@@ -174,7 +174,7 @@
 </div>
 <div class="slide">
 <h2>2. Chapter Goal</h2>
-<p>We are leaving "Classical Machine Learning" behind. This week is arguably the hardest but most rewarding: we will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python.</p>
+<p>We are leaving "Classical Machine Learning" behind. This module is arguably the hardest but most rewarding: we will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python.</p>
 </div>
 <div class="slide">
 <h2>3. The Perceptron (Neuron)</h2>
@@ -270,7 +270,50 @@
 </ol>
 </div>
 <div class="slide">
-<h2>7. Module 6 Summary</h2>
+<h2>Calculus: Gradient Descent</h2>
+<p><strong>Concept</strong>: You are on a foggy mountain (Loss Function). The <strong>Gradient</strong> points uphill — step downhill repeatedly to reach the valley (minimum error).</p>
+<p><strong>Formula</strong>: $\theta_{new} = \theta_{old} - \alpha \nabla f$</p>
+<pre><code class="language-python">grad = 2 * x
+x    = x - lr * grad
+</code></pre>
+<p><strong>AI Application</strong>: <strong>ALL</strong> neural networks learn via Gradient Descent. Millions of small downhill steps adjust every weight toward lower error.</p>
+</div>
+<div class="slide">
+<h2>Calculus: Chain Rule &amp; Backpropagation</h2>
+<p><strong>Concept</strong>: Networks are deep: $y = f_3(f_2(f_1(x)))$. Who is to blame when output is wrong?<br />
+The Chain Rule ripples blame backwards through all layers.</p>
+<p><strong>Formula</strong>: $\frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx}$</p>
+<p><strong>AI Application</strong>: This IS <strong>Backpropagation</strong>. Without it, we could not train networks deeper than 1 layer. It enables the entire deep learning revolution.</p>
+</div>
+<div class="slide">
+<h2>7. TensorFlow &amp; Keras Sequential API</h2>
+<h3>From Math to Production Code</h3>
+<ul>
+<li><p><strong>Build</strong>: Stack <code>Dense</code> layers with <code>tf.keras.Sequential([...])</code>.</p></li>
+<li><p><strong>Compile</strong>: Choose optimizer (<code>adam</code>), loss (<code>sparse_categorical_crossentropy</code> / <code>binary_crossentropy</code>), and metrics.</p></li>
+<li><p><strong>Train &amp; Evaluate</strong>: <code>model.fit(X_train, y_train, validation_split=0.2, epochs=...)</code>.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>8. Training Deep Neural Networks Reliably</h2>
+<h3>Modern Deep Learning Engineering Checklist</h3>
+<ul>
+<li><p><strong>Vanishing / Exploding Gradients</strong>: <strong>He Initialization</strong> + <strong>ReLU / GELU</strong> + <strong>Batch Normalization</strong>.</p></li>
+<li><p><strong>Faster Convergence</strong>: <strong>Adam / AdamW</strong> optimizer + Learning Rate Schedules.</p></li>
+<li><p><strong>Preventing Overfitting</strong>: <strong>Dropout (0.2–0.5)</strong> + <strong>Early Stopping</strong> + $L_2$ weight decay.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>9. From Cloud to Edge: TensorFlow Lite (TFLite)</h2>
+<h3>Deploying Neural Nets on Constrained Hardware</h3>
+<ul>
+<li><p><strong>Step 1 — Convert</strong>: <code>tf.lite.TFLiteConverter.from_keras_model(model).convert()</code>.</p></li>
+<li><p><strong>Step 2 — Quantize</strong>: INT8 quantization shrinks model size up to <strong>4x</strong> and accelerates edge inference.</p></li>
+<li><p><strong>Step 3 — Infer</strong>: Run lightweight <code>.tflite</code> flatbuffers locally on Raspberry Pi, ESP32-S3, or mobile devices.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>10. Module 6 Summary</h2>
 <h3>Core Concepts</h3>
 <ul>
 <li>
@@ -292,7 +335,7 @@
 <p><strong>Labs 2 &amp; 3</strong>: Harness the power of <strong>Keras</strong> to rapidly classify images (MNIST) and tune deep networks on tabular data (Water Quality).</p>
 </li>
 <li>
-<p><strong>Next Week</strong>: Convolutional Neural Networks (CNNs) for Vision.</p>
+<p><strong>Next Module</strong>: Convolutional Neural Networks (CNNs) for Vision.</p>
 </li>
 </ul>
 </div>
@@ -301,23 +344,6 @@
 <p><strong>Ready to code your first Neural Network?</strong></p>
 </div>
 
-<div class="slide">
-<h2>Calculus: Gradient Descent</h2>
-<p><strong>Concept</strong>: You are on a foggy mountain (Loss Function). The <strong>Gradient</strong> points uphill — step downhill repeatedly to reach the valley (minimum error).</p>
-<p><strong>Formula</strong>: $\theta_{new} = \theta_{old} - \alpha \nabla f$</p>
-<pre><code class="language-python">grad = 2 * x
-x    = x - lr * grad
-</code></pre>
-<p><strong>AI Application</strong>: <strong>ALL</strong> neural networks learn via Gradient Descent. Millions of small downhill steps adjust every weight toward lower error.</p>
-</div>
-<div class="slide">
-<h2>Calculus: Chain Rule &amp; Backpropagation</h2>
-<p><strong>Concept</strong>: Networks are deep: $y = f_3(f_2(f_1(x)))$. Who is to blame when output is wrong?<br />
-The Chain Rule ripples blame backwards through all layers.</p>
-<p><strong>Formula</strong>: $\frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx}$</p>
-<p><strong>AI Application</strong>: This IS <strong>Backpropagation</strong>. Without it, we could not train networks deeper than 1 layer. It enables the entire deep learning revolution.</p>
-</div>
+
 
 <script src="../../assets/slides.js"></script>
-</body>
-</html>

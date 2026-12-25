@@ -271,7 +271,34 @@ because we have **Labels** ("Spam"/"Not Spam").
 <em>Adding more clusters after the elbow gives diminishing returns.</em></p>
 </div>
 <div class="slide">
-<h2>7. Semester Assignment Overview</h2>
+<h2>7. Silhouette Score &amp; Distance Metrics</h2>
+<h3>Measuring Cluster Quality Without Labels</h3>
+<p>$$s = \frac{b - a}{\max(a, b)}$$</p>
+<ul>
+<li><p><strong>Close to +1</strong>: Compact, well-separated clusters; <strong>~0</strong>: Overlapping; <strong>&lt; 0</strong>: Misassigned.</p></li>
+<li><p><strong>Euclidean Distance</strong> (default in K-Means) is sensitive to scale — always apply <code>StandardScaler()</code> first!</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>8. Gaussian Mixture Models (GMM)</h2>
+<h3>Soft Probabilistic Clustering</h3>
+<ul>
+<li><p>Models data as a mixture of elliptical Gaussian distributions trained via <strong>Expectation-Maximization (EM)</strong>.</p></li>
+<li><p><code>gmm.predict_proba(X)</code> outputs soft membership probabilities instead of rigid boundaries.</p></li>
+<li><p>Handles elongated, overlapping, and unequal-sized clusters where K-Means struggles.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>9. Curse of Dimensionality &amp; PCA</h2>
+<h3>Principal Component Analysis (PCA)</h3>
+<ul>
+<li><p>In high dimensions, points become sparse and distances lose meaning — slowing training and causing overfitting.</p></li>
+<li><p><strong>PCA</strong> projects correlated features onto orthogonal axes capturing maximum variance.</p></li>
+<li><p>Use <code>make_pipeline(StandardScaler(), PCA(n_components=0.95))</code> to retain 95% variance automatically without leakage.</p></li>
+</ul>
+</div>
+<div class="slide">
+<h2>10. Assignment 1 Overview (20%)</h2>
 <ul>
 <li>
 <p><strong>Topic</strong>: Network Intrusion Detection.</p>
@@ -295,7 +322,7 @@ because we have **Labels** ("Spam"/"Not Spam").
 </ul>
 </div>
 <div class="slide">
-<h2>8. Summary</h2>
+<h2>11. Summary</h2>
 <ul>
 <li>
 <p><strong>Unsupervised Learning</strong> finds hidden patterns in unlabeled data.</p>
@@ -310,7 +337,7 @@ because we have **Labels** ("Spam"/"Not Spam").
 <p><strong>Elbow Method</strong> helps us choose the right number of clusters ($K$).</p>
 </li>
 </ul>
-<p><strong>Next Week</strong>: We leave classical ML and enter <strong>Neural Networks</strong> (Deep Learning).</p>
+<p><strong>Next Module</strong>: We leave classical ML and enter <strong>Neural Networks</strong> (Deep Learning).</p>
 </div>
 
 <script src="../../assets/slides.js"></script>
