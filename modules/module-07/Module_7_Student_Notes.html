@@ -329,8 +329,10 @@ In Module 6, you built Multi-Layer Perceptrons (MLPs) and learned Keras training
 
 <h3>1.2 Multi-Channel Convolutions, Filters &amp; Parameter Math</h3>
 <p>A <strong>Filter (Kernel)</strong> slides across the input volume, computing element-wise products and sums to produce one <strong>Feature Map</strong>. Critically, <em>every filter spans ALL input channels $C_{\text{in}}$ simultaneously</em>:</p>
-<p><img alt="Figure 1: Convolution Operation" src="images/convolution_operation.webp" /><br />
-<em>Figure 1: Convolution Operation. A sliding kernel extracts local spatial patterns into a feature map.</em></p>
+<figure class="my-5 text-center not-prose">
+    <img alt="Figure 1: Convolution Operation" src="images/convolution_operation.webp" class="w-full max-w-2xl mx-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-700" />
+    <figcaption class="text-xs italic text-slate-500 dark:text-slate-400 mt-2">Figure 1: Convolution Operation. A sliding kernel extracts local spatial patterns into a feature map.</figcaption>
+</figure>
 
 <div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-secondary text-sm">
     <strong>Essential CNN Formulas (Output Shape &amp; Multi-Channel Parameters):</strong>
@@ -389,8 +391,10 @@ print(f"Out={O}x{O}x{C_out} Params={params}")
 </div>
 
 <h3>1.4 Pooling Variants, Global Average Pooling &amp; Data Augmentation</h3>
-<p><img alt="Figure 2: Max Pooling Operation" src="images/pooling_operation.webp" /><br />
-<em>Figure 2: Max Pooling (2x2) halves spatial height and width with zero learnable parameters, adding slight translation invariance.</em></p>
+<figure class="my-5 text-center not-prose">
+    <img alt="Figure 2: Max Pooling Operation" src="images/pooling_operation.webp" class="w-full max-w-xl mx-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-700" />
+    <figcaption class="text-xs italic text-slate-500 dark:text-slate-400 mt-2">Figure 2: Max Pooling (2x2) halves spatial height and width with zero learnable parameters, adding slight translation invariance.</figcaption>
+</figure>
 <ul>
     <li><strong>Max Pooling vs. Average Pooling:</strong> Max pooling preserves the strongest feature activations (ideal for detecting edges/objects) while Average pooling smooths spatial regions. Neither adds trainable weights.</li>
     <li><strong>Global Average Pooling (GAP):</strong> Instead of flattening a $7 \times 7 \times 512$ volume into $25{,}088$ inputs before a Dense head (causing millions of overfitting-prone weights!), <code>GlobalAveragePooling2D()</code> averages each feature map down to a single scalar—yielding a compact $512$-element vector!</li>
@@ -419,10 +423,14 @@ print(f"Flat={flat_w} GAP={gap_w} Reduction={reduction:.1f}x")
     <li><strong>Deepen:</strong> <code>Conv2D(16, 5x5, padding="valid")</code> &rarr; <code>(10, 10, 16)</code> &rarr; <code>MaxPooling2D(2x2)</code> &rarr; <code>(5, 5, 16)</code></li>
     <li><strong>Classify:</strong> <code>Flatten()</code> ($5 \times 5 \times 16 = 400$) &rarr; <code>Dense(120)</code> &rarr; <code>Dense(84)</code> &rarr; <code>Dense(10, activation="softmax")</code>.</li>
 </ol>
-<p><img alt="Figure 3: CNN Feature Hierarchy" src="images/cnn_feature_hierarchy.webp" /><br />
-<em>Figure 3: Hierarchical Feature Learning—edges &rarr; shapes &rarr; domain objects.</em></p>
-<p><img alt="Figure 4: LeNet-5 Architecture" src="images/lenet_architecture.webp" /><br />
-<em>Figure 4: Classic LeNet-5 architecture (implemented in Module 7 Lab 1).</em></p>
+<figure class="my-5 text-center not-prose">
+    <img alt="Figure 3: CNN Feature Hierarchy" src="images/cnn_feature_hierarchy.webp" class="w-full max-w-md mx-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-700" />
+    <figcaption class="text-xs italic text-slate-500 dark:text-slate-400 mt-2">Figure 3: Hierarchical Feature Learning—edges &rarr; shapes &rarr; domain objects.</figcaption>
+</figure>
+<figure class="my-5 text-center not-prose">
+    <img alt="Figure 4: LeNet-5 Architecture" src="images/lenet_architecture.webp" class="w-full max-w-3xl mx-auto rounded-xl shadow-md border border-slate-200 dark:border-slate-700" />
+    <figcaption class="text-xs italic text-slate-500 dark:text-slate-400 mt-2">Figure 4: Classic LeNet-5 architecture (implemented in Module 7 Lab 1).</figcaption>
+</figure>
 
 <pre data-no-run="colab"><code class="language-python">from tensorflow.keras import layers, models
 
