@@ -302,213 +302,176 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_9_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_9_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_9_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_9_Lab_1_Local_Coding_LLM.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: Local Coding LLM &amp; VS Code</a>
     </div>
-</div><p><strong>Course:</strong> Computer Systems Engineering<br />
-<strong>Module:</strong> Artificial Intelligence (AI)<br />
-<strong>Topic:</strong> Large Language Models (LLMs) &amp; Transformers<br />
-<strong>Estimated Reading Time:</strong> 35 Minutes</p>
+</div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
+<strong>Module</strong>: Artificial Intelligence (AI)<br />
+<strong>Topic</strong>: Transformers, LLMs, Hugging Face &amp; Deep Generative Models (VAEs, GANs, Diffusion)<br />
+<strong>Estimated Reading Time</strong>: 45 Minutes</p></div></div>
+
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this chapter, you will be able to:<br />
-1.  <strong>Explain</strong> the limitations of RNNs and the advantages of the Transformer architecture.<br />
-2.  <strong>Describe</strong> the mechanism of Self-Attention (Query, Key, Value).<br />
-3.  <strong>Contrast</strong> Pre-training (Next-Token Prediction) and Alignment (RLHF).<br />
-4.  <strong>Deploy</strong> a Quantized LLM for local inference using Python.</p></div></div>
-<!-- break -->
+By the end of this module, you will be able to:<br />
+1. <strong>Compute</strong> Scaled Dot-Product Self-Attention with causal masking and explain Multi-Head Attention, Positional Encoding, and Vision Transformers (ViT).<br />
+2. <strong>Contrast</strong> LLM Pre-training, Alignment (RLHF/DPO), Decoding Strategies (Temperature, Top-K, Top-P), RAG, and LoRA/QLoRA fine-tuning.<br />
+3. <strong>Compare</strong> Deep Generative Architectures beyond LLMs: Autoencoders/VAEs, GANs, and Denoising Diffusion Models.<br />
+4. <strong>Deploy</strong> a 4-bit quantized local coding LLM via Ollama and configure it offline inside VS Code (Lab 1).</div></div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 9 Goal:</strong><br />
-Earlier in the course, we trained a small custom model on 20 sentences—an educational exercise, but not how real-world AI works today. We're now in the era of <strong>foundation models</strong>: massive neural networks pre-trained on vast internet-scale data (Wikipedia, books, Reddit, code, and more) by companies like OpenAI, Meta, Anthropic, and Google. Models like GPT-4o, Llama 3.1, Claude 3.5, and Gemma exemplify generalized intelligence emerging from scale. This week, we shift from "training from scratch" to <strong>prompting and deploying</strong> these pre-built giants. We'll dive into the Transformer architecture that powers them and adopt the mindset of an AI Engineer who leverages rather than builds these models.</p></div></div>
-<h2>1. The Transformer Revolution</h2>
-
-<div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-xl border border-gray-200 dark:border-gray-700 my-6">
-    <h4 class="mt-0 font-bold text-primary dark:text-sky-400">Jargon Buster: Module 9 Key Terms</h4>
-    <div class="grid grid-cols-1 md:grid-cols-2 gap-4 text-xs">
-        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Foundation Model</strong>: A "pre-built" giant AI trained on the whole internet. You don't build it; you use it as a starting point.
-        </div>
-        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Weights / Parameters</strong>: The "billions of knobs" inside the AI's brain. Their values define how the AI responds.
-        </div>
-        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Inference</strong>: Using the AI to get an answer. Training is "school"; Inference is the "job."
-        </div>
-        <div class="p-3 bg-white dark:bg-slate-800 rounded shadow-sm">
-            <strong>Quantization</strong>: Shrinking a model so it fits on your phone or laptop without losing too much intelligence.
-        </div>
-    </div>
-</div>
-
-<p>Before 2017, sequence models like Recurrent Neural Networks (RNNs) and LSTMs processed text <strong>sequentially</strong>—word by word. This was slow (no parallelization across time steps) and suffered from vanishing gradients, making it hard to capture long-range dependencies.</p>
-<p>In 2017, Google researchers published the groundbreaking paper <strong>"Attention Is All You Need"</strong>, introducing the <strong>Transformer</strong> architecture—which ditched recurrence entirely in favor of attention mechanisms.</p>
+<h2>1. The Transformer Architecture &amp; Self-Attention</h2>
+<p>Published in 2017 (<em>"Attention Is All You Need"</em>), the <strong>Transformer</strong> replaced sequential RNN loops with parallel <strong>Self-Attention</strong>—allowing GPUs to process entire contexts simultaneously and unlocking modern foundation models.</p>
 <p><img alt="Figure 1: The Transformer Architecture (Encoder-Decoder)" src="images/transformer_architecture.webp" /><br />
-<em>Figure 1: The classic Transformer architecture (Vaswani et al., 2017), showing the Encoder (Left) and Decoder (Right) stacks.</em></p>
-<h3>1.1 Self-Attention: The Core Innovation</h3>
-<p>Imagine reading "The animal didn't cross the street because it was too tired." What does "it" refer to? Humans instantly relate words across the sentence.</p>
-<p><strong>Self-attention</strong> does this mathematically—and for <strong>every word simultaneously</strong>. It computes attention scores between every pair of words, building a rich contextual representation.</p>
-<p>Your "bank" example remains perfect: For "bank" near "river" vs. "money," attention weights disambiguate meaning.</p>
+<em>Figure 1: Classic Transformer Architecture (Encoder stack on the left, Decoder stack on the right).</em></p>
+
+<h3>1.1 Scaled Dot-Product Attention, Causal Masking &amp; Cross-Attention</h3>
+<p>Every token projects into three learned vectors: <strong>Query ($Q$)</strong> (what I seek), <strong>Key ($K$)</strong> (what I offer), and <strong>Value ($V$)</strong> (content retrieved):</p>
+<div class="bg-gray-100 dark:bg-gray-900 p-5 rounded-lg text-center my-4">
+    $$ \text{Attention}(Q, K, V) = \text{softmax}\!\left(\frac{Q K^\top}{\sqrt{d_k}} + M\right) V $$
+</div>
+<ul>
+    <li><strong>Why Divide by $\sqrt{d_k}$?</strong> Large dot products push Softmax into flat saturated regions with near-zero gradients. Scaling keeps variance near $1$.</li>
+    <li><strong>Causal Mask ($M$):</strong> Decoder-only LLMs (GPT, Llama, Qwen) add $-\infty$ to upper-triangular future positions before Softmax so token $t$ can attend <em>only</em> to tokens $\le t$ (preventing peeking at future words during training!).</li>
+    <li><strong>Cross-Attention:</strong> In Encoder&ndash;Decoder models (translation, Whisper), Queries come from the Decoder while Keys and Values come from the Encoder output.</li>
+    <li><strong>Multi-Head Attention + Residual &amp; LayerNorm:</strong> Running $h$ parallel attention heads captures syntax, coreference, and semantics simultaneously. Wrapping every sublayer in <code>LayerNorm(x + Sublayer(x))</code> + a Position-wise Feed-Forward Network lets Transformers stack 100+ layers cleanly, while <strong>Positional Encodings</strong> (Sinusoidal or <strong>RoPE</strong>) inject token order and <strong>KV-Caching</strong> avoids recomputing past Keys/Values during generation!</li>
+</ul>
 <p><img alt="Figure 2: Self-Attention Mechanism (Bank Example)" src="images/self_attention_bank.webp" /><br />
-<em>Figure 2: Visualizing how self-attention resolves ambiguity. Connections show how "Bank" pays attention to "River".</em></p>
-<h3>1.2 Multi-Head Attention</h3>
-<p>Transformers don't use just one attention layer—they use <strong>multi-head attention</strong>, running several attention mechanisms in parallel. Each "head" learns to focus on different aspects (e.g., one on syntax, another on semantics).</p>
+<em>Figure 2: Self-attention disambiguates "bank" using surrounding context ("river" vs. "money").</em></p>
 <p><img alt="Figure 3: Multi-Head Attention Diagram" src="images/multi_head_attention.webp" /><br />
-<em>Figure 3: Multiple heads process the input in parallel, capturing different linguistic features before being combined.</em></p>
-<h3>1.3 Positional Encoding</h3>
-<p>Attention has no built-in sense of order. To fix this, Transformers add <strong>positional encodings</strong> (fixed sine/cosine waves or learned vectors) to word embeddings.</p>
-<h3>1.4 Deep Dive: How Attention Works (Q, K, V)</h3>
-<p>Think of attention as a <strong>differentiable database lookup</strong>:</p>
-<ul>
-<li>
-<p><strong>Query (Q)</strong>: What the current word is "asking" for.</p>
-</li>
-<li>
-<p><strong>Key (K)</strong>: What each other word "offers" as a match.</p>
-</li>
-<li>
-<p><strong>Value (V)</strong>: The actual content to retrieve.</p>
-</li>
-</ul>
-<p><strong>Scaled Dot-Product Attention</strong> computes a weighted sum of values based on the relationship between Queries and Keys:</p>
-<div class="bg-gray-100 dark:bg-gray-900 p-6 rounded-lg font-serif text-lg text-center my-6">
-    $Attention(Q, K, V) = \text{softmax}\left(\frac{QK^T}{\sqrt{d_k}}\right)V$
+<em>Figure 3: Multi-Head Attention projects inputs into parallel subspaces before concatenating outputs.</em></p>
+
+<h3>1.2 Live In-Browser Demo: Scaled Dot-Product Attention &amp; Causal Masking</h3>
+<p>Click <strong>&#9654; Run</strong> to compute exact Scaled Dot-Product Self-Attention weights both <em>bidirectional (Encoder)</em> and <em>causally masked (Decoder LLM)</em> right inside NumPy:</p>
+
+<pre><code class="language-python">import numpy as np
+
+# 3 tokens ("The", "motor", "failed") with d_k = 4
+Q = np.array([[1.0, 0.0, 1.0, 0.0],
+              [0.0, 1.0, 1.0, 0.0],
+              [1.0, 1.0, 0.0, 1.0]])
+K = Q.copy()
+V = np.array([[10.0, 0.0], [0.0, 10.0], [5.0, 5.0]])
+
+d_k = Q.shape[-1]
+scores = (Q @ K.T) / np.sqrt(d_k)
+
+def row_softmax(x):
+    e = np.exp(x - np.max(x, axis=-1, keepdims=True))
+    return e / np.sum(e, axis=-1, keepdims=True)
+
+# 1. Encoder (Bidirectional) Attention
+enc_weights = row_softmax(scores)
+
+# 2. Decoder LLM (Causal Mask: block future tokens j > i with -inf)
+causal_mask = np.triu(np.full_like(scores, -1e9), k=1)
+dec_weights = row_softmax(scores + causal_mask)
+
+print("Encoder Attention Weights (all tokens visible):\n", np.round(enc_weights, 3))
+print("\nDecoder Causal Attention Weights (future tokens = 0.0):\n", np.round(dec_weights, 3))
+print("\nDecoder Contextual Output (dec_weights @ V):\n", np.round(dec_weights @ V, 2))
+</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Scaled Dot-Product Attention Weight):</strong> Given <code>Q</code> and <code>K</code> (shape <code>(3, 4)</code>, so <code>d_k=4</code>), compute the scaled attention score matrix <code>scores = (Q @ K.T) / np.sqrt(4)</code>, apply row-wise Softmax to get <code>weights</code>, and print the sum of row 0 and the maximum weight in row 0 rounded to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Row0Sum=1.000 MaxW0=0.452" data-py-hint="scores = (Q @ K.T) / np.sqrt(4.0); e = np.exp(scores - np.max(scores, axis=-1, keepdims=True)); weights = e / np.sum(e, axis=-1, keepdims=True)." data-py-solution="import numpy as np\nQ = np.array([[1.0, 0.0, 1.0, 0.0], [0.0, 1.0, 1.0, 0.0], [1.0, 1.0, 0.0, 1.0]])\nK = Q.copy()\nscores = (Q @ K.T) / np.sqrt(4.0)\ne = np.exp(scores - np.max(scores, axis=-1, keepdims=True))\nweights = e / np.sum(e, axis=-1, keepdims=True)\nprint(f'Row0Sum={weights[0].sum():.3f} MaxW0={weights[0].max():.3f}')"><code class="language-python">import numpy as np
+
+Q = np.array([[1.0, 0.0, 1.0, 0.0],
+              [0.0, 1.0, 1.0, 0.0],
+              [1.0, 1.0, 0.0, 1.0]])
+K = Q.copy()
+
+# TODO: Compute scaled dot-product scores (divide by sqrt(4)) and row-wise softmax weights
+weights = np.zeros((3, 3))
+
+print(f"Row0Sum={weights[0].sum():.3f} MaxW0={weights[0].max():.3f}")
+</code></pre>
 </div>
-<p><strong>Steps:</strong><br />
-1. <strong>Similarity</strong>: $Q \cdot K^T$ calculates how much each word relates to others (dot-product).<br />
-2. <strong>Scaling</strong>: Divided by $\sqrt{d_k}$ (where $d_k$ is the vector dimension). This prevents the dot-product from exploding, which would cause the gradients to vanish during Softmax.<br />
-3. <strong>Normalization</strong>: Softmax turns scores into probabilities (summing to 1).<br />
-4. <strong>Aggregation</strong>: Multiplied by $V$ to get the final contextual representation.</p>
-<p>In decoder-only models (like GPT), causal masking prevents "peeking" at future tokens.</p>
-<h3>1.5 Parallelization &amp; Scale</h3>
-<p>By processing all words at once, Transformers are highly parallelizable on GPUs/TPUs. Self-attention scales quadratically with sequence length, which makes very long contexts computationally expensive and motivates recent efficiency innovations. However, this parallelization enabled training on thousands of GPUs for months, consuming petabytes of data—leading to <strong>emergent abilities</strong> (e.g., arithmetic, translation) not explicitly trained for.</p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 1</strong><br />
--   <strong>Self-Attention</strong>: Relates every word to every other word to understand context ("Bank" of a river vs "Bank" for money).<br />
--   <strong>Multi-Head</strong>: Multiple "eyes" looking at the text simultaneously to capture syntax, semantics, and context.<br />
--   <strong>No Recurrence</strong>: Unlike RNNs, Transformers process the entire sentence at once, enabling massive parallel scaling.</p>
-<p>[!TIP]<br />
-<strong>Think About It</strong>: Why might parallelization enable "emergent" abilities?<br />
-<em>Hint: It's not just about speed. It allows the model to see vastly more data than any human could read in a thousand lifetimes. At this scale, the model stops just "memorizing" and starts "generalizing" to find rules.</em></p></div></div>
+
+<h3>1.3 Vision Transformers (ViT) &amp; Multimodal CLIP</h3>
+<p>Transformers are no longer just for text! A <strong>Vision Transformer (ViT)</strong> splits an image into fixed $16\times 16$ patches, linearly flattens each patch into a "visual token," adds positional embeddings, and feeds the sequence into a standard Transformer Encoder. Multimodal models like <strong>CLIP</strong> align image and text embeddings into one shared vector space—enabling zero-shot image search and powering Vision-Language Models (like Moondream2 in Module 10 Lab 4).</p>
+
 <hr />
-<h2>2. Large Language Models (LLMs)</h2>
-<p>Modern LLMs follow a two-stage process: <strong>pre-training</strong> (expensive) + <strong>post-training</strong> (alignment).</p>
-<h3>2.1 Training from Scratch vs. Pre-training</h3>
-<p>As a Computer Systems Engineer, you must decide whether to build a custom model or leverage an existing foundation model. This is the difference between <strong>Primary Research</strong> and <strong>Application Engineering</strong>.</p>
+<h2>2. Large Language Models: Training, Decoding, RAG &amp; LoRA</h2>
+<p>Modern LLMs span three architectural flavors: <strong>Encoder-only</strong> (BERT — classification/embeddings), <strong>Decoder-only</strong> (GPT, Llama, Qwen, Phi — generative chat &amp; coding), and <strong>Encoder&ndash;Decoder</strong> (T5, Whisper — translation &amp; speech-to-text). They are built via <strong>Pre-training</strong> (next-token prediction on trillions of tokens) followed by <strong>Supervised Fine-Tuning (SFT)</strong> and <strong>Alignment (RLHF / DPO)</strong>.</p>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
-    <div class="bg-red-50 dark:bg-red-900/10 p-6 rounded-xl border border-red-200 dark:border-red-800">
-        <h4 class="mt-0 text-red-700 dark:text-red-400">Training from Scratch</h4>
-        <ul class="text-sm">
-            <li><strong>Data</strong>: Requires trillions of tokens (petabytes of text).</li>
-            <li><strong>Compute</strong>: Requires thousands of GPUs (H100s) for months.</li>
-            <li><strong>Cost</strong>: Millions of dollars in electricity and hardware.</li>
-            <li><strong>Advantage</strong>: Zero bias from internet data; full control over vocabulary.</li>
-            <li><strong>When to use?</strong>: For high-security military applications or extremely niche languages with no existing support.</li>
-        </ul>
-    </div>
-    <div class="bg-green-50 dark:bg-green-900/10 p-6 rounded-xl border border-green-200 dark:border-green-800">
-        <h4 class="mt-0 text-green-700 dark:text-green-400">Pre-trained models (Transfer Learning)</h4>
-        <ul class="text-sm">
-            <li><strong>Data</strong>: Minimal (or zero if using out-of-the-box).</li>
-            <li><strong>Compute</strong>: High-end laptop or single consumer GPU.</li>
-            <li><strong>Cost</strong>: Free (Open Source) or pay-per-token.</li>
-            <li><strong>Advantage</strong>: State-of-the-art weights; immediate deployment; multi-task capability.</li>
-            <li><strong>When to use?</strong>: 99% of commercial and academic projects.</li>
-        </ul>
-    </div>
+<h3>2.1 Decoding Strategies: Controlling Determinism vs. Creativity</h3>
+<ul>
+    <li><strong>Greedy Decoding:</strong> Always picks the single highest-probability token—fast and deterministic, but often repetitive.</li>
+    <li><strong>Temperature ($T$):</strong> Divides logits by $T$ before Softmax ($z_i / T$). Low $T$ ($0.1$–$0.3$) sharpens probabilities for accurate <strong>coding &amp; math</strong>; high $T$ ($0.8$–$1.2$) flattens probabilities for creative writing. <em>Note: $T=0$ makes output deterministic, NOT automatically factually true!</em></li>
+    <li><strong>Top-K &amp; Top-P (Nucleus) Sampling:</strong> Restricts sampling to the top $K$ tokens (e.g., $K=40$) or the smallest token set whose cumulative probability exceeds $P$ (e.g., $P=0.90$), eliminating bizarre low-probability hallucinations.</li>
+    <li><strong>Beam Search:</strong> Tracks the top $B$ partial sequences simultaneously (favored in translation/speech transcription).</li>
+</ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Temperature-Scaled Softmax + Top-K Filtering):</strong> Apply <code>T = 0.5</code> to <code>logits</code>, keep only the top <code>k = 2</code> largest values (set the rest to <code>-np.inf</code>), compute Softmax probabilities <code>p</code>, and print <code>p[0]</code> and <code>p[1]</code> rounded to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="P0=0.881 P1=0.119" data-py-hint="scaled = logits / T; masked = np.full_like(scaled, -np.inf); top_idx = np.argsort(scaled)[-k:]; masked[top_idx] = scaled[top_idx]; then softmax." data-py-solution="import numpy as np\nlogits = np.array([4.0, 3.0, 1.0, -1.0, -2.0])\nT, k = 0.5, 2\nscaled = logits / T\nmasked = np.full_like(scaled, -np.inf)\ntop_idx = np.argsort(scaled)[-k:]\nmasked[top_idx] = scaled[top_idx]\ne = np.exp(masked - np.max(masked))\np = e / np.sum(e)\nprint(f'P0={p[0]:.3f} P1={p[1]:.3f}')"><code class="language-python">import numpy as np
+
+logits = np.array([4.0, 3.0, 1.0, -1.0, -2.0])
+T, k = 0.5, 2
+
+# TODO: Scale logits by T, mask all but top-k entries to -np.inf, and compute Softmax p
+p = np.zeros_like(logits)
+
+print(f"P0={p[0]:.3f} P1={p[1]:.3f}")
+</code></pre>
 </div>
 
-<h3>2.2 Pre-training: Next-Token Prediction</h3>
-<p>The model predicts the next token in massive text corpora. This simple objective accidentally teaches grammar, facts, reasoning, and code.</p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>How Training Works</strong>: During training, the model makes a prediction, compares it to the actual next token using a <strong>loss function</strong> (e.g., cross-entropy), and then adjusts its <strong>weights</strong> (parameters) to reduce this error. This process repeats billions of times across trillions of tokens. Critically, <strong>only the weights are learned</strong>—the model's architecture and <strong>hyperparameters</strong> (like learning rate, batch size, number of layers) are set by engineers before training and remain fixed.</p></div></div>
-<h3>2.3 Alignment: From Text Completer to Helpful Assistant</h3>
-<p>Raw pre-trained models are great at continuation but not instruction-following.</p>
-<p><strong>Reinforcement Learning from Human Feedback (RLHF)</strong> or modern alternatives like <strong>Direct Preference Optimization (DPO)</strong> align models through a cyclical process. It begins with humans ranking model responses from best to worst. A "Reward Model" is then trained to learn these human preferences, essentially understanding what a "good" answer looks like. Finally, the main LLM is optimized against this reward model, learning to maximize its score by producing responses that are helpful, honest, and harmless.</p>
-<p><strong>Example</strong>:</p>
+<h3>2.2 Customizing LLMs: Prompting, RAG, LoRA &amp; GGUF Quantization</h3>
+<ol>
+    <li><strong>Prompt Engineering:</strong> Zero-shot, Few-shot, and Chain-of-Thought prompting—zero weight changes.</li>
+    <li><strong>RAG (Retrieval-Augmented Generation):</strong> Chunk private PDFs/manuals &rarr; embed into a vector store &rarr; retrieve Top-K relevant chunks at query time &rarr; inject into the prompt. Keeps answers grounded in up-to-date institutional policies (e.g., VUT Yearbook) without retraining!</li>
+    <li><strong>LoRA / QLoRA (Low-Rank Adaptation):</strong> Instead of updating a massive $d \times d$ weight matrix $W$, freeze $W$ and train two tiny low-rank adapter matrices $B \in \mathbb{R}^{d \times r}$ and $A \in \mathbb{R}^{r \times d}$ ($r \ll d$, e.g. $r=8$) so $W' = W + B A$—slashing trainable parameters by <strong>&gt;99%</strong>!</li>
+    <li><strong>4-Bit GGUF Quantization (Ollama):</strong> Compresses FP16 weights down to 4-bit integers so a 1.5B–3B coding SLM runs smoothly in 1–2 GB of laptop RAM completely offline.</li>
+</ol>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (LoRA Parameter Reduction Math):</strong> A Transformer projection matrix has dimension <code>d = 4096</code> (<code>full = d * d</code> weights). A LoRA adapter of rank <code>r = 8</code> replaces full fine-tuning with matrices $B(d\times r)$ and $A(r\times d)$ (<code>lora = 2 * d * r</code> trainable weights). Compute <code>full</code>, <code>lora</code>, and percentage reduction <code>saved_pct</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Full=16777216 LoRA=65536 Saved=99.61%" data-py-hint="full = d * d; lora = 2 * d * r; saved_pct = (1.0 - lora / full) * 100.0." data-py-solution="d, r = 4096, 8\nfull = d * d\nlora = 2 * d * r\nsaved_pct = (1.0 - lora / full) * 100.0\nprint(f'Full={full} LoRA={lora} Saved={saved_pct:.2f}%')"><code class="language-python">d, r = 4096, 8
+
+# TODO: Compute full matrix params, LoRA adapter params, and percentage saved
+full = 0
+lora = 0
+saved_pct = 0.0
+
+print(f"Full={full} LoRA={lora} Saved={saved_pct:.2f}%")
+</code></pre>
+</div>
+
+<hr />
+<h2>3. Deep Generative Models Beyond LLMs (VAEs, GANs &amp; Diffusion)</h2>
+<p>Generative AI extends far beyond text tokens. Three deep generative families power anomaly detection, synthetic data, and image/audio synthesis:</p>
+
+<h3>3.1 Autoencoders &amp; Variational Autoencoders (VAEs)</h3>
 <ul>
-<li>
-<p><strong>Prompt</strong>: "How do I bake a cake?"</p>
-</li>
-<li>
-<p><strong>Raw</strong>: Continues with unrelated text.</p>
-</li>
-<li>
-<p><strong>Aligned</strong>: Provides a clear recipe.</p>
-</li>
+    <li><strong>Undercomplete &amp; Denoising Autoencoders:</strong> An <em>Encoder</em> compresses input $\mathbf{x}$ into a tight latent bottleneck $\mathbf{z}$; a <em>Decoder</em> reconstructs $\hat{\mathbf{x}}$. Trained only on <strong>normal</strong> network traffic or motor vibrations, an autoencoder fails to reconstruct unseen faults—making <strong>high reconstruction MSE ($\|\mathbf{x}-\hat{\mathbf{x}}\|^2$)</strong> a powerful unsupervised <strong>Anomaly Detector</strong> (connecting to Module 10 &amp; Capstone Track A)!</li>
+    <li><strong>Variational Autoencoders (VAEs):</strong> Instead of outputting a single deterministic code, the encoder predicts a Gaussian mean $\boldsymbol{\mu}$ and log-variance $\log\boldsymbol{\sigma}^2$, sampling via the differentiable <strong>Reparameterization Trick</strong> ($\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma} \odot \boldsymbol{\epsilon}$, $\boldsymbol{\epsilon}\sim\mathcal{N}(0,I)$). Minimizing <strong>Reconstruction Loss + KL-Divergence Loss</strong> forces a smooth, continuous latent space you can sample from to generate brand-new realistic data.</li>
 </ul>
-<p>As of 2027, many models incorporate <strong>inference-time scaling</strong> (e.g., internal chain-of-thought in reasoning models like OpenAI's o-series or <strong>DeepSeek R1</strong>) for better performance on complex tasks.</p>
-<h3>2.4 Foundation Model Flavors</h3>
-<p>While all modern models use Transformers, they come in different architectural flavors suited for specific tasks. <strong>Encoder-only</strong> models (like BERT) are bidirectional, meaning they look at the whole sentence at once; they excel at "understanding" tasks like classification or sentiment analysis. <strong>Decoder-only</strong> models (like GPT, Llama, and Claude) are autoregressive, meaning they predict the next word in a sequence; these have become the dominant architecture for modern generative AI and chatbots. Finally, <strong>Encoder-Decoder</strong> models (like T5) combine both, making them ideal for sequence-to-sequence tasks like translation or summarization.</p>
-<p>Many 2025–2027 models are multimodal (text + image/video/audio).</p>
-<h3>2.5 Classification of LLMs: Size vs. Application</h3>
-<p>Modern AI utilizes a "Tier" system based on parameter count. As a Computer Systems Engineer, choosing the right size is a tradeoff between <strong>Latency, Memory, and Intelligence</strong>.</p>
-<table>
+
+<h3>3.2 Generative Adversarial Networks (GANs)</h3>
+<p>GANs pit two neural networks in a minimax game: a <strong>Generator ($G$)</strong> transforms random noise into fake samples to fool a <strong>Discriminator ($D$)</strong> trained to separate real data from fakes. While GANs generate razor-sharp images (e.g., DCGAN, StyleGAN), training is notoriously delicate due to <strong>Mode Collapse</strong> (the Generator outputs only a few repetitive modes that fool $D$) and oscillating non-convergence—partially mitigated by Wasserstein loss (WGAN).</p>
+
+<h3>3.3 Denoising Diffusion Models (DDPM &amp; Latent Diffusion)</h3>
+<p>Diffusion models replaced GANs as the state of the art for image/video generation (Stable Diffusion, Imagen, Flux) thanks to stable training and rich diversity:</p>
+<ol>
+    <li><strong>Forward Process (Fixed):</strong> Gradually corrupts a clean image $\mathbf{x}_0$ with tiny Gaussian noise steps over $T$ steps until $\mathbf{x}_T$ is pure noise.</li>
+    <li><strong>Reverse Process (Learned):</strong> Trains a U-Net or Diffusion Transformer (DiT) with simple MSE loss to predict the noise $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$ added at step $t$, then iteratively subtracts predicted noise from random Gaussian noise to synthesize crisp images.</li>
+    <li><strong>Latent Diffusion:</strong> Running $50$–$1{,}000$ denoising steps on raw $1024\times 1024$ pixels is slow—<strong>Latent Diffusion</strong> first compresses images $8\times$ using a pretrained VAE, runs fast diffusion inside the tiny latent space, and decodes back to full resolution!</li>
+</ol>
+
+<table class="w-full text-sm border-collapse my-5">
     <thead>
-        <tr>
-            <th>Tier</th>
-            <th>Size (Params)</th>
-            <th>Examples</th>
-            <th>Primary Applications</th>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Family</th>
+            <th class="p-2.5 border text-left">Training Stability</th>
+            <th class="p-2.5 border text-left">Sampling Speed</th>
+            <th class="p-2.5 border text-left">Best Engineering Fit</th>
         </tr>
     </thead>
     <tbody>
-        <tr>
-            <td><strong>SLM (Small)</strong></td>
-            <td>1B - 4B</td>
-            <td>Phi-3 Mini, Qwen-2.5-1.5B</td>
-            <td>Edge devices (Pi 5), simple text summarization, private offline tasks.</td>
-        </tr>
-        <tr>
-            <td><strong>Mid-Sized</strong></td>
-            <td>7B - 14B</td>
-            <td>Llama-3.1 8B, Mistral-7B</td>
-            <td>General purpose chatbots, local coding help, RAG (Search) systems.</td>
-        </tr>
-        <tr>
-            <td><strong>Large/Heavy</strong></td>
-            <td>70B - 405B</td>
-            <td>Llama-3.3 70B, Qwen-72B</td>
-            <td>Complex reasoning, multi-step planning, high-accuracy engineering tasks.</td>
-        </tr>
-        <tr>
-            <td><strong>Frontier/API</strong></td>
-            <td>Unk (Proprietary)</td>
-            <td>GPT-4o, Claude 3.5 Sonnet</td>
-            <td>World-class creative writing, advanced agentic workflows, multi-modal analysis.</td>
-        </tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Autoencoder / VAE</td><td class="p-2.5 border">High (smooth loss)</td><td class="p-2.5 border">Fast (1 forward pass)</td><td class="p-2.5 border">Anomaly detection, denoising, latent compression</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">GAN</td><td class="p-2.5 border">Low (mode collapse risk)</td><td class="p-2.5 border">Fast (1 forward pass)</td><td class="p-2.5 border">Super-resolution, real-time style transfer</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Latent Diffusion</td><td class="p-2.5 border">High (simple MSE noise loss)</td><td class="p-2.5 border">Slower (20–50 steps)</td><td class="p-2.5 border">Photorealistic text-to-image/video &amp; synthetic data</td></tr>
     </tbody>
 </table>
 
-<h3>2.6 Customization: Making a Foundation Model "Yours"</h3>
-<p>If you have a pre-trained model but need it to perform a specific task, you have three primary options:</p>
-<ol>
-    <li><strong>Prompt Engineering</strong>: No code/weights modified. You simply clever-craft the input (e.g., "Act as a VUT Cisco instructor...").</li>
-    <li><strong>RAG (Retrieval-Augmented Generation)</strong>: You give the model "eyes" to look at a PDF or database <em>during</em> the chat. This is the gold standard for accuracy without retraining.</li>
-    <li><strong>Fine-Tuning (LoRA/QLoRA)</strong>: You slightly update the weights on a small dataset (e.g., 500 examples of your company's support tickets). <strong>LoRA</strong> (Low-Rank Adaptation) allows you to do this on a single GPU by only training a tiny fraction of the parameters.</li>
-</ol>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Takeaways: Section 2</strong><br />
--   <strong>Pre-training</strong>: Teaches the model "Language and Facts" (The base capability).<br />
--   <strong>Alignment (RLHF/DPO)</strong>: Teaches the model "Helpfulness and Safety" (The chat personality).<br />
--   <strong>Decoder-Only</strong>: The dominant architecture for today's Generative AI (GPT-4, Claude, Llama).</p></div></div>
-<hr />
-<h2>3. Hugging Face &amp; The Ecosystem</h2>
-<p>Hugging Face is the <strong>central nervous system of the open-source AI community</strong>. It is not just one repository; it consists of three pillars:</p>
-<ul>
-    <li><strong>The Model Hub</strong>: Over 1 million models (Llama, Phi, Mistral, etc.) organized by task (Translation, Object Detection, Chat).</li>
-    <li><strong>The Datasets Hub</strong>: High-quality data for training and evaluation.</li>
-    <li><strong>The Transformers Library</strong>: A Python library that allows you to download and run any model with just 3 lines of code.</li>
-</ul>
-<h3>3.1 The Standard Deployment Pipeline</h3>
-<p>Deploying an LLM involves a standardized pipeline, regardless of whether you are running a tiny model on your laptop or a massive one in the cloud. First, you <strong>Select a Model</strong> appropriate for your hardware constraints (e.g., Phi-3 for CPUs vs Llama-405B for GPU clusters). Next, the input text must be <strong>Tokenized</strong>, converting human language into the specific numerical IDs the model understands. The core step is <strong>Inference</strong>, where the model runs a forward pass to generate probability scores (logits) for the next possible token. Finally, a <strong>Decoding</strong> strategy (like sampling or greedy search) picks the best token and converts it back into text, repeating this loop until the response is complete.</p>
-<p>Tools like <code>transformers</code> library + <code>pipeline()</code> abstract this. Modern stacks often use <strong>vLLM</strong> for ultra-fast, high-throughput inference serving.</p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>How to fit 720GB into 131GB: Quantization</strong><br />
-Models are typically trained in high precision (FP16/BF16), requiring massive VRAM (e.g., <strong>DeepSeek R1</strong> needs ~720GB originally). <strong>Quantization</strong> maps these continuous floating-point spaces into discrete integer "buckets" (like INT8 or INT4). This doesn't just drastically shrink the model footprint by over 80% (fitting DeepSeek onto two H100 GPUs); it also replaces complex floating-point addition with simple single-cycle integer bitwise operations on CPUs, skyrocketing computational efficiency.</p>
-<p><strong>The Mechanics:</strong> To convert a float to an integer while maintaining the model's intelligence, we use a <strong>Scale</strong> (ratio mapping real to integer ranges) and a <strong>Zero Point</strong> (an offset ensuring 0 remains exactly 0). For edge devices like the <strong>Coral Edge TPU</strong> which lack floating-point support entirely, Post-Training Quantization (PTQ) to formats like GGUF is the only way to run inference locally.</p>
-<p>[!TIP]<br />
-<strong>Hardware Tip</strong>: In <strong>Lab 1</strong>, you will deploy a lightweight quantized coding model (<code>qwen2.5-coder:1.5b</code>) via Ollama and integrate it into VS Code. It leverages these precise integer-based efficiency gains to run smoothly entirely on your laptop CPU or Raspberry Pi 5.</p>
-<p>[!NOTE]<br />
-<strong>Key Takeaways: Section 3</strong><br />
--   <strong>The Hub</strong>: Hugging Face is the central repository for open-source AI.<br />
--   <strong>Pipeline</strong>: Tokenize -&gt; Inference -&gt; Decode.<br />
--   <strong>Optimization</strong>: Techniques like Quantization and FlashAttention are critical for running these giants on real hardware.</p></div></div>
 <hr />
 <h2>4. Hands-On Practical Lab: Private Offline Coding Assistant</h2>
-<p>Rather than spreading your effort across many overlapping setup scripts, Module 9 focuses on <strong>one practical, end-to-end engineering lab</strong> that you can use every day throughout the rest of your degree:</p>
+<p>Module 9 focuses on <strong>one practical, end-to-end engineering lab</strong> that you can use every day throughout your degree:</p>
 
 <div class="my-6 p-6 rounded-2xl bg-white dark:bg-slate-800 border-2 border-secondary/50 shadow-sm">
     <span class="text-xs font-bold uppercase tracking-wider text-secondary">Module 9 &bull; Single Core Practical Lab</span>
@@ -520,49 +483,15 @@ Models are typically trained in high precision (FP16/BF16), requiring massive VR
 <div class="p-4 my-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-l-4 border-sky-500 text-sm">
     <strong>Looking for Edge Vision (Moondream LAN), YOLOv8 Hardware Benchmarking, or MediaPipe &amp; PySimVerse Drone Control?</strong> All hardware &amp; edge-computing labs live in <a href="../module-10/Module_10_Student_Notes.html#labs" class="font-bold underline">Module 10: Embedded AI &amp; Edge Deployment (Labs 1&ndash;5)</a>!
 </div>
+
 <hr />
 <h2>5. Summary &amp; Key Takeaways</h2>
 <ul>
-<li>
-<p>Transformers replaced sequential processing with parallel <strong>self-attention</strong>, enabling massive scale.</p>
-</li>
-<li>
-<p>Attention (QKV + multi-head) + positional encoding captures rich context.</p>
-</li>
-<li>
-<p>LLMs are <strong>pre-trained</strong> on next-token prediction, then <strong>aligned</strong> (RLHF/DPO) for helpfulness.</p>
-</li>
-<li>
-<p>Most modern LLMs are <strong>decoder-only</strong>; foundation models power everything from chatbots to code assistants.</p>
-</li>
-<li>
-<p>Hugging Face democratizes access—focus on <strong>prompting, fine-tuning, and deployment</strong>.</p>
-</li>
+    <li><strong>Transformers</strong> replaced sequential recurrence with parallel Scaled Dot-Product Multi-Head Attention, causal masking, positional encodings, and Vision Transformers (ViT).</li>
+    <li><strong>LLMs</strong> combine next-token pre-training with alignment (RLHF/DPO); engineers control outputs via Temperature/Top-K/Top-P decoding and customize them via RAG, LoRA (&lt;1% weights), and 4-bit GGUF quantization.</li>
+    <li><strong>Deep Generative Models</strong> span VAEs (reparameterization + anomaly detection), GANs (adversarial training / mode collapse), and Latent Diffusion (iterative denoising in VAE latent space).</li>
 </ul>
-<p><strong>Reflection Question:</strong> How might the quadratic complexity of attention limit context length, and what recent innovations (e.g., sparse attention, FlashAttention) address this?</p>
-<p>Next module: Embedded AI &amp; Edge Deployment (quantization, pruning, and hardware deployment).</p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Glossary of Terms</strong><br />
--   <strong>Attention</strong>: Mechanism to weigh the importance of different words in a sentence relative to each other.<br />
--   <strong>Query / Key / Value (Q/K/V)</strong>: The internal vectors used to calculate attention scores. (Q looks for a match, K provides the match, V provides the content).<br />
--   <strong>RLHF</strong>: Reinforcement Learning from Human Feedback. Examples: Learning not to be toxic.<br />
--   <strong>Multimodal</strong>: Models that can see (Images), hear (Audio), and read (Text) simultaneously.<br />
--   <strong>Inference</strong>: The process of using a trained model to generate predictions.</p></div></div>
-            
-            
-
-<hr />
-<h2>Generative Architectures Beyond LLMs</h2>
-<p>Alongside Transformer-based Large Language Models (and our local Ollama/Phi edge labs), three foundational generative families power modern vision, audio, and anomaly detection systems:</p>
-<table>
-    <thead>
-        <tr><th>Architecture</th><th>Core Mechanism</th><th>Engineering Use Cases</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Autoencoders &amp; VAEs</strong></td><td>Encoder compresses input into a compact latent space $z$; Decoder reconstructs it (VAEs enforce a smooth Gaussian latent prior).</td><td><strong>Network Intrusion / Anomaly Detection</strong> (high reconstruction error = anomaly — see Module 11 Track A!), denoising &amp; compression.</td></tr>
-        <tr><td><strong>GANs (Generative Adversarial Networks)</strong></td><td>Two networks compete: a <em>Generator</em> creates synthetic samples while a <em>Discriminator</em> tries to detect fakes.</td><td>Synthetic data augmentation, super-resolution &amp; image-to-image translation.</td></tr>
-        <tr><td><strong>Diffusion Models (DDPM)</strong></td><td>Learns to iteratively reverse Gaussian noise step-by-step to synthesize high-fidelity images/audio.</td><td>State-of-the-art text-to-image/video generation (Stable Diffusion, Imagen, Flux).</td></tr>
-    </tbody>
-</table>
+<p><strong>Next Module:</strong> Module 10 &mdash; Deploying Models to Mobile &amp; Embedded Edge AI (ESP32-S3 TinyML, Raspberry Pi 5 Gateways, Jetson Nano TensorRT &amp; Autonomous Inspection Drones).</p>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
@@ -602,5 +531,6 @@ Models are typically trained in high precision (FP16/BF16), requiring massive VR
     </div>
 </footer>
 <script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
 </body>
 </html>

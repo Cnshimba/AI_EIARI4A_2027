@@ -3,290 +3,154 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 9 Slides - Slides</title>
+    <title>Module 9 Slides - Transformers, LLMs & Generative AI</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
+        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
+        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
+        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.45em; color: #ffffff; }
+        h2 { font-size: 2.45em; color: #c9984a; margin-bottom: 28px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
+        h3 { font-size: 1.65em; color: #38bdf8; margin-top: 16px; margin-bottom: 12px; }
+        p { font-size: 1.32em; line-height: 1.7; margin-bottom: 16px; }
+        ul, ol { font-size: 1.28em; margin-left: 40px; margin-bottom: 18px; line-height: 1.68; }
+        li { margin-bottom: 10px; }
+        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
+        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.02em; }
+        pre code { color: #38bdf8; background: none; padding: 0; }
+        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
+        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
+        .back-link:hover { color: #ffffff; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.12em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
     <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true
-            }
-        };
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-    <div class="slide title-slide">
-<h1>Module 9: Generative AI &amp; Large Language Models</h1>
-</div>
-<div class="slide">
-<h2>1. Learning Outcomes</h2>
-<p>By the end of this session, you will be able to:</p>
-<ol>
-<li><strong>Explain</strong> the Transformer Architecture (Attention is All You Need).</li>
-<li><strong>Describe</strong> the Pre-training vs. Alignment pipeline.</li>
-<li><strong>Deploy</strong> a lightweight local coding LLM via Ollama and configure it inside VS Code (Lab 1).</li>
-<li><strong>Compare</strong> Local vs. Cloud Deployment strategies.</li>
-<li><strong>Evaluate</strong> 4-bit GGUF quantization trade-offs and POPIA privacy benefits of offline AI.</li>
-</ol>
-</div>
-<div class="slide">
-<h2>2. Module 9 Goal</h2>
-<h3>The Age of Foundation Models</h3>
-<p>We are upgrading from "Training models" to "Using giants." Companies like Meta and Google have spent millions training models on the entire internet. In this module, we learn to stand on the shoulders of these giants. We will explore the <strong>Transformer</strong> architecture and learn how to run a quantized <strong>Large Language Model (LLM)</strong> on a standard laptop.</p>
-</div>
-<div class="slide">
-<h2>3. The Transformer Revolution</h2>
-<p>Before 2017, we used RNNs (processed word-by-word, slow).<br />
-Then came <strong>Attention Is All You Need</strong> (Google, 2017).</p>
-<ul>
-<li>
-<p><strong>Key Idea</strong>: "Attention." The model looks at the <em>entire sentence at once</em>.</p>
-</li>
-<li>
-<p><strong>Mechanism</strong>: Self-Attention allows each word to "vote" on which other words are relevant to it.</p>
-</li>
-<li>
-<p><strong>Result</strong>: Massive parallelization $\rightarrow$ Massive models (GPT).</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>4. How LLMs are Made</h2>
-<p>It's a two-step process:</p>
-<ol>
-<li><strong>Pre-Training</strong>: The "Library Phase."</li>
-</ol>
-<ul>
-<li>
-<p>Task: Predict the next word.</p>
-</li>
-<li>
-<p>Data: Trillions of tokens (Internet).</p>
-</li>
-<li>
-<p>Result: A model that knows English/Code but acts like an autocomplete.<br />
-2.  <strong>Fine-Tuning / Alignment</strong>: The "School Phase."</p>
-</li>
-<li>
-<p>Task: Follow Method/Chat.</p>
-</li>
-<li>
-<p>Data: Quality Q&amp;A pairs.</p>
-</li>
-<li>
-<p>Result: ChatGPT / Llama / Claude.</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>5. Checkpoint 1</h2>
-<h3>Token Prediction</h3>
-<p>If I give the model: <em>"The capital of France is ..."</em><br />
-Why does it say <em>"Paris"</em>?</p>
-<details>
-<summary>Click for Answer</summary>
 
-It's not "looking up facts." It's calculating probabilities. In its training data, "Paris" is statistically the most likely token to follow that sequence.
-</details>
-</div>
-<div class="slide">
-<h2>6. Running LLMs Locally</h2>
-<p>"But don't I need an H100 GPU?"<br />
-Not anymore. Enter <strong>Quantization</strong>.</p>
-<ul>
-<li>
-<p><strong>FP16 (16-bit)</strong>: Standard training precision. Massive RAM usage.</p>
-</li>
-<li>
-<p><strong>INT4 (4-bit)</strong>: Quantized inference. slightly lower accuracy, 4x smaller.</p>
-</li>
-<li>
-<p><strong>GGUF</strong>: The file format we use to run Llama-3-8B on a CPU.</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>7. Hands-On Lab: Local Coding LLM + VS Code</h2>
-<h3>One Practical End-to-End Local AI Stack</h3>
-<ul>
-<li><strong>Step 1 (Install Ollama):</strong> Local GGUF inference server on <code>http://localhost:11434</code>.</li>
-<li><strong>Step 2 (Lightweight Coding Model):</strong> <code>ollama pull qwen2.5-coder:1.5b</code> (~986 MB, runs smoothly on 8 GB laptop CPUs!).</li>
-<li><strong>Step 3 (Python API Benchmark):</strong> Query local HTTP endpoint &amp; measure tokens/sec.</li>
-<li><strong>Step 4 (VS Code Continue):</strong> Wire <code>qwen2.5-coder:1.5b</code> for offline Chat (<code>Ctrl+L</code>), Inline Edit (<code>Ctrl+I</code>), and Autocomplete — then turn Wi-Fi OFF!</li>
-</ul>
-</div>
-<div class="slide">
-<h2>8. Local API &amp; VS Code Config</h2>
-<pre><code class="language-python">import requests
-resp = requests.post("http://localhost:11434/api/generate", json={
-    "model": "qwen2.5-coder:1.5b",
-    "prompt": "Write a NumPy function to compute RMSE.",
-    "stream": False
-})
-print(resp.json()["response"])
-</code></pre>
-<p><strong>Continue (VS Code):</strong> Set <code>provider: ollama</code>, <code>model: qwen2.5-coder:1.5b</code>, <code>apiBase: http://localhost:11434</code>.</p>
-</div>
-<div class="slide">
-<h2>9. Summary</h2>
-<ul>
-<li>
-<p><strong>Transformers</strong>: Replaced RNNs by using Attention (Parallelizable).</p>
-</li>
-<li>
-<p><strong>Pre-training</strong>: Teaches language structure (Autocomplete).</p>
-</li>
-<li>
-<p><strong>Alignment</strong>: Teaches helpfulness (Chatbot).</p>
-</li>
-<li>
-<p><strong>Quantization</strong>: Allows us to run massive 8B+ parameter models on consumer hardware.</p>
-</li>
-</ul>
-</div>
+    <div class="slide title-slide">
+        <a href="Module_9_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
+        <h1>Module 9: Transformers, LLMs &amp; Deep Generative AI</h1>
+        <p><em>Self-Attention, Decoding, RAG/LoRA, VAEs, GANs, Diffusion &amp; Offline VS Code LLMs</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
+    </div>
+
+    <div class="slide">
+        <h2>1. The Transformer &amp; Scaled Dot-Product Attention</h2>
+        <p>Replaced slow sequential RNNs with parallel global context across all tokens:</p>
+        <pre><code>Attention(Q, K, V) = softmax( (Q @ K^T) / sqrt(d_k) + Mask ) @ V</code></pre>
+        <ul>
+            <li><strong>Scale by $\sqrt{d_k}$:</strong> Prevents Softmax saturation &amp; vanishing gradients.</li>
+            <li><strong>Causal Mask ($-\infty$ upper triangle):</strong> Blocks Decoder LLMs from peeking at future tokens.</li>
+            <li><strong>Cross-Attention:</strong> Decoder Queries attend to Encoder Keys/Values (translation, Whisper).</li>
+            <li><strong>Stability &amp; Speed:</strong> Multi-Head Attention + <code>LayerNorm(x + Sublayer(x))</code> + RoPE + <strong>KV-Cache</strong>.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>2. Foundation Flavors &amp; Vision Transformers (ViT)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>3 Transformer Flavors</h3>
+                <ul>
+                    <li><strong>Encoder-Only (BERT):</strong> Bidirectional understanding &amp; embeddings.</li>
+                    <li><strong>Decoder-Only (GPT/Llama/Qwen):</strong> Autoregressive generation &amp; coding.</li>
+                    <li><strong>Encoder&ndash;Decoder (T5/Whisper):</strong> Seq-to-seq &amp; speech.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Vision Transformers (ViT) &amp; CLIP</h3>
+                <ul>
+                    <li>Splits images into $16\times 16$ patches as "visual tokens."</li>
+                    <li><strong>CLIP</strong> aligns image &amp; text embeddings in one space—powering VLMs (Moondream2 in Module 10!).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>3. LLM Training &amp; Decoding Strategies</h2>
+        <ul>
+            <li><strong>Two-Stage Training:</strong> Next-Token Pre-training (trillions of tokens) &rarr; Supervised Fine-Tuning (SFT) &amp; Alignment (<strong>RLHF / DPO</strong>).</li>
+            <li><strong>Temperature ($T$):</strong> Low $T$ ($0.1$–$0.3$) sharpens probabilities for coding/math; high $T$ increases creativity (<em>note: $T=0$ is deterministic, not guaranteed factual!</em>).</li>
+            <li><strong>Top-K &amp; Top-P (Nucleus):</strong> Trims bizarre low-probability tail tokens; <strong>Beam Search</strong> tracks top $B$ hypotheses.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>4. Customizing LLMs: RAG, LoRA &amp; 4-Bit GGUF</h2>
+        <ul>
+            <li><strong>RAG (Retrieval-Augmented Generation):</strong> Chunk PDFs &rarr; Vector DB &rarr; Top-K retrieval &rarr; grounded prompt (instant policy updates, fewer hallucinations!).</li>
+            <li><strong>LoRA / QLoRA:</strong> Freeze $W(d\times d)$, train tiny adapters $B(d\times r)\cdot A(r\times d)$ ($r=8$ cuts $4096\times 4096$ trainable weights by <strong>99.61%</strong>!).</li>
+            <li><strong>4-Bit GGUF (Ollama):</strong> Fits <code>qwen2.5-coder:1.5b</code> in ~986 MB RAM for offline laptop coding!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>5. Deep Generative Models: Autoencoders &amp; VAEs</h2>
+        <ul>
+            <li><strong>Undercomplete / Denoising Autoencoders:</strong> Compress $\mathbf{x} \to \mathbf{z} \to \hat{\mathbf{x}}$. Trained on normal data only, <strong>high reconstruction MSE</strong> flags industrial &amp; network anomalies (Module 10 &amp; Track A)!</li>
+            <li><strong>Variational Autoencoders (VAEs):</strong> Predict Gaussian $(\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2)$, sample via the differentiable <strong>Reparameterization Trick</strong> ($\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\boldsymbol{\epsilon}$).</li>
+            <li><strong>VAE Loss:</strong> $\mathcal{L} = \text{Reconstruction Loss} + \text{KL-Divergence}$ (forces a smooth generative latent space).</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>6. GANs vs. Denoising &amp; Latent Diffusion Models</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>GANs</h3>
+                <ul>
+                    <li>Minimax game: Generator vs. Discriminator.</li>
+                    <li>Fast 1-pass sampling, sharp outputs.</li>
+                    <li><strong>Challenge:</strong> Mode collapse &amp; unstable training (mitigated by WGAN).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Latent Diffusion (DDPM)</h3>
+                <ul>
+                    <li>Forward: fixed Gaussian noise schedule.</li>
+                    <li>Reverse: U-Net/DiT predicts noise $\boldsymbol{\epsilon}_\theta(\mathbf{x}_t, t)$ with simple MSE loss.</li>
+                    <li><strong>Latent Space:</strong> Runs inside VAE latent code for 8&times; faster synthesis!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>7. Hands-On Lab 1: Local Coding LLM + Offline VS Code</h2>
+        <ul>
+            <li><strong>Step 1 (Ollama):</strong> Install local GGUF inference server on <code>http://localhost:11434</code>.</li>
+            <li><strong>Step 2 (Lightweight Coder):</strong> <code>ollama pull qwen2.5-coder:1.5b</code> (~986 MB, runs smoothly on 8 GB laptop CPUs!).</li>
+            <li><strong>Step 3 (Python API Benchmark):</strong> Measure real tokens/sec via local REST API.</li>
+            <li><strong>Step 4 (VS Code Continue):</strong> Wire <code>provider: ollama</code> for offline Chat (<code>Ctrl+L</code>), Inline Edit (<code>Ctrl+I</code>) &amp; Autocomplete—test with <strong>Wi-Fi OFF</strong>!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>8. Module 9 Summary &amp; Next Steps</h2>
+        <ul>
+            <li>Complete the <strong>3 Pyodide exercises</strong> in Notes (Self-Attention, Temperature + Top-K, LoRA 99.61% Savings).</li>
+            <li>Complete <strong>Module 9 – Lab 1</strong> (Ollama + VS Code Continue) for Assignment 2 Part B &amp; take Quiz 9.</li>
+            <li><strong>Next Module:</strong> Module 10 &mdash; Embedded AI, TinyML (ESP32-S3), Raspberry Pi 5, Jetson TensorRT &amp; Autonomous Inspection Drones!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
 
 <script src="../../assets/slides.js"></script>
 </body>

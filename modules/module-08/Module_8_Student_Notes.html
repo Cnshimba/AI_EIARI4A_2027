@@ -304,177 +304,179 @@
     </div>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (AI)<br />
-<strong>Topic</strong>: Text Classification &amp; Word Embeddings<br />
-<strong>Estimated Reading Time</strong>: 35 Minutes</p></div></div>
+<strong>Topic</strong>: Sequence Modeling, RNNs/LSTMs, Time-Series Forecasting &amp; NLP Foundations<br />
+<strong>Estimated Reading Time</strong>: 45 Minutes</p></div></div>
+
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this chapter, you will be able to:<br />
-1.  <strong>Explain</strong> the challenge of representing discrete text in continuous vector space.<br />
-2.  <strong>Differentiate</strong> between Bag-of-Words and Word Embeddings.<br />
-3.  <strong>Describe</strong> how 1D Convolutions can extract features from text.<br />
-4.  <strong>Implement</strong> a simple Text Classifier using Keras <code>layers.Embedding</code>.</p></div></div>
-<!-- break -->
+By the end of this module, you will be able to:<br />
+1. <strong>Distinguish</strong> the four RNN input/output topologies and explain BPTT, gradient clipping, LSTM gates, and GRUs.<br />
+2. <strong>Design</strong> leak-free time-series forecasting pipelines using chronological splits, sliding windows, naive baselines, and multi-step horizons.<br />
+3. <strong>Compare</strong> classical text vectorization (BoW, TF-IDF, Cosine Similarity) against dense Word Embeddings (Word2Vec / Keras <code>Embedding</code>).<br />
+4. <strong>Apply</strong> masking, 1D CNNs (WaveNet/TextCNN), and Bidirectional RNNs—and motivate why Attention replaces sequential recurrence in Module 9.</div></div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 8 Goal</strong>:<br />
-Until now, we have dealt with numbers (Regression) and images (Pixels are just grids of numbers). Text is different. It is messy, discrete, and variable in length. Computers do not inherently understand words. To teach an AI to read, we must first translate language into mathematics. This week introduces <strong>Natural Language Processing (NLP)</strong>. We will cover the pipeline of Tokenization, Word Embeddings, and finally, creating a model that can "read" a sentence and understand its sentiment.</p></div></div>
-<h2>1. From Raw Text to Numerical Data</h2>
-<p>The fundamental challenge of Natural Language Processing (NLP) is representation. Computers execute mathematical operations; they cannot natively ingest sentences like "I love AI." We must translate <strong>discrete</strong> text (separate, distinct words) into <strong>continuous</strong> mathematical vectors (decimal numbers the computer can multiply).</p>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 8 Goal:</strong><br />
+Tabular ML assumes independent rows, and CNNs process fixed spatial grids. Real engineering systems generate <strong>ordered sequences</strong>—hourly substation power loads, motor vibration waveforms, and natural language sentences where order changes meaning completely. In this module, you master both <strong>Time-Series Sequence Modeling</strong> and <strong>NLP Foundations</strong>.</div></div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300">
-    <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 6.253v13m0-13C10.832 5.477 9.246 5 7.5 5S4.168 5.477 3 6.253v13C4.168 18.477 5.754 18 7.5 18s3.332.477 4.5 1.253m0-13C13.168 5.477 14.754 5 16.5 5c1.747 0 3.332.477 4.5 1.253v13C19.832 18.477 18.247 18 16.5 18c-1.746 0-3.332.477-4.5 1.253"></path></svg>
-    <div class="flex-1 text-sm md:text-base">
-        <strong>Concrete Example: Translating "I love AI"</strong><br />
-        Imagine our total vocabulary $V$ consists of only 4 words: <code>{"I", "love", "AI", "Math"}</code>.
-        
-        <div class="grid grid-cols-1 md:grid-cols-2 gap-6 mt-4">
-            <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-[#002F6E] dark:text-sky-400">One-Hot Encoding (Tokens)</p>
-                <ul class="text-xs list-none p-0 mt-2">
-                    <li><code>"I"    &nbsp;→ [1, 0, 0, 0]</code></li>
-                    <li><code>"love" → [0, 1, 0, 0]</code></li>
-                    <li><code>"AI"   &nbsp;→ [0, 0, 1, 0]</code></li>
-                </ul>
-            </div>
-            <div>
-                <p class="text-xs font-bold uppercase tracking-widest text-[#002F6E] dark:text-sky-400">Bag of Words (Sentence)</p>
-                <p class="text-xs mt-2 mb-1">The sentence <strong>"I love AI"</strong> becomes a single sum vector:</p>
-                <code>Vector = [1, 1, 1, 0]</code>
-            </div>
+<h2>1. Recurrent Neural Networks (RNNs), BPTT &amp; Gating (LSTM / GRU)</h2>
+<p>A <strong>Recurrent Neuron</strong> feeds its output from step $t-1$ back into itself at step $t$, maintaining a <strong>hidden state</strong> $\mathbf{h}_t = \tanh(\mathbf{W}_x^\top \mathbf{x}_t + \mathbf{W}_h^\top \mathbf{h}_{t-1} + \mathbf{b})$ that summarizes past sequence history.</p>
+
+<h3>1.1 The Four RNN Input/Output Topologies</h3>
+<table class="w-full text-sm border-collapse my-5">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Topology</th>
+            <th class="p-2.5 border text-left">Input &rarr; Output</th>
+            <th class="p-2.5 border text-left">Keras Setting</th>
+            <th class="p-2.5 border text-left">Engineering Use Case</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Sequence-to-Sequence</td><td class="p-2.5 border">Sequence &rarr; Sequence</td><td class="p-2.5 border"><code>return_sequences=True</code></td><td class="p-2.5 border">Multi-step power-load forecasting, per-token NER tagging</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Sequence-to-Vector</td><td class="p-2.5 border">Sequence &rarr; Final Vector</td><td class="p-2.5 border"><code>return_sequences=False</code></td><td class="p-2.5 border">Sentiment classification (Lab 1), motor fault classification</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Vector-to-Sequence</td><td class="p-2.5 border">Single Vector &rarr; Sequence</td><td class="p-2.5 border"><code>RepeatVector(T)</code></td><td class="p-2.5 border">Image captioning (CNN image vector &rarr; word sequence)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Encoder&ndash;Decoder</td><td class="p-2.5 border">Seq &rarr; Vector &rarr; Seq</td><td class="p-2.5 border"><code>return_state=True</code></td><td class="p-2.5 border">Machine translation, summarization (precursor to Transformers)</td></tr>
+    </tbody>
+</table>
+
+<h3>1.2 Backpropagation Through Time (BPTT) &amp; Stabilizing Training</h3>
+<p>Training an RNN "unrolls" the network across all $T$ time steps and runs <strong>Backpropagation Through Time (BPTT)</strong>. Multiplying the same recurrent matrix $\mathbf{W}_h$ across 50+ steps causes <strong>vanishing gradients</strong> (forgetting early context) or <strong>exploding gradients</strong> (NaN loss). Engineers stabilize deep RNNs with four techniques:</p>
+<ul>
+    <li><strong>Gradient Clipping:</strong> Pass <code>optimizer=Adam(clipnorm=1.0)</code> to cap exploding gradient norms.</li>
+    <li><strong>Layer Normalization (Not BatchNorm):</strong> BatchNorm struggles with variable time steps; <strong>LayerNorm</strong> normalizes across features independently at every time step.</li>
+    <li><strong>LSTM (Long Short-Term Memory):</strong> Adds a linear <strong>Cell State ($C_t$)</strong> "conveyor belt" controlled by three sigmoid gates so long-range information flows almost unchanged:
+        <div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-3">
+            <div class="bg-gray-100 dark:bg-gray-900 p-3 rounded-lg font-mono text-xs"><strong>Forget Gate ($f_t$):</strong><br/>$f_t = \sigma(W_f [h_{t-1}, x_t] + b_f)$<br/><em>What old memory to drop</em></div>
+            <div class="bg-gray-100 dark:bg-gray-900 p-3 rounded-lg font-mono text-xs"><strong>Input Gate ($i_t$):</strong><br/>$i_t = \sigma(W_i [h_{t-1}, x_t] + b_i)$<br/><em>What new candidate $\tilde{C}_t$ to store</em></div>
+            <div class="bg-gray-100 dark:bg-gray-900 p-3 rounded-lg font-mono text-xs"><strong>Output Gate ($o_t$):</strong><br/>$o_t = \sigma(W_o [h_{t-1}, x_t] + b_o)$<br/><em>$h_t = o_t \odot \tanh(C_t)$</em></div>
         </div>
-        <p class="text-xs mt-4 italic">Notice how "Math" is 0 because it's absent. As vocabularies grow to 50,000+ words, these vectors become incredibly long and sparse (mostly zeros).</p>
-    </div>
-</div>
-
-<h3>1.1 Traditional Preprocessing: Cleaning the Mess</h3>
-<p>Before advanced Deep Learning models ruled the field, raw text was cleaned heavily. A traditional pipeline involved:</p>
-<ul>
-<li><strong>Lowercasing</strong>: "The" and "the" become the identical string.</li>
-<li><strong>Stopword Removal</strong>: Eliminating high-frequency, low-meaning words ("and", "the", "is") to reduce noise.</li>
-<li><strong>Stemming/Lemmatization</strong>: Chopping prefixes/suffixes to find the root word. "Running", "Ran", and "Run" all map to "run".</li>
+    </li>
+    <li><strong>GRU (Gated Recurrent Unit):</strong> Streamlines LSTM by merging cell + hidden states and using just two gates (<strong>Update Gate $z_t$</strong> and <strong>Reset Gate $r_t$</strong>)—fewer parameters and faster convergence on medium-sized datasets!</li>
 </ul>
-
-<h3>1.2 Tokenization: Word, Character, and Subword (BPE)</h3>
-<p>We cannot parse an entire document at once. We break it into atomic units called <strong>Tokens</strong> (the smallest "pieces" of text the AI can see, such as words or sub-words).</p>
-<ul>
-<li><strong>Word-level Tokenization</strong>: Splitting by spaces (["I", "love", "AI"]). Limitation: massive vocabularies and inability to handle typos or completely new words.</li>
-<li><strong>Character-level Tokenization</strong>: ["I", " ", "l", "o", "v", "e", ...]. Limitation: characters carry almost no semantic meaning alone, making patterns very hard for the network to find.</li>
-<li><strong>Subword Tokenization (BPE)</strong>: The modern standard used by models like GPT. Byte-Pair Encoding merges the most frequent pairs of characters. Common words stay whole ("love"), while rare words split into logical subwords ("un", "believ", "able"). This gracefully balances vocabulary size and semantic clarity.</li>
-</ul>
-
-<h3>1.3 Vocabulary and Classical Vectorization</h3>
-<p>Once tokens are defined, we map them to a Vocabulary (a dictionary lookup, e.g., "Apple" = ID 150). Next, how do we represent a full sentence?</p>
-<ul>
-<li><strong>Bag of Words (BoW)</strong>: Represents a sentence purely by the count of each token. It destroys word order completely. "Dog bites man" and "Man bites dog" look mathematically identical in BoW!</li>
-<li><strong>TF-IDF (Term Frequency - Inverse Document Frequency)</strong>: An upgrade to BoW. It mathematically penalizes words that appear too frequently across <em>all</em> documents (like "the") to highlight rare, meaningful words.
-    <div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg my-2 font-mono text-sm">
-        $$TF-IDF(t, d, D) = tf(t, d) \cdot \log\left(\frac{N}{|d \in D : t \in d|}\right)$$
-    </div>
-    Where $tf(t, d)$ is the frequency of term $t$ in document $d$, and the second term is the <em>Inverse Document Frequency</em>.
-</li>
-<li><strong>One-Hot Encoding</strong>: A vector of zeros with a single '1' at the word's ID. Extremely inefficient due to <strong>sparsity</strong> (when a vector is 99% zeros, which wastes memory).</li>
-</ul>
-
-<h3>1.4 Measuring Similarity: Cosine Similarity</h3>
-<p>Once text is converted to vectors, how do we know if two sentences are similar? We use the <strong>Cosine Similarity</strong>, which measures the cosine of the angle between two multi-dimensional vectors. Unlike Euclidean distance, it is agnostic to the <em>magnitude</em> (length) of the vectors, focusing purely on <em>orientation</em>.</p>
-<div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg my-4 font-mono text-center">
-    $$\text{similarity} = \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\| \|\mathbf{B}\|} = \frac{\sum_{i=1}^{n} A_i B_i}{\sqrt{\sum_{i=1}^{n} A_i^2} \sqrt{\sum_{i=1}^{n} B_i^2}}$$
-</div>
-<p>A result of <code>1.0</code> means the vectors are identical in direction; <code>0.0</code> means they are orthogonal (unrelated).</p>
 
 <hr />
-<h2>2. The Rise of Word Embeddings</h2>
-<p><strong>The "Zero Meaning" Problem</strong>: In One-Hot Encoding, every word is treated as an isolated island. There is no concept of "similarity." Because every word gets its own unique ID and its own column in a matrix, the mathematical distance between "Pizza" and "Burger" is exactly the same as the distance between "Pizza" and "Quantum Physics." The computer has no way of knowing that two words are related.</p>
-
-<p><strong>Word Embeddings</strong> (like Word2Vec, GloVe, or Keras's <code>layers.Embedding</code>) solved this by mapping words to <strong>Dense Vectors</strong> (vectors packed with meaningful numbers instead of zeros). Instead of thousands of zeros, words are represented by a smaller list of floating-point numbers (e.g., a vector of size 300).</p>
-
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300">
-    <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17.657 16.657L13.414 20.414a2 2 0 01-2.828 0l-4.243-3.757a2 2 0 010-2.828l4.243-3.757a2 2 0 012.828 0l4.243 3.757a2 2 0 010 2.828z"></path><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M15 11a3 3 0 11-6 0 3 3 0 016 0z"></path></svg>
-    <div class="flex-1 text-sm md:text-base">
-        <strong>Analogy: The GPS for Meaning</strong><br />
-        Think of Word Embeddings like <strong>GPS coordinates</strong> on a giant map of human language.
-        <ul class="mt-2 mb-2">
-            <li><strong>One-Hot</strong>: Just a list of addresses with no map. "1 Main St" and "2 Main St" are just names; you don't know how close they are.</li>
-            <li><strong>Embeddings</strong>: Coordinates (Latitude, Longitude). On this map, words like <strong>"King"</strong> and <strong>"Queen"</strong> are located in the same "Royal Neighborhood." Words like <strong>"Pizza"</strong> and <strong>"Burger"</strong> are in the "Fast Food District."</li>
-        </ul>
-        <strong>Concept</strong>: The model learns these coordinates by seeing which words appear in the same sentences across millions of books.
-    </div>
-</div>
-<p><strong>Word2Vec Learning Architectures</strong>:</p>
-<ul>
-    <li><strong>CBOW (Continuous Bag of Words)</strong>: Predicts a target word from its surrounding context. Fast and works well for frequent words.</li>
-    <li><strong>Skip-gram</strong>: Predicts the surrounding context words given a single target word. Performs better with smaller datasets and rare words.</li>
-</ul>
-<p>Both utilize a <strong>Softmax</strong> objective function to maximize the probability of predicting the correct word $w$ given context $c$:</p>
-<div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg my-2 font-mono text-sm">
-    $$P(w|c) = \frac{\exp({v'_w}^\top v_c)}{\sum_{w'=1}^V \exp({v'_{w'}}^\top v_c)}$$
-</div>
-<p>These vectors are learned during training. The core intuition relies on distribution: <em>"You shall know a word by the company it keeps."</em> If "Dog" and "Cat" frequently appear next to "Pet", "Leash", and "Cute", their embedding vectors will shift closer together in mathematical space!</p>
-
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Semantic Arithmetic</strong>: A famous consequence of well-trained embeddings is that mathematical operations mirror linguistic analogies: <br/> <code>Vector(King) - Vector(Man) + Vector(Woman) ≈ Vector(Queen)</code></p></div></div>
-
-<p>In Keras, we add an <code>Embedding</code> layer as the very first layer of our text model. It acts as a learnable lookup table that maps each word ID to its dense vector:</p>
-<pre><code class="language-python">from tensorflow.keras import layers, models
-
-# vocab_size = total number of unique words in our vocabulary
-# output_dim = how many dimensions each word is mapped to (64 is common)
-embedding_layer = layers.Embedding(
-    input_dim=10000,  # Vocabulary size: we track the 10,000 most common words
-    output_dim=64,    # Each word becomes a 64-dimensional dense vector
-    input_length=200  # Each input sequence has been padded to 200 words
-)
-</code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Code Breakdown:</strong><br />
-<code>input_dim=10000</code> — the layer allocates one row in its weight matrix for each of the 10,000 words. This means the Embedding layer alone has <strong>10,000 × 64 = 640,000 learnable parameters</strong>.<br />
-<code>output_dim=64</code> — the size of each word's vector. Larger = richer representation, but slower to train.<br />
-<code>input_length=200</code> — tells Keras our sequences are exactly 200 tokens long (after padding). The layer output shape will be <code>[batch, 200, 64]</code> — a small 2D matrix per review, not a flat number!</div></div>
-
-<hr />
-<h2>3. The Architecture for Text</h2>
-<h3>3.1 The Sequence Problem: RNNs and LSTMs</h3>
-<p>To fix the "Bag of Words" problem of ignoring sequences, researchers developed <strong>Recurrent Neural Networks (RNNs)</strong>. These models process text word-by-word sequentially, maintaining a "hidden state" (memory) of everything read so far.</p>
-<p><strong>The Vanishing Gradient Problem</strong>: Basic RNNs suffer catastrophically on long paragraphs. When updating weights (backpropagation through time), gradients diminish exponentially. By word 50, the network completely forgets word 1. </p>
-
-<h3>3.2 Advanced RNNs: LSTM and GRU</h3>
-<p><strong>LSTMs (Long Short-Term Memory)</strong> introduced complex gates to "choose" what to remember and what to forget. The mathematical heart of an LSTM cell consists of three gates:</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-    <div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg font-mono text-xs">
-        <strong>Forget Gate ($f_t$):</strong><br/>
-        $f_t = \sigma(W_f \cdot [h_{t-1}, x_t] + b_f)$
-    </div>
-    <div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg font-mono text-xs">
-        <strong>Input Gate ($i_t$):</strong><br/>
-        $i_t = \sigma(W_i \cdot [h_{t-1}, x_t] + b_i)$
-    </div>
-</div>
-<p>These gates are used to update the <strong>Cell State ($C_t$)</strong>, allowing information to persist across long sequences without being multiplied by small gradients repeatedly.</p>
-
-<p><strong>GRUs (Gated Recurrent Units)</strong> are a popular, simplified version of LSTMs that merge the forget and input gates into a single <strong>Update Gate</strong> ($z_t$) and a <strong>Reset Gate</strong> ($r_t$):</p>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-4">
-    <div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg font-mono text-xs">
-        <strong>Update Gate ($z_t$):</strong><br/>
-        $z_t = \sigma(W_z \cdot [h_{t-1}, x_t] + b_z)$
-    </div>
-    <div class="bg-gray-100 dark:bg-gray-900 p-4 rounded-lg font-mono text-xs">
-        <strong>Reset Gate ($r_t$):</strong><br/>
-        $r_t = \sigma(W_r \cdot [h_{t-1}, x_t] + b_r)$
-    </div>
-</div>
-<p>GRUs are faster to train and have fewer parameters, making them ideal when training data or computation is limited.</p>
-
-<h3>3.3 1D Convolutions (TextCNN)</h3>
-<p>Surprisingly, Convolutional Neural Networks (CNNs) from last week also work exceptionally well on text! If an image is a 2D grid, a sentence is a 1D sequence of word embeddings. We can slide a 1D filter across 3 words at a time. This allows the network to detect <strong>N-Grams</strong> (local word patterns) like "Not Good" which instantly flip sentiment.</p>
-
-<h3>3.4 A Glimpse of the Future: Attention</h3>
-<p>LSTMs are unparallelizable (you must process word 3 before word 4), making them painfully slow to train on GPUs. This sparked the quest for a new architecture. Modern NLP replaces sequences with the <strong>Attention Mechanism</strong>: algorithms that allow the network to look at <em>all</em> words in a sentence simultaneously and calculate which words relate strictly to each other. This is the foundation of GenAI and Transformers, which we cover next week!</p>
-
-<hr />
-<h2>4. Lab Preview: Text Classification in Keras</h2>
-<p>In this week's lab, we will use TensorFlow and Keras to build a robust NLP classifier targeting the IMDB Movie Review dataset.</p>
+<h2>2. Time-Series Forecasting Engineering</h2>
+<p>Real industrial time series (substation electricity demand, solar output, network traffic) exhibit <strong>Trend</strong>, <strong>Seasonality</strong> (daily/weekly cycles), and <strong>Autocorrelation</strong>. Follow four strict engineering rules (directly powering Module 8 Lab 2 &amp; Capstone Track B4):</p>
 <ol>
-<li><strong>TextVectorization</strong>: We'll use the powerful Keras <code>TextVectorization</code> layer to automatically tokenize strings and build a vocabulary map under the hood.</li>
-<li><strong>Embedding Layer</strong>: We will dynamically train custom dense embeddings via <code>layers.Embedding</code>.</li>
-<li><strong>Modeling (Lab 1)</strong>: We will use a fast 1D Pooling or Convolution approach to map sequences to sentiment prediction.</li>
-<li><strong>Modeling (Lab 2)</strong>: We will master the <strong>Functional API</strong> and use <strong>LSTMs</strong> for generative sequence prediction—the precursor to LLMs.</li>
+    <li><strong>Never Shuffle Randomly — Always Split Chronologically:</strong> Train on earlier months, validate on the next period, and test on the most recent unseen period. Random shuffling leaks future timestamps into training!</li>
+    <li><strong>Always Beat the Naive Persistence Baseline First:</strong> Before celebrating a deep LSTM, compute the <strong>Naive Baseline</strong> ($\hat{y}_t = y_{t-1}$, predicting the last observed value) and a simple moving average. Many poorly tuned neural networks fail to beat naive persistence!</li>
+    <li><strong>Sliding-Window Framing:</strong> Convert a 1D series into supervised pairs of <code>window_length</code> past readings predicting the next <code>horizon</code> step(s). Always split raw series chronologically <em>before</em> building windows so zero samples overlap across splits.</li>
+    <li><strong>Multi-Step Forecasting &amp; 1D Dilated CNNs (WaveNet):</strong> Predicting 10 steps ahead by feeding 1-step predictions back recursively compounds errors quickly. Instead, use <strong>Direct Multi-Horizon Output</strong> (<code>Dense(10)</code>) or <strong>Sequence-to-Sequence (<code>TimeDistributed</code>)</strong>—or stack causal <strong>1D Dilated Convolutions (WaveNet)</strong> with dilation rates $1, 2, 4, 8$ to capture long history in parallel!</li>
 </ol>
+
+<h3>2.1 Live In-Browser Demo: Sliding-Window Framing &amp; Baseline Forecast</h3>
+<p>Click <strong>&#9654; Run</strong> to inspect a synthetic substation daily load curve, compare Naive Persistence vs. 3-Step Moving Average MAE, and plot the predictions live:</p>
+
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# Synthetic 48-hour substation load (kW) with 24-hour seasonality + noise
+rng = np.random.default_rng(42)
+hours = np.arange(48)
+load_kw = 120.0 + 35.0 * np.sin(2 * np.pi * hours / 24.0) + rng.normal(0, 3.0, size=48)
+
+# Evaluate on hours 3..47: Naive Persistence (y[t-1]) vs 3-Hour Moving Average
+y_true = load_kw[3:]
+naive_pred = load_kw[2:-1]
+ma3_pred = np.array([load_kw[t-3:t].mean() for t in range(3, len(load_kw))])
+
+naive_mae = float(np.mean(np.abs(y_true - naive_pred)))
+ma3_mae = float(np.mean(np.abs(y_true - ma3_pred)))
+print(f"Naive Persistence MAE : {naive_mae:.2f} kW")
+print(f"3-Hr Moving Avg MAE   : {ma3_mae:.2f} kW")
+
+plt.figure(figsize=(8, 2.8))
+plt.plot(hours[3:], y_true, label="Actual Load (kW)", lw=2)
+plt.plot(hours[3:], naive_pred, "--", label=f"Naive (MAE={naive_mae:.2f})")
+plt.plot(hours[3:], ma3_pred, ":", label=f"MA-3 (MAE={ma3_mae:.2f})")
+plt.xlabel("Hour"); plt.ylabel("Load (kW)"); plt.title("Substation Load: Baseline Forecasting Comparison")
+plt.legend(fontsize=8); plt.tight_layout(); plt.show()
+</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Leak-Free Chronological Split &amp; Sliding Windows):</strong> Split the 20-step sensor series <code>series</code> chronologically FIRST into <code>train = series[:14]</code> and <code>test = series[14:]</code>, then apply <code>make_windows(arr, w=4)</code> to build <code>X_train</code> and <code>X_test</code> (each row holds 4 consecutive past steps predicting the 5th) and print their shapes.</p>
+<pre data-py-exercise="true" data-py-expected="Train=(10, 4) Test=(2, 4)" data-py-hint="Split train=series[:14] and test=series[14:], then inside make_windows loop i from 0 to len(arr)-w-1 collecting arr[i:i+w]." data-py-solution="import numpy as np\nseries = np.arange(10, 30, dtype=float)\ndef make_windows(arr, w=4):\n    X = np.array([arr[i:i+w] for i in range(len(arr) - w)])\n    return X\ntrain, test = series[:14], series[14:]\nX_train = make_windows(train, 4)\nX_test = make_windows(test, 4)\nprint(f'Train={X_train.shape} Test={X_test.shape}')"><code class="language-python">import numpy as np
+
+series = np.arange(10, 30, dtype=float)
+
+# TODO: Split chronologically into train (first 14) and test (last 6), then create width-4 sliding windows
+X_train = np.empty((0, 4))
+X_test = np.empty((0, 4))
+
+print(f"Train={X_train.shape} Test={X_test.shape}")
+</code></pre>
+</div>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Naive Persistence vs. 3-Step Moving Average MAE):</strong> On <code>load</code>, compute the MAE for predicting indices <code>3..9</code> using (a) <strong>Naive Persistence</strong> (<code>load[t-1]</code>) and (b) <strong>3-Step Moving Average</strong> (<code>load[t-3:t].mean()</code>), rounded to 2 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="NaiveMAE=4.29 MA3MAE=4.76" data-py-hint="y_true = load[3:]; naive = load[2:-1]; ma3 = np.array([load[t-3:t].mean() for t in range(3, len(load))]); use np.mean(np.abs(y_true - pred))." data-py-solution="import numpy as np\nload = np.array([100, 104, 108, 105, 112, 115, 118, 114, 120, 124], dtype=float)\ny_true = load[3:]\nnaive = load[2:-1]\nma3 = np.array([load[t-3:t].mean() for t in range(3, len(load))])\nnaive_mae = float(np.mean(np.abs(y_true - naive)))\nma3_mae = float(np.mean(np.abs(y_true - ma3)))\nprint(f'NaiveMAE={naive_mae:.2f} MA3MAE={ma3_mae:.2f}')"><code class="language-python">import numpy as np
+
+load = np.array([100, 104, 108, 105, 112, 115, 118, 114, 120, 124], dtype=float)
+
+# TODO: Compute Naive Persistence MAE and 3-step Moving Average MAE on load[3:]
+naive_mae = 0.0
+ma3_mae = 0.0
+
+print(f"NaiveMAE={naive_mae:.2f} MA3MAE={ma3_mae:.2f}")
+</code></pre>
+</div>
+
+<hr />
+<h2>3. NLP Foundations: Tokenization, TF-IDF &amp; Word Embeddings</h2>
+<p>Computers cannot multiply raw strings—NLP translates discrete text into continuous vectors:</p>
+<ul>
+    <li><strong>Tokenization Granularity:</strong> <em>Word-level</em> (fails on typos / out-of-vocabulary terms), <em>Character-level</em> (very long sequences), and <strong>Subword Tokenization (BPE / WordPiece)</strong>—the modern LLM standard splitting rare words into reusable pieces (e.g., <code>"micro" + "controller" + "s"</code>).</li>
+    <li><strong>Bag of Words (BoW) &amp; TF-IDF:</strong> BoW counts token frequency but destroys word order (<em>"Dog bites man"</em> equals <em>"Man bites dog"</em>). <strong>TF-IDF</strong> downweights common stopwords across $N$ documents:
+        $$ \text{TF-IDF}(t, d, D) = tf(t, d) \cdot \log\!\left(\frac{N}{|\{d \in D : t \in d\}|}\right) $$
+    </li>
+    <li><strong>Cosine Similarity:</strong> Compares orientation between two text/embedding vectors regardless of document length:
+        $$ \cos(\theta) = \frac{\mathbf{A} \cdot \mathbf{B}}{\|\mathbf{A}\|\,\|\mathbf{B}\|} $$
+    </li>
+</ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Cosine Similarity Between Embeddings):</strong> Compute the Cosine Similarity between word embedding vectors <code>v_king</code> and <code>v_queen</code> using NumPy dot product and <code>np.linalg.norm</code>, printed to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="CosSim=0.990" data-py-hint="Compute cos_sim = np.dot(v_king, v_queen) / (np.linalg.norm(v_king) * np.linalg.norm(v_queen))." data-py-solution="import numpy as np\nv_king = np.array([1.0, 2.0, 0.0, 1.0])\nv_queen = np.array([2.0, 3.0, 0.0, 2.0])\ncos_sim = float(np.dot(v_king, v_queen) / (np.linalg.norm(v_king) * np.linalg.norm(v_queen)))\nprint(f'CosSim={cos_sim:.3f}')"><code class="language-python">import numpy as np
+
+v_king = np.array([1.0, 2.0, 0.0, 1.0])
+v_queen = np.array([2.0, 3.0, 0.0, 2.0])
+
+# TODO: Compute cosine similarity between v_king and v_queen
+cos_sim = 0.0
+
+print(f"CosSim={cos_sim:.3f}")
+</code></pre>
+</div>
+
+<h3>3.1 Dense Word Embeddings (Word2Vec &amp; Keras <code>Embedding</code>)</h3>
+<p>In One-Hot encoding, every word is orthogonal—<code>cos("Pizza", "Burger") == 0</code>! <strong>Word Embeddings</strong> (Word2Vec CBOW/Skip-gram, GloVe, or Keras <code>layers.Embedding</code>) map each vocabulary ID to a compact dense vector (e.g., 64–300 floats) where semantic analogies emerge geometrically: $\text{King} - \text{Man} + \text{Woman} \approx \text{Queen}$.</p>
+
+<pre data-no-run="colab"><code class="language-python">from tensorflow.keras import layers, models
+
+# Sequence Classifier with Padding Masking & Bidirectional GRU (Lab 1 pattern)
+model = models.Sequential([
+    layers.Embedding(input_dim=10000, output_dim=64, mask_zero=True),  # mask_zero skips 0-padding!
+    layers.Bidirectional(layers.GRU(64, dropout=0.2)),                 # Reads sentence left->right & right->left
+    layers.Dense(1, activation="sigmoid"),
+])
+</code></pre>
+
+<h3>3.2 Masking, Bidirectional RNNs, 1D TextCNN &amp; The Road to Attention</h3>
+<ul>
+    <li><strong>Masking (<code>mask_zero=True</code>):</strong> Sequences in a batch are padded with <code>0</code> to equal length. Setting <code>mask_zero=True</code> propagates a boolean mask so RNNs completely ignore padding tokens instead of diluting hidden memory!</li>
+    <li><strong>Bidirectional RNNs:</strong> Wrapping a GRU/LSTM in <code>Bidirectional(...)</code> reads context from both past and future—great for sentiment analysis and translation encoders, but <strong>strictly illegal for causal time-series forecasting or next-word generation</strong> (where future tokens are unknown!).</li>
+    <li><strong>1D Convolutions (TextCNN):</strong> Sliding $K=3$ or $K=5$ 1D filters over word embeddings captures local phrases like <em>"not good"</em> far faster than sequential RNNs.</li>
+    <li><strong>Why Attention Replaced Recurrence:</strong> Even with LSTMs, step $t$ must wait for step $t-1$ (preventing GPU parallelization) and Encoder&ndash;Decoder architectures bottleneck an entire paragraph into one fixed vector. Adding <strong>Attention</strong> lets every decoder step dynamically inspect all encoder tokens—leading directly to <strong>Module 9: Transformers</strong>!</li>
+</ul>
+
+<hr />
+<h2>4. Lab Preview &amp; Summary</h2>
+<ul>
+    <li><strong>Module 8 – Lab 1 (Text Classification):</strong> Build an IMDB sentiment pipeline with <code>TextVectorization</code>, <code>Embedding</code>, 1D pooling/CNN, and RNN comparison.</li>
+    <li><strong>Module 8 – Lab 2 (Sequence Modeling):</strong> Build Functional-API LSTM/GRU sequence models on time-series waveforms and evaluate multi-step forecasts.</li>
+    <li><strong>Module 8 – Assignment 2 Brief (20%):</strong> Review Unit 2 portfolio deliverables due Week 13.</li>
+    <li><strong>Key Takeaways:</strong> Match RNN topology (`return_sequences`) to the task; use LSTM/GRU + gradient clipping + LayerNorm to tame BPTT; enforce strict chronological splits and Naive baselines for forecasting; and use `mask_zero=True` + Bidirectional RNNs for NLP classification.</li>
+</ul>
+
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
     <p class="text-slate-600 dark:text-slate-300 mb-6">Ready to check your understanding of this module's material? Take the interactive quiz now!</p>

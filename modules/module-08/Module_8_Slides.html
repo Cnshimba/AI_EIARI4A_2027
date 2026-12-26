@@ -3,298 +3,135 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 8 Slides - Slides</title>
+    <title>Module 8 Slides - Sequence Modeling, RNNs & NLP</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
+        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
+        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
+        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.45em; color: #ffffff; }
+        h2 { font-size: 2.45em; color: #c9984a; margin-bottom: 28px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
+        h3 { font-size: 1.65em; color: #38bdf8; margin-top: 16px; margin-bottom: 12px; }
+        p { font-size: 1.32em; line-height: 1.7; margin-bottom: 16px; }
+        ul, ol { font-size: 1.28em; margin-left: 40px; margin-bottom: 18px; line-height: 1.68; }
+        li { margin-bottom: 10px; }
+        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
+        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.02em; }
+        pre code { color: #38bdf8; background: none; padding: 0; }
+        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
+        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
+        .back-link:hover { color: #ffffff; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.12em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
     <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true
-            }
-        };
+        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-    <div class="slide title-slide">
-<h1>Module 8: Natural Language Processing (NLP)</h1>
-</div>
-<div class="slide">
-<h2>1. Learning Outcomes</h2>
-<p>By the end of this session, you will be able to:</p>
-<ol>
-<li><strong>Explain</strong> the Language Gap (Numbers vs. Meaning).</li>
-<li><strong>Perform</strong> Tokenization and Preprocessing.</li>
-<li><strong>Contrast</strong> One-Hot Encoding and Embeddings.</li>
-<li><strong>Build</strong> a Sentiment Classifier in TensorFlow/Keras.</li>
-</ol>
-</div>
-<div class="slide">
-<h2>2. Module 8 Goal</h2>
-<h3>Teaching Machines to Read</h3>
-<p>Until now, we've done math on numbers and images. Text is different—it's messy and discrete. In this module, we introduce <strong>Natural Language Processing (NLP)</strong>. We'll learn how to turn words into vectors (Embeddings) so our neural networks can understand human language.</p>
-</div>
-<div class="slide">
-<h2>3. The Language Gap</h2>
-<p>Computers don't speak English. They speak Matrix Multiplication.</p>
-<ul>
-<li>
-<p><strong>The Problem</strong>: How do we feed "Hello" into a Neural Network?</p>
-</li>
-<li>
-<p><strong>The Old Way</strong>: ASCI/Unicode? (Too fragile).</p>
-</li>
-<li>
-<p><strong>The ML Way</strong>: Convert words to meaningful vector representations.</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>4. The NLP Pipeline</h2>
-<p><img alt="NLP Pipeline" src="images/text_processing_pipeline.webp" /></p>
-<ol>
-<li><strong>Corpus</strong>: Your raw text (dataset).</li>
-<li><strong>Tokenization</strong>: Splitting text into chunks (words/sub-words).</li>
-<li><strong>Indexing</strong>: Assigning a unique ID to each token.</li>
-<li><strong>Embedding</strong>: Converting IDs to dense vectors.</li>
-</ol>
-</div>
-<div class="slide">
-<h2>5. Tokenization</h2>
-<p>Splitting the string.</p>
-<ul>
-<li>
-<p><strong>Word-Level</strong>: "I love AI" -&gt; ["I", "love", "AI"]</p>
-</li>
-<li>
-<p><strong>Char-Level</strong>: "AI" -&gt; ["A", "I"]</p>
-</li>
-<li>
-<p><strong>Sub-word (BPE)</strong>: "Unbeatable" -&gt; ["Un", "beat", "able"] (Modern Standard)</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>6. Embeddings vs One-Hot</h2>
-<h3>One-Hot Encoding</h3>
-<ul>
-<li>
-<p>Sparse, high-dimensional.</p>
-</li>
-<li>
-<p>"Cat" = [0, 1, 0...], "Dog" = [0, 0, 1...]</p>
-</li>
-<li>
-<p><strong>Issue</strong>: No relationship between words. Dot product is 0.</p>
-</li>
-</ul>
-<h3>Word Embeddings</h3>
-<ul>
-<li>
-<p>Dense, lower-dimensional.</p>
-</li>
-<li>
-<p>Learned representations where similar words allow similar vectors.</p>
-</li>
-<li>
-<p><strong>King - Man + Woman = Queen</strong>.</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>7. Checkpoint 1</h2>
-<h3>Embedding Logic</h3>
-<p>If "Happy" has a vector <code>[0.9, 0.1]</code> and "Sad" has <code>[-0.9, -0.1]</code>, what happens if we minimize the distance between "Good" and "Happy"?</p>
-<details>
-<summary>Click for Answer</summary>
 
-"Good" will move closer to `[0.9, 0.1]`. The model learns that "Good" and "Happy" mean similar things because they appear in similar contexts.
-</details>
-</div>
-<div class="slide">
-<h2>8. GlobalAveragePooling1D (Keras)</h2>
-<p>A fast, efficient way to handle variable-length text.</p>
-<pre><code class="language-python">model = Sequential([
-    layers.Embedding(vocab_size, 64),
-    layers.GlobalAveragePooling1D(), # Average word vectors
-    layers.Dense(1, activation='sigmoid')
-])
-</code></pre>
-<ul>
-<li>
-<p><strong>What it does</strong>: Looks up vectors for all words in a sentence and <strong>Averages</strong> them into one single vector.</p>
-</li>
-<li>
-<p><strong>Why</strong>: Feeding variable length sentences into a Dense layer is hard. Averaging makes them fixed size!</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>9. Sequence Modeling: RNNs, LSTMs &amp; GRUs</h2>
-<h3>Learning Order &amp; Time Dependencies</h3>
-<ul>
-<li><p><strong>Simple RNN</strong>: Passes a hidden state $h_t$ step-by-step, but struggles with long sequences (vanishing gradients).</p></li>
-<li><p><strong>LSTM (Long Short-Term Memory)</strong>: Adds a gated Cell State (Forget, Input, Output gates) to retain long-range context.</p></li>
-<li><p><strong>GRU (Gated Recurrent Unit)</strong>: Streamlined 2-gate alternative — faster to train with comparable accuracy on text &amp; sensor forecasting.</p></li>
-</ul>
-</div>
-<div class="slide">
-<h2>10. Summary</h2>
-<ul>
-<li>
-<p><strong>NLP</strong>: Bridge between human text and machine math.</p>
-</li>
-<li>
-<p><strong>Tokenization</strong>: Chopping text into math-able pieces.</p>
-</li>
-<li>
-<p><strong>Embeddings</strong>: The secret sauce that gives words meaning (geometry).</p>
-</li>
-<li><p><strong>GlobalAveragePooling</strong>: A simple, fast way to classify text by averaging word vectors.</p></li>
-</ul>
-</div>
+    <div class="slide title-slide">
+        <a href="Module_8_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
+        <h1>Module 8: Sequence Modeling, RNNs &amp; NLP Foundations</h1>
+        <p><em>RNN Topologies, BPTT, LSTM/GRU, Time-Series Forecasting &amp; Word Embeddings</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
+    </div>
+
+    <div class="slide">
+        <h2>1. Recurrent Neurons &amp; The 4 RNN Topologies</h2>
+        <p>RNNs feed hidden state $\mathbf{h}_{t-1}$ into step $t$: $\mathbf{h}_t = \tanh(\mathbf{W}_x^\top \mathbf{x}_t + \mathbf{W}_h^\top \mathbf{h}_{t-1} + \mathbf{b})$.</p>
+        <table>
+            <thead><tr><th>Topology</th><th>Keras Flag</th><th>Engineering Use Case</th></tr></thead>
+            <tbody>
+                <tr><td><strong>Seq-to-Seq</strong></td><td><code>return_sequences=True</code></td><td>Multi-step forecasting, token tagging</td></tr>
+                <tr><td><strong>Seq-to-Vector</strong></td><td><code>return_sequences=False</code></td><td>Sentiment analysis, fault classification</td></tr>
+                <tr><td><strong>Vector-to-Seq</strong></td><td><code>RepeatVector(T)</code></td><td>Image captioning</td></tr>
+                <tr><td><strong>Encoder&ndash;Decoder</strong></td><td><code>return_state=True</code></td><td>Translation &amp; summarization</td></tr>
+            </tbody>
+        </table>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>2. BPTT, Vanishing Gradients &amp; Gated Cells (LSTM / GRU)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Stabilizing BPTT</h3>
+                <ul>
+                    <li>Unrolling across 50+ steps causes vanishing/exploding gradients.</li>
+                    <li><strong>Gradient Clipping:</strong> <code>Adam(clipnorm=1.0)</code>.</li>
+                    <li><strong>Layer Normalization:</strong> Normalizes features per time step (beats BatchNorm for RNNs).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>LSTM vs. GRU</h3>
+                <ul>
+                    <li><strong>LSTM:</strong> Linear Cell State ($C_t$) + Forget ($f_t$), Input ($i_t$) &amp; Output ($o_t$) gates preserve long memory.</li>
+                    <li><strong>GRU:</strong> Streamlined 2 gates (Update $z_t$, Reset $r_t$)—fewer params, faster training.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>3. Time-Series Forecasting Engineering Rules</h2>
+        <ol>
+            <li><strong>Strict Chronological Splitting:</strong> Train on past, test on future—NEVER random shuffle! Split raw series <em>before</em> building sliding windows.</li>
+            <li><strong>Naive Persistence Baseline:</strong> Always benchmark against predicting the last value ($\hat{y}_t = y_{t-1}$) first!</li>
+            <li><strong>Multi-Step Horizons:</strong> Avoid recursive error compounding—prefer <strong>Direct Multi-Horizon</strong> (<code>Dense(H)</code>) or <strong>Seq-to-Seq</strong> (<code>TimeDistributed</code>).</li>
+            <li><strong>1D Dilated CNNs (WaveNet):</strong> Dilation rates $1, 2, 4, 8$ process long time series in parallel!</li>
+        </ol>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>4. NLP Pipeline: Tokenization, TF-IDF &amp; Cosine Similarity</h2>
+        <ul>
+            <li><strong>Subword Tokenization (BPE):</strong> Balances compact vocabulary with unseen words/typos (<code>"micro" + "controller" + "s"</code>).</li>
+            <li><strong>Bag-of-Words &amp; TF-IDF:</strong> Downweights common words, but ignores order (<em>"Dog bites man"</em> = <em>"Man bites dog"</em>).</li>
+            <li><strong>Cosine Similarity:</strong> $\cos(\theta) = \frac{\mathbf{A}\cdot\mathbf{B}}{\|\mathbf{A}\|\|\mathbf{B}\|}$ compares direction regardless of length.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>5. Dense Word Embeddings (Word2Vec &amp; Keras Embedding)</h2>
+        <ul>
+            <li><strong>One-Hot Problem:</strong> Sparse, orthogonal—<code>cos("Pizza", "Burger") == 0</code>!</li>
+            <li><strong>Word Embeddings:</strong> Dense trainable vectors (64–300 dims) capturing semantic geometry: <code>King - Man + Woman ≈ Queen</code>.</li>
+            <li><strong>Keras <code>layers.Embedding(10000, 64, mask_zero=True)</code>:</strong> Acts as a learnable lookup table ($640{,}000$ weights) and skips zero-padding!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>6. Masking, Bidirectional RNNs, 1D TextCNN &amp; Attention Bridge</h2>
+        <ul>
+            <li><strong>Masking (<code>mask_zero=True</code>):</strong> Prevents padding zeros from corrupting RNN states.</li>
+            <li><strong>Bidirectional RNNs:</strong> Great for sentiment/classification—<strong>strictly illegal</strong> for causal forecasting or text generation!</li>
+            <li><strong>1D TextCNN:</strong> Captures local n-grams (<em>"not good"</em>) fast in parallel.</li>
+            <li><strong>Why Transformers Next?</strong> Sequential RNNs cannot parallelize across time—<strong>Self-Attention</strong> (Module 9) processes all tokens at once!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>7. Module 8 Labs, Assignment 2 &amp; Proposal Reminder</h2>
+        <ul>
+            <li><strong>Lab 1 (Text Classification):</strong> IMDB sentiment with <code>TextVectorization</code>, <code>Embedding</code>, 1D CNN &amp; RNN.</li>
+            <li><strong>Lab 2 (Sequence Modeling):</strong> Functional-API LSTM/GRU waveform forecasting.</li>
+            <li><strong>In-Class Practice:</strong> Complete the 3 Pyodide exercises in Student Notes (Chronological Sliding Windows, Naive vs. MA-3 MAE, Cosine Similarity).</li>
+            <li><strong>Deadlines:</strong> Submit <strong>1-page Capstone Proposal PDF</strong> (Fri 16 Apr) &amp; review Assignment 2 Brief (20%).</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
 
 <script src="../../assets/slides.js"></script>
 </body>

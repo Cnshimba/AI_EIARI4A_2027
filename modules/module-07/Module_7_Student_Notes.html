@@ -304,168 +304,228 @@
     </div>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (AI)<br />
-<strong>Topic</strong>: Convolutional Neural Networks (CNNs) with TensorFlow & Keras<br />
-<strong>Estimated Reading Time</strong>: 40 Minutes</p></div></div>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this chapter, you will be able to:<br />
-1.  <strong>Explain</strong> the limitations of Dense Networks for image data.<br />
-2.  <strong>Describe</strong> the mechanics of Convolution and Pooling layers.<br />
-3.  <strong>Calculate</strong> the output shape of a tensor passing through a CNN.<br />
-4.  <strong>Implement</strong> the classic LeNet-5 architecture in Keras.</p></div></div>
-<!-- break -->
+<strong>Topic</strong>: Deep Computer Vision Using Convolutional Neural Networks (CNNs)<br />
+<strong>Estimated Reading Time</strong>: 45 Minutes</p></div></div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 7 Goal</strong>:<br />
-Last week, we introduced the concept of the Neural Network. This week, we transition to professional tools. We will build upon the <strong>TensorFlow and Keras</strong> skills you learned last week. By leveraging the high-level Keras API, we can focus entirely on architecture rather than low-level calculus. We will use this power to build a <strong>Convolutional Neural Network (CNN)</strong>, the architecture that revolutionized computer vision.</p></div></div>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
+By the end of this module, you will be able to:<br />
+1. <strong>Explain</strong> why Dense networks fail on images and how local receptive fields &amp; weight sharing solve parameter explosion.<br />
+2. <strong>Calculate</strong> exact CNN output shapes, multi-channel parameter counts, and activation memory budgets.<br />
+3. <strong>Compare</strong> modern architectures (LeNet-5, VGG, Inception, ResNet, MobileNet/Xception) and apply <strong>Two-Phase Transfer Learning</strong>.<br />
+4. <strong>Evaluate</strong> localization &amp; detection metrics (IoU, NMS, mAP), semantic segmentation (U-Net), and visual XAI (Grad-CAM).</div></div>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 7 Goal:</strong><br />
+In Module 6, you built Multi-Layer Perceptrons (MLPs) and learned Keras training stability. In this module, you transition to <strong>Deep Computer Vision</strong>—mastering how Convolutional Neural Networks (CNNs) extract hierarchical spatial features, scale to hundreds of layers via ResNet skip connections, reuse ImageNet knowledge through Transfer Learning, and power real-time object detection (YOLO) for Module 10's embedded hardware labs.</div></div>
+
 <h2>1. Convolutional Neural Networks (CNNs) Theory</h2>
-<p>Traditional Fully Connected Networks (like the one we built previously) face significant challenges when processing images. First, they ignore spatial structure; treating a pixel at coordinate (0,0) and (0,1) as completely independent inputs involves losing valuable contextual information. Second, they suffer from a parameter explosion. Connecting a standard 1000x1000 pixel image to a hidden layer of just 100 neurons would require 100 million weights, making training computationally prohibitive and prone to overfitting.</p>
+<p>Fully Connected (Dense) networks fail badly on real-world images for two structural reasons:</p>
+<ul>
+    <li><strong>Loss of Spatial Structure:</strong> Flattening a 2D image into a 1D vector destroys pixel neighborhood relationships—shifting an object by 3 pixels scrambles every input weight.</li>
+    <li><strong>Parameter Explosion:</strong> Connecting a single $224 \times 224 \times 3$ RGB image ($150{,}528$ inputs) to just one $100$-neuron Dense layer requires <strong>15.05 million weights</strong>—causing immediate overfitting and massive RAM usage.</li>
+</ul>
 
 <h3>1.1 Biological Inspiration: The Visual Cortex</h3>
-<p>CNNs are inspired by the architecture of the biological visual cortex. In the late 1950s, researchers <strong>David Hubel and Torsten Wiesel</strong> discovered that neurons in the visual cortex have a small <strong>local receptive field</strong>, meaning they only react to visual stimuli in a specific, limited region of the visual field.</p>
-<p>Some neurons fire only when they see vertical lines, others horizontal lines, and others still at specific angles. Modern CNNs mimic this by using small filters that "scan" the image for local patterns before aggregating them into complex objects.</p>
+<p>Inspired by David Hubel and Torsten Wiesel's discovery of <strong>local receptive fields</strong> in the visual cortex, CNN neurons respond only to small spatial regions (e.g., $3\times 3$ patches). Early layers detect primitive edges and color gradients; deeper layers combine edges into textures, parts, and complete objects.</p>
 
-<h3>1.2 The Mechanics: Filters and Convolutions</h3>
-<p>A CNN uses a <strong>Filter</strong> (or Kernel)—a small matrix, typically 3x3 or 5x5. This filter slides across the image, performing element-wise multiplication and summation. The result is a <strong>Feature Map</strong>, which highlights where specific patterns (edges, textures) occur.</p>
+<h3>1.2 Multi-Channel Convolutions, Filters &amp; Parameter Math</h3>
+<p>A <strong>Filter (Kernel)</strong> slides across the input volume, computing element-wise products and sums to produce one <strong>Feature Map</strong>. Critically, <em>every filter spans ALL input channels $C_{\text{in}}$ simultaneously</em>:</p>
 <p><img alt="Figure 1: Convolution Operation" src="images/convolution_operation.webp" /><br />
-<em>Figure 1: Convolution Operation. A 3x3 filter slides across the input image to produce feature maps.</em></p>
+<em>Figure 1: Convolution Operation. A sliding kernel extracts local spatial patterns into a feature map.</em></p>
 
-<h3>1.3 Stride and Padding</h3>
-<p>Control of the output dimensions is managed by two critical hyperparameters:</p>
-<ul>
-    <li><strong>Stride ($S$)</strong>: The distance the filter moves at each step. A stride of 1 moves one pixel at a time. A stride of 2 skips a pixel, effectively halving the output width and height.</li>
-    <li><strong>Padding ($P$)</strong>: Because filters have width, they "lose" pixels at the edges of an image.
-        <ul>
-            <li><strong>VALID Padding</strong>: No padding is used. The output is smaller than the input.</li>
-            <li><strong>SAME Padding</strong>: Zeros are added around the border so the output size matches the input size.</li>
-        </ul>
-    </li>
-</ul>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Math Foundation: Calculation Output Size</strong><br />To calculate the output dimension ($O$) of a layer, use this formula:<br />
-    $$ O = \lfloor \frac{W - K + 2P}{S} \rfloor + 1 $$<br />
-    Where $W$ is input size, $K$ is kernel size, $P$ is padding, and $S$ is stride.</div></div>
+<div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-secondary text-sm">
+    <strong>Essential CNN Formulas (Output Shape &amp; Multi-Channel Parameters):</strong>
+    $$ O = \left\lfloor \frac{W - K + 2P}{S} \right\rfloor + 1, \qquad \text{Trainable Params} = \left(K \times K \times C_{\text{in}} + 1\right) \times C_{\text{out}} $$
+    <p class="mt-2 mb-0">Where $W$ is input width/height, $K$ is kernel size, $P$ is zero-padding (<code>valid</code>: $P=0$; <code>same</code>: keeps $O = \lceil W/S \rceil$), $S$ is stride, $C_{\text{in}}$ is input channels, $C_{\text{out}}$ is number of filters, and $+1$ is one bias per filter. Notice that a single $3\times 3$ filter on an RGB image has only $3\times 3\times 3 + 1 = 28$ parameters—shared across every pixel (<strong>translation equivariance</strong>)!</p>
+</div>
 
-<h3>1.4 Pooling (Downsampling)</h3>
-<p>Once features are detected, exact location becomes less important than relative position. <strong>Pooling</strong> layers reduce the spatial dimensions of the feature maps, typically by keeping only the maximum value in a small window (Max Pooling).</p>
+<h3>1.3 Live In-Browser Demo: 2D Edge-Detection Convolution &amp; Max Pooling</h3>
+<p>Click <strong>&#9654; Run</strong> to apply a real $3\times 3$ vertical-edge kernel and $2\times 2$ Max Pooling to a synthetic image directly in NumPy and inspect the rendered feature maps:</p>
+
+<pre><code class="language-python">import numpy as np
+import matplotlib.pyplot as plt
+
+# 1. Create an 8x8 synthetic image with a bright vertical bar on the right half
+img = np.zeros((8, 8), dtype=float)
+img[:, 4:] = 1.0
+
+# 2. Vertical edge-detection kernel (3x3)
+kernel = np.array([[-1, 0, 1],
+                   [-2, 0, 2],
+                   [-1, 0, 1]], dtype=float)
+
+# 3. Valid 2D convolution (stride=1, padding=0 -> 6x6 feature map)
+out_h, out_w = img.shape[0] - 2, img.shape[1] - 2
+feat_map = np.zeros((out_h, out_w))
+for r in range(out_h):
+    for c in range(out_w):
+        feat_map[r, c] = np.sum(img[r:r+3, c:c+3] * kernel)
+
+# 4. ReLU activation + 2x2 Max Pooling (stride=2 -> 3x3 pooled map)
+relu_map = np.maximum(0.0, feat_map)
+pooled = relu_map.reshape(3, 2, 3, 2).max(axis=(1, 3))
+
+print(f"Input shape: {img.shape} -> Conv(valid) shape: {feat_map.shape} -> MaxPool(2x2) shape: {pooled.shape}")
+print("Strongest edge response:", float(pooled.max()))
+
+fig, axes = plt.subplots(1, 3, figsize=(9, 2.8))
+for ax, data, title in zip(axes, [img, relu_map, pooled], ["Input (8x8)", "Conv + ReLU (6x6)", "MaxPool 2x2 (3x3)"]):
+    ax.imshow(data, cmap="viridis")
+    ax.set_title(title, fontsize=10)
+    ax.axis("off")
+plt.tight_layout()
+plt.show()
+</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Conv2D Output Shape &amp; Parameter Count):</strong> A <code>Conv2D</code> layer receives a <code>64x64x3</code> RGB image with <code>K=3</code>, <code>P=1</code>, <code>S=2</code>, and <code>C_out=32</code> filters (including 1 bias per filter). Compute the output spatial size <code>O</code> and exact trainable <code>params</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Out=32x32x32 Params=896" data-py-hint="Use O = (W - K + 2*P) // S + 1 and params = (K * K * C_in + 1) * C_out." data-py-solution="W, K, P, S, C_in, C_out = 64, 3, 1, 2, 3, 32\nO = (W - K + 2 * P) // S + 1\nparams = (K * K * C_in + 1) * C_out\nprint(f'Out={O}x{O}x{C_out} Params={params}')"><code class="language-python">W, K, P, S, C_in, C_out = 64, 3, 1, 2, 3, 32
+
+# TODO: Compute output spatial dimension O and exact trainable Conv2D parameter count
+O = 0
+params = 0
+
+print(f"Out={O}x{O}x{C_out} Params={params}")
+</code></pre>
+</div>
+
+<h3>1.4 Pooling Variants, Global Average Pooling &amp; Data Augmentation</h3>
 <p><img alt="Figure 2: Max Pooling Operation" src="images/pooling_operation.webp" /><br />
-<em>Figure 2: Max Pooling Operation. A 2x2 window slides across the feature map, keeping only the maximum value to reduce spatial dimensions.</em></p>
-
-<h3>1.5 The Unified Block: Conv, ReLU, Pool</h3>
-<p>A standard CNN layer is actually a functional unit consisting of three steps:</p>
+<em>Figure 2: Max Pooling (2x2) halves spatial height and width with zero learnable parameters, adding slight translation invariance.</em></p>
 <ul>
-    <li><strong>Convolution</strong>: Feature extraction (linear).</li>
-    <li><strong>ReLU</strong>: Activation (non-linear).</li>
-    <li><strong>Pooling</strong>: Spatial reduction.</li>
-</ul>
-<p>A network learns deep features by stacking these blocks: Level 1 finds edges $\to$ Level 2 finds shapes $\to$ Level 3 finds objects.</p>
-
-<hr />
-
-<h2>2. Deep Computer Vision with Keras</h2>
-<p>Now that we understand the theory, we can implement these components efficiently using the high-level Keras API.</p>
-
-<h3>2.1 Image Data Dimensions (Channel-Last)</h3>
-<p>TensorFlow and Keras use the <strong>Channel-Last</strong> convention:</p>
-<ul>
-<li><strong>Grayscale Image</strong>: <code>[Height, Width, 1]</code></li>
-<li><strong>Color Image</strong>: <code>[Height, Width, 3]</code></li>
-<li><strong>Batch of Images</strong>: <code>[BatchSize, Height, Width, Channels]</code></li>
+    <li><strong>Max Pooling vs. Average Pooling:</strong> Max pooling preserves the strongest feature activations (ideal for detecting edges/objects) while Average pooling smooths spatial regions. Neither adds trainable weights.</li>
+    <li><strong>Global Average Pooling (GAP):</strong> Instead of flattening a $7 \times 7 \times 512$ volume into $25{,}088$ inputs before a Dense head (causing millions of overfitting-prone weights!), <code>GlobalAveragePooling2D()</code> averages each feature map down to a single scalar—yielding a compact $512$-element vector!</li>
+    <li><strong>On-the-Fly Data Augmentation:</strong> Keras preprocessing layers (<code>RandomFlip</code>, <code>RandomRotation</code>, <code>RandomZoom</code>, <code>RandomContrast</code>) synthesize realistic variations during training only (automatically bypassed during inference!), dramatically boosting generalization on small engineering datasets.</li>
 </ul>
 
-<h3>2.2 The Conv2D Layer</h3>
-<p>In Keras, the convolution operation is handled by <code>layers.Conv2D</code>.</p>
-<pre><code class="language-python">from tensorflow.keras import layers
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Flatten vs. GlobalAveragePooling2D Parameter Savings):</strong> A CNN backbone outputs a feature tensor of shape <code>(7, 7, 512)</code> into a <code>Dense(128)</code> layer (ignore biases). Compute weights with <code>Flatten()</code> (<code>flat_w</code>), weights with <code>GlobalAveragePooling2D()</code> (<code>gap_w</code>), and the reduction factor (<code>flat_w / gap_w</code>).</p>
+<pre data-py-exercise="true" data-py-expected="Flat=3211264 GAP=65536 Reduction=49.0x" data-py-hint="flat_w = H * W * C * dense_units; gap_w = C * dense_units; reduction = flat_w / gap_w." data-py-solution="H, W, C, dense_units = 7, 7, 512, 128\nflat_w = H * W * C * dense_units\ngap_w = C * dense_units\nreduction = flat_w / gap_w\nprint(f'Flat={flat_w} GAP={gap_w} Reduction={reduction:.1f}x')"><code class="language-python">H, W, C, dense_units = 7, 7, 512, 128
 
-# Creating a Convolutional Layer
-conv_layer = layers.Conv2D(
-    filters=32,            # Number of feature maps to output
-    kernel_size=(3, 3),    # Size of the sliding window
-    padding='same',        # Keep output size same as input
-    activation='relu',     # Apply ReLU directly
-    input_shape=(28, 28, 1) 
-)
-</code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Code Breakdown:</strong><br />
-<code>filters=32</code> — the layer will learn <strong>32 different patterns</strong> simultaneously.<br />
-<code>kernel_size=(3, 3)</code> — standard filter size.<br />
-<code>padding='same'</code> — tells Keras to add zero-padding so the image doesn't shrink.<br />
-<code>activation='relu'</code> — non-linearity used to detect complex features.</div></div>
+# TODO: Compute Flatten vs. GAP Dense weight counts and reduction ratio
+flat_w = 0
+gap_w = 0
+reduction = 0.0
 
-<h3>2.3 The MaxPooling2D Layer</h3>
-<pre><code class="language-python"># Creating a Max Pooling Layer
-pool_layer = layers.MaxPooling2D(
-    pool_size=(2, 2)       # Reduces spatial dimensions by half
-)
+print(f"Flat={flat_w} GAP={gap_w} Reduction={reduction:.1f}x")
 </code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Code Breakdown:</strong><br />
-<code>pool_size=(2, 2)</code> — looks at 2×2 blocks and keeps only the maximum value, reducing the data by 75%.</div></div>
+</div>
 
-<h3>2.4 Flatten & Dense Layers</h3>
-<pre><code class="language-python">flatten_layer = layers.Flatten()
-dense_layer = layers.Dense(10, activation='softmax')
-</code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Insight — The Bridge Between Spatial and Linear:</strong><br />
-<code>layers.Flatten()</code> collapses every value in the 3D feature volume into a single long 1D array. If your last pooling layer outputs shape <code>[5, 5, 16]</code>, Flatten produces a vector of length 5×5×16 = <strong>400</strong>. The subsequent <code>layers.Dense(10, activation='softmax')</code> treats each of those 400 values as an independent feature and learns a weighted vote for each of the 10 digit classes.</div></div>
-<p>This repeated pattern (<code>Conv -&gt; ReLU -&gt; Pool</code>) allows the network to learn increasingly abstract representations. The first block might find "Edges"; the second block finds "Shapes" (circles, squares); the third block finds "Objects" (eyes, wheels).</p>
-<p><img alt="Figure 3: CNN Feature Hierarchy" src="images/cnn_feature_hierarchy.webp" /><br />
-<em>Figure 3: Hierarchical Feature Learning. CNNs learn increasingly complex features: Level 1 detects edges, Level 2 detects shapes, Level 3 detects objects.</em></p>
 <hr />
-<h2>3. Understanding Shapes: The Flow of Tensors</h2>
-<p>The #1 error beginners face in <strong>TensorFlow/Keras</strong> is a <strong>Shape Mismatch</strong>. You must understand how the dimensions of your data change as it flows through the network.</p>
-<h3>3.1 The Transformation Chain</h3>
-<p>Imagine we are processing a standard MNIST image (Grayscale, 28x28 pixels).<br />
-1.  <strong>Input</strong>: <code>[1, 28, 28]</code> (1 Channel, 28 Height, 28 Width).<br />
-2.  <strong>Pass through Conv Layer (k=5, padding="same")</strong>: The number of channels increases (we find multiple features), but the height/width stays roughly the same. -&gt; <code>[28, 28, 6]</code> (6 Feature Maps).<br />
-3.  <strong>Pass through Pool Layer (2x2)</strong>: The spatial dimensions are cut in half. -&gt; <code>[14, 14, 6]</code>.<br />
-4.  <strong>Repeat</strong>: Another Conv/Pool block might take us to -&gt; <code>[5, 5, 16]</code>.</p>
-<h3>3.2 The Flattening Problem</h3>
-<p>At the end of the feature extraction, we have a 3D volume of data (<code>5 height x 5 width x 16 channels</code>). But our final Classifier (Fully Connected Layer) expects a flat list of numbers (a 1D Vector).<br />
-Before we can classify, we must <strong>Flatten</strong> the tensor:<br />
-$$ 16 \times 5 \times 5 = 400 $$<br />
-Our 1D Vector will have a length of 400. This is why you will see <code>layers.Flatten()</code> in the code. If you calculate this number wrong, your code will crash.</p>
-<hr />
-<h2>4. The Architecture: LeNet-5</h2>
-<p>Proposed by Yann LeCun in 1998, <strong>LeNet-5</strong> is the foundational architecture of modern computer vision. It was originally designed to recognize handwritten zip codes on mail.</p>
-<p>The architecture follows a funnel-like structure. It begins with <strong>Convolutional Layers</strong> to extract features, followed by <strong>Pooling Layers</strong> to compress the data. This process is repeated to extract higher-level features. Finally, the spatially compressed feature maps are flattened into a 1D vector and passed through <strong>Fully Connected Layers</strong> to perform the final classification. We will implement this classic structure—Conv, Pool, Conv, Pool, Linear, Output—to solve the MNIST classification problem.</p>
-<p><img alt="Figure 4: LeNet-5 Architecture" src="images/lenet_architecture.webp" /><br />
-<em>Figure 4: LeNet-5 Architecture. The network processes a 28x28 input image through convolutional and pooling layers, then flattens and classifies via fully connected layers to output 10 class predictions.</em></p>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>ReLU Mechanic</strong>: Mathematically, the derivative of ReLU is 1 for positive inputs and 0 for negative inputs, which explains both its efficiency and the risk of "dead neurons".</p></div></div>
-<hr />
-<h2>5. Lab Preview: LeNet in Keras</h2>
-<p>In this week's lab, we will implement the LeNet-5 architecture using TensorFlow/Keras.</p>
+<h2>2. Tensor Shapes &amp; LeNet-5 in Keras</h2>
+<p>TensorFlow and Keras use the <strong>Channel-Last</strong> format: <code>[BatchSize, Height, Width, Channels]</code> (e.g., <code>[32, 28, 28, 1]</code> for grayscale MNIST or <code>[32, 224, 224, 3]</code> for RGB). Tracing tensor shapes eliminates the #1 beginner bug (shape mismatches):</p>
 <ol>
-<li><strong>Define the Network</strong>: You will create a class that inherits from <code>models.Sequential()</code>, stacking layers like <code>Conv2D</code> and <code>Dense</code> in the constructor.</li>
-<li><strong>Forward Pass</strong>: Keras handles the forward pass automatically based on layer order.</li>
-<li><strong>Training</strong>: You will use <code>model.compile()</code> to define an optimizer and <code>model.fit()</code> to train the network.</li>
+    <li><strong>Input:</strong> <code>(28, 28, 1)</code> &rarr; <code>Conv2D(6, 5x5, padding="same")</code> &rarr; <code>(28, 28, 6)</code></li>
+    <li><strong>Downsample:</strong> <code>MaxPooling2D(2x2)</code> &rarr; <code>(14, 14, 6)</code></li>
+    <li><strong>Deepen:</strong> <code>Conv2D(16, 5x5, padding="valid")</code> &rarr; <code>(10, 10, 16)</code> &rarr; <code>MaxPooling2D(2x2)</code> &rarr; <code>(5, 5, 16)</code></li>
+    <li><strong>Classify:</strong> <code>Flatten()</code> ($5 \times 5 \times 16 = 400$) &rarr; <code>Dense(120)</code> &rarr; <code>Dense(84)</code> &rarr; <code>Dense(10, activation="softmax")</code>.</li>
 </ol>
-<p>This lab demonstrates the massive productivity gain provided by modern Deep Learning frameworks.</p>
-<hr />
-<h2>6. Summary</h2>
-<p>We expanded our framework toolkit to include Convolutional layers in TensorFlow/Keras. We introduced the Convolutional Neural Network, which uses filters and pooling to efficiently process image data. This week's lab will generate a fully functional LeNet-5 model, capable of reading handwritten digits with high accuracy.</p>
-            
-            
+<p><img alt="Figure 3: CNN Feature Hierarchy" src="images/cnn_feature_hierarchy.webp" /><br />
+<em>Figure 3: Hierarchical Feature Learning—edges &rarr; shapes &rarr; domain objects.</em></p>
+<p><img alt="Figure 4: LeNet-5 Architecture" src="images/lenet_architecture.webp" /><br />
+<em>Figure 4: Classic LeNet-5 architecture (implemented in Module 7 Lab 1).</em></p>
+
+<pre data-no-run="colab"><code class="language-python">from tensorflow.keras import layers, models
+
+# Classic LeNet-5 funnel in Keras (Channel-Last: 28x28x1)
+lenet = models.Sequential([
+    layers.Input(shape=(28, 28, 1)),
+    layers.Conv2D(6, kernel_size=(5, 5), padding="same", activation="relu"),
+    layers.MaxPooling2D(pool_size=(2, 2)),
+    layers.Conv2D(16, kernel_size=(5, 5), padding="valid", activation="relu"),
+    layers.MaxPooling2D(pool_size=(2, 2)),
+    layers.Flatten(),
+    layers.Dense(120, activation="relu"),
+    layers.Dense(84, activation="relu"),
+    layers.Dense(10, activation="softmax"),
+])
+</code></pre>
 
 <hr />
-<h2>Modern CNNs (ResNet) &amp; Transfer Learning</h2>
-<p>While <strong>LeNet-5</strong> teaches the core mechanics of convolutions and pooling, real-world engineering vision systems rarely train deep CNNs from scratch:</p>
-<ul>
-    <li><strong>Residual Connections (ResNet):</strong> Adding skip connections ($\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$) lets gradients flow directly through hundreds of layers without vanishing.</li>
-    <li><strong>Transfer Learning with Pretrained Backbones:</strong> Load a backbone pretrained on ImageNet (e.g., <code>MobileNetV2</code> for Raspberry Pi / Jetson edge devices, or <code>ResNet50</code> for desktop GPUs), freeze its base layers, train a small classification head, then optionally unfreeze top blocks at a tiny learning rate ($10^{-5}$).</li>
-    <li><strong>Beyond Classification:</strong> Modern vision extends CNNs to <strong>Object Detection</strong> (YOLO / SSD — used directly in our Module 10 Raspberry Pi 5 &amp; Jetson Nano labs) and <strong>Semantic Segmentation</strong> (pixel-level masks).</li>
-</ul>
-<pre><code class="language-python">import tensorflow as tf
+<h2>3. Evolution of Modern CNN Architectures</h2>
+<p>While LeNet-5 established the blueprint in 1998, modern computer vision evolved through a sequence of architectural breakthroughs that solved vanishing gradients, compute bottlenecks, and edge deployment constraints:</p>
 
-# Transfer Learning with MobileNetV2 (Edge-Friendly Backbone)
+<table class="w-full text-sm border-collapse my-6">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Architecture</th>
+            <th class="p-2.5 border text-left">Key Innovation</th>
+            <th class="p-2.5 border text-left">Why Engineers Still Care</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">AlexNet (2012)</td><td class="p-2.5 border">ReLU activations, Dropout, Data Augmentation, GPU training</td><td class="p-2.5 border">Proved deep CNNs beat hand-crafted computer vision features</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">VGGNet (2014)</td><td class="p-2.5 border">Uniform stacked $3\times 3$ filters (two $3\times 3$ = one $5\times 5$ receptive field with fewer weights &amp; extra ReLU)</td><td class="p-2.5 border">Clean, repeatable design—though heavy (~138M params due to large Dense head)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">GoogLeNet / Inception</td><td class="p-2.5 border">Parallel multi-scale filters + <strong>$1\times 1$ bottleneck convolutions</strong> + Global Average Pooling</td><td class="p-2.5 border">$1\times 1$ convolutions compress channel depth cheaply before $3\times 3$ / $5\times 5$ ops</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">ResNet-34 / 50 (2015)</td><td class="p-2.5 border"><strong>Residual Skip Connections:</strong> $\mathbf{y} = F(\mathbf{x}) + \mathbf{x}$ (with $1\times 1$ projection shortcut when dimensions change)</td><td class="p-2.5 border">Creates a direct gradient highway—enabling 50–152+ layers without degradation</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Xception &amp; MobileNetV2</td><td class="p-2.5 border"><strong>Depthwise Separable Convolutions</strong> + inverted residuals</td><td class="p-2.5 border">Cuts MACs &amp; weights ~8–9&times;; gold standard for Raspberry Pi, Jetson &amp; ESP32-S3!</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">SENet / EfficientNet</td><td class="p-2.5 border">Squeeze-and-Excitation channel attention + compound scaling (depth/width/resolution)</td><td class="p-2.5 border">Highest accuracy-per-FLOP for industrial inspection &amp; medical imaging</td></tr>
+    </tbody>
+</table>
+
+<h3>3.1 Two-Phase Transfer Learning Workflow</h3>
+<p>In real engineering projects (e.g., classifying 500 plant-disease or PCB-defect photos), training a deep CNN from scratch causes severe overfitting. Instead, always apply <strong>Two-Phase Transfer Learning</strong>:</p>
+<ol>
+    <li><strong>Phase 1 — Feature Extraction (Frozen Base):</strong> Load an ImageNet-pretrained backbone (<code>include_top=False</code>), set <code>base_model.trainable = False</code>, attach <code>GlobalAveragePooling2D() + Dropout + Dense</code>, and train the new head for 5–10 epochs (LR $\approx 10^{-3}$). <em>Why freeze first?</em> Randomly initialized head weights produce huge initial gradients that would destroy the pretrained edge/texture filters!</li>
+    <li><strong>Phase 2 — Fine-Tuning (Unfreeze Top Blocks):</strong> Unfreeze only the top 20–30 layers of <code>base_model</code> (keeping BatchNorm layers frozen!), recompile with a <strong>tiny learning rate</strong> ($10^{-5}$), and fine-tune gently with <code>EarlyStopping(restore_best_weights=True)</code>.</li>
+</ol>
+
+<pre data-no-run="colab"><code class="language-python">import tensorflow as tf
+
+# Phase 1: Edge-friendly Transfer Learning with MobileNetV2
 base_model = tf.keras.applications.MobileNetV2(
     input_shape=(224, 224, 3), include_top=False, weights="imagenet"
 )
-base_model.trainable = False  # Freeze pretrained feature extractor first
+base_model.trainable = False  # Freeze pretrained ImageNet filters first!
 
-model = tf.keras.Sequential([
-    base_model,
-    tf.keras.layers.GlobalAveragePooling2D(),
-    tf.keras.layers.Dropout(0.2),
-    tf.keras.layers.Dense(5, activation="softmax")
+data_aug = tf.keras.Sequential([
+    tf.keras.layers.RandomFlip("horizontal"),
+    tf.keras.layers.RandomRotation(0.1),
 ])
+
+inputs = tf.keras.Input(shape=(224, 224, 3))
+x = data_aug(inputs)
+x = tf.keras.applications.mobilenet_v2.preprocess_input(x)
+x = base_model(x, training=False)  # Keep pretrained BatchNorm stats in inference mode
+x = tf.keras.layers.GlobalAveragePooling2D()(x)
+x = tf.keras.layers.Dropout(0.2)(x)
+outputs = tf.keras.layers.Dense(5, activation="softmax")(x)
+
+model = tf.keras.Model(inputs, outputs)
+model.compile(optimizer=tf.keras.optimizers.Adam(1e-3),
+              loss="sparse_categorical_crossentropy", metrics=["accuracy"])
+# After Phase 1 converges -> unfreeze top layers & recompile with Adam(1e-5)!
 </code></pre>
+
+<hr />
+<h2>4. Beyond Classification: Detection, Segmentation &amp; Visual XAI</h2>
+<p>Computer vision engineering extends well beyond assigning one label to a whole image:</p>
+<ul>
+    <li><strong>Localization &amp; IoU (Intersection over Union):</strong> Predicting <em>where</em> an object is adds a 4-number bounding-box regression head <code>[x_center, y_center, width, height]</code>. Accuracy is evaluated via <strong>IoU</strong> ($\text{Area of Overlap} / \text{Area of Union}$), where $\text{IoU} \ge 0.50$ typically counts as a true detection.</li>
+    <li><strong>Real-Time Object Detection (YOLO, NMS &amp; mAP):</strong> Single-stage detectors like <strong>YOLOv8</strong> (used in Module 10 Labs 2–3) divide an image into a grid and predict class scores + boxes in one forward pass. Duplicate overlapping boxes around the same object are pruned via <strong>Non-Max Suppression (NMS)</strong>, and overall detector quality is measured via <strong>mAP (Mean Average Precision)</strong> across IoU thresholds.</li>
+    <li><strong>Semantic Segmentation (FCN / U-Net):</strong> Classifies <em>every single pixel</em> using an encoder-decoder path with <strong>Transposed Convolutions</strong> (upsampling) and U-Net skip connections—vital for medical tumors, road lanes, and solar-panel crack masks.</li>
+    <li><strong>Visual Explainability (Grad-CAM XAI):</strong> Computes gradients of the predicted class score with respect to the last Conv2D feature map to overlay a heatmap showing <em>where</em> the CNN looked—catching dangerous dataset shortcuts (e.g., looking at a hospital text label instead of lungs! Used in Capstone Track B1).</li>
+</ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Bounding-Box IoU Metric for Object Detection):</strong> Given ground-truth box <code>A = (0, 0, 10, 10)</code> and predicted box <code>B = (5, 5, 15, 15)</code> in <code>(x1, y1, x2, y2)</code> format, compute the intersection area <code>inter</code>, union area <code>union</code>, and <code>iou = inter / union</code> rounded to 3 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Inter=25 Union=175 IoU=0.143" data-py-hint="Compute ix1=max(a[0],b[0]), iy1=max(a[1],b[1]), ix2=min(a[2],b[2]), iy2=min(a[3],b[3]); inter=max(0,ix2-ix1)*max(0,iy2-iy1); union=area_a+area_b-inter." data-py-solution="a = (0, 0, 10, 10)\nb = (5, 5, 15, 15)\nix1, iy1 = max(a[0], b[0]), max(a[1], b[1])\nix2, iy2 = min(a[2], b[2]), min(a[3], b[3])\ninter = max(0, ix2 - ix1) * max(0, iy2 - iy1)\narea_a = (a[2] - a[0]) * (a[3] - a[1])\narea_b = (b[2] - b[0]) * (b[3] - b[1])\nunion = area_a + area_b - inter\niou = inter / union\nprint(f'Inter={inter} Union={union} IoU={iou:.3f}')"><code class="language-python">a = (0, 0, 10, 10)  # Ground-truth box (x1, y1, x2, y2)
+b = (5, 5, 15, 15)  # Predicted box (x1, y1, x2, y2)
+
+# TODO: Compute intersection area, union area, and IoU
+inter = 0
+union = 1
+iou = 0.0
+
+print(f"Inter={inter} Union={union} IoU={iou:.3f}")
+</code></pre>
+</div>
+
+<hr />
+<h2>5. Lab Preview &amp; Summary</h2>
+<ul>
+    <li><strong>Module 7 – Lab 1:</strong> Implement <strong>LeNet-5</strong> in Keras on MNIST, trace every layer's output shape &amp; trainable parameters via <code>model.summary()</code>, evaluate test accuracy &amp; confusion matrix, and preview TFLite export.</li>
+    <li><strong>Key Takeaways:</strong> CNNs exploit local receptive fields and weight sharing; <code>GlobalAveragePooling2D</code> curbs Dense head overfitting; ResNet skip connections enable deep stacks; Two-Phase Transfer Learning unlocks high accuracy on small datasets; and IoU / NMS / mAP / Grad-CAM bridge classification to production object detection and XAI.</li>
+</ul>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
