@@ -316,111 +316,382 @@
         <a href="#" data-colab-path="modules/module-10/Module_10_Lab_5_Drone_PySimVerse.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
     </div>
 </div>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Lab Goal</strong><br />
-Connect directly to our <strong>Autonomous Inspection Drone (UAV) Integration Layer</strong>! Use Google's lightweight <strong>MediaPipe Hands</strong> edge skeleton tracker (30+ FPS on CPU/Raspberry Pi 5) to map 21 3D hand landmarks into kinematic flight commands and fly a 3D simulated drone in <strong>PySimVerse</strong>.</div></div>
-
-<div class="p-4 my-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-500 text-sm">
-    <strong>Code Reuse from Module 7 (OpenCV &amp; YOLOv8):</strong> Bring forward your <code>drone_vision_utils.py</code> (<a href="../module-07/Module_7_Lab_1_OpenCV_Vision.html" class="font-bold underline">Module 7 Lab 1</a>) and <code>yolo_detector_utils.py</code> (<a href="../module-07/Module_7_Lab_2_YOLOv8_Detection.html" class="font-bold underline">Module 7 Lab 2</a>)! You can combine your OpenCV HSV landing-pad centroid tracker (<code>compute_steering_error</code>) and YOLOv8 obstacle corridor check (<code>check_obstacle_corridor</code>) directly inside this PySimVerse control loop for autonomous target centering and obstacle braking!
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300">
+    <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+    <div class="flex-1 text-sm md:text-base">
+        <strong>Lab Goal</strong><br />
+        Build a complete <strong>real-time 3D UAV flight controller</strong> using <strong>OpenCV</strong>, the modern <strong>MediaPipe Tasks API</strong> (<code>HandLandmarker</code> + <code>hand_landmarker.task</code>), and the <strong>PySimVerse</strong> 3D drone simulator. You will verify autonomous pre-programmed flight, then pilot the drone live via proportional hand-gesture joysticks, non-blocking command threads, dynamic Boost/Precision speed modes, and automatic fail-safe hover!
+    </div>
 </div>
 
-<h2>Part 1: Kinematic Gesture Logic (Live In-Browser Demo)</h2>
-<p>Before launching the 3D simulator, test the normalized landmark geometry (<code>Y=0.0</code> at top of frame, <code>Y=1.0</code> at bottom) that translates MediaPipe hand joints into discrete UAV commands and a proportional throttle speed:</p>
+<div class="p-4 my-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-500 text-sm">
+    <strong>Code Reuse from Module 7 (OpenCV &amp; YOLOv8):</strong> Bring forward your OpenCV HUD &amp; centroid utilities (<code>drone_vision_utils.py</code>, <a href="../module-07/Module_7_Lab_1_OpenCV_Vision.html" class="font-bold underline">Module 7 Lab 1</a>) and YOLOv8 obstacle corridor detector (<code>yolo_detector_utils.py</code>, <a href="../module-07/Module_7_Lab_2_YOLOv8_Detection.html" class="font-bold underline">Module 7 Lab 2</a>)! Notice how this lab uses the exact same mirrored OpenCV HUD, deadzone rectangle, and BGR&rarr;RGB conversion you mastered in Module 7.
+</div>
 
-<pre><code class="language-python"># Live In-Browser Kinematic Logic Demo: Map 3D Hand Landmarks -> UAV Flight Commands
-# Coordinates are normalized [0.0 = top/left, 1.0 = bottom/right] just like MediaPipe Hands!
+<h2>Part 1: Proportional RC Velocity &amp; Deadzone Math (Live In-Browser Demo)</h2>
+<p>Before launching the 3D simulator, click <strong>&#9654; Run</strong> to test the exact proportional velocity controller and <code>NORMAL / BOOST / PRECISION</code> speed multiplier logic that feeds <code>drone.send_rc_control(lr_vel, fb_vel, ud_vel, y_vel)</code>:</p>
 
-def classify_uav_gesture(wrist_y, index_tip_y, middle_tip_y, thumb_x, index_x):
-    # Proportional throttle from thumb-to-index horizontal pinch distance
-    throttle_speed = round(min(abs(index_x - thumb_x) * 4.0, 1.0), 2)
-    if index_tip_y < wrist_y - 0.30 and middle_tip_y > wrist_y - 0.10:
-        return "TAKEOFF / ASCEND", throttle_speed
-    elif index_tip_y > wrist_y - 0.15 and middle_tip_y > wrist_y - 0.15:
-        return "EMERGENCY LAND / BRAKE", 0.0
+<pre><code class="language-python">import math
+
+# Live In-Browser Demo: Exact Proportional Velocity & Speed-Mode Math from our PySimVerse UAV Controller
+# Deadzone box: X in [0.35, 0.65], Y in [0.40, 0.75] (normalized camera coordinates 0.0..1.0)
+def compute_rc_velocities(x_pos, y_pos, hand_dist, mode="drive"):
+    # Dynamic speed multiplier based on thumb-to-pinky span
+    if hand_dist > 0.40:
+        speed_mult, speed_label = 2.0, "BOOST"
+    elif hand_dist < 0.15:
+        speed_mult, speed_label = 0.5, "PRECISION"
     else:
-        return "HOVER (HOLD POSITION)", throttle_speed
+        speed_mult, speed_label = 1.0, "NORMAL"
 
-samples = [
-    ("Index Up (Far Pinch)",  0.80, 0.35, 0.76, 0.40, 0.60),
-    ("Closed Fist (Brake)",   0.80, 0.72, 0.74, 0.48, 0.50),
-    ("Open Palm (Hover)",     0.80, 0.32, 0.30, 0.35, 0.55),
+    lr_vel, fb_vel, ud_vel, y_vel = 0, 0, 0, 0
+    if mode == "drive":
+        if x_pos < 0.35:
+            lr_vel = -min(100, int((0.5 - x_pos) * 100 * speed_mult))
+        elif x_pos > 0.65:
+            lr_vel = min(100, int((x_pos - 0.5) * 100 * speed_mult))
+        if y_pos < 0.40:
+            fb_vel = min(100, int((0.575 - y_pos) * 100 * speed_mult))
+        elif y_pos > 0.75:
+            fb_vel = -min(100, int((y_pos - 0.575) * 100 * speed_mult))
+    elif mode == "alt_yaw":
+        if y_pos < 0.40:
+            ud_vel = min(100, int((0.575 - y_pos) * 100 * speed_mult))
+        elif y_pos > 0.75:
+            ud_vel = -min(100, int((y_pos - 0.575) * 100 * speed_mult))
+        if x_pos < 0.35:
+            y_vel = -min(100, int((0.5 - x_pos) * 100 * speed_mult))
+        elif x_pos > 0.65:
+            y_vel = min(100, int((x_pos - 0.5) * 100 * speed_mult))
+    return speed_label, (lr_vel, fb_vel, ud_vel, y_vel)
+
+tests = [
+    ("Center Deadzone (Hover)",     0.50, 0.55, 0.25, "drive"),
+    ("1-Finger Top-Right (Boost)",  0.80, 0.20, 0.45, "drive"),
+    ("2-Finger Top-Left (Precise)", 0.20, 0.25, 0.12, "alt_yaw"),
 ]
-for name, wy, iy, my, tx, ix in samples:
-    cmd, spd = classify_uav_gesture(wy, iy, my, tx, ix)
-    print(f"{name:22s} -> {cmd:23s} | throttle={spd:.2f}")
+for label, x, y, dist, m in tests:
+    sp, rc = compute_rc_velocities(x, y, dist, m)
+    print(f"{label:28s} | {sp:9s} -> send_rc_control{rc}")
 </code></pre>
 
-<h2>Part 2: Installing MediaPipe &amp; PySimVerse 3D Drone Simulator</h2>
+<h2>Part 2: Environment Setup (PySimVerse + MediaPipe Tasks Model)</h2>
 <ol>
-    <li><strong>Launch the 3D Physics Simulator:</strong> Download and launch the <code>Pysimverse</code> desktop application provided on VUTela (keep the 3D UAV arena running in the background).</li>
-    <li><strong>Install Python Dependencies:</strong>
-        <pre><code class="language-bash">pip install mediapipe opencv-python pysimverse</code></pre>
+    <li><strong>Launch PySimVerse Desktop App:</strong> Extract and launch the <code>PySimVerse</code> 3D simulator provided on VUTela and keep it running in the background.</li>
+    <li><strong>Install Python Packages in a Virtual Environment:</strong>
+        <pre><code class="language-bash">python -m venv drone_venv
+# Windows: drone_venv\Scripts\activate   |   Linux/macOS: source drone_venv/bin/activate
+pip install pysimverse mediapipe opencv-python</code></pre>
+    </li>
+    <li><strong>Download the MediaPipe Hand Landmarker Model (<code>hand_landmarker.task</code>):</strong> Place <code>hand_landmarker.task</code> in the same folder as your Python script:
+        <pre><code class="language-bash"># Download official MediaPipe Hand Landmarker float16 task bundle
+curl -L -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task</code></pre>
     </li>
 </ol>
 
-<h2>Part 3: Live MediaPipe Hand Tracking &rarr; PySimVerse UAV Control</h2>
-<p>Notice the clean embedded architecture: <strong>MediaPipe</strong> runs vision inference on the edge companion/ground station and sends structured high-level flight commands (<code>takeoff()</code>, <code>land()</code>, <code>set_velocity()</code>) over the local API—while PySimVerse's internal flight controller handles low-level PID motor stabilization (mirroring how a Jetson Nano / RPi 5 commands an ArduPilot or PX4 flight controller over MAVLink/ROS2!):</p>
+<h2>Part 3: Flight Controls &amp; Gesture State Machine Reference</h2>
+<table class="w-full text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Hand Gesture</th>
+            <th class="p-2.5 border text-left">Finger Landmark Rule</th>
+            <th class="p-2.5 border text-left">PySimVerse Flight Action</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Open Hand (All Fingers Up)</td><td class="p-2.5 border">Index, Middle, Ring &amp; Pinky tips above PIP joints</td><td class="p-2.5 border"><strong>Takeoff</strong> via non-blocking thread (<code>drone.take_off()</code>, 3.0 s cooldown)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">1 Finger (Index Only)</td><td class="p-2.5 border">Only Index extended (Middle/Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Drive Joystick Mode:</strong> Proportional Left/Right (<code>lr_vel</code>) &amp; Forward/Back (<code>fb_vel</code>)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">2 Fingers (Index + Middle)</td><td class="p-2.5 border">Index &amp; Middle extended (Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Altitude &amp; Yaw Mode:</strong> Proportional Up/Down (<code>ud_vel</code>) &amp; Rotate Yaw (<code>y_vel</code>)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Closed Fist (0 Fingers)</td><td class="p-2.5 border">All fingertips curled below PIP joints</td><td class="p-2.5 border"><strong>Land</strong> via non-blocking thread (<code>drone.land()</code>)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">No Hand / Inside Deadzone</td><td class="p-2.5 border">Knuckle inside white box (X: 0.35&ndash;0.65, Y: 0.40&ndash;0.75)</td><td class="p-2.5 border"><strong>Fail-Safe Hover:</strong> Sends <code>send_rc_control(0, 0, 0, 0)</code> immediately!</td></tr>
+    </tbody>
+</table>
 
-<pre data-no-run="hardware"><code class="language-python">import cv2
+<h2>Part 4: Complete PySimVerse + MediaPipe Tasks UAV Controller</h2>
+<p>Save the script below as <code>drone_gesture_control.py</code> alongside <code>hand_landmarker.task</code>. It first runs a short pre-programmed autonomous box flight to verify your simulator link, then opens your mirrored OpenCV webcam HUD for live gesture piloting:</p>
+
+<pre data-no-run="hardware"><code class="language-python">from pysimverse import Drone
+import time
+import cv2
 import mediapipe as mp
-import pysimverse as ps
+import threading
+from mediapipe.tasks import python
+from mediapipe.tasks.python import vision
+import math
 
-# 1. Connect to the local PySimVerse 3D Drone Simulator
-print("[SYSTEM] Connecting to PySimVerse UAV engine...")
-drone = ps.Drone()
+# Helper function to prevent drone commands from freezing the camera!
+def send_command(func, *args):
+    threading.Thread(target=func, args=args, daemon=True).start()
+
+print("[SYSTEM] Connecting to Pysimverse engine...")
+drone = Drone()
 drone.connect()
 
-mp_drawing = mp.solutions.drawing_utils
-mp_hands = mp.solutions.hands
+print("[SYSTEM] Executing pre-programmed flight...")
+drone.take_off()
+drone.move_forward(50)
+time.sleep(1)
+drone.move_backward(50)
+time.sleep(1)
+
+drone.move_left(50)
+time.sleep(1)
+drone.move_right(50)
+time.sleep(1)
+
+drone.land()
+print("[SYSTEM] Pre-programmed flight complete.")
+
+print("[SYSTEM] Initializing Camera for Gesture Control...")
+
+# Setup MediaPipe Tasks API for Hand Landmark Detection
+base_options = python.BaseOptions(model_asset_path='hand_landmarker.task')
+options = vision.HandLandmarkerOptions(base_options=base_options,
+                                       num_hands=2)
+detector = vision.HandLandmarker.create_from_options(options)
+
 cap = cv2.VideoCapture(0)
 
-# 2. Real-time MediaPipe 3D Hand Landmark Tracking -> Drone Flight Control
-with mp_hands.Hands(min_detection_confidence=0.7, min_tracking_confidence=0.7) as hands:
-    while cap.isOpened():
-        success, image = cap.read()
-        if not success:
-            break
+# Track the drone's flight state so we don't confuse the simulator!
+drone_is_flying = False
 
-        # OpenCV captures BGR -> convert to RGB for MediaPipe (avoid preprocessing mismatch!)
-        rgb = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
-        results = hands.process(rgb)
+print("[SYSTEM] Ready! Press 'q' to quit.")
+while cap.isOpened():
+    success, image = cap.read()
+    if not success:
+        break
 
-        if results.multi_hand_landmarks:
-            for hand_landmarks in results.multi_hand_landmarks:
-                wrist_y = hand_landmarks.landmark[0].y
-                thumb_x = hand_landmarks.landmark[4].x
-                index_x = hand_landmarks.landmark[8].x
-                index_tip_y = hand_landmarks.landmark[8].y
-                middle_tip_y = hand_landmarks.landmark[12].y
+    # Convert the image from BGR to RGB and optionally mirror it for intuitive controls
+    image = cv2.flip(image, 1) # Mirror the camera!
+    
+    # Draw Visual Feedback: Hover Deadzone Box
+    height, width, _ = image.shape
+    dz_start = (int(0.35 * width), int(0.4 * height))
+    dz_end = (int(0.65 * width), int(0.75 * height))
+    cv2.rectangle(image, dz_start, dz_end, (255, 255, 255), 2)
+    cv2.putText(image, "HOVER DEADZONE", (dz_start[0], dz_start[1] - 10),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
 
-                # Gesture 1: Index finger extended upward -> Drone Takeoff / Ascend
-                if index_tip_y &lt; wrist_y - 0.30 and middle_tip_y &gt; wrist_y - 0.10:
-                    cv2.putText(image, "COMMAND: TAKEOFF", (40, 50),
+    rgb_image = cv2.cvtColor(image, cv2.COLOR_BGR2RGB)
+    
+    # Create MediaPipe image object
+    mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=rgb_image)
+    
+    # Run hand landmark detection
+    detection_result = detector.detect(mp_image)
+
+    # Process and draw landmarks
+    joystick_active = False
+    
+    if detection_result.hand_landmarks:
+        for hand_landmarks in detection_result.hand_landmarks:
+            
+            # Check if each finger is extended (Tip is above PIP joint in Camera Y)
+            index_extended = hand_landmarks[8].y &lt; hand_landmarks[6].y
+            middle_extended = hand_landmarks[12].y &lt; hand_landmarks[10].y
+            ring_extended = hand_landmarks[16].y &lt; hand_landmarks[14].y
+            pinky_extended = hand_landmarks[20].y &lt; hand_landmarks[18].y
+            
+            current_time = time.time()
+            rc_cooldown = 0.1 # Real-time joystick sends data 10 times a second
+            state_cooldown = 3.0 # Longer delay for Takeoff/Land to finish physically
+            
+            # Logic: Open Hand (All 5 fingers extended) -&gt; TAKEOFF
+            if index_extended and middle_extended and ring_extended and pinky_extended:
+                if not drone_is_flying:
+                    cv2.putText(image, "COMMAND: TAKING OFF...", (50, 50), 
                                 cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
-                    drone.takeoff()
+                    if not hasattr(drone, 'last_command_time') or (current_time - drone.last_command_time &gt; state_cooldown):
+                        send_command(drone.take_off)
+                        drone_is_flying = True
+                        drone.last_command_time = current_time
+                else: # Already flying, do nothing
+                    cv2.putText(image, "COMMAND: FLYING (READY TO DRIVE)", (50, 50), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+                        
+            # Logic: Only Index Finger is extended (Drive Joystick Mode)
+            elif index_extended and not middle_extended and not ring_extended and not pinky_extended:
+                joystick_active = True
+                
+                # We can only drive if already flying
+                if drone_is_flying:
+                    # Prevent sending RC velocities while the drone is in the middle of its 3-second takeoff!
+                    if current_time - getattr(drone, 'last_command_time', 0) &lt; state_cooldown:
+                        cv2.putText(image, "COMMAND: TAKING OFF (WAIT)...", (50, 50), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 165, 0), 2)
+                    else:
+                        # Get Middle Knuckle coordinates (ranges from 0.0 to 1.0)
+                        x_pos = hand_landmarks[9].x
+                        y_pos = hand_landmarks[9].y
+                        
+                        # Hand distance for boost/precision
+                        thumb_tip = hand_landmarks[4]
+                        pinky_tip = hand_landmarks[20]
+                        hand_dist = math.hypot(thumb_tip.x - pinky_tip.x, thumb_tip.y - pinky_tip.y)
+                        
+                        speed_mult = 1.0
+                        mode_text = "NORMAL"
+                        if hand_dist &gt; 0.4:
+                            speed_mult = 2.0
+                            mode_text = "BOOST"
+                        elif hand_dist &lt; 0.15:
+                            speed_mult = 0.5
+                            mode_text = "PRECISION"
+                            
+                        cv2.putText(image, f"MODE: {mode_text}", (50, 100), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
 
-                # Gesture 2: Closed fist -> Emergency Land / Brake
-                elif index_tip_y &gt; wrist_y - 0.15 and middle_tip_y &gt; wrist_y - 0.15:
-                    cv2.putText(image, "COMMAND: EMERGENCY LAND", (40, 50),
-                                cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
-                    drone.land()
+                        # send_rc_control(left_right_vel, forward_backward_vel, up_down_vel, yaw_vel)
+                        lr_vel, fb_vel, ud_vel, y_vel = 0, 0, 0, 0
+                        
+                        # Proportional control based on distance from the center of the screen
+                        if x_pos &lt; 0.35:
+                            vel_mag = min(100, int((0.5 - x_pos) * 100 * speed_mult))
+                            lr_vel = -vel_mag
+                        elif x_pos &gt; 0.65:
+                            vel_mag = min(100, int((x_pos - 0.5) * 100 * speed_mult))
+                            lr_vel = vel_mag
+                            
+                        if y_pos &lt; 0.4:
+                            vel_mag = min(100, int((0.575 - y_pos) * 100 * speed_mult))
+                            fb_vel = vel_mag
+                        elif y_pos &gt; 0.75: # Lowered the boundary
+                            vel_mag = min(100, int((y_pos - 0.575) * 100 * speed_mult))
+                            fb_vel = -vel_mag
+                            
+                        # Deadzone (Center of screen)
+                        if lr_vel == 0 and fb_vel == 0:
+                            cv2.putText(image, "COMMAND: HOVERING", (50, 50), 
+                                        cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+                        else:
+                            cmd_text = f"CMD: LR({lr_vel}) FB({fb_vel})"
+                            cv2.putText(image, cmd_text, (50, 50), 
+                                        cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 165, 0), 2)
+                        
+                        # Send continuous velocities to the simulator
+                        if not hasattr(drone, 'last_rc_time') or (current_time - drone.last_rc_time &gt; rc_cooldown):
+                            drone.send_rc_control(lr_vel, fb_vel, ud_vel, y_vel)
+                            drone.last_rc_time = current_time
+                            
+                else: # Drone isn't flying yet!
+                    cv2.putText(image, "COMMAND: OPEN HAND TO TAKEOFF", (50, 50), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 1, (128, 128, 128), 2)
+            
+            # Logic: Two Fingers are extended (Altitude &amp; Turn Joystick Mode)
+            elif index_extended and middle_extended and not ring_extended and not pinky_extended:
+                joystick_active = True
+                
+                # We can only adjust altitude if already flying
+                if drone_is_flying:
+                    # Prevent sending RC velocities while the drone is in the middle of its 3-second takeoff!
+                    if current_time - getattr(drone, 'last_command_time', 0) &lt; state_cooldown:
+                        cv2.putText(image, "COMMAND: TAKING OFF (WAIT)...", (50, 50), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 165, 0), 2)
+                    else:
+                        x_pos = hand_landmarks[9].x
+                        y_pos = hand_landmarks[9].y
+                        
+                        # Hand distance for boost/precision
+                        thumb_tip = hand_landmarks[4]
+                        pinky_tip = hand_landmarks[20]
+                        hand_dist = math.hypot(thumb_tip.x - pinky_tip.x, thumb_tip.y - pinky_tip.y)
+                        
+                        speed_mult = 1.0
+                        mode_text = "NORMAL"
+                        if hand_dist &gt; 0.4:
+                            speed_mult = 2.0
+                            mode_text = "BOOST"
+                        elif hand_dist &lt; 0.15:
+                            speed_mult = 0.5
+                            mode_text = "PRECISION"
+                            
+                        cv2.putText(image, f"MODE: {mode_text}", (50, 100), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 255), 2)
+                        
+                        lr_vel, fb_vel, ud_vel, y_vel = 0, 0, 0, 0
+                        
+                        # Proportional control for altitude and yaw
+                        # UP / DOWN
+                        if y_pos &lt; 0.4:
+                            vel_mag = min(100, int((0.575 - y_pos) * 100 * speed_mult))
+                            ud_vel = vel_mag
+                        elif y_pos &gt; 0.75:
+                            vel_mag = min(100, int((y_pos - 0.575) * 100 * speed_mult))
+                            ud_vel = -vel_mag
+                                
+                        # ROTATE CAMERA LEFT / RIGHT
+                        if x_pos &lt; 0.35:
+                            vel_mag = min(100, int((0.5 - x_pos) * 100 * speed_mult))
+                            y_vel = -vel_mag
+                        elif x_pos &gt; 0.65:
+                            vel_mag = min(100, int((x_pos - 0.5) * 100 * speed_mult))
+                            y_vel = vel_mag
+                                
+                        if ud_vel == 0 and y_vel == 0:
+                            cv2.putText(image, "COMMAND: ALTITUDE HOLD", (50, 50), 
+                                        cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 255, 0), 2)
+                        else:
+                            cmd_text = f"CMD: UD({ud_vel}) YAW({y_vel})"
+                            cv2.putText(image, cmd_text, (50, 50), 
+                                        cv2.FONT_HERSHEY_SIMPLEX, 1, (255, 0, 255), 2)
+                            
+                        # Send continuous velocities to the simulator
+                        if not hasattr(drone, 'last_rc_time') or (current_time - drone.last_rc_time &gt; rc_cooldown):
+                            drone.send_rc_control(lr_vel, fb_vel, ud_vel, y_vel)
+                            drone.last_rc_time = current_time
+                else:
+                    cv2.putText(image, "COMMAND: OPEN HAND TO TAKEOFF", (50, 50), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 1, (128, 128, 128), 2)
+            
+            # Logic: All fingers are curled in (Fist) -&gt; LAND
+            elif not index_extended and not middle_extended and not ring_extended and not pinky_extended:
+                if drone_is_flying:
+                    # Don't try to land while it's still taking off!
+                    if current_time - getattr(drone, 'last_command_time', 0) &gt; state_cooldown:
+                        cv2.putText(image, "COMMAND: LANDING...", (50, 50), 
+                                    cv2.FONT_HERSHEY_SIMPLEX, 1, (0, 0, 255), 2)
+                        
+                        send_command(drone.land)
+                        drone_is_flying = False
+                        drone.last_command_time = current_time
+                else:
+                    cv2.putText(image, "COMMAND: GROUNDED", (50, 50), 
+                                cv2.FONT_HERSHEY_SIMPLEX, 1, (128, 128, 128), 2)
 
-                mp_drawing.draw_landmarks(image, hand_landmarks, mp_hands.HAND_CONNECTIONS)
+            # Draw landmarks manually (points)
+            height, width, _ = image.shape
+            for landmark in hand_landmarks:
+                x = int(landmark.x * width)
+                y = int(landmark.y * height)
+                cv2.circle(image, (x, y), 5, (0, 255, 0), -1)
 
-        cv2.imshow("Edge AI MediaPipe -> PySimVerse UAV Controller", image)
-        if cv2.waitKey(1) &amp; 0xFF == ord("q"):
-            break
+    # SAFETY CHECK: If no hand is pointing the joystick, make sure the drone immediately stops and hovers!
+    if drone_is_flying and not joystick_active:
+        current_time = time.time()
+        # Ensure we don't accidentally send Hover velocities during the physical Takeoff!
+        if current_time - getattr(drone, 'last_command_time', 0) &gt; state_cooldown:
+            if not hasattr(drone, 'last_rc_time') or (current_time - drone.last_rc_time &gt; 0.1):
+                drone.send_rc_control(0, 0, 0, 0)
+                drone.last_rc_time = current_time
+
+    cv2.imshow('MediaPipe Hand Tracking', image)
+    
+    if cv2.waitKey(1) &amp; 0xFF == ord('q'):
+        break
 
 cap.release()
-cv2.destroyAllWindows()</code></pre>
+cv2.destroyAllWindows()
+</code></pre>
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 border-[#002F6E]">
-    <p class="m-0 text-sm"><strong>Systems Engineering Insight:</strong> Never run raw low-level motor PID stabilization inside a Python vision loop. Just as PySimVerse separates your Python gesture commands from its physics controller, real industrial inspection drones keep an <strong>independent ArduPilot/PX4 flight controller</strong> for deterministic motor stabilization while the <strong>Jetson Nano / Raspberry Pi 5</strong> runs AI perception and the <strong>ESP32-S3</strong> monitors motor vibration TinyML!</p>
+    <p class="m-0 text-sm"><strong>Why Four Embedded Safety Patterns Are Built Into This Script:</strong> (1) <strong>Background Daemon Threads (<code>send_command</code>)</strong> prevent blocking calls like <code>take_off()</code> / <code>land()</code> from freezing the camera feed; (2) <strong>State Cooldowns (<code>3.0 s</code>)</strong> prevent RC velocities from colliding with takeoff physics; (3) <strong>Rate-Limiting (<code>0.1 s</code> / 10 Hz)</strong> avoids flooding the flight controller bus; and (4) <strong>Fail-Safe Zeroing (<code>send_rc_control(0, 0, 0, 0)</code>)</strong> guarantees the UAV halts and hovers the instant hand tracking is lost!</p>
 </div>
 
-<h2>Part 4: Engineering Challenge &amp; Deliverables</h2>
+<h2>Part 5: Extension Challenge &amp; Lab Deliverables</h2>
 <ul>
-    <li><strong>Analog Speed Throttle Challenge:</strong> Use the horizontal pinch distance between Thumb Tip (Landmark 4) and Index Tip (Landmark 8) to modulate drone speed dynamically via PySimVerse velocity commands.</li>
-    <li><strong>Screenshot &amp; Architecture Reflection:</strong> Capture both the MediaPipe landmark window and the PySimVerse 3D drone responding to <code>TAKEOFF</code> / <code>LAND</code>, and explain why BGR&rarr;RGB conversion was mandatory before calling <code>hands.process()</code>.</li>
+    <li><strong>Flight Evidence Screenshots:</strong> Capture two screenshots showing both the mirrored OpenCV HUD (with Hover Deadzone box &amp; green hand landmarks) and the PySimVerse 3D drone responding to: (1) 1-Finger Drive mode (<code>CMD: LR(...) FB(...)</code> + <code>MODE: NORMAL/BOOST/PRECISION</code>), and (2) 2-Finger Altitude &amp; Yaw mode (<code>CMD: UD(...) YAW(...)</code>).</li>
+    <li><strong>Module 7 Code Reuse Challenge (Autonomous Target / Obstacle Integration):</strong> Import <code>compute_steering_error</code> from your Module 7 Lab 1 (<code>drone_vision_utils.py</code>) or <code>check_obstacle_corridor</code> from Module 7 Lab 2 (<code>yolo_detector_utils.py</code>) and explain (or implement!) how you would override <code>send_rc_control</code> to automatically brake/hover when an obstacle fills &ge;18% of the camera frame.</li>
+    <li><strong>Systems Engineering Reflection:</strong> Explain why low-level PID motor stabilization stays inside PySimVerse's internal flight controller (or ArduPilot/PX4 on a physical UAV) while Python vision sends high-level velocity setpoints at 10 Hz.</li>
 </ul>
 
 <div class="mt-8 flex justify-center">
