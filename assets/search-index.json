@@ -584,12 +584,18 @@
     "text": "Deep Computer Vision Using CNNs Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview. p]:!m-0\"> Course : Computer Systems Engineering Module : Artificial Intelligence (AI) Topic : Convolutional Neural Networks (CNNs) with TensorFlow & Keras Estimated Reading Time : 40 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the limitations of Dense Networks for image data. 2. Describe the mechanics of Convolution and Pooling layers. 3. Calculate the output shape of a tensor passing through a CNN. 4. Implement the classic LeNet-5 architecture in Keras. Module 7 Goal : Last week, we introduced the concept of the Neural Network. This week, we transition to professional tools. We will build upon the TensorFlow and Keras skills you learned last week. By leveraging the high-level Keras API, we can focus entirely on architecture rather than low-level calculus. We will use this power to build a Convolutional Neural Network (CNN) , the architecture tha"
   },
   {
-    "title": "Module 7 – Lab 1: LeNet-5 CNN (Keras)",
-    "category": "Lab",
-    "week": "Module 7",
-    "url": "modules/module-07/Module_7_Lab_1_LeNet_Keras.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Lab Goal Implement th",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Lab Goal Implement the foundational LeNet-5 Convolutional Neural Network (CNN) to recognize handwritten digits using TensorFlow and Keras, and export the model for Edge deployment. 1. Setup and Load Data Unlike raw algorithms where we used 1D rows for features, a CNN requires spatial dimensions. We load the MNIST dataset and reshape the 28x28 arrays into 3D tensors: [Height=28, Width=28, Channels=1] . import tensorflow as tf from tensorflow.keras import layers, models, datasets # Load MNIST dataset (train_images, train_labels), (test_i"
+    "title": "Module 7 – Lab 1: Computer Vision Foundations with OpenCV",
+    "url": "modules/module-07/Module_7_Lab_1_OpenCV_Vision.html",
+    "module": "Module 7",
+    "type": "Lab",
+    "keywords": "opencv hsv contour centroid steering drone pysimverse canny edges hud"
+  },
+  {
+    "title": "Module 7 – Lab 2: Real-Time Object Detection with YOLOv8",
+    "url": "modules/module-07/Module_7_Lab_2_YOLOv8_Detection.html",
+    "module": "Module 7",
+    "type": "Lab",
+    "keywords": "yolov8 ultralytics object detection bounding box nms iou obstacle corridor drone"
   },
   {
     "title": "Module 7 Slides: Deep Computer Vision Using CNNs",
@@ -648,7 +654,7 @@
     "text": "quiz test revision Sequence Modeling, RNNs & NLP Foundations Recurrent neurons (RNN/LSTM/GRU), time-series forecasting, tokenization, embeddings, sentiment analysis, attention & Assignment 2 brief."
   },
   {
-    "title": "Module 9: Transformers, Hugging Face & Generative AI",
+    "title": "Module 9: Transformers & Generative AI",
     "category": "Notes",
     "week": "Module 9",
     "url": "modules/module-09/Module_9_Student_Notes.html",
@@ -681,7 +687,7 @@
     "module": "Module 10"
   },
   {
-    "title": "Module 9 Slides: Transformers, Hugging Face & Generative AI",
+    "title": "Module 9 Slides: Transformers & Generative AI",
     "category": "Slides",
     "week": "Module 9",
     "url": "modules/module-09/Module_9_Slides.html",

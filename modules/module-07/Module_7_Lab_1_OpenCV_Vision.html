@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 7 – Lab 1: LeNet-5 CNN (Keras) | EIARI4A Artificial Intelligence 2027</title>
+    <title>Module 7 – Lab 1: Computer Vision Foundations with OpenCV | EIARI4A Artificial Intelligence 2027</title>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -194,7 +194,7 @@
                 <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </summary>
             <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
-                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_LeNet_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_OpenCV_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 7 – Lab 1: OpenCV Computer Vision</a><a href="../../modules/module-07/Module_7_Lab_2_YOLOv8_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 2: YOLOv8 Object Detection</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
             </div>
         </details>
         <details class="group rounded-xl border border-transparent ">
@@ -213,7 +213,7 @@
             <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
                 <div class="flex items-center gap-2 min-w-0">
                     <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
-                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers, Hugging Face & Generative AI</span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers & Generative AI</span>
                 </div>
                 <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </summary>
@@ -263,12 +263,12 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 7 – Lab 1: LeNet-5 CNN (Keras)</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 7 / Lab 1: OpenCV Vision</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="mark-done-btn" data-page-id="module-07-Week_7_Lab_1_LeNet_Keras.html" type="button"></button>
+                    <button id="mark-done-btn" data-page-id="module-07-Module_7_Lab_1_OpenCV_Vision.html" type="button"></button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         <span>PDF</span>
@@ -295,101 +295,189 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 5</span>
                 <span class="text-xs font-medium text-slate-300">05–09 Apr 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 7 – Lab 1: LeNet-5 CNN (Keras)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 7 – Lab 1: Computer Vision Foundations with OpenCV</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">BGR/HSV color spaces, morphological filtering, contour centroid tracking, Canny edges & reusable drone HUD toolkit.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
-        <a href="Module_7_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_7_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_7_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_7_Lab_1_LeNet_Keras.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Module 7 – Lab 1: LeNet-5 CNN (Keras)</a>
+        <a href="Module_7_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_7_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_7_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_7_Lab_1_OpenCV_Vision.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 1: OpenCV Vision</a><a href="Module_7_Lab_2_YOLOv8_Detection.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: YOLOv8 Detection</a>
     </div>
-</div><div class="not-prose mb-8 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-primary text-white border border-secondary/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+</div>
+<div class="not-prose mb-8 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-primary text-white border border-secondary/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
     <div class="flex items-start gap-3">
         <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
         <div>
             <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
-            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Download locally or launch immediately in Google Colab with zero local GPU required.</p>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Run image &amp; Colab cells online, or download <code>.ipynb</code> to run live webcam tracking locally and reuse in Module 10's PySimVerse drone lab.</p>
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
-        <a href="Module_7_Lab_1_LeNet.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
-        <a href="#" data-colab-path="modules/module-07/Module_7_Lab_1_LeNet.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+        <a href="Module_7_Lab_1_OpenCV_Vision.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="#" data-colab-path="modules/module-07/Module_7_Lab_1_OpenCV_Vision.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+    </div>
+</div>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300">
+    <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+    <div class="flex-1 text-sm md:text-base">
+        <strong>Lab Goal &amp; Drone Simulation Continuity</strong><br />
+        Build a reusable <strong>OpenCV Computer Vision Toolkit</strong> (<code>drone_vision_utils.py</code>) covering color spaces (BGR &rarr; RGB / HSV), Gaussian denoising, morphological filtering, contour centroid tracking, Canny edge detection, and pilot HUD overlays. <strong>Keep this file!</strong> You will directly import and reuse these exact OpenCV functions in <strong>Module 10 – Lab 5 (PySimVerse 3D Drone Simulation)</strong> to steer a simulated UAV toward targets and landing pads!
     </div>
 </div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Lab Goal</strong><br />
-Implement the foundational LeNet-5 Convolutional Neural Network (CNN) to recognize handwritten digits using TensorFlow and Keras, and export the model for Edge deployment.</div></div>
+<h2>Part 1: Target Centroid &amp; UAV Visual-Servoing Math (Live In-Browser Demo)</h2>
+<p>Before opening your webcam, click <strong>&#9654; Run</strong> to verify how a detected binary mask yields a target centroid <code>(cx, cy)</code> and proportional steering errors <code>(err_x, err_y)</code> relative to the drone camera center:</p>
 
-<hr />
-<h2>1. Setup and Load Data</h2>
-<p>Unlike raw algorithms where we used 1D rows for features, a CNN requires spatial dimensions. We load the MNIST dataset and reshape the 28x28 arrays into 3D tensors: <code>[Height=28, Width=28, Channels=1]</code>.</p>
-<pre><code class="language-python">import tensorflow as tf
-from tensorflow.keras import layers, models, datasets
+<pre><code class="language-python">import numpy as np
 
-# Load MNIST dataset
-(train_images, train_labels), (test_images, test_labels) = datasets.mnist.load_data()
+# Live In-Browser Demo: Compute target centroid & drone visual-servoing steering error (dx, dy)
+# This exact math powers our OpenCV landing-pad / marker tracker in Module 10 PySimVerse!
+frame_h, frame_w = 480, 640
+deadzone = 30  # pixels around image center considered "LOCKED ON TARGET"
 
-# Reshape to include the Channel dimension (Channel-Last format for TF)
-train_images = train_images.reshape((60000, 28, 28, 1)) / 255.0
-test_images = test_images.reshape((10000, 28, 28, 1)) / 255.0
+# Simulated binary mask of a detected landing pad centered around (x=420, y=190)
+mask = np.zeros((frame_h, frame_w), dtype=np.uint8)
+mask[160:220, 380:460] = 255
 
-print(f"Train Data Shape: {train_images.shape}")
+ys, xs = np.where(mask > 0)
+cx, cy = int(xs.mean()), int(ys.mean())
+err_x = cx - (frame_w // 2)  # +right, -left
+err_y = (frame_h // 2) - cy  # +up (ascend), -down (descend)
+
+yaw_cmd = "RIGHT" if err_x > deadzone else ("LEFT" if err_x < -deadzone else "CENTER")
+alt_cmd = "ASCEND" if err_y > deadzone else ("DESCEND" if err_y < -deadzone else "HOLD")
+
+print(f"Target Centroid : ({cx}, {cy}) | Frame Center : ({frame_w//2}, {frame_h//2})")
+print(f"Steering Error  : err_x={err_x:+d} px, err_y={err_y:+d} px")
+print(f"UAV Command     : Yaw={yaw_cmd} | Altitude={alt_cmd}")
 </code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>What just happened?</strong> The MNIST dataset was downloaded automatically and split into 60,000 training and 10,000 test images. The <code>.reshape(..., 1)</code> adds the <strong>Channel dimension</strong> that Keras's <code>Conv2D</code> layer expects — a grayscale image has 1 channel. Dividing by <code>255.0</code> normalises pixel values from the range [0–255] to [0–1], which greatly stabilises gradient descent.</div></div>
 
-<hr />
-<h2>2. Building LeNet-5</h2>
-<p>The LeNet-5 architecture alternates between <strong>Convolutional Layers</strong> (to extract features) and <strong>Pooling Layers</strong> (to compress spatial resolution), followed by <strong>Dense Layers</strong> for the final classification.</p>
-<pre><code class="language-python">model = models.Sequential([
-    # Block 1: Feature Extraction
-    layers.Conv2D(6, kernel_size=(5, 5), activation='relu', input_shape=(28, 28, 1), padding='same'),
-    layers.MaxPooling2D(pool_size=(2, 2)),
-    
-    # Block 2: Feature Extraction
-    layers.Conv2D(16, kernel_size=(5, 5), activation='relu'),
-    layers.MaxPooling2D(pool_size=(2, 2)),
-    
-    # Flatten and Classify
-    layers.Flatten(),
-    layers.Dense(120, activation='relu'),
-    layers.Dense(84, activation='relu'),
-    layers.Dense(10, activation='softmax')
-])
+<h2>Part 2: Install OpenCV &amp; Build Reusable <code>drone_vision_utils.py</code></h2>
+<p>Install OpenCV in your Python virtual environment (<code>pip install opencv-python numpy</code>), then save the modular library below as <code>drone_vision_utils.py</code>. Notice why we convert <strong>BGR &rarr; HSV</strong>: HSV separates color hue (H) from lighting brightness (V), making outdoor drone/factory marker tracking far more stable under shadows than raw BGR!</p>
 
-model.summary()
+<pre data-no-run="hardware"><code class="language-python"># drone_vision_utils.py — SAVE THIS MODULE! You will import it again in Module 10 (PySimVerse Drone Lab)!
+import cv2
+import numpy as np
+
+def preprocess_frame(frame, width=640, height=480):
+    """Resize, denoise with Gaussian blur, and convert BGR -> HSV for robust color tracking."""
+    resized = cv2.resize(frame, (width, height))
+    blurred = cv2.GaussianBlur(resized, (5, 5), 0)
+    hsv = cv2.cvtColor(blurred, cv2.COLOR_BGR2HSV)
+    return resized, hsv
+
+def detect_color_target(hsv_frame, lower_hsv, upper_hsv, min_area=600):
+    """Find the largest color-matched contour (e.g., landing pad or marker) and return box + centroid."""
+    mask = cv2.inRange(hsv_frame, np.array(lower_hsv), np.array(upper_hsv))
+    # Morphological open/close removes salt-and-pepper noise and fills holes
+    kernel = np.ones((5, 5), np.uint8)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_OPEN, kernel)
+    mask = cv2.morphologyEx(mask, cv2.MORPH_CLOSE, kernel)
+
+    contours, _ = cv2.findContours(mask, cv2.RETR_EXTERNAL, cv2.CHAIN_APPROX_SIMPLE)
+    if not contours:
+        return None, mask
+
+    largest = max(contours, key=cv2.contourArea)
+    area = cv2.contourArea(largest)
+    if area < min_area:
+        return None, mask
+
+    x, y, w, h = cv2.boundingRect(largest)
+    cx, cy = x + w // 2, y + h // 2
+    return {"bbox": (x, y, w, h), "centroid": (cx, cy), "area": float(area)}, mask
+
+def compute_steering_error(cx, cy, frame_w, frame_h, deadzone=30):
+    """Convert target pixel centroid into proportional drone steering offsets & discrete commands."""
+    err_x = cx - (frame_w // 2)   # +right, -left
+    err_y = (frame_h // 2) - cy   # +up, -down
+    yaw_cmd = "YAW_RIGHT" if err_x > deadzone else ("YAW_LEFT" if err_x < -deadzone else "LOCKED_X")
+    alt_cmd = "ASCEND" if err_y > deadzone else ("DESCEND" if err_y < -deadzone else "LOCKED_Y")
+    return err_x, err_y, yaw_cmd, alt_cmd
+
+def draw_drone_hud(frame, target, fps=0.0, deadzone=30):
+    """Overlay pilot crosshair, deadzone box, target bounding box, steering vector & FPS."""
+    h, w = frame.shape[:2]
+    cx_f, cy_f = w // 2, h // 2
+    # Center deadzone rectangle
+    cv2.rectangle(frame, (cx_f - deadzone, cy_f - deadzone),
+                  (cx_f + deadzone, cy_f + deadzone), (255, 255, 0), 1)
+    cv2.drawMarker(frame, (cx_f, cy_f), (255, 255, 0), cv2.MARKER_CROSS, 16, 1)
+
+    if target is not None:
+        x, y, bw, bh = target["bbox"]
+        tx, ty = target["centroid"]
+        err_x, err_y, yaw_cmd, alt_cmd = compute_steering_error(tx, ty, w, h, deadzone)
+        cv2.rectangle(frame, (x, y), (x + bw, y + bh), (0, 255, 0), 2)
+        cv2.circle(frame, (tx, ty), 6, (0, 0, 255), -1)
+        cv2.arrowedLine(frame, (cx_f, cy_f), (tx, ty), (0, 165, 255), 2)
+        cv2.putText(frame, f"CMD: {yaw_cmd} | {alt_cmd} (dx={err_x:+d}, dy={err_y:+d})",
+                    (12, 30), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 255, 0), 2)
+    else:
+        cv2.putText(frame, "STATUS: SEARCHING FOR TARGET...", (12, 30),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.62, (0, 165, 255), 2)
+
+    cv2.putText(frame, f"OpenCV HUD | {fps:.1f} FPS", (12, h - 14),
+                cv2.FONT_HERSHEY_SIMPLEX, 0.55, (255, 255, 255), 1)
+    return frame
 </code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Observation:</strong> Look at the summary output. Notice how the height and width decrease after Pooling, but the number of filters increases after Convolution. The Flatten layer reshapes the 3D tensor back into a 1D vector for the Dense layer.</div></div>
 
-<hr />
-<h2>3. Compiling and Training</h2>
-<p>Thanks to the high-level Keras API, training this complex neural network requires only two functional calls.</p>
-<pre><code class="language-python">model.compile(optimizer='adam',
-              loss='sparse_categorical_crossentropy',
-              metrics=['accuracy'])
+<h2>Part 3: Live Webcam Target Tracker &amp; Canny Edge Inspector</h2>
+<p>Save the runner script below as <code>run_opencv_tracker.py</code> in the same folder as <code>drone_vision_utils.py</code>. Hold a blue card, bottle cap, or marker in front of your camera and watch the steering vector arrow, deadzone box, HSV mask, and Canny edge map respond in real time:</p>
 
-history = model.fit(train_images, train_labels, epochs=5, 
-                    validation_data=(test_images, test_labels))
+<pre data-no-run="hardware"><code class="language-python"># run_opencv_tracker.py — Live Webcam Target & Edge Inspector (reuses drone_vision_utils.py)
+import cv2
+import time
+from drone_vision_utils import preprocess_frame, detect_color_target, draw_drone_hud
+
+# HSV thresholds for a bright BLUE or GREEN test object / landing pad (tune for your room lighting!)
+LOWER_BLUE = (95, 100, 70)
+UPPER_BLUE = (130, 255, 255)
+
+cap = cv2.VideoCapture(0)
+print("[OpenCV Lab 1] Hold a blue object/marker in front of the webcam. Press 'q' to quit.")
+
+while cap.isOpened():
+    t0 = time.perf_counter()
+    ret, raw_frame = cap.read()
+    if not ret:
+        break
+
+    # 1. Preprocess & HSV color tracking
+    frame, hsv = preprocess_frame(raw_frame, 640, 480)
+    target, mask = detect_color_target(hsv, LOWER_BLUE, UPPER_BLUE, min_area=800)
+
+    # 2. Canny edge map (useful for landing-pad border & solar-panel frame inspection)
+    gray = cv2.cvtColor(frame, cv2.COLOR_BGR2GRAY)
+    edges = cv2.Canny(gray, threshold1=60, threshold2=150)
+
+    fps = 1.0 / max(time.perf_counter() - t0, 1e-4)
+    hud = draw_drone_hud(frame.copy(), target, fps=fps, deadzone=35)
+
+    cv2.imshow("Module 7 Lab 1: Drone Vision HUD (OpenCV)", hud)
+    cv2.imshow("HSV Binary Mask", mask)
+    cv2.imshow("Canny Edges", edges)
+
+    if cv2.waitKey(1) & 0xFF == ord("q"):
+        break
+
+cap.release()
+cv2.destroyAllWindows()
 </code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Expected Result:</strong> By Epoch 5 you should see both <em>Training Accuracy</em> and <em>Validation Accuracy</em> above <strong>98%</strong>. If they diverge widely (training high, validation low) the model is overfitting — try adding a <code>layers.Dropout(0.3)</code> layer before <code>Flatten</code>. <code>sparse_categorical_crossentropy</code> is used instead of standard categorical cross-entropy because our labels are plain integers (0–9) rather than one-hot vectors.</div></div>
 
-<hr />
-<h2>4. Edge Export for Jetson</h2>
-<p>Embedded systems like the Nvidia Jetson Orin Nano require optimized models. We use <code>TFLiteConverter</code> to convert our weighty floating-point CNN into a lean TensorFlow Lite model.</p>
-<pre><code class="language-python"># Convert the model
-converter = tf.lite.TFLiteConverter.from_keras_model(model)
-tflite_model = converter.convert()
+<div class="p-4 my-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-l-4 border-sky-500 text-sm">
+    <strong>Bridge to Module 10 (PySimVerse Drone Simulation):</strong> In Module 10 Lab 5, you will swap <code>cap.read()</code> for PySimVerse's simulated drone camera frame and pass <code>err_x</code> / <code>err_y</code> directly into flight-control velocity commands—turning today's OpenCV lab into an autonomous visual-servoing UAV!
+</div>
 
-# Save the model to disk
-with open('lenet_mnist.tflite', 'wb') as f:
-    f.write(tflite_model)
-
-print("Export Complete! Transfer lenet_mnist.tflite to your Jetson.")
-</code></pre>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Why TFLite?</strong> A standard Keras <code>.h5</code> or <code>SavedModel</code> contains the full training graph, Python runtime dependencies, and large buffers — far too heavy for an embedded board. <code>TFLiteConverter</code> strips all of that away and serialises only the <strong>inference graph</strong> in a flat-buffer format that runs natively on the Jetson CUDA engine and Arm CPU at near-zero overhead. Transfer <code>lenet_mnist.tflite</code> to the Jetson together with <code>Week_7_Jetson_Inference.py</code> and run it there.</div></div>
+<h2>Part 4: Lab Deliverables (Contributes to Assignment 2 Part A)</h2>
+<ul>
+    <li><strong>Live HUD Tracking Screenshots:</strong> Capture two screenshots of the OpenCV HUD: (1) target off-center showing steering arrow &amp; <code>YAW_LEFT / YAW_RIGHT</code> command, and (2) target centered inside the yellow deadzone showing <code>LOCKED_X | LOCKED_Y</code>, alongside the HSV mask and Canny edges window.</li>
+    <li><strong>Color-Space Calibration Experiment:</strong> Modify <code>LOWER_BLUE / UPPER_BLUE</code> to track a second color (e.g., bright orange or green) and record the exact HSV bounds you tuned.</li>
+    <li><strong>Engineering Reflection:</strong> Explain (a) why OpenCV defaults to <strong>BGR</strong> and what goes wrong if you pass raw BGR frames to an RGB-trained CNN without converting, and (b) why <strong>HSV + morphological opening</strong> outperforms raw RGB thresholding under changing indoor/outdoor lighting.</li>
+</ul>
 
 <div class="mt-8 flex justify-center">
-    <a href="Module_7_Student_Notes.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 shadow-sm transition-colors">
-        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m7 7l-7-7 7-7"></path></svg>
-        Back to Student Notes
+    <a href="Module_7_Lab_2_YOLOv8_Detection.html" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 shadow-sm transition-colors no-underline">
+        Next: Lab 2 (Real-Time Object Detection with YOLOv8) &rarr;
     </a>
 </div>
                 </article>
