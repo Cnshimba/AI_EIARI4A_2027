@@ -319,10 +319,10 @@
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 2</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">BlueOS + ArduPilot / ArduRover</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">MAVLink + ArduPilot SITL / BlueOS</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Lab 2: BlueOS MAVLink2REST Closed-Loop PID Tracker (Drone &amp; Rover)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Build a safe Docker-ready visual-servoing extension that converts Module 7 OpenCV/YOLO detections into MAVLink2REST velocity commands with 10 Hz watchdogs and geofences.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 2: BlueOS &amp; MAVLink Closed-Loop PID Tracker (Drone &amp; Rover)</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Compute exact MAVLink NED bitmasks (<code>1479</code> &amp; <code>3527</code>), implement practical PID tracking for Drone &amp; ArduRover (track width $T$), emit genuine MAVLink RTL/HOLD geofence commands &amp; test progressively via SITL.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
@@ -330,41 +330,61 @@
     </div>
 </div>
 
-<div class="not-prose mb-6 flex flex-wrap items-center gap-3 p-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700">
-    <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.ipynb" target="_blank" rel="noopener" class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-[#F9AB00] hover:bg-amber-500 text-slate-950 font-bold text-xs shadow-sm no-underline">
-        <span>&#9654; Open Lab 2 in Google Colab</span>
-    </a>
-    <a href="Module_12_Lab_2_BlueOS_MAVLink_Control.ipynb" download class="inline-flex items-center gap-2 px-4 py-2 rounded-lg bg-primary hover:bg-blue-900 text-white font-semibold text-xs shadow-sm no-underline">
-        <span>&#8681; Download .ipynb Notebook</span>
-    </a>
-    <span class="text-xs text-slate-500 dark:text-slate-400">Runs 100% interactively in browser (Pyodide), Colab, or live against a BlueOS Companion Computer!</span>
+<div class="not-prose mb-8 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-primary text-white border border-secondary/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
+        <div>
+            <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Validate MAVLink payloads, NED geofences, and SITL fault injection interactively in Colab or locally.</p>
+        </div>
+    </div>
+    <div class="flex flex-wrap gap-2 flex-shrink-0">
+        <a href="Module_12_Lab_2_BlueOS_MAVLink_Control.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+    </div>
 </div>
 
-<h2>1. Lab Objectives &amp; Hardware Decoupling</h2>
+<h2>1. Safe Progressive Testing Sequence (Never Jump Straight to Armed Hardware!)</h2>
+<p>Before ever commanding a physical drone or rover, robotics engineers follow a strict six-step verification ladder:</p>
+<ol>
+    <li><strong>Offline Payload Generation:</strong> Build <code>SET_POSITION_TARGET_LOCAL_NED</code> and <code>COMMAND_LONG</code> (RTL/HOLD) messages in Python.</li>
+    <li><strong>Schema &amp; Bitmask Validation:</strong> Verify NED axis signs ($+z$ = DOWN), <code>type_mask</code> bit calculations, and velocity saturation limits.</li>
+    <li><strong>Read Simulated Telemetry:</strong> Poll <code>HEARTBEAT</code> (armed/mode), <code>VFR_HUD</code>, and <code>LOCAL_POSITION_NED</code> from ArduPilot SITL (or BlueOS MAVLink Inspector).</li>
+    <li><strong>Command ArduPilot SITL:</strong> Fly/drive your closed-loop tracker against simulated vehicle physics.</li>
+    <li><strong>Inject Safety Faults:</strong> Simulate RC mode switch to <code>LOITER</code>/<code>HOLD</code>, stale camera watchdogs (&gt;500 ms), disarmed state, and NED geofence breaches.</li>
+    <li><strong>Supervised Physical Testing:</strong> Only after 100% pass rate in SITL, test on physical hardware with an RC safety pilot ready to override!</li>
+</ol>
+
+<h2>2. Part A: Exact MAVLink <code>type_mask</code> Bitmasks &amp; Real RTL/HOLD Payloads</h2>
+<p>In MAVLink's <code>SET_POSITION_TARGET_LOCAL_NED</code>, setting a bit to <code>1</code> tells ArduPilot to <strong>IGNORE</strong> that field (keeping Bit 9 <code>FORCE_SET = 0</code>!):</p>
 <ul>
-    <li>Parse live ArduPilot/ArduRover telemetry via <strong>BlueOS MAVLink2REST</strong> JSON structures (and map the exact same topic flow to <strong>Zenoh / ROS 2</strong>).</li>
-    <li>Reuse your <strong>Module 7</strong> OpenCV/YOLOv8 bounding-box centroid helper to compute normalized pixel error $(e_x, e_y)$ and box scale error.</li>
-    <li>Generate clamped body-frame velocities $(v_x, v_y, v_z, \dot{\psi})$ for an <strong>Aerial Drone (ArduCopter)</strong> and differential wheel speeds $(v_L, v_R)$ for a <strong>Ground Rover (ArduRover)</strong>.</li>
-    <li>Construct valid MAVLink <code>SET_POSITION_TARGET_LOCAL_NED</code> payloads gated by <strong>Mode-Based Handoff (<code>GUIDED</code> only)</strong>, a <strong>10 Hz Watchdog Timeout</strong>, and a <strong>3D Geofence</strong>.</li>
+    <li><strong><code>1479</code> (<code>0b010111000111</code>):</strong> Ignore position (bits 0,1,2), accel (bits 6,7,8), and yaw angle (bit 10) &rarr; commands <strong><code>vx, vy, vz, yaw_rate</code></strong>.</li>
+    <li><strong><code>3527</code> (<code>0b110111000111</code>):</strong> Also ignore yaw rate (bit 11 = 2048) &rarr; commands <strong><code>vx, vy, vz</code> ONLY</strong>! <em>(Check: $1479 + 2048 = 3527$; never set bit 9 = 512!)</em></li>
 </ul>
 
-<h2>2. Part A: BlueOS MAVLink2REST Payload Builder &amp; Velocity Bitmask</h2>
-<p>When commanding pure velocities via <code>SET_POSITION_TARGET_LOCAL_NED</code>, ArduPilot requires setting the <code>type_mask</code> bitmask to <strong>ignore position &amp; acceleration</strong> fields and <strong>accept only $(v_x, v_y, v_z, \dot{\psi})$</strong>: bitmask <code>0b0000010111000111 = 1479</code> (or <code>0b0000111111000111 = 4039</code> without yaw rate). Click <strong>&#9654; Run</strong> to test the complete payload builder and safety gate right in your browser:</p>
+<p>Click <strong>&#9654; Run</strong> to calculate both bitmasks from first principles and generate BOTH a velocity payload AND a genuine MAVLink <strong>Return-To-Launch (<code>MAV_CMD_NAV_RETURN_TO_LAUNCH</code> = cmd 20)</strong> payload for geofence enforcement:</p>
 
-<pre><code class="language-python">import json, math
+<pre><code class="language-python">import json
 
-def build_mavlink_velocity_payload(vx, vy, vz, yaw_rate, v_max=1.5):
-    """Builds a BlueOS MAVLink2REST SET_POSITION_TARGET_LOCAL_NED payload (GUIDED mode)."""
+def calc_type_mask(ignore_bits):
+    """Computes MAVLink POSITION_TARGET_TYPEMASK from ignored bit indices (Bit 9 FORCE_SET kept 0!)."""
+    assert 9 not in ignore_bits, "Bit 9 is FORCE_SET (not an ignore bit) — keep it 0!"
+    return sum(1 << b for b in ignore_bits)
+
+MASK_VEL_YAWRATE = calc_type_mask([0, 1, 2, 6, 7, 8, 10])      # 1479: vx, vy, vz, yaw_rate
+MASK_VEL_ONLY    = calc_type_mask([0, 1, 2, 6, 7, 8, 10, 11])  # 3527: vx, vy, vz only
+print(f"Verified Bitmasks -> VEL+YAWRATE={MASK_VEL_YAWRATE} (0b{MASK_VEL_YAWRATE:012b}) | VEL_ONLY={MASK_VEL_ONLY} (0b{MASK_VEL_ONLY:012b})")
+
+def build_ned_velocity_payload(vx, vy, vz, yaw_rate=0.0, use_yaw_rate=True, v_max=1.5):
+    """Builds a Body-Relative NED velocity payload (+X=Forward, +Y=Right, +Z=DOWN)."""
     clamp = lambda v: round(max(-v_max, min(v_max, float(v))), 3)
     return {
         "header": {"system_id": 255, "component_id": 190, "sequence": 0},
         "message": {
             "type": "SET_POSITION_TARGET_LOCAL_NED",
-            "time_boot_ms": 0,
-            "target_system": 1,
-            "target_component": 1,
+            "time_boot_ms": 0, "target_system": 1, "target_component": 1,
             "coordinate_frame": {"type": "MAV_FRAME_BODY_OFFSET_NED"},
-            "type_mask": {"bits": 1479},  # Use vx, vy, vz, yaw_rate ONLY
+            "type_mask": {"bits": MASK_VEL_YAWRATE if use_yaw_rate else MASK_VEL_ONLY},
             "x": 0.0, "y": 0.0, "z": 0.0,
             "vx": clamp(vx), "vy": clamp(vy), "vz": clamp(vz),
             "afx": 0.0, "afy": 0.0, "afz": 0.0,
@@ -372,90 +392,116 @@ def build_mavlink_velocity_payload(vx, vy, vz, yaw_rate, v_max=1.5):
         },
     }
 
-payload = build_mavlink_velocity_payload(vx=0.95, vy=-2.4, vz=0.0, yaw_rate=0.35)
-print("Clamped MAVLink2REST Payload:")
-print(json.dumps(payload["message"], indent=2))
+def build_geofence_rtl_command(vehicle="drone"):
+    """Builds an ACTUAL MAVLink COMMAND_LONG payload triggering RTL (drone) or HOLD mode (rover)."""
+    if vehicle == "drone":
+        return {"message": {"type": "COMMAND_LONG", "target_system": 1, "target_component": 1,
+                            "command": {"type": "MAV_CMD_NAV_RETURN_TO_LAUNCH", "id": 20}, "confirmation": 0}}
+    return {"message": {"type": "COMMAND_LONG", "target_system": 1, "target_component": 1,
+                        "command": {"type": "MAV_CMD_DO_SET_MODE", "id": 176}, "param1": 1, "param2": 4}}  # Rover HOLD
+
+print("\nVelocity Payload:", json.dumps(build_ned_velocity_payload(0.95, 0.0, -0.4, 0.35)["message"], indent=2))
+print("\nGeofence RTL Command:", json.dumps(build_geofence_rtl_command("drone")["message"], indent=2))
 </code></pre>
 
-<h2>3. Part B: Closed-Loop Visual Servoing Simulator (Drone &amp; ArduRover)</h2>
-<p>Below we reuse the Module 7 bounding-box output <code>(x1, y1, x2, y2)</code> on a 640&times;480 RTSP camera stream from BlueOS Video Streams to drive BOTH a hovering quadcopter and a differential-drive ArduRover (wheelbase $L = 0.40\text{ m}$), guarded by Mode-Based Handoff, a 500 ms Watchdog, and a 50 m Geofence. Click <strong>&#9654; Run</strong> to execute the full safety-verified mission log:</p>
+<h2>3. Part B: Closed-Loop NED Visual Servoing, Track-Width Rover &amp; Fault Injection</h2>
+<p>Below we simulate our <strong>Drone-Tracking-Rover</strong> controller in consistent <strong>Local NED</strong> coordinates (<code>pos_ned = (north, east, down)</code> where altitude is <code>alt = -down</code>), using <strong>track width $T = 0.40$ m</strong> for the differential-drive ArduRover, checking <strong>armed state + GUIDED mode + 500 ms application watchdog + COMMAND_ACK</strong>, and issuing a real MAVLink RTL/HOLD command on geofence breach! Click <strong>&#9654; Run</strong>:</p>
 
 <pre><code class="language-python">import math
 import numpy as np
 
-class BlueOSSafetyController:
-    def __init__(self, img_w=640, img_h=480, kp=1.6, v_max=1.5, max_radius=50.0, max_alt=25.0, watchdog_ms=500):
+class AutonomousSafetyController:
+    def __init__(self, img_w=640, img_h=480, kp=1.6, v_max=1.5, max_radius=50.0, max_alt=25.0, app_watchdog_ms=500, track_width_m=0.40):
         self.img_w, self.img_h = img_w, img_h
         self.kp, self.v_max = kp, v_max
-        self.max_radius, self.max_alt, self.watchdog_ms = max_radius, max_alt, watchdog_ms
+        self.max_radius, self.max_alt = max_radius, max_alt
+        self.app_watchdog_ms = app_watchdog_ms  # Application-level watchdog (distinct from ArduPilot ~3s Guided timeout!)
+        self.track_width_m = track_width_m      # Lateral distance between left & right rover wheels
 
     def bbox_to_error(self, bbox):
         x1, y1, x2, y2 = bbox
         cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
         ex = (cx - self.img_w / 2.0) / (self.img_w / 2.0)
         ey = (cy - self.img_h / 2.0) / (self.img_h / 2.0)
-        area_ratio = ((x2 - x1) * (y2 - y1)) / (self.img_w * self.img_h)
-        return ex, ey, area_ratio
+        area = ((x2 - x1) * (y2 - y1)) / (self.img_w * self.img_h)
+        return ex, ey, area
 
-    def step_safety_gate(self, mode, dt_ms, pos_enu, bbox, vehicle="drone"):
-        x, y, alt = pos_enu
-        # 1. Mode-Based Handoff + 2. Watchdog + 3. Geofence
+    def step(self, armed, mode, telem_age_ms, pos_ned, bbox, vehicle="drone"):
+        north, east, down = pos_ned
+        alt = -down  # NED convention: +down is downward, so altitude above home = -down!
+
+        # 1. Pre-flight / Runtime Authority Gates
+        if not armed:
+            return {"status": "DISARMED_BLOCK", "mavlink_action": "NONE"}
         if mode != "GUIDED":
-            return {"status": "OVERRIDE_RC", "reason": f"Mode={mode}", "cmd": (0.0, 0.0, 0.0, 0.0)}
-        if dt_ms > self.watchdog_ms:
-            return {"status": "WATCHDOG_HOLD", "reason": f"Stale {dt_ms}ms", "cmd": (0.0, 0.0, 0.0, 0.0)}
-        if math.hypot(x, y) > self.max_radius or (vehicle == "drone" and alt > self.max_alt):
-            return {"status": "GEOFENCE_RTL", "reason": f"Pos={pos_enu}", "cmd": (0.0, 0.0, 0.0, 0.0)}
+            return {"status": "RC_MODE_OVERRIDE", "reason": f"Mode={mode}", "mavlink_action": "YIELD_TO_PILOT"}
+        if telem_age_ms > self.app_watchdog_ms:
+            return {"status": "APP_WATCHDOG_HOLD", "reason": f"Stale {telem_age_ms}ms > {self.app_watchdog_ms}ms",
+                    "mavlink_action": "SET_POSITION_TARGET_LOCAL_NED(vx=0,vy=0,vz=0)"}
 
+        # 2. NED Cylindrical Geofence -> Emit ACTUAL MAVLink RTL / HOLD command!
+        if math.hypot(north, east) > self.max_radius or (vehicle == "drone" and alt > self.max_alt):
+            cmd = "MAV_CMD_NAV_RETURN_TO_LAUNCH" if vehicle == "drone" else "MAV_CMD_DO_SET_MODE(HOLD)"
+            return {"status": "GEOFENCE_BREACH", "ned_alt": alt, "mavlink_action": f"COMMAND_LONG({cmd})"}
+
+        # 3. Closed-Loop IBVS with 0.05 Deadband
         ex, ey, area = self.bbox_to_error(bbox)
+        ex = 0.0 if abs(ex) <= 0.05 else ex
+        ey = 0.0 if abs(ey) <= 0.05 else ey
         vx = float(np.clip(self.kp * (0.12 - area) * 4.0, -self.v_max, self.v_max))
         yaw_rate = float(np.clip(self.kp * ex, -0.8, 0.8))
 
         if vehicle == "rover":
-            L = 0.40  # Differential-drive wheelbase (m)
-            v_left = round(vx - 0.5 * L * yaw_rate, 3)
-            v_right = round(vx + 0.5 * L * yaw_rate, 3)
-            return {"status": "GUIDED_OK", "rover_wheels": (v_left, v_right), "cmd": (round(vx, 3), 0.0, 0.0, round(yaw_rate, 3))}
-        vz = float(np.clip(self.kp * ey, -0.8, 0.8))
-        return {"status": "GUIDED_OK", "cmd": (round(vx, 3), 0.0, round(vz, 3), round(yaw_rate, 3))}
+            T = self.track_width_m
+            v_l = round(vx - 0.5 * T * yaw_rate, 3)
+            v_r = round(vx + 0.5 * T * yaw_rate, 3)
+            return {"status": "GUIDED_OK", "ack": "MAV_RESULT_ACCEPTED",
+                    "rover_wheels_mps": (v_l, v_r), "cmd_body_ned": (round(vx, 3), 0.0, 0.0, round(yaw_rate, 3))}
 
-ctrl = BlueOSSafetyController()
-scenarios = [
-    ("Drone Normal Tracking",    "GUIDED", 50,  (12, 8, 10),  (410, 180, 510, 280), "drone"),
-    ("Rover Corridor Tracking",  "GUIDED", 60,  (15, 5, 0),   (390, 200, 490, 320), "rover"),
-    ("Watchdog Freeze (720ms)",  "GUIDED", 720, (12, 8, 10),  (410, 180, 510, 280), "drone"),
-    ("Pilot RC Switch->LOITER",  "LOITER", 45,  (12, 8, 10),  (410, 180, 510, 280), "drone"),
-    ("Geofence Breach (r=58m)",  "GUIDED", 50,  (40, 42, 10), (410, 180, 510, 280), "drone"),
+        # In Body NED, target below image center (+ey) means descend (+vz)
+        vz = float(np.clip(self.kp * ey, -0.8, 0.8))
+        return {"status": "GUIDED_OK", "ack": "MAV_RESULT_ACCEPTED",
+                "cmd_body_ned": (round(vx, 3), 0.0, round(vz, 3), round(yaw_rate, 3))}
+
+ctrl = AutonomousSafetyController()
+tests = [
+    ("Drone Track (NED z=-10m)", True,  "GUIDED", 50,  (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("Rover Track (T=0.40m)",    True,  "GUIDED", 60,  (15, 5, 0),    (390, 200, 490, 320), "rover"),
+    ("Vehicle Disarmed",         False, "GUIDED", 40,  (0, 0, 0),     (410, 180, 510, 280), "drone"),
+    ("App Watchdog (720ms)",     True,  "GUIDED", 720, (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("RC Switch -> LOITER",      True,  "LOITER", 45,  (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("NED Fence Breach (r=58m)", True,  "GUIDED", 50,  (40, 42, -10), (410, 180, 510, 280), "drone"),
 ]
-for name, mode, dt_ms, pos, bbox, veh in scenarios:
-    res = ctrl.step_safety_gate(mode, dt_ms, pos, bbox, veh)
-    print(f"[{name:24s}] -> {res}")
+for name, *args in tests:
+    print(f"[{name:25s}] -> {ctrl.step(*args)}")
 </code></pre>
 
-<h2>4. Part C: Deploying as a Dockerized BlueOS Extension (Live Hardware Reference)</h2>
-<p>When deploying onto a physical BlueOS companion computer (Raspberry Pi 5 / Jetson), wrap your Python control script in a minimal <code>Dockerfile</code> and enable the BlueOS Zenoh or MAVLink2REST endpoint:</p>
+<h2>4. Part C: Verifying BlueOS MAVLink2REST Endpoints &amp; SITL Integration</h2>
+<p>Before running live HTTP requests against ArduPilot SITL or a BlueOS companion computer, always confirm the exact active REST endpoint in the <strong>BlueOS MAVLink Inspector</strong> (on modern BlueOS versions, MAVLink2REST is proxied under <code>http://blueos.local/mavlink2rest/mavlink/...</code> or directly on port <code>6040</code> depending on your Docker/host configuration):</p>
 
-<pre data-no-run="hardware"><code class="language-python"># Live Hardware POST snippet (inside Dockerized BlueOS Extension container)
-# Uses host networking (--net=host) to reach BlueOS MAVLink2REST on localhost:6040
-import time, requests
+<pre data-no-run="hardware"><code class="language-python"># Live SITL / BlueOS MAVLink2REST Reference (run ONLY after Step 1-2 offline verification!)
+import requests
 
-ENDPOINT = "http://127.0.0.1:6040/mavlink"
-LOOP_HZ = 15.0  # Steady 15 Hz heartbeat keeps ArduPilot watchdog satisfied!
+# Verify your exact BlueOS version endpoint via BlueOS -> Tools -> MAVLink Inspector!
+MAV2REST_BASE = "http://blueos.local/mavlink2rest/mavlink"  # or "http://127.0.0.1:6040/mavlink"
 
-def send_guided_velocity(payload):
-    r = requests.post(ENDPOINT, json=payload, timeout=0.2)
+def read_heartbeat():
+    r = requests.get(f"{MAV2REST_BASE}/vehicles/1/components/1/messages/HEARTBEAT", timeout=0.5)
     r.raise_for_status()
+    return r.json()["message"]
 
-# Zenoh ROS 2 Bridge note (BlueOS 1.4+):
-# Subscribe to `rt/blueos/mavlink/vfr_hud` over Zenoh instead of raw DDS multicast
-# to stream telemetry reliably across noisy field Wi-Fi links!
+def post_mavlink_command(payload):
+    r = requests.post(MAV2REST_BASE, json=payload, timeout=0.3)
+    r.raise_for_status()
+    # Always verify COMMAND_ACK / vehicle state telemetry after sending mode or RTL commands!
+    return r.status_code
 </code></pre>
 
 <h2>5. Deliverables &amp; Sign-Off Checklist</h2>
 <ol>
-    <li>Complete and execute the notebook in Colab or Pyodide, demonstrating <strong>both</strong> Drone (<code>vx, vz, yaw_rate</code>) and ArduRover (<code>v_left, v_right</code>) closed-loop responses.</li>
-    <li>Submit a short engineering table comparing <strong>Onboard (Edge)</strong> vs. <strong>Offboard (Topside)</strong> latency and link-drop behavior for your chosen VUT industrial inspection scenario (e.g., solar farm, substation, or mine tunnel).</li>
-    <li>Verify that all three safety guardrails (<code>LOITER/HOLD</code> override, &gt;500 ms watchdog halt, and geofence trigger) return zero velocity commands with 100% pass rate.</li>
+    <li><strong>Bitmask Proof:</strong> Show your binary calculation proving why <code>1479</code> activates <code>(vx, vy, vz, yaw_rate)</code> and <code>3527</code> activates <code>(vx, vy, vz)</code> only (explaining why bit 9 must remain 0).</li>
+    <li><strong>Drone &amp; Rover Tracking Output:</strong> Execute the notebook demonstrating Body-NED drone tracking commands (noting $+z$ = DOWN) and ArduRover differential wheel speeds using track width $T$.</li>
+    <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's ~3 s Guided command timeout, and GCS/RC failsafes.</li>
 </ol>
 
 </article>

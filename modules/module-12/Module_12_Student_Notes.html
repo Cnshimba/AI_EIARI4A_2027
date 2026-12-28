@@ -322,167 +322,254 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 6, ELO 7</span>
                 <span class="text-xs font-medium text-slate-300">10–14 May 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Autonomous Drones &amp; Rovers: BlueOS, MAVLink &amp; Closed-Loop Control</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Decoupled ArduPilot/BlueOS robotics architecture, MAVLink2REST &amp; Zenoh/ROS 2 messaging, visual-servoing PID control, onboard vs. offboard trade-offs &amp; hardware safety guardrails.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Autonomous Drones &amp; Rovers: MAVLink, Visual Servoing &amp; Safety</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Decoupled ArduPilot &amp; companion-computer robotics (BlueOS/Linux), EKF sensor fusion, MAVLink NED control, object tracking, practical PID visual servoing, obstacle avoidance &amp; multi-layer safety.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
-        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_Drone_PySimVerse.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: Drone PySimVerse</a><a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: BlueOS & MAVLink</a>
+        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_Drone_PySimVerse.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: Drone PySimVerse</a><a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: BlueOS &amp; MAVLink</a>
     </div>
 </div>
 
-<h2>1. Turning Drones &amp; Rovers into Edge AI Platforms (ArduPilot + BlueOS)</h2>
-<p>In Module 10 you built milliwatt sensor intelligence on the ESP32-S3, and in Module 11 you scaled up to Raspberry Pi 5 gateways and TensorRT-accelerated Jetson vision. Now, in <strong>Module 12</strong>, we put Edge AI in motion inside physical and simulated <strong>autonomous aerial drones (ArduCopter)</strong> and <strong>autonomous ground rovers (ArduRover)</strong>.</p>
-<p>Turning a <strong>BlueOS-powered drone or rover</strong> into a safe Edge AI research platform comes down to one foundational robotics architecture principle: <strong>decoupling</strong>.</p>
+<h2>1. Learning Outcomes, Decoupled Robotics &amp; Running Case Study</h2>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 12 Learning Outcomes (NQF Level 7):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Distinguish cleanly between autopilot firmware (<strong>ArduPilot</strong>), companion-computer platforms (e.g., <strong>BlueOS</strong> or standard Linux), hardware (<strong>Raspberry Pi 5 / Jetson</strong>), communication protocols (<strong>MAVLink</strong>), and middleware (<strong>ROS 2 / Zenoh</strong>).</li>
+        <li>Explain how onboard <strong>Extended Kalman Filter (EKF)</strong> sensor fusion estimates vehicle state while AI models estimate visual scene semantics.</li>
+        <li>Construct valid MAVLink <code>SET_POSITION_TARGET_LOCAL_NED</code> payloads with accurate coordinate frames (Local NED vs. Body NED vs. ENU) and <code>type_mask</code> bitmasks.</li>
+        <li>Differentiate frame-by-frame object detection (<strong>YOLO</strong>) from multi-frame object tracking (<strong>ByteTrack / DeepSORT</strong>) and apply practical <strong>PID visual servoing</strong> (deadband, anti-windup, derivative filtering, target-loss handling).</li>
+        <li>Design layered safety guardrails separating <strong>AI application watchdogs</strong>, <strong>ArduPilot Guided command timeouts</strong>, <strong>vehicle failsafes</strong>, and <strong>RC mode-based handoff</strong>.</li>
+        <li>Evaluate autonomous tracking systems quantitatively (tracking error, settling time, overshoot, command rate, and safety fault response) through progressive simulation-first testing.</li>
+    </ol>
+</div>
+
+<h3>1.1 Decoupled Autonomous Robotics Architecture</h3>
+<p>In Modules 10 and 11, you engineered stationary multi-tier edge AI systems. In <strong>Module 12</strong>, we mount edge intelligence onto mobile <strong>aerial drones (ArduCopter)</strong> and <strong>ground rovers (ArduRover)</strong>. Safe autonomous robotics relies on strict <strong>architectural decoupling</strong>:</p>
 <ul>
-    <li><strong>Low-Level Stabilization &amp; Safety (Flight / Drive Controller):</strong> An independent real-time microcontroller running <strong>ArduPilot</strong> (ArduCopter for UAVs, ArduRover for UGVs) handles high-rate IMU fusion (400+ Hz), attitude stabilization, motor mixing, wheel traction control, and hardware fail-safes. <em>Your Python AI model never directly spins propellers or wheel ESCs!</em></li>
-    <li><strong>High-Level Perception &amp; Decision-Making (Onboard Companion Computer):</strong> A Raspberry Pi 5, NVIDIA Jetson, or ARM64 Linux SBC with an AI accelerator runs <strong>BlueOS</strong>—packaging your OpenCV/YOLO vision models, SLAM/navigation nodes, and policies inside isolated <strong>Dockerized BlueOS Extensions</strong> (or streaming telemetry to a topside GPU workstation).</li>
+    <li><strong>Autopilot (ArduPilot on a Flight/Drive Controller such as Pixhawk/Cube):</strong> Real-time embedded software responsible for 400+ Hz IMU stabilization, EKF state estimation, motor mixing / rover steering, geofences, and hardware failsafes. <em>Your Python AI script never directly drives brushless ESCs or wheel motors!</em></li>
+    <li><strong>Companion Computer (Raspberry Pi 5 / NVIDIA Jetson running Linux or BlueOS):</strong> Hosts high-level AI perception (OpenCV, MediaPipe, YOLO), tracking, and navigation logic inside isolated processes or Docker containers. <em>Note:</em> <strong>BlueOS</strong> is one convenient open-source companion-computer platform (originating in the Blue Robotics ecosystem) that provides extensions, video streaming, and MAVLink endpoints—it is <strong>not</strong> mandatory for ArduPilot robotics, and the exact same MAVLink architecture runs on standard Ubuntu/Raspberry Pi OS or ROS 2!</li>
 </ul>
 
-<div class="grid grid-cols-1 md:grid-cols-2 gap-4 my-6 not-prose">
-    <div class="p-5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-secondary mb-1">Aerial Edge AI Applications (ArduCopter)</div>
-        <h4 class="text-base font-bold text-primary dark:text-sky-400 m-0 mb-2">Autonomous Inspection Drones</h4>
-        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pl-4 m-0 list-disc">
-            <li><strong>Solar &amp; Power-Line Inspection:</strong> Real-time YOLOv8/thermal detection of cracked PV cells, insulator arcs, and encroaching vegetation along pylons.</li>
-            <li><strong>Stockpile &amp; Perimeter Monitoring:</strong> Autonomous waypoint patrol with precision visual landing-pad centering (visual servoing).</li>
-            <li><strong>On-Board Motor Health:</strong> Paired with Module 10 ESP32-S3 vibration TinyML to flag chipped propellers or bearing wear mid-flight.</li>
-        </ul>
-    </div>
-    <div class="p-5 rounded-xl bg-white dark:bg-slate-800/80 border border-slate-200 dark:border-slate-700 shadow-sm">
-        <div class="text-xs font-extrabold uppercase tracking-wider text-secondary mb-1">Ground Edge AI Applications (ArduRover)</div>
-        <h4 class="text-base font-bold text-primary dark:text-sky-400 m-0 mb-2">Autonomous Industrial &amp; Agri Rovers</h4>
-        <ul class="text-xs sm:text-sm text-slate-600 dark:text-slate-300 space-y-1.5 pl-4 m-0 list-disc">
-            <li><strong>Precision Agriculture:</strong> Differential-drive rovers detecting weeds or crop stress via CSI cameras to trigger spot-sprayer solenoids.</li>
-            <li><strong>Mine Tunnel &amp; Substation Patrol:</strong> GPS-denied lane/corridor following, obstacle avoidance, and thermal switchgear scanning.</li>
-            <li><strong>Campus / Warehouse Logistics:</strong> Autonomous person/forklift avoidance and point-to-point payload delivery using MAVLink velocity commands.</li>
-        </ul>
-    </div>
+<div class="p-5 my-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-sm">
+    <strong class="text-amber-900 dark:text-amber-300">Running Case Study — Autonomous Drone Tracking a Ground Rover:</strong>
+    <p class="mt-1 mb-2">Throughout Module 12, every concept connects to one cohesive engineering scenario: a small <strong>ArduRover</strong> ground robot traverses an industrial test yard while an <strong>ArduCopter</strong> quadcopter uses its onboard camera to visually track and follow it safely:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li><strong>Perception:</strong> Camera + OpenCV/YOLO detects the rover; a tracker maintains its ID across frames.</li>
+        <li><strong>Intelligence:</strong> Companion Python logic calculates normalized tracking error $(e_x, e_y)$ and relative scale.</li>
+        <li><strong>Control:</strong> A practical PID visual-servoing controller computes clamped body-frame velocity corrections.</li>
+        <li><strong>Communication:</strong> MAVLink (via MAVLink2REST or <code>pymavlink</code>) sends <code>SET_POSITION_TARGET_LOCAL_NED</code> setpoints to the autopilot.</li>
+        <li><strong>Autonomous Operation &amp; Safety:</strong> ArduPilot executes velocity commands in <code>GUIDED</code> mode while retaining stabilization, RC override, and failsafe authority!</li>
+    </ol>
+    <p class="text-xs text-slate-600 dark:text-slate-400 mt-2 mb-0"><em>Scope Note:</em> This is a structured teaching scenario; field multi-vehicle tracking also adds relative-position estimation, inter-vehicle radio coordination, and independent collision safety systems.</p>
 </div>
 
-<h2>2. The BlueOS Communication Backbone: MAVLink2REST, Zenoh &amp; Telemetry Logging</h2>
-<p>Traditionally, talking to an ArduPilot autopilot required writing brittle serial parsers in C++ or low-level <code>pymavlink</code> loops. <strong>BlueOS</strong> abstracts vehicle communication through its <strong>MAVLink Endpoints</strong> and <strong>MAVLink Inspector</strong>, giving AI engineers three powerful tools:</p>
+<div class="not-prose my-6 overflow-x-auto">
+    <table class="w-full text-xs sm:text-sm border-collapse rounded-xl overflow-hidden shadow-sm">
+        <thead>
+            <tr class="bg-primary text-white">
+                <th class="p-2.5 border border-slate-600 text-left">Architecture Layer</th>
+                <th class="p-2.5 border border-slate-600 text-left">Representative Technologies</th>
+                <th class="p-2.5 border border-slate-600 text-left">Primary Engineering Responsibility</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">1. Perception</td><td class="p-2.5 border dark:border-slate-700">CSI/RTSP Camera, OpenCV, YOLO, MediaPipe</td><td class="p-2.5 border dark:border-slate-700">Capture imagery and detect targets, gestures, or obstacles</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">2. Intelligence</td><td class="p-2.5 border dark:border-slate-700">Python, ONNX/TensorRT, ByteTrack / DeepSORT</td><td class="p-2.5 border dark:border-slate-700">Track target identity over time and compute navigation intent</td></tr>
+            <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">3. Middleware</td><td class="p-2.5 border dark:border-slate-700">ROS 2, Zenoh (emerging/optional)</td><td class="p-2.5 border dark:border-slate-700">Exchange pub/sub data cleanly across distributed software nodes</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">4. Communication</td><td class="p-2.5 border dark:border-slate-700">MAVLink, MAVLink2REST (HTTP/WebSocket/JSON)</td><td class="p-2.5 border dark:border-slate-700">Stream vehicle telemetry and transmit velocity/mode commands</td></tr>
+            <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">5. Control &amp; Safety</td><td class="p-2.5 border dark:border-slate-700">PID, EKF, ArduPilot (Copter / Rover)</td><td class="p-2.5 border dark:border-slate-700">Fuse sensors, stabilize attitude/motors, enforce failsafes</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border dark:border-slate-700 font-bold text-primary dark:text-sky-400">6. Simulation</td><td class="p-2.5 border dark:border-slate-700">PySimVerse, ArduPilot SITL, Gazebo</td><td class="p-2.5 border dark:border-slate-700">Validate logic and fault modes safely before physical hardware tests</td></tr>
+        </tbody>
+    </table>
+</div>
 
-<table class="w-full text-sm border-collapse my-6">
+<h2>2. Technology Primer &amp; Engineering Taxonomy</h2>
+<p>Autonomous robotics brings together unfamiliar terms from embedded systems, networking, vision, and control theory. A frequent mistake is treating protocols, frameworks, algorithms, and hardware as interchangeable. Use this taxonomy first so you always know <em>what category</em> a tool belongs to:</p>
+
+<table class="w-full text-xs sm:text-sm border-collapse my-5">
     <thead>
         <tr class="bg-primary text-white">
-            <th class="p-2.5 border text-left">BlueOS Capability</th>
-            <th class="p-2.5 border text-left">Protocol / Mechanism</th>
-            <th class="p-2.5 border text-left">Best Engineering Use Case</th>
+            <th class="p-2.5 border text-left">Category</th>
+            <th class="p-2.5 border text-left">What It Means</th>
+            <th class="p-2.5 border text-left">Module 12 Examples</th>
         </tr>
     </thead>
     <tbody>
-        <tr class="bg-white dark:bg-slate-800">
-            <td class="p-2.5 border font-bold">MAVLink2REST</td>
-            <td class="p-2.5 border">HTTP REST &amp; WebSocket JSON API (e.g., <code>/mavlink/vehicles/1/components/1/messages/...</code>)</td>
-            <td class="p-2.5 border"><strong>Fast Prototyping:</strong> Read vehicle attitude, GPS, battery, or rangefinder with a simple Python <code>GET</code> request and send commands via <code>POST</code>—ideal for Jupyter notebooks and quick lab experiments.</td>
-        </tr>
-        <tr class="bg-slate-50 dark:bg-slate-900">
-            <td class="p-2.5 border font-bold">Zenoh Support (BlueOS 1.4+)</td>
-            <td class="p-2.5 border">Ultra-low-latency pub/sub protocol in BlueOS MAVLink Server</td>
-            <td class="p-2.5 border"><strong>Edge-to-Cloud &amp; ROS 2 Bridge:</strong> Engineered for constrained or intermittent wireless links. Streams telemetry &amp; sensor topics to a topside GPU workstation or bridges cleanly into <strong>ROS 2</strong> without standard DDS multicast discovery overhead!</td>
-        </tr>
-        <tr class="bg-white dark:bg-slate-800">
-            <td class="p-2.5 border font-bold">All-Endpoint Logging (<code>.tlog</code>)</td>
-            <td class="p-2.5 border">Automatic multi-endpoint capture accessible via BlueOS <strong>Log Browser</strong></td>
-            <td class="p-2.5 border"><strong>Dataset Curation &amp; Forensics:</strong> Pull synchronized <code>.tlog</code> telemetry packets and pair them by timestamp with onboard video frames for offline ML training and incident auditing.</td>
-        </tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Hardware</td><td class="p-2.5 border">Physical computing, sensing, or control boards</td><td class="p-2.5 border">Pixhawk/Cube flight controller, Raspberry Pi 5, NVIDIA Jetson, IMU, LiDAR</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Software Platform</td><td class="p-2.5 border">Host environment managing vehicle services &amp; apps</td><td class="p-2.5 border">Linux (Ubuntu/Raspberry Pi OS), BlueOS, ArduPilot firmware</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Framework / Library</td><td class="p-2.5 border">Developer toolkits for building perception or robotics apps</td><td class="p-2.5 border">OpenCV, MediaPipe, ROS 2 (also acts as middleware)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Protocol / Interface</td><td class="p-2.5 border">Standard message rules for exchanging data</td><td class="p-2.5 border">MAVLink, HTTP REST, JSON, WebSocket, RTSP</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Algorithm</td><td class="p-2.5 border">Mathematical or ML computation</td><td class="p-2.5 border">EKF sensor fusion, PID controller, YOLO inference, ByteTrack</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Middleware</td><td class="p-2.5 border">Messaging layer connecting distributed nodes</td><td class="p-2.5 border">ROS 2 DDS, Zenoh</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Simulation &amp; Packaging</td><td class="p-2.5 border">Virtual testbeds &amp; reproducible deployment bundles</td><td class="p-2.5 border">ArduPilot SITL, Gazebo, PySimVerse, Docker containers</td></tr>
     </tbody>
 </table>
 
-<pre data-no-run="hardware"><code class="language-python"># Quick Prototyping with BlueOS MAVLink2REST (runs on Companion SBC or Topside Laptop)
-import requests
-
-BLUEOS_URL = "http://blueos.local:6040/mavlink/vehicles/1/components/1/messages"
-
-# 1. Read live vehicle speed, heading, and altitude with a single HTTP GET
-hud = requests.get(f"{BLUEOS_URL}/VFR_HUD", timeout=1.0).json()["message"]
-print(f"Altitude: {hud['alt']:.2f} m | Groundspeed: {hud['groundspeed']:.2f} m/s | Heading: {hud['heading']} deg")
-</code></pre>
-
-<h2>3. Building a Closed-Loop Autonomous Control Pipeline</h2>
-<p>To execute real-time autonomous behaviors—such as <strong>visual object tracking</strong>, <strong>solar-panel centering</strong>, <strong>station-keeping</strong>, or <strong>rover lane-following</strong>—you package your AI pipeline inside a Dockerized <strong>BlueOS Extension</strong> running a deterministic four-stage loop:</p>
-
-<div class="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-3 my-6 not-prose">
-    <div class="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
-        <div class="text-xs font-extrabold uppercase text-sky-700 dark:text-sky-300">1. Sense</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-0">Ingest local RTSP / H.265 feed from BlueOS <strong>Video Streams</strong> via OpenCV/GStreamer + subscribe to vehicle state (altitude, heading, velocity) via MAVLink2REST or Zenoh.</p>
+<h3>2.1 Core Technologies at a Glance (What &bull; Why &bull; How &bull; Lab Role)</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-3.5 my-5 not-prose text-xs">
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="font-extrabold text-primary dark:text-sky-400 text-sm mb-1">ArduPilot (Autopilot Firmware)</div>
+        <p class="m-0 text-slate-600 dark:text-slate-300"><strong>What/Why:</strong> Open-source autopilot controlling multicopters (ArduCopter), rovers (ArduRover), planes &amp; boats so AI code never manages low-level stability.<br><strong>How/Lab:</strong> Runs on Pixhawk hardware or as <strong>SITL</strong> on a laptop; receives Guided velocity commands in Lab 2.</p>
     </div>
-    <div class="p-4 rounded-xl bg-indigo-50 dark:bg-indigo-950/40 border border-indigo-200 dark:border-indigo-800">
-        <div class="text-xs font-extrabold uppercase text-indigo-700 dark:text-indigo-300">2. Infer</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-0">Run your Module 7 OpenCV / YOLOv8 / ONNX / TensorRT detector to compute target pixel offset $(e_x, e_y)$ from image center and estimated distance/scale.</p>
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="font-extrabold text-primary dark:text-sky-400 text-sm mb-1">BlueOS &amp; Docker Containers</div>
+        <p class="m-0 text-slate-600 dark:text-slate-300"><strong>What/Why:</strong> BlueOS is an open-source companion-computer platform (from Blue Robotics) running Dockerized Extensions, Video Streams, and MAVLink endpoints.<br><strong>How/Lab:</strong> Docker packages Python + OpenCV + dependencies reproducibly so extensions deploy identically across SBCs.</p>
     </div>
-    <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
-        <div class="text-xs font-extrabold uppercase text-amber-700 dark:text-amber-300">3. Decide</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-0">Map $(e_x, e_y)$ error to clamped body-frame velocity vector $(v_x, v_y, v_z, \dot{\psi})$ via a classical <strong>PID controller</strong> or trained neural policy.</p>
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="font-extrabold text-primary dark:text-sky-400 text-sm mb-1">ROS 2 &amp; Zenoh (Distributed Middleware)</div>
+        <p class="m-0 text-slate-600 dark:text-slate-300"><strong>What/Why:</strong> ROS 2 connects modular robotics nodes via topics/services/actions (not a desktop OS!). <strong>Zenoh</strong> is an emerging low-latency pub/sub middleware bridging ROS 2 cleanly over intermittent wireless links without DDS multicast overhead.<br><strong>Lab Note:</strong> Treated conceptually here; labs focus directly on MAVLink2REST &amp; Python.</p>
     </div>
-    <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
-        <div class="text-xs font-extrabold uppercase text-emerald-700 dark:text-emerald-300">4. Actuate</div>
-        <p class="text-xs text-slate-600 dark:text-slate-300 mt-1 mb-0">Publish MAVLink <code>SET_POSITION_TARGET_LOCAL_NED</code> back to ArduPilot in <code>GUIDED</code> mode—ArduPilot handles motor mixing &amp; stability!</p>
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700">
+        <div class="font-extrabold text-primary dark:text-sky-400 text-sm mb-1">MediaPipe, OpenCV, YOLO &amp; ByteTrack</div>
+        <p class="m-0 text-slate-600 dark:text-slate-300"><strong>What/Why:</strong> OpenCV handles frames &amp; HUD overlays; MediaPipe extracts 21 hand landmarks (Lab 1); YOLO detects objects per frame; ByteTrack/DeepSORT keeps persistent IDs across frames (tracking).</p>
+    </div>
+    <div class="p-4 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 md:col-span-2">
+        <div class="font-extrabold text-primary dark:text-sky-400 text-sm mb-1">SITL (Software-in-the-Loop), Gazebo &amp; PySimVerse</div>
+        <p class="m-0 text-slate-600 dark:text-slate-300"><strong>What/Why:</strong> Never test untested AI code on spinning propellers! <strong>SITL</strong> executes the exact ArduPilot autopilot firmware on your PC; <strong>Gazebo</strong> simulates 3D physics, cameras &amp; environments; <strong>PySimVerse</strong> provides a lightweight 3D drone sandbox for vision/gesture control in Lab 1.</p>
     </div>
 </div>
 
-<h3>3.1 Control Mathematics: Normalized Pixel Error &amp; PID Velocity Mapping</h3>
-<p>Given an image of width $W$, height $H$, and a YOLOv8/OpenCV bounding-box center $(c_x, c_y)$, we first compute dimensionless normalized offsets in $[-1, +1]$ so controller gains stay independent of camera resolution:</p>
-$$e_x = \frac{c_x - W/2}{W/2}, \qquad e_y = \frac{c_y - H/2}{H/2}$$
-<p>A discrete-time <strong>PID controller</strong> then maps each error axis to a bounded velocity command (with actuator saturation $\pm v_{\max}$ so a noisy detection never commands a violent flip or wheel spin):</p>
-$$u(t) = \operatorname{clip}\!\left(K_p\, e(t) + K_i \sum e\,\Delta t + K_d \frac{e(t) - e(t-\Delta t)}{\Delta t},\; -v_{\max},\; +v_{\max}\right)$$
+<h2>3. Sensors, State Estimation &amp; Sensor Fusion (EKF)</h2>
+<p>A camera alone cannot tell a drone how fast it is moving, whether wind is pushing it sideways, or whether it is tilted 15&deg; forward. Autonomous robots therefore split estimation into two complementary domains:</p>
 <ul>
-    <li><strong>For a Quadcopter Drone (ArduCopter):</strong> Publish full 3D body-frame velocity $(v_x, v_y, v_z)$ and yaw rate $\dot{\psi}$ via <code>SET_POSITION_TARGET_LOCAL_NED</code> (<code>coordinate_frame = MAV_FRAME_BODY_OFFSET_NED</code>).</li>
-    <li><strong>For a Differential-Drive Rover (ArduRover):</strong> Forward speed $v_x$ tracks target box scale/distance while yaw rate $\dot{\psi} = K_p \cdot e_x$ steers left/right wheels ($v_L = v_x - \frac{L}{2}\dot{\psi}$, $v_R = v_x + \frac{L}{2}\dot{\psi}$)!</li>
+    <li><strong>AI Perception (Companion Computer):</strong> Estimates <em>external scene semantics</em> (where the rover or obstacle appears in the image).</li>
+    <li><strong>Vehicle State Estimation (Autopilot EKF):</strong> Combines noisy measurements from multiple onboard sensors into a smooth, drift-corrected estimate of position, velocity, and orientation (roll, pitch, yaw).</li>
 </ul>
 
-<h3>3.2 Live In-Browser Demo: Closed-Loop PID Visual Servoing Simulator</h3>
-<p>Click <strong>&#9654; Run</strong> to simulate a BlueOS drone/rover tracking a moving target with a clamped PD controller in Pyodide and visualize pixel-error convergence alongside commanded body velocity:</p>
+<div class="p-4 my-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-secondary text-xs sm:text-sm">
+    <strong>TECHNOLOGY SPOTLIGHT — Extended Kalman Filter (EKF):</strong><br>
+    <strong>What is it?</strong> A mathematical sensor-fusion algorithm running continuously inside ArduPilot.<br>
+    <strong>Why do we need it?</strong> Every sensor has a flaw: an <strong>IMU</strong> (accelerometer + gyroscope) updates at 400+ Hz but drifts over seconds; <strong>GPS</strong> does not drift globally but updates slowly (5–10 Hz) and fails indoors; a <strong>compass</strong> gives heading but suffers magnetic interference near power lines; a <strong>rangefinder / LiDAR</strong> gives millimeter height/distance; <strong>visual odometry</strong> estimates motion in GPS-denied tunnels.<br>
+    <strong>How does it work?</strong> In a continuous <em>Predict &rarr; Measure &rarr; Update</em> cycle, the EKF predicts vehicle motion from the fast IMU, then corrects drift whenever GPS, barometer, compass, rangefinder, or visual odometry measurements arrive—weighting each sensor by its uncertainty!
+</div>
+
+<h2>4. MAVLink Communication, Coordinate Frames &amp; Telemetry</h2>
+<div class="p-4 my-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-primary text-xs sm:text-sm">
+    <strong>TECHNOLOGY SPOTLIGHT — What is MAVLink?</strong><br>
+    <strong>Definition:</strong> MAVLink (Micro Air Vehicle Link) is a compact binary communication protocol designed to exchange telemetry and commands between an autopilot, a companion computer, and a ground-control station (GCS).<br>
+    <strong>How it works:</strong> Defines typed messages including <code>HEARTBEAT</code> (mode/armed state), <code>VFR_HUD</code> (altitude/groundspeed), <code>GLOBAL_POSITION_INT</code>, <code>SET_POSITION_TARGET_LOCAL_NED</code> (movement commands), and <code>COMMAND_ACK</code> (confirming whether the autopilot accepted or rejected a command).<br>
+    <strong>Remember:</strong> MAVLink is a <em>communication protocol</em>—it is NOT an AI model, operating system, or autopilot!
+</div>
+
+<p><strong>BlueOS Communication Tools:</strong> Instead of writing raw serial parsers in C++ or low-level <code>pymavlink</code> loops, BlueOS exposes live MAVLink messages over <strong>MAVLink2REST</strong> (standard HTTP <code>GET</code>/<code>POST</code> JSON &amp; WebSockets—ideal for Python prototyping), logs traffic across all endpoints into downloadable <code>.tlog</code> files via the <strong>Log Browser</strong> for offline dataset pairing, and optionally bridges telemetry via <strong>Zenoh</strong> (BlueOS 1.4+) into ROS 2 or topside GPU workstations.</p>
+
+<h3>4.1 Coordinate Frames: Local NED vs. Body NED vs. ENU (Critical!)</h3>
+<p>One of the most dangerous bugs in drone programming is confusing coordinate axes! MAVLink's <code>SET_POSITION_TARGET_LOCAL_NED</code> uses <strong>NED (North–East–Down)</strong>—NOT ENU (East–North–Up):</p>
+
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-5 not-prose text-xs">
+    <div class="p-4 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800">
+        <div class="font-extrabold text-sky-800 dark:text-sky-300 mb-1">Local NED (<code>MAV_FRAME_LOCAL_NED</code>)</div>
+        <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = True <strong>North</strong> &bull; $+Y$ = <strong>East</strong> &bull; $+Z$ = <strong>DOWN</strong>.<br><em>Warning:</em> Commanding $+v_x = 1.0$ m/s flies North regardless of which way the camera nose is pointing! Altitude above home is $h = -z$.</p>
+    </div>
+    <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
+        <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1">Body-Relative NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>)</div>
+        <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = Vehicle <strong>Forward</strong> &bull; $+Y$ = Vehicle <strong>Right</strong> &bull; $+Z$ = <strong>DOWN</strong>.<br><em>Best for Visual Servoing:</em> Target right of center ($+e_x$) maps directly to positive yaw rate or $+v_y$ right; commanding climb requires <strong>negative</strong> $v_z$!</p>
+    </div>
+    <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
+        <div class="font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">ROS ENU (East–North–Up)</div>
+        <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = East &bull; $+Y$ = North &bull; $+Z$ = <strong>UP</strong>.<br><em>Bridge Warning:</em> ROS 2 uses ENU while ArduPilot/MAVLink uses NED—always convert axes explicitly when bridging!</p>
+    </div>
+</div>
+
+<h3>4.2 Understanding the <code>type_mask</code> Bitmask (Velocity vs. Position Targets)</h3>
+<p><code>SET_POSITION_TARGET_LOCAL_NED</code> can command a <strong>position target</strong> $(x, y, z)$, a <strong>velocity vector</strong> $(v_x, v_y, v_z)$, or an acceleration—controlled by the 12-bit <code>type_mask</code> integer where setting a bit to <code>1</code> tells ArduPilot to <strong>IGNORE</strong> that field (keeping Bit 9 <code>FORCE_SET = 0</code>):</p>
+<ul>
+    <li><strong>Velocity + Yaw Rate Active (<code>type_mask = 1479</code>):</strong> Ignore position (bits 0,1,2 = <code>1+2+4</code>), ignore accel (bits 6,7,8 = <code>64+128+256</code>), ignore yaw angle (bit 10 = <code>1024</code>) &rarr; $1+2+4+64+128+256+1024 = \mathbf{1479}$. Active fields: $(v_x, v_y, v_z, \dot{\psi})$.</li>
+    <li><strong>Velocity-Only Active (<code>type_mask = 3527</code>):</strong> Also ignore yaw rate (bit 11 = <code>2048</code>) &rarr; $1479 + 2048 = \mathbf{3527}$. Active fields: $(v_x, v_y, v_z)$ only! <em>(Never set bit 9 = 512, which switches acceleration into force mode!)</em></li>
+</ul>
+
+<h2>5. Computer Vision (Detection vs. Tracking) &amp; Practical PID Visual Servoing</h2>
+<h3>5.1 Object Detection vs. Object Tracking</h3>
+<p>In Module 7 you deployed YOLOv8 for object detection. In our <strong>drone-tracking-rover</strong> case study, running YOLO alone is not enough when two rovers or shadows cross the camera frame—we pair detection with an <strong>object tracker</strong>:</p>
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Object Detection (e.g., YOLOv8)</th>
+            <th class="p-2.5 border text-left">Object Tracking (e.g., ByteTrack / DeepSORT)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border">Identifies classes &amp; bounding boxes on a single frame independently</td><td class="p-2.5 border">Associates detections across successive frames to maintain persistent Target IDs</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border">Has no memory of previous frame positions</td><td class="p-2.5 border">Uses Kalman motion prediction + appearance/IoU matching across temporary occlusions</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border">Output: <code>[(class, conf, bbox), ...]</code></td><td class="p-2.5 border">Output: <code>[(track_id=7, class='rover', bbox, vel_px), ...]</code></td></tr>
+    </tbody>
+</table>
+
+<h3>5.2 Visual Servoing (IBVS vs. PBVS) &amp; Practical PID Control</h3>
+<p><strong>Visual servoing</strong> uses camera features to close a robot's motion feedback loop: <strong>Image-Based Visual Servoing (IBVS)</strong> regulates pixel offsets $(e_x, e_y)$ directly in image space (fast and calibration-light—used in our labs), whereas <strong>Position-Based Visual Servoing (PBVS)</strong> reconstructs 3D metric pose $(X, Y, Z)$ first using camera intrinsics and depth/rangefinder data.</p>
+<p>Given bounding-box center $(c_x, c_y)$ on a $W \times H$ frame, compute normalized error $e_x = (c_x - W/2)/(W/2) \in [-1, +1]$ and $e_y = (c_y - H/2)/(H/2)$. A <strong>PID controller</strong> combines Proportional ($K_p e$, immediate push), Integral ($K_i \sum e\,\Delta t$, eliminates steady wind/drift offset), and Derivative ($K_d \dot{e}$, damps overshoot)—whereas a <strong>PD controller</strong> omits the integral term ($K_i = 0$):</p>
+$$u(t) = \operatorname{clip}\!\left(K_p\, e(t) + K_i\, I_{\text{clamped}}(t) + K_d\, \dot{e}_{\text{filtered}}(t),\; -v_{\max},\; +v_{\max}\right)$$
+<p><strong>Six Real-World PID Engineering Details You Must Implement:</strong></p>
+<ul>
+    <li><strong>Deadband:</strong> Zero out tiny errors $|e| \le \epsilon$ (e.g., $\pm 0.05$) so bounding-box pixel jitter never causes constant motor oscillation.</li>
+    <li><strong>Integral Windup Clamping:</strong> Cap the accumulated integral $\sum e\,\Delta t \in [-I_{\max}, +I_{\max}]$ so the drone does not violently overshoot after being blocked or saturated.</li>
+    <li><strong>Derivative Filtering:</strong> Raw $(e_k - e_{k-1})/\Delta t$ amplifies noisy YOLO bounding-box jumps—smooth it with an exponential moving average (low-pass filter).</li>
+    <li><strong>Velocity &amp; Acceleration Limits:</strong> Clamp maximum speed $v_{\max}$ and maximum step change $\Delta v_{\max}$ per tick to prevent aggressive pitch transients.</li>
+    <li><strong>Consistent Update Frequency:</strong> Run at a fixed control period (e.g., 10–20 Hz) and measure actual $\Delta t$.</li>
+    <li><strong>Target-Loss Behavior:</strong> If the rover disappears behind an obstacle for &gt;$N$ frames, immediately decay velocity to zero and enter <code>HOLD</code>—never keep accelerating on stale error!</li>
+</ul>
+<p><strong>ArduRover Differential-Drive Kinematics:</strong> For a ground rover with forward velocity $v_x$, yaw rate $\dot{\psi}$, and <strong>track width $T$</strong> (the lateral distance between left and right wheels—<em>not</em> longitudinal wheelbase!), wheel speeds are $v_L = v_x - \frac{T}{2}\dot{\psi}$ and $v_R = v_x + \frac{T}{2}\dot{\psi}$.</p>
+
+<h3>5.3 Live In-Browser Demo: Practical PID Visual Servoing (Deadband, Anti-Windup &amp; Target Loss)</h3>
+<p>Click <strong>&#9654; Run</strong> to simulate a full <strong>PID</strong> visual-servoing loop (with deadband, anti-windup clamping, derivative filtering, and simulated 0.6 s target occlusion) in Pyodide:</p>
 
 <pre><code class="language-python">import numpy as np
 import matplotlib.pyplot as plt
 
-# Closed-loop PID visual servoing at 20 Hz (dt = 0.05 s)
-dt = 0.05
-steps = 60
+# Practical 20 Hz PID Visual Servoing (with deadband, anti-windup, derivative filter & target-loss hold)
+dt, steps = 0.05, 80
 t = np.arange(steps) * dt
-
-# Target starts offset by +0.85 normalized pixels (right of center) and drifts slightly
-target_x = 0.85 + 0.15 * np.sin(0.8 * t)
+target_x = 0.85 + 0.12 * np.sin(0.9 * t)  # Drifting ground rover in normalized camera X
 drone_x = 0.0
-Kp, Ki, Kd, v_max = 2.8, 0.4, 0.35, 1.5
+Kp, Ki, Kd = 2.6, 0.45, 0.30
+v_max, i_max, deadband = 1.5, 0.8, 0.03
 
 err_hist, vel_hist = [], []
-prev_e, integral_e = 0.0, 0.0
+prev_e, integral_e, d_filt = 0.0, 0.0, 0.0
 
 for k in range(steps):
-    e = target_x[k] - drone_x
-    integral_e += e * dt
-    deriv_e = (e - prev_e) / dt
-    v_cmd = float(np.clip(Kp * e + Ki * integral_e + Kd * deriv_e, -v_max, v_max))
-    drone_x += v_cmd * dt  # Simple kinematic step (ArduPilot executes velocity vector)
-    prev_e = e
+    target_visible = not (44 <= k <= 55)  # Simulate rover briefly occluded behind a pillar (0.6 s)
+    if not target_visible:
+        v_cmd = 0.0  # Safe target-loss behavior: immediately command zero velocity (HOLD)
+        e = np.nan
+    else:
+        raw_e = target_x[k] - drone_x
+        e = 0.0 if abs(raw_e) <= deadband else raw_e
+        integral_e = float(np.clip(integral_e + e * dt, -i_max, i_max))  # Anti-windup clamp
+        raw_d = (e - prev_e) / dt
+        d_filt = 0.35 * raw_d + 0.65 * d_filt  # Low-pass filtered derivative
+        v_cmd = float(np.clip(Kp * e + Ki * integral_e + Kd * d_filt, -v_max, v_max))
+        prev_e = e
+
+    drone_x += v_cmd * dt
     err_hist.append(e)
     vel_hist.append(v_cmd)
 
-print(f"Initial Error: {err_hist[0]:+.3f} -> Final Error: {err_hist[-1]:+.4f} | Peak |v_cmd|: {max(abs(v) for v in vel_hist):.2f} m/s")
+valid_errs = [abs(x) for x in err_hist if not np.isnan(x)]
+print(f"Start |e|={valid_errs[0]:.3f} -> End |e|={valid_errs[-1]:.4f} | Peak |v_cmd|={max(abs(v) for v in vel_hist):.2f} m/s (Target occluded t=2.2..2.8s -> v=0)")
 
 fig, (ax1, ax2) = plt.subplots(2, 1, figsize=(7, 4.4), sharex=True)
-ax1.plot(t, err_hist, color="#002F6E", lw=2.2, label="Tracking Error e_x")
+ax1.plot(t, err_hist, color="#002F6E", lw=2.2, label="Tracking Error e_x (with 0.03 deadband)")
+ax1.axvspan(44*dt, 55*dt, color="#fef08a", alpha=0.45, label="Target Occluded -> HOLD")
 ax1.axhline(0, color="#c9984a", ls="--", lw=1.2)
-ax1.set_ylabel("Norm. Error")
-ax1.set_title("BlueOS Closed-Loop PID Visual Servoing (20 Hz)")
-ax1.legend(); ax1.grid(alpha=0.3)
+ax1.set_ylabel("Norm. Error"); ax1.set_title("Practical PID Visual Servoing: Anti-Windup & Occlusion Hold")
+ax1.legend(fontsize=8); ax1.grid(alpha=0.3)
 
-ax2.plot(t, vel_hist, color="#059669", lw=2.2, label="Clamped Velocity v_cmd (m/s)")
-ax2.axhline(v_max, color="#dc2626", ls=":", lw=1.2, label="Safety Clamp (+1.5 m/s)")
+ax2.plot(t, vel_hist, color="#059669", lw=2.2, label="Clamped Body Velocity v_cmd (m/s)")
+ax2.axhline(v_max, color="#dc2626", ls=":", lw=1.2, label="Saturation (+1.5 m/s)")
 ax2.set_xlabel("Time (s)"); ax2.set_ylabel("v_cmd (m/s)")
-ax2.legend(); ax2.grid(alpha=0.3)
+ax2.legend(fontsize=8); ax2.grid(alpha=0.3)
 plt.tight_layout(); plt.show()
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Clamped PD Velocity Command):</strong> Given pixel error <code>e = 0.72</code>, previous error <code>prev_e = 0.60</code>, loop step <code>dt = 0.05</code> s, gains <code>Kp = 2.0</code>, <code>Kd = 0.25</code>, and speed limit <code>v_max = 1.5</code> m/s, compute the raw PD velocity <code>u = Kp * e + Kd * ((e - prev_e) / dt)</code> and clamp it into <code>[-v_max, v_max]</code>.</p>
-<pre data-py-exercise="true" data-py-expected="Raw=2.04 Clamped=1.50" data-py-hint="Compute raw = Kp * e + Kd * ((e - prev_e) / dt), then clamped = max(-v_max, min(v_max, raw))." data-py-solution="e, prev_e, dt = 0.72, 0.60, 0.05\nKp, Kd, v_max = 2.0, 0.25, 1.5\nraw = Kp * e + Kd * ((e - prev_e) / dt)\nclamped = max(-v_max, min(v_max, raw))\nprint(f'Raw={raw:.2f} Clamped={clamped:.2f}')"><code class="language-python">e, prev_e, dt = 0.72, 0.60, 0.05
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Clamped PD Velocity with Deadband):</strong> Given raw pixel error <code>raw_e = 0.72</code>, previous error <code>prev_e = 0.60</code>, deadband <code>db = 0.05</code>, step <code>dt = 0.05</code> s, gains <code>Kp = 2.0</code>, <code>Kd = 0.25</code>, and limit <code>v_max = 1.5</code> m/s, apply deadband (<code>e = 0.0 if abs(raw_e) &lt;= db else raw_e</code>), compute raw PD output <code>u = Kp * e + Kd * ((e - prev_e) / dt)</code>, and clamp to <code>[-v_max, +v_max]</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Raw=2.04 Clamped=1.50" data-py-hint="e = 0.0 if abs(raw_e) <= db else raw_e; raw = Kp * e + Kd * ((e - prev_e) / dt); clamped = max(-v_max, min(v_max, raw))." data-py-solution="raw_e, prev_e, db, dt = 0.72, 0.60, 0.05, 0.05\nKp, Kd, v_max = 2.0, 0.25, 1.5\ne = 0.0 if abs(raw_e) <= db else raw_e\nraw = Kp * e + Kd * ((e - prev_e) / dt)\nclamped = max(-v_max, min(v_max, raw))\nprint(f'Raw={raw:.2f} Clamped={clamped:.2f}')"><code class="language-python">raw_e, prev_e, db, dt = 0.72, 0.60, 0.05, 0.05
 Kp, Kd, v_max = 2.0, 0.25, 1.5
 
-# TODO: Compute raw PD command and clamp safely to [-v_max, +v_max]
+# TODO: Apply deadband, compute raw PD command, and clamp safely to [-v_max, +v_max]
 raw = 0.0
 clamped = 0.0
 
@@ -490,91 +577,141 @@ print(f"Raw={raw:.2f} Clamped={clamped:.2f}")
 </code></pre>
 </div>
 
-<h2>4. Onboard (Edge) vs. Offboard (Topside / Cloud) Research Setups</h2>
-<p>Because BlueOS supports both local Dockerized Extensions and Zenoh streaming, engineers can deliberately choose where each AI workload runs:</p>
+<h2>6. Autonomous Navigation, Obstacle Avoidance &amp; Edge vs. Offboard Intelligence</h2>
+<h3>6.1 Obstacle Detection vs. Safe Obstacle Avoidance</h3>
+<p>Detecting a pylon or wall in a camera frame and safely avoiding a collision are two completely different engineering problems! A robust obstacle-avoidance pipeline enforces a <strong>safety velocity filter</strong> between the AI tracker and ArduPilot:</p>
+<ol>
+    <li><strong>Sense:</strong> Depth camera or LiDAR/rangefinder detects an obstacle along the travel vector.</li>
+    <li><strong>Estimate:</strong> Compute obstacle distance $d$ and bearing relative to body frame.</li>
+    <li><strong>Evaluate Risk:</strong> Compare $d$ against stopping distance $d_{\text{stop}} = v \cdot t_{\text{react}} + \frac{v^2}{2 a_{\max}}$.</li>
+    <li><strong>Safety Filter:</strong> Override or scale down forward velocity $v_x$ (or command lateral avoidance / stop) whenever $d &lt; d_{\text{safe}}$, overriding the tracking PID!</li>
+    <li><strong>Actuate:</strong> ArduPilot executes the filtered command while retaining final attitude and geofence authority.</li>
+</ol>
 
-<table class="w-full text-sm border-collapse my-6">
+<h3>6.2 Onboard (Edge) vs. Offboard (Topside / Cloud) &amp; Communication Failures</h3>
+<table class="w-full text-xs sm:text-sm border-collapse my-5">
     <thead>
         <tr class="bg-primary text-white">
             <th class="p-2.5 border text-left">Architecture</th>
             <th class="p-2.5 border text-left">Best For</th>
-            <th class="p-2.5 border text-left">Engineering Trade-off</th>
+            <th class="p-2.5 border text-left">Trade-off &amp; Link-Loss Behavior</th>
         </tr>
     </thead>
     <tbody>
-        <tr class="bg-white dark:bg-slate-800">
-            <td class="p-2.5 border font-bold">Onboard (Edge SBC / Jetson)</td>
-            <td class="p-2.5 border">Real-time object tracking, obstacle avoidance, visual station-keeping, GPS-denied rover corridor navigation</td>
-            <td class="p-2.5 border">Lowest latency (&lt;30 ms) &amp; keeps working even if Wi-Fi/telemetry link drops completely, but constrained by payload weight, battery draw, and SBC compute.</td>
-        </tr>
-        <tr class="bg-slate-50 dark:bg-slate-900">
-            <td class="p-2.5 border font-bold">Offboard (Topside GPU / Cloud)</td>
-            <td class="p-2.5 border">Heavy Vision-Language Models (VLMs), multi-drone fleet coordination, offline RL policy training</td>
-            <td class="p-2.5 border">Virtually unlimited GPU compute &amp; memory, but vulnerable to Wi-Fi/radio jitter, packet loss, and sudden link dropouts—never use offboard for inner-loop collision avoidance!</td>
-        </tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Onboard (Edge Pi 5 / Jetson)</td><td class="p-2.5 border">Real-time object tracking, obstacle avoidance, station-keeping, rover corridor following</td><td class="p-2.5 border">Lowest latency (&lt;30 ms) and <strong>survives Wi-Fi / GCS dropouts completely</strong> because perception &amp; control stay on the airframe; constrained by payload weight &amp; battery.</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Offboard (Topside GPU / Cloud)</td><td class="p-2.5 border">Heavy VLMs, multi-vehicle mission planning, offline RL training</td><td class="p-2.5 border">Abundant GPU compute, but vulnerable to Wi-Fi jitter, packet loss, and link dropouts—<strong>never place inner-loop collision avoidance offboard!</strong></td></tr>
     </tbody>
 </table>
+<p><strong>Network-Failure Drill (What happens if the drone loses Wi-Fi to the topside laptop?):</strong> If vision runs <em>offboard</em>, packet loss spikes latency, telemetry stalls, and the GCS failsafe triggers RTL/Land—ending the mission. If vision and control run <em>onboard</em> (companion computer wired via UART/Ethernet to ArduPilot), the vehicle smoothly completes or holds its local mission safely even with zero Wi-Fi, while logging <code>.tlog</code> telemetry locally until link recovery!</p>
 
-<h2>5. Mandatory Safety Guardrails for Autonomous Hardware Testing</h2>
+<h2>7. Layered Safety Architecture: Watchdogs, Timeouts, Geofences &amp; Failsafes</h2>
 <div class="p-4 my-5 rounded-xl bg-red-50 dark:bg-red-950/40 border-l-4 border-red-500 text-sm">
-    <strong>Golden Rule of Autonomous Robotics:</strong> When testing experimental AI policies on physical drones or rovers, <strong>always keep the ArduPilot flight/drive controller as the final safety authority!</strong>
+    <strong>Golden Rule of Autonomous Vehicles:</strong> When testing AI policies on drones or rovers, <strong>the deterministic autopilot (ArduPilot) and human RC safety pilot ALWAYS remain the final authority</strong>!
 </div>
 
-<ol>
-    <li><strong>Mode-Based Handoff:</strong> Configure your AI script to send velocity targets <em>only</em> while the autopilot reports <code>GUIDED</code> mode. Flipping a dedicated override switch on the RC transmitter to <code>LOITER</code> / <code>STABILIZE</code> (drone) or <code>HOLD</code> / <code>MANUAL</code> (rover) immediately strips authority from the companion computer!</li>
-    <li><strong>Watchdog Timeouts (10–20 Hz Heartbeat):</strong> Stream velocity setpoints at a steady 10–20 Hz rate. If the AI Docker container freezes, throws an exception, or loses camera frames beyond the timeout window (e.g., 500 ms), ArduPilot automatically zeroes velocity and holds position (brakes).</li>
-    <li><strong>Geofencing &amp; BlueOS Safe Mode:</strong> Enforce hard altitude and cylindrical radius geofences in ArduPilot parameters (<code>FENCE_ENABLE=1</code>, <code>FENCE_ALT_MAX</code>, <code>FENCE_RADIUS</code>), and rely on <strong>BlueOS Safe Mode</strong> to block accidental parameter or extension configuration changes while the vehicle is armed.</li>
-</ol>
+<h3>7.1 Separating Three Distinct Safety Mechanisms (Do Not Confuse Them!)</h3>
+<p>A common robotics misconception is assuming ArduPilot automatically stops a vehicle after 500 ms if your Python script freezes. In reality, safe autonomous systems combine <strong>three separate, complementary mechanisms</strong>:</p>
+<table class="w-full text-xs sm:text-sm border-collapse my-5">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Safety Mechanism</th>
+            <th class="p-2.5 border text-left">Where It Runs</th>
+            <th class="p-2.5 border text-left">Exact Responsibility &amp; Timing</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">1. AI Application Watchdog</td><td class="p-2.5 border">Companion Computer (your code!)</td><td class="p-2.5 border">Detects frozen inference, stale camera frames, or stale telemetry (e.g., <strong>500 ms design target</strong>) and immediately commands zero velocity / <code>HOLD</code>. <em>You must explicitly implement and test this!</em></td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">2. ArduPilot Guided Command Timeout</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">If velocity setpoints stop arriving in <code>GUIDED</code> mode (e.g., companion container crashes completely), ArduPilot stops the vehicle after its documented <strong>~3-second timeout</strong> (velocity commands should be resent continuously at 10–20 Hz).</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">3. ArduPilot Vehicle Failsafes</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">Handles <strong>GCS MAVLink heartbeat loss</strong>, <strong>RC radio failsafe</strong>, <strong>low battery</strong>, <strong>EKF/GPS loss</strong>, and <strong>hard geofence breaches</strong> (triggering RTL / Land / Hold).</td></tr>
+    </tbody>
+</table>
+<ul>
+    <li><strong>Mode-Based Handoff:</strong> Companion scripts ONLY send velocity targets when telemetry confirms <code>armed == True</code> AND <code>mode == 'GUIDED'</code>. Flipping the RC transmitter switch to <code>LOITER</code> / <code>STABILIZE</code> (Copter) or <code>HOLD</code> / <code>MANUAL</code> (Rover) immediately strips companion authority!</li>
+    <li><strong>Geofencing &amp; BlueOS Safe Mode:</strong> Configure ArduPilot's native geofence (<code>FENCE_ENABLE=1</code>, <code>FENCE_ALT_MAX</code>, <code>FENCE_RADIUS</code>), emit real MAVLink <code>RTL</code>/<code>HOLD</code> commands on software fence checks, and keep <strong>BlueOS Safe Mode</strong> enabled to block configuration edits while armed.</li>
+</ul>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (3D Cylindrical Geofence Validator):</strong> Check whether drone position <code>(x, y, alt) = (36.0, 27.0, 22.0)</code> m stays inside a cylindrical geofence with <code>max_radius = 50.0</code> m and <code>0.0 &lt; alt &lt;= 30.0</code> m. Print the radial distance <code>r = math.hypot(x, y)</code> and boolean <code>safe</code>.</p>
-<pre data-py-exercise="true" data-py-expected="Radius=45.0m Safe=True" data-py-hint="Use r = math.hypot(x, y) and safe = (r <= max_r) and (0.0 < alt <= max_alt)." data-py-solution="import math\nx, y, alt = 36.0, 27.0, 22.0\nmax_r, max_alt = 50.0, 30.0\nr = math.hypot(x, y)\nsafe = (r <= max_r) and (0.0 < alt <= max_alt)\nprint(f'Radius={r:.1f}m Safe={safe}')"><code class="language-python">import math
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (3D NED Cylindrical Geofence Validator):</strong> In Local <strong>NED</strong> coordinates, <code>down = -22.0</code> m corresponds to altitude <code>alt = -down = 22.0</code> m above home! Given <code>(north, east, down) = (36.0, 27.0, -22.0)</code> m, compute radial distance <code>r = math.hypot(north, east)</code>, altitude <code>alt = -down</code>, and verify <code>r &lt;= 50.0</code> and <code>0.0 &lt; alt &lt;= 30.0</code>.</p>
+<pre data-py-exercise="true" data-py-expected="Radius=45.0m Alt=22.0m Safe=True" data-py-hint="r = math.hypot(north, east); alt = -down; safe = (r <= max_r) and (0.0 < alt <= max_alt)." data-py-solution="import math\nnorth, east, down = 36.0, 27.0, -22.0\nmax_r, max_alt = 50.0, 30.0\nr = math.hypot(north, east)\nalt = -down\nsafe = (r <= max_r) and (0.0 < alt <= max_alt)\nprint(f'Radius={r:.1f}m Alt={alt:.1f}m Safe={safe}')"><code class="language-python">import math
 
-x, y, alt = 36.0, 27.0, 22.0
+north, east, down = 36.0, 27.0, -22.0
 max_r, max_alt = 50.0, 30.0
 
-# TODO: Compute radial distance from home and check both radius and altitude geofence limits
+# TODO: Compute radial distance from home, altitude (-down), and geofence safety boolean
 r = 0.0
+alt = 0.0
 safe = False
 
-print(f"Radius={r:.1f}m Safe={safe}")
+print(f"Radius={r:.1f}m Alt={alt:.1f}m Safe={safe}")
 </code></pre>
 </div>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Mode-Based Handoff &amp; 10 Hz Watchdog Gate):</strong> Given a list of control ticks <code>(flight_mode, age_ms)</code>, return <code>'ALLOW'</code> only if <code>flight_mode == 'GUIDED'</code> AND <code>age_ms &lt;= 500</code>; otherwise return <code>'HOLD'</code>. Print the resulting decision list.</p>
-<pre data-py-exercise="true" data-py-expected="['ALLOW', 'HOLD', 'HOLD', 'ALLOW']" data-py-hint="Use ['ALLOW' if (m == 'GUIDED' and dt <= 500) else 'HOLD' for m, dt in ticks]." data-py-solution="ticks = [('GUIDED', 80), ('GUIDED', 620), ('LOITER', 50), ('GUIDED', 100)]\ndecisions = ['ALLOW' if (m == 'GUIDED' and dt <= 500) else 'HOLD' for m, dt in ticks]\nprint(decisions)"><code class="language-python">ticks = [('GUIDED', 80), ('GUIDED', 620), ('LOITER', 50), ('GUIDED', 100)]
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Application Watchdog + Armed/Mode Gate):</strong> Given ticks <code>(armed, mode, frame_age_ms)</code>, return <code>'ALLOW'</code> only when <code>armed</code> is <code>True</code>, <code>mode == 'GUIDED'</code>, AND application watchdog age <code>frame_age_ms &lt;= 500</code>; otherwise return <code>'HOLD'</code>.</p>
+<pre data-py-exercise="true" data-py-expected="['ALLOW', 'HOLD', 'HOLD', 'HOLD']" data-py-hint="Use ['ALLOW' if (arm and m == 'GUIDED' and age <= 500) else 'HOLD' for arm, m, age in ticks]." data-py-solution="ticks = [(True, 'GUIDED', 80), (True, 'GUIDED', 620), (True, 'LOITER', 50), (False, 'GUIDED', 60)]\ndecisions = ['ALLOW' if (arm and m == 'GUIDED' and age <= 500) else 'HOLD' for arm, m, age in ticks]\nprint(decisions)"><code class="language-python">ticks = [(True, 'GUIDED', 80), (True, 'GUIDED', 620), (True, 'LOITER', 50), (False, 'GUIDED', 60)]
 
-# TODO: Gate each tick: 'ALLOW' only in GUIDED mode with heartbeat age <= 500 ms, else 'HOLD'
+# TODO: Allow AI velocity command ONLY if armed, in GUIDED mode, and frame age <= 500 ms
 decisions = []
 
 print(decisions)
 </code></pre>
 </div>
 
-<h2 id="labs">6. Hands-On Practical Laboratories (Drones &amp; Rovers)</h2>
-<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-8">
+<h2>8. Testing, Performance Evaluation, Labs &amp; References</h2>
+<h3>8.1 Measurable Autonomous Control Criteria</h3>
+<p>Engineering validation means measuring performance quantitatively—not just watching a drone move:</p>
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Metric</th>
+            <th class="p-2.5 border text-left">What Engineers Measure</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Detection &amp; Track Accuracy</td><td class="p-2.5 border">Precision/recall &amp; ID-switch count while the rover moves across lighting/backgrounds</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Steady-State Tracking Error</td><td class="p-2.5 border">Mean &amp; RMS pixel offset $|e_x|, |e_y|$ from image center</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Response &amp; Settling Time</td><td class="p-2.5 border">Time to initiate movement and settle inside the target deadband after a step shift</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Overshoot &amp; Oscillation</td><td class="p-2.5 border">Peak error past center—indicates $K_p$ too high, $K_d$ too low, or integral windup</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Command Rate &amp; Safety Faults</td><td class="p-2.5 border">Sustained 10–20 Hz MAVLink update rate + verified transition to <code>HOLD/RTL</code> on injected faults</td></tr>
+    </tbody>
+</table>
+
+<h3 id="labs">8.2 Hands-On Practical Laboratories (Simulation-First Progression)</h3>
+<div class="grid grid-cols-1 md:grid-cols-2 gap-6 my-6">
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 1 &bull; 3D Vision &amp; Gesture Drone</span>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 1 &bull; Perception &amp; State Machine</span>
             <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">3D Drone Gesture &amp; Vision Control (PySimVerse)</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Fly a real-time 3D simulated quadcopter using MediaPipe HandLandmarker, OpenCV Hover Deadzone HUD, Boost/Precision speed modes, and fail-safe RC control (reusing Module 7 OpenCV utilities).</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Implement single-hand MediaPipe landmark perception, a 5-state flight controller (<code>GROUNDED &rarr; TAKING_OFF &rarr; FLYING &rarr; LANDING / HOLD_SAFE</code>), proportional deadzone control &amp; loss-of-tracking safety.</p>
         </div>
         <a href="Module_12_Lab_1_Drone_PySimVerse.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 1 &rarr;</a>
     </div>
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 2 &bull; BlueOS &amp; ArduPilot/ArduRover</span>
-            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">BlueOS MAVLink2REST Closed-Loop PID Tracker</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Build a Docker-ready closed-loop visual-servoing controller for Drones &amp; Rovers using MAVLink2REST JSON payloads (<code>SET_POSITION_TARGET_LOCAL_NED</code>), Zenoh topics, 10 Hz Watchdogs &amp; Geofences.</p>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 2 &bull; Autopilot Integration &amp; Safety</span>
+            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">BlueOS &amp; MAVLink Closed-Loop PID Tracker (Drone &amp; Rover)</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Calculate exact <code>type_mask</code> bitmasks (<code>1479</code> vs. <code>3527</code>), build NED visual-servoing &amp; ArduRover track-width controllers, emit real MAVLink RTL/HOLD geofence commands, and test progressively via SITL.</p>
         </div>
         <a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 2 &rarr;</a>
     </div>
 </div>
 
+<h3>8.3 Authoritative Technical References &amp; Quick Glossary</h3>
+<ul>
+    <li><a href="https://ardupilot.org/dev/docs/copter-commands-in-guided-mode.html" target="_blank" rel="noopener noreferrer">ArduPilot Dev Docs — Copter Commands in Guided Mode</a> (NED frames, <code>type_mask</code> bitmasks &amp; velocity timeouts)</li>
+    <li><a href="https://ardupilot.org/dev/docs/mavlink-rover-commands.html" target="_blank" rel="noopener noreferrer">ArduPilot Dev Docs — Rover Commands in Guided Mode</a> (Ground vehicle velocity &amp; steering setpoints)</li>
+    <li><a href="https://ardupilot.org/copter/docs/gcs-failsafe.html" target="_blank" rel="noopener noreferrer">ArduPilot Docs — GCS Failsafe</a> (MAVLink heartbeat loss &amp; failsafe recovery actions)</li>
+    <li><a href="https://blueos.cloud/docs/stable/usage/overview/" target="_blank" rel="noopener noreferrer">BlueOS Official Documentation</a> (Companion-computer extensions, MAVLink Inspector, Log Browser &amp; Safe Mode)</li>
+</ul>
+
+<div class="bg-slate-100 dark:bg-slate-800/70 p-4 rounded-xl border border-slate-200 dark:border-slate-700 my-5 not-prose text-xs">
+    <strong class="text-primary dark:text-sky-400 uppercase tracking-wider">Module 12 Quick Glossary:</strong>
+    <span class="text-slate-700 dark:text-slate-300"><strong>EKF</strong> (Extended Kalman Filter sensor fusion) &bull; <strong>NED</strong> (North–East–Down; $+z$ is down) &bull; <strong>IBVS/PBVS</strong> (Image- vs. Position-Based Visual Servoing) &bull; <strong>Track Width $T$</strong> (lateral distance between rover left/right wheels) &bull; <strong>Anti-Windup</strong> (clamping PID integral accumulation) &bull; <strong>SITL</strong> (Software-in-the-Loop autopilot simulator) &bull; <strong>COMMAND_ACK</strong> (MAVLink command acceptance confirmation).</span>
+</div>
+
 <div class="mt-10 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
-    <p class="text-slate-600 dark:text-slate-300 mb-6">Check your mastery of BlueOS, MAVLink2REST, Zenoh/ROS 2, closed-loop PID visual servoing, ArduRover steering, and autonomous safety guardrails!</p>
+    <p class="text-slate-600 dark:text-slate-300 mb-6">Check your mastery of decoupled ArduPilot/BlueOS robotics, EKF sensor fusion, MAVLink NED bitmasks, practical PID control, rover track-width kinematics, and layered safety guardrails!</p>
     <a href="Module_12_Quiz.html" class="inline-block px-8 py-3 bg-[#002F6E] hover:bg-[#002355] text-white font-bold rounded-lg transition-colors shadow-md no-underline">Start Module 12 Quiz</a>
 </div>
 

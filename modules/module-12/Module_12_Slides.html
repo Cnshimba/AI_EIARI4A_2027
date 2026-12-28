@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 12 Slides - Autonomous Drones &amp; Rovers (BlueOS &amp; MAVLink)</title>
+    <title>Module 12 Slides - Autonomous Drones &amp; Rovers (MAVLink, Visual Servoing &amp; Safety)</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
@@ -12,18 +12,18 @@
         .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
         .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
         .title-slide p { font-size: 1.35em; color: #ffffff; }
-        h2 { font-size: 2.35em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
+        h2 { font-size: 2.3em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
         h3 { font-size: 1.5em; color: #38bdf8; margin-top: 14px; margin-bottom: 10px; }
         p { font-size: 1.25em; line-height: 1.65; margin-bottom: 14px; }
-        ul, ol { font-size: 1.2em; margin-left: 36px; margin-bottom: 16px; line-height: 1.65; }
-        li { margin-bottom: 10px; }
+        ul, ol { font-size: 1.18em; margin-left: 36px; margin-bottom: 16px; line-height: 1.6; }
+        li { margin-bottom: 9px; }
         code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
         .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
         .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
         .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
         .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.05em; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.02em; }
         th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
         td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
@@ -34,98 +34,131 @@
     <div class="slide title-slide">
         <a href="Module_12_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
         <h1>Module 12: Autonomous Drones &amp; Rovers</h1>
-        <p><em>BlueOS, ArduPilot/ArduRover, MAVLink2REST, Zenoh &amp; Closed-Loop Visual Control</em></p>
+        <p><em>ArduPilot &amp; Companion Computers, EKF Fusion, MAVLink NED Control, Visual Servoing &amp; Safety</em></p>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
     </div>
     <div class="slide">
-        <h2>1. Decoupled Robotics Architecture (ArduPilot + BlueOS)</h2>
+        <h2>1. Decoupled Robotics &amp; Running Case Study</h2>
         <div class="grid-2">
             <div class="card">
-                <h3>Flight / Drive Controller (ArduPilot)</h3>
+                <h3>Autopilot (ArduPilot)</h3>
                 <ul>
-                    <li>Real-time 400 Hz IMU fusion &amp; attitude stabilization.</li>
-                    <li>Motor mixing (ArduCopter) or wheel steering (ArduRover).</li>
-                    <li>Final hardware safety authority (RC override &amp; geofence).</li>
+                    <li>Real-time firmware (Pixhawk / Cube / SITL).</li>
+                    <li>400+ Hz IMU fusion, motor mixing, failsafes.</li>
+                    <li>Retains final vehicle safety authority!</li>
                 </ul>
             </div>
             <div class="card">
-                <h3>Onboard Computer (BlueOS)</h3>
+                <h3>Companion Computer (Pi 5 / Jetson)</h3>
                 <ul>
-                    <li>Raspberry Pi 5 / Jetson running Dockerized <strong>BlueOS Extensions</strong>.</li>
-                    <li>OpenCV / YOLOv8 / TensorRT perception &amp; PID/neural policies.</li>
-                    <li>Zero direct PWM motor control from Python!</li>
+                    <li>Runs Linux or <strong>BlueOS</strong> (one optional platform!).</li>
+                    <li>Dockerized OpenCV/YOLO perception &amp; PID tracking.</li>
+                    <li>Communicates via <strong>MAVLink</strong>—zero direct motor PWM!</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top:16px;"><strong>Running Case Study:</strong> Autonomous Drone tracking a moving ArduRover via Perception &rarr; Intelligence &rarr; Control &rarr; MAVLink &rarr; ArduPilot.</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>2. Robotics Technology Taxonomy</h2>
+        <table>
+            <tr><th>Category</th><th>Role</th><th>Examples</th></tr>
+            <tr><td><strong>Hardware</strong></td><td>Compute &amp; sensing boards</td><td>Pixhawk, Raspberry Pi 5, Jetson, IMU, LiDAR</td></tr>
+            <tr><td><strong>Platform</strong></td><td>Host environment / firmware</td><td>ArduPilot, Linux, BlueOS</td></tr>
+            <tr><td><strong>Protocol</strong></td><td>Message exchange rules</td><td>MAVLink, HTTP REST, JSON, WebSocket</td></tr>
+            <tr><td><strong>Algorithm</strong></td><td>Math / ML computation</td><td>EKF, PID, YOLO inference, ByteTrack</td></tr>
+            <tr><td><strong>Middleware &amp; Sim</strong></td><td>Node messaging &amp; safe testing</td><td>ROS 2, Zenoh (emerging), SITL, Gazebo, Docker</td></tr>
+        </table>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>3. Sensors &amp; Extended Kalman Filter (EKF) Fusion</h2>
+        <ul>
+            <li><strong>Two Complementary Estimators:</strong> AI estimates <em>what it sees</em>; ArduPilot's EKF estimates <em>vehicle state</em> (pose &amp; velocity).</li>
+            <li><strong>Multi-Sensor Fusion:</strong> IMU (fast 400 Hz, drifts) + GPS (global, slow, fails indoors) + Compass + Rangefinder/LiDAR + Visual Odometry.</li>
+            <li><strong>EKF Cycle:</strong> Predict from IMU &rarr; Measure external sensors &rarr; Update weighted by uncertainty!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>4. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
+        <ul>
+            <li><strong>Local NED:</strong> $+X$ North, $+Y$ East, $+Z$ <strong>DOWN</strong> (altitude $h = -z$).</li>
+            <li><strong>Body NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>):</strong> $+X$ Forward, $+Y$ Right, $+Z$ <strong>DOWN</strong> (ideal for visual servoing; climb = negative $v_z$!).</li>
+            <li><strong>ROS ENU:</strong> $+X$ East, $+Y$ North, $+Z$ <strong>UP</strong> (always convert axes when bridging!).</li>
+            <li><strong>Exact Bitmasks (Bit 9 <code>FORCE_SET = 0</code>!):</strong>
+                <ul>
+                    <li><code>1479</code> = active <code>(vx, vy, vz, yaw_rate)</code></li>
+                    <li><code>3527</code> = active <code>(vx, vy, vz)</code> ONLY (adds Bit 11 = 2048!)</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>5. Object Detection (YOLO) vs. Tracking (ByteTrack / DeepSORT)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Detection (Per-Frame)</h3>
+                <ul>
+                    <li>Identifies class + bounding box independently on each frame.</li>
+                    <li>No memory of object identity across time.</li>
+                    <li>Example: YOLOv8n (Module 7).</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Tracking (Across Frames)</h3>
+                <ul>
+                    <li>Associates boxes across frames to keep persistent <code>track_id</code>.</li>
+                    <li>Bridges brief occlusions using Kalman motion prediction.</li>
+                    <li>Examples: ByteTrack, DeepSORT.</li>
                 </ul>
             </div>
         </div>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>2. Aerial Drones vs. Autonomous Ground Rovers</h2>
+        <h2>6. Practical PID Visual Servoing &amp; Rover Track Width</h2>
         <ul>
-            <li><strong>Aerial Inspection Drones (ArduCopter):</strong> Solar panel crack detection, power-line pylon inspection, stockpile monitoring, and precision visual landing-pad tracking.</li>
-            <li><strong>Autonomous Ground Rovers (ArduRover):</strong> Precision agricultural weed spot-spraying, mine tunnel/substation thermal patrol, and warehouse/campus hazard avoidance.</li>
-            <li><strong>Shared Advantage:</strong> The exact same BlueOS + MAVLink2REST + Zenoh software stack powers BOTH air and ground vehicles!</li>
+            <li><strong>IBVS vs. PBVS:</strong> IBVS controls normalized image error $(e_x, e_y)$ directly; PBVS estimates 3D metric pose first.</li>
+            <li><strong>6 Practical PID Essentials:</strong> Deadband ($|e| \le \epsilon$), Integral anti-windup clamp, low-pass derivative filtering, velocity/accel limits, fixed update rate (10–20 Hz), and immediate zero-velocity <code>HOLD</code> on target loss!</li>
+            <li><strong>ArduRover Differential Kinematics:</strong> Uses <strong>track width $T$</strong> (lateral distance between left &amp; right wheels, NOT wheelbase): $v_L = v_x - \frac{T}{2}\dot{\psi}$, $v_R = v_x + \frac{T}{2}\dot{\psi}$.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>3. Communication Backbone: MAVLink2REST &amp; Zenoh</h2>
+        <h2>7. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
         <ul>
-            <li><strong>MAVLink2REST (Fast Prototyping):</strong> Exposes live MAVLink messages as HTTP REST &amp; WebSocket JSON. Read GPS/altitude via <code>GET</code> and send commands via <code>POST</code>—no brittle serial parsers!</li>
-            <li><strong>Zenoh (BlueOS 1.4+ MAVLink Server):</strong> Ultra-low-latency pub/sub engineered for intermittent wireless links. Streams topics to topside GPUs and bridges cleanly to <strong>ROS 2</strong> without DDS discovery overhead!</li>
-            <li><strong>All-Endpoint Logging (<code>.tlog</code>):</strong> Pull full synchronized telemetry via BlueOS Log Browser to pair with video frames for offline training.</li>
+            <li><strong>Obstacle Avoidance Filter:</strong> Depth/LiDAR &rarr; Distance estimate &rarr; Compare vs. stopping distance &rarr; Override tracking velocity before sending to ArduPilot!</li>
+            <li><strong>Onboard (Edge):</strong> Lowest latency (&lt;30 ms) &amp; survives Wi-Fi/GCS loss cleanly—mandatory for inner-loop avoidance.</li>
+            <li><strong>Offboard (Topside/Cloud):</strong> Best for heavy VLMs, fleet coordination &amp; RL training; vulnerable to Wi-Fi dropouts.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>4. Closed-Loop Control: Sense &rarr; Infer &rarr; Decide &rarr; Actuate</h2>
-        <ol>
-            <li><strong>Sense:</strong> Ingest local RTSP/H.265 BlueOS Video Stream via OpenCV/GStreamer + subscribe to vehicle state (altitude, heading, velocity).</li>
-            <li><strong>Infer:</strong> Run Module 7 OpenCV / YOLOv8 / ONNX detector to compute pixel offset $(e_x, e_y)$ and target scale.</li>
-            <li><strong>Decide:</strong> Map $(e_x, e_y)$ to clamped body velocities $(v_x, v_y, v_z, \dot{\psi})$ via a PID controller or neural policy.</li>
-            <li><strong>Actuate:</strong> Publish MAVLink <code>SET_POSITION_TARGET_LOCAL_NED</code> in <code>GUIDED</code> mode!</li>
-        </ol>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>5. Visual Servoing &amp; Differential Rover Kinematics</h2>
-        <ul>
-            <li><strong>Resolution-Independent Error:</strong> $e_x = (c_x - W/2)/(W/2) \in [-1, +1]$.</li>
-            <li><strong>Clamped PID Law:</strong> Always saturate outputs to $[-v_{\max}, +v_{\max}]$ so noisy detections never trigger unstable maneuvers.</li>
-            <li><strong>ArduRover Steering:</strong> Convert $(v_x, \dot{\psi})$ into left/right wheel speeds $v_L = v_x - \frac{L}{2}\dot{\psi}$ and $v_R = v_x + \frac{L}{2}\dot{\psi}$.</li>
-        </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>6. Onboard (Edge) vs. Offboard (Topside / Cloud)</h2>
+        <h2>8. Three-Layer Safety Architecture (Do Not Confuse Them!)</h2>
         <table>
-            <tr><th>Architecture</th><th>Best For</th><th>Trade-off</th></tr>
-            <tr><td><strong>Onboard (Edge)</strong></td><td>Real-time object tracking, obstacle avoidance, station-keeping</td><td>Lowest latency &amp; link-loss immune, but SBC compute/power limited</td></tr>
-            <tr><td><strong>Offboard (Topside/Cloud)</strong></td><td>Heavy VLMs, multi-drone coordination, RL training</td><td>Unlimited GPU compute, but vulnerable to Wi-Fi/radio latency &amp; dropouts</td></tr>
+            <tr><th>Layer</th><th>Runs On</th><th>Responsibility</th></tr>
+            <tr><td><strong>1. AI App Watchdog</strong></td><td>Companion SBC</td><td>Detects frozen inference / stale frames (e.g., 500 ms target — YOU implement &amp; test!)</td></tr>
+            <tr><td><strong>2. Guided Command Timeout</strong></td><td>ArduPilot</td><td>Stops vehicle if velocity setpoints cease (~3-second documented Guided timeout)</td></tr>
+            <tr><td><strong>3. Vehicle Failsafes</strong></td><td>ArduPilot</td><td>GCS heartbeat loss, RC radio override (<code>LOITER/HOLD</code>), battery, EKF &amp; hard geofence RTL</td></tr>
         </table>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>7. Safety Guardrails: Keeping Autopilot in Charge</h2>
+        <h2>9. Progressive SITL Testing &amp; Quantitative Metrics</h2>
         <ul>
-            <li><strong>Mode-Based Handoff:</strong> Accept AI commands <em>only</em> in <code>GUIDED</code> mode; flipping RC switch to <code>LOITER</code> / <code>STABILIZE</code> / <code>HOLD</code> overrides immediately.</li>
-            <li><strong>Watchdog Timeouts:</strong> Stream commands at 10–20 Hz. If the AI container hangs/crashes, ArduPilot automatically stops and holds position!</li>
-            <li><strong>Geofencing &amp; BlueOS Safe Mode:</strong> Enforce strict <code>FENCE_ALT_MAX</code> &amp; <code>FENCE_RADIUS</code>, and lock configs while armed.</li>
+            <li><strong>6-Step Testing Ladder:</strong> Offline payloads &rarr; Schema/bitmask check &rarr; Read SITL telemetry &rarr; Command SITL &rarr; Inject mode/watchdog/fence faults &rarr; Supervised physical test.</li>
+            <li><strong>7 Metrics:</strong> Detection accuracy, steady-state tracking error, response time, settling time, overshoot, command rate (Hz), and fault-injection safety response.</li>
+            <li><strong>Labs:</strong> Lab 1 (Single-hand 5-state PySimVerse controller) &amp; Lab 2 (MAVLink NED bitmasks, Drone/Rover tracking &amp; real RTL/HOLD geofence).</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>8. Module 12 Practical Labs (Week 14)</h2>
+        <h2>10. Bridge to Unit 4 Capstone Project (Module 13)</h2>
         <ul>
-            <li><strong>Lab 1 (PySimVerse 3D Drone Control):</strong> Real-time MediaPipe HandLandmarker + OpenCV Hover Deadzone HUD + Boost/Precision RC control.</li>
-            <li><strong>Lab 2 (BlueOS MAVLink2REST PID Tracker):</strong> Build <code>SET_POSITION_TARGET_LOCAL_NED</code> payloads, test Drone &amp; ArduRover visual servoing, and verify Watchdog + Geofence + Mode-Handoff guardrails!</li>
-        </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>9. Bridge to Unit 4 Capstone Project (Module 13)</h2>
-        <ul>
-            <li>You now master the complete stack: <strong>Classical ML &rarr; Deep Vision &amp; GenAI &rarr; TinyML (ESP32) &rarr; Edge Gateways/GPUs (Pi 5 &amp; Jetson) &rarr; Autonomous Vehicles (BlueOS &amp; MAVLink)</strong>.</li>
+            <li>You now master the complete stack: <strong>Classical ML &rarr; Deep Vision &amp; GenAI &rarr; TinyML (ESP32) &rarr; Edge Gateways/GPUs (Pi 5 &amp; Jetson) &rarr; Autonomous Vehicles (ArduPilot &amp; MAVLink)</strong>.</li>
             <li>Next up: <strong>Unit 4 — Module 13 (Weeks 15–16)</strong> End-to-End AI Capstone Project &amp; Presentation!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
