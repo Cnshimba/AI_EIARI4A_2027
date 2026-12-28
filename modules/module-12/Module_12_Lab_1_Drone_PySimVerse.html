@@ -417,7 +417,191 @@ curl -L -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/
     </li>
 </ol>
 
-<h2>Part 3: Single-Hand Gesture Rules (4 Non-Thumb Landmarks)</h2>
+<h2>Part 3: Single-Hand Gesture Rules &amp; Interactive Visual Guide</h2>
+<p>The controller tracks your <strong>4 non-thumb fingertips</strong> (landmarks <code>8, 12, 16, 20</code>) relative to their middle PIP joints (<code>6, 10, 14, 18</code>), and uses your middle knuckle (<code>lm[9]</code>) inside the camera frame to steer relative to the <strong>Hover Deadzone</strong>:</p>
+
+<!-- Visual Gesture Diagrams + Interactive Hover Deadzone Explorer -->
+<div class="not-prose my-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+    <!-- 4 Core Hand Poses -->
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Open Palm -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Open Palm Takeoff">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <path d="M44 102 L22 86" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                <line x1="53" y1="74" x2="50" y2="26" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="68" y1="72" x2="68" y2="18" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="83" y1="73" x2="86" y2="23" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="97" y1="78" x2="104" y2="38" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="50" cy="26" r="4" fill="#0f172a"/><circle cx="68" cy="18" r="4" fill="#0f172a"/>
+                <circle cx="86" cy="23" r="4" fill="#0f172a"/><circle cx="104" cy="38" r="4" fill="#0f172a"/>
+                <path d="M126 112 L126 60 M119 68 L126 58 L133 68" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">4 UP: TAKEOFF</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Open Palm (4 Fingers)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Take off / Resume from HOLD_SAFE</div>
+        </div>
+        <!-- Closed Fist -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Closed Fist Land">
+                <rect x="44" y="64" width="62" height="58" rx="18" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="47" y="64" width="13" height="22" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="61" y="61" width="14" height="24" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="76" y="63" width="13" height="23" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="90" y="67" width="13" height="20" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <line x1="46" y1="92" x2="72" y2="88" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                <path d="M126 58 L126 110 M119 102 L126 112 L133 102" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">0 UP: LAND</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Closed Fist (0 Fingers)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Zero velocity &amp; Safe Land</div>
+        </div>
+        <!-- 1 Finger Drive -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="One Finger Drive">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="54" y1="74" x2="54" y2="20" stroke="#0284c7" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="54" cy="20" r="4" fill="#0f172a"/>
+                <rect x="64" y="72" width="13" height="20" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="78" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="91" y="77" width="12" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
+                <path d="M124 62 L124 98 M112 80 L136 80" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="124,56 120,64 128,64" fill="#0284c7"/><polygon points="124,104 120,96 128,96" fill="#0284c7"/>
+                <polygon points="106,80 114,76 114,84" fill="#0284c7"/><polygon points="142,80 134,76 134,84" fill="#0284c7"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">1 UP: DRIVE</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">1 Finger (Index Only)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Strafe L/R &amp; Forward/Back</div>
+        </div>
+        <!-- 2 Fingers Alt/Yaw -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Two Fingers Altitude and Yaw">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+                <line x1="54" y1="74" x2="48" y2="22" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
+                <line x1="69" y1="72" x2="75" y2="18" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
+                <circle cx="48" cy="22" r="4" fill="#0f172a"/><circle cx="75" cy="18" r="4" fill="#0f172a"/>
+                <rect x="80" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="93" y="77" width="11" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
+                <path d="M124 58 L124 102" stroke="#9333ea" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="124,52 120,60 128,60" fill="#9333ea"/><polygon points="124,108 120,100 128,100" fill="#9333ea"/>
+                <path d="M112 78 A14 8 0 1 1 136 78" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">2 UP: ALT/YAW</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">2 Fingers (Index + Mid)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Ascend/Descend &amp; Yaw L/R</div>
+        </div>
+    </div>
+
+    <!-- Interactive Deadzone Simulator & Speed Multiplier -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <div class="lg:col-span-7 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="dz-btn-drive" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer">1 Finger: Drive</button>
+                    <button id="dz-btn-alt" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">2 Fingers: Alt &amp; Yaw</button>
+                </div>
+                <span id="dz-rc-badge" class="font-mono text-xs font-bold text-primary dark:text-sky-400">send_rc_control(0, 0, 0, 0)</span>
+            </div>
+            <svg id="lab1-deadzone-svg" viewBox="0 0 360 210" class="w-full h-auto rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-900 cursor-crosshair select-none">
+                <rect x="0" y="0" width="360" height="84" fill="#0284c7" opacity="0.16"/>
+                <rect x="0" y="157.5" width="360" height="52.5" fill="#0284c7" opacity="0.16"/>
+                <rect x="0" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
+                <rect x="234" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
+                <!-- Hover Deadzone x: 0.35..0.65 (126..234), y: 0.40..0.75 (84..157.5) -->
+                <rect x="126" y="84" width="108" height="73.5" rx="6" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="180" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#34d399">HOVER</text>
+                <text x="180" y="133" text-anchor="middle" font-size="12" fill="#34d399">DEADZONE</text>
+                <text id="dz-top" x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">FORWARD (+fb)</text>
+                <text id="dz-bot" x="180" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">BACKWARD (-fb)</text>
+                <text id="dz-left" x="63" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">LEFT (-lr)</text>
+                <text id="dz-right" x="297" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">RIGHT (+lr)</text>
+                <circle id="dz-dot" cx="180" cy="120.7" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+            <div id="dz-readout" class="text-xs text-slate-600 dark:text-slate-300">Hover or click anywhere inside the simulated camera frame to preview proportional velocity output.</div>
+        </div>
+
+        <div class="lg:col-span-5 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+            <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400 mb-1.5">What Is the Hover Deadzone For?</div>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 pl-4 m-0">
+                    <li><strong>Suppresses Hand Jitter:</strong> Natural hand tremors &amp; landmark noise inside the box produce zero velocity instead of drone drift.</li>
+                    <li><strong>Instant Brake:</strong> Move your knuckle back into the box to hover smoothly without switching gestures.</li>
+                    <li><strong>Safe Mode Switching:</strong> Prevents unintended jumps while raising 1 or 2 fingers.</li>
+                </ul>
+            </div>
+            <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-sky-400 mb-1.5">Speed Multiplier (Thumb 4 &harr; Pinky 20)</div>
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                    <div class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800"><div class="font-extrabold text-sky-700 dark:text-sky-300">0.5&times;</div><div>Precision<br/><code>&lt; 0.15</code></div></div>
+                    <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-extrabold text-emerald-700 dark:text-emerald-300">1.0&times;</div><div>Normal<br/><code>0.15–0.40</code></div></div>
+                    <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800"><div class="font-extrabold text-red-700 dark:text-red-300">2.0&times;</div><div>Boost<br/><code>&gt; 0.40</code></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+    var mode = 'drive';
+    var svg = document.getElementById('lab1-deadzone-svg');
+    var dot = document.getElementById('dz-dot');
+    var badge = document.getElementById('dz-rc-badge');
+    var readout = document.getElementById('dz-readout');
+    var bDrive = document.getElementById('dz-btn-drive');
+    var bAlt = document.getElementById('dz-btn-alt');
+    function setMode(m) {
+        mode = m;
+        bDrive.className = m === 'drive' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
+        bAlt.className = m === 'alt_yaw' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
+        document.getElementById('dz-top').textContent = m === 'drive' ? 'FORWARD (+fb)' : 'ASCEND (+ud)';
+        document.getElementById('dz-bot').textContent = m === 'drive' ? 'BACKWARD (-fb)' : 'DESCEND (-ud)';
+        document.getElementById('dz-left').textContent = m === 'drive' ? 'LEFT (-lr)' : 'YAW LEFT (-yaw)';
+        document.getElementById('dz-right').textContent = m === 'drive' ? 'RIGHT (+lr)' : 'YAW RIGHT (+yaw)';
+        calc(0.50, 0.575);
+    }
+    function calc(x, y) {
+        dot.setAttribute('cx', (x * 360).toFixed(1));
+        dot.setAttribute('cy', (y * 210).toFixed(1));
+        var lr = 0, fb = 0, ud = 0, yaw = 0;
+        if (mode === 'drive') {
+            if (x < 0.35) lr = -Math.min(100, Math.trunc((0.5 - x) * 100));
+            else if (x > 0.65) lr = Math.min(100, Math.trunc((x - 0.5) * 100));
+            if (y < 0.40) fb = Math.min(100, Math.trunc((0.575 - y) * 100));
+            else if (y > 0.75) fb = -Math.min(100, Math.trunc((y - 0.575) * 100));
+        } else {
+            if (y < 0.40) ud = Math.min(100, Math.trunc((0.575 - y) * 100));
+            else if (y > 0.75) ud = -Math.min(100, Math.trunc((y - 0.575) * 100));
+            if (x < 0.35) yaw = -Math.min(100, Math.trunc((0.5 - x) * 100));
+            else if (x > 0.65) yaw = Math.min(100, Math.trunc((x - 0.5) * 100));
+        }
+        badge.textContent = 'send_rc_control(' + lr + ', ' + fb + ', ' + ud + ', ' + yaw + ')';
+        var acts = [];
+        if (lr < 0) acts.push('Strafe Left'); else if (lr > 0) acts.push('Strafe Right');
+        if (fb > 0) acts.push('Forward'); else if (fb < 0) acts.push('Backward');
+        if (ud > 0) acts.push('Ascend'); else if (ud < 0) acts.push('Descend');
+        if (yaw < 0) acts.push('Yaw Left'); else if (yaw > 0) acts.push('Yaw Right');
+        readout.innerHTML = acts.length
+            ? 'Knuckle (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>' + acts.join(' + ') + '</strong>'
+            : 'Inside Hover Deadzone (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>Hover / Stop (0, 0, 0, 0)</strong>';
+    }
+    function onPtr(e) {
+        var r = svg.getBoundingClientRect();
+        var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var cy = e.touches ? e.touches[0].clientY : e.clientY;
+        calc(Math.max(0, Math.min(1, (cx - r.left) / r.width)), Math.max(0, Math.min(1, (cy - r.top) / r.height)));
+    }
+    if (svg) {
+        svg.addEventListener('mousemove', onPtr);
+        svg.addEventListener('click', onPtr);
+        svg.addEventListener('touchmove', function(e){ e.preventDefault(); onPtr(e); }, { passive: false });
+        bDrive.addEventListener('click', function(){ setMode('drive'); });
+        bAlt.addEventListener('click', function(){ setMode('alt_yaw'); });
+    }
+})();
+</script>
+
 <table class="w-full text-sm border-collapse my-4">
     <thead>
         <tr class="bg-primary text-white">
@@ -431,7 +615,8 @@ curl -L -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/
         <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">1 Finger (Index Only)</td><td class="p-2.5 border">Only Index extended (Middle/Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Drive Mode (in <code>FLYING</code>):</strong> Proportional <code>lr_vel</code> &amp; <code>fb_vel</code></td></tr>
         <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">2 Fingers (Index + Middle)</td><td class="p-2.5 border">Index &amp; Middle extended (Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Altitude &amp; Yaw Mode (in <code>FLYING</code>):</strong> Proportional <code>ud_vel</code> &amp; <code>y_vel</code></td></tr>
         <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Closed Fist (0 Fingers)</td><td class="p-2.5 border">All 4 non-thumb fingertips curled below PIP joints</td><td class="p-2.5 border"><code>FLYING / HOLD_SAFE &rarr; LANDING &rarr; GROUNDED</code> (async thread)</td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Lost Hand Tracking / Inside Deadzone</td><td class="p-2.5 border">No hand detected (&gt;0.5 s) or knuckle inside deadzone box</td><td class="p-2.5 border">Transitions to <strong><code>HOLD_SAFE</code></strong> and sends simulated stop/hover request <code>send_rc_control(0, 0, 0, 0)</code></td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Inside Hover Deadzone / Neutral Gesture</td><td class="p-2.5 border">Knuckle inside center box (<code>x: 0.35–0.65, y: 0.40–0.75</code>) or 3 fingers</td><td class="p-2.5 border">Remains in <code>FLYING</code> and sends simulated stop/hover request <code>send_rc_control(0, 0, 0, 0)</code></td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Lost Hand Tracking (&gt;0.5 s)</td><td class="p-2.5 border">No hand detected for &gt;0.5 s while airborne</td><td class="p-2.5 border">Transitions to top-priority <strong><code>HOLD_SAFE</code></strong> (zero-velocity stop) until deliberate 4-finger Open Hand confirmation</td></tr>
     </tbody>
 </table>
 
