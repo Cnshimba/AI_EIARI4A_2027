@@ -234,10 +234,18 @@ except Exception:
             <button id="py-kernel-reset" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer transition-colors">↺ Reset Kernel</button>
         `;
 
-        // Insert right after the top hero / Colab download card if present, else at top of article
-        const topCards = article.querySelectorAll(":scope > div.not-prose");
-        if (topCards.length > 0) {
-            topCards[topCards.length - 1].insertAdjacentElement("afterend", banner);
+        // Insert right after the leading top hero / Colab download card(s) only —
+        // stop at the first content element so later `div.not-prose` diagrams or glossaries never pull the banner down.
+        let anchor = null;
+        for (const child of Array.from(article.children)) {
+            if (child.tagName === "DIV" && child.classList.contains("not-prose")) {
+                anchor = child;
+            } else {
+                break;
+            }
+        }
+        if (anchor) {
+            anchor.insertAdjacentElement("afterend", banner);
         } else {
             article.insertAdjacentElement("afterbegin", banner);
         }
