@@ -344,11 +344,11 @@
     </div>
 </div>
 <h2>Objective</h2>
-<p>In this lab, you will build <strong>Stage 2 of our Predictive Maintenance Network</strong> on a <strong>Raspberry Pi 5</strong> (or Laptop Simulator): a <strong>Plant Diagnostics &amp; Telemetry Gateway</strong>. Rather than running heavy vision continuously, the Pi 5 stays in low-power standby listening on UDP port <code>50051</code> for bearing-wear alerts from your ESP32-S3 vibration nodes (Lab 1). On receiving a fault alert, the gateway (1) logs the telemetry record into a local <strong>SQLite database</strong> (<code>plant_telemetry.db</code>) so zero diagnostics are lost during internet outages, and (2) wakes its CSI/USB camera running <strong>YOLOv8-nano</strong> to visually inspect the flagged pump bay for leaks, obstructions, or nearby personnel.</p>
+<p>In this lab, you will build <strong>Stage 2 of our Predictive Maintenance Network</strong> on a <strong>Raspberry Pi 5</strong> (or Laptop Simulator): a <strong>Plant Diagnostics &amp; Telemetry Gateway</strong>. Rather than running heavy vision continuously, the Pi 5 stays in low-power standby listening on UDP port <code>50051</code> for bearing-wear alerts from your ESP32-S3 vibration nodes (Module 10 – Lab 1). On receiving a fault alert, the gateway (1) logs the telemetry record into a local <strong>SQLite database</strong> (<code>plant_telemetry.db</code>) so zero diagnostics are lost during internet outages, and (2) wakes its CSI/USB camera running <strong>YOLOv8-nano</strong> to visually inspect the flagged pump bay for leaks, obstructions, or nearby personnel.</p>
 
 <blockquote>
     <p><strong>&#128161; Laptop Simulation Mode</strong><br />
-    No physical Raspberry Pi 5 on your desk? Run <code>rpi_plant_gateway.py</code> in Terminal 1 and Lab 1's <code>esp32_vibration_node.py</code> in Terminal 2 on the same laptop. They communicate over localhost UDP port <code>50051</code> and write real rows to <code>plant_telemetry.db</code>!</p>
+    No physical Raspberry Pi 5 on your desk? Run <code>rpi_plant_gateway.py</code> in Terminal 1 and Module 10 Lab 1's <code>esp32_vibration_node.py</code> in Terminal 2 on the same laptop. They communicate over localhost UDP port <code>50051</code> and write real rows to <code>plant_telemetry.db</code>!</p>
 </blockquote>
 
 <h2>Step 1: Local SQLite Telemetry Persistence (Live In-Browser Demo)</h2>
@@ -544,7 +544,7 @@ print(f"[RPi5 GATEWAY] Shut down cleanly. Inspect logged rows in {DB_PATH}.")
 <h2>Step 4: Run the Multi-Modal ESP32 &rarr; Raspberry Pi 5 System</h2>
 <ol>
     <li>Open <strong>Terminal 1</strong> and launch the gateway: <code>python rpi_plant_gateway.py</code> (window shows <code>PLANT GATEWAY STANDBY</code>).</li>
-    <li>Open <strong>Terminal 2</strong> and launch Lab 1's vibration node: <code>python esp32_vibration_node.py</code>.</li>
+    <li>Open <strong>Terminal 2</strong> and launch Module 10 Lab 1's vibration node: <code>python esp32_vibration_node.py</code>.</li>
     <li>When Cycle 4 injects a simulated bearing-wear fault, watch the gateway immediately wake YOLOv8-nano, overlay the motor anomaly score &amp; RMS acceleration, and log a verified row into <code>plant_telemetry.db</code>!</li>
 </ol>
 
