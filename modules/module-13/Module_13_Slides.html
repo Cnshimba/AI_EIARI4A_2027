@@ -3,238 +3,211 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 13 Slides - Slides</title>
+    <title>Module 13 Slides - End-to-End AI Engineering Capstone &amp; Defence</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
+        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
+        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
+        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.35em; color: #ffffff; }
+        h2 { font-size: 2.25em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
+        h3 { font-size: 1.45em; color: #38bdf8; margin-top: 12px; margin-bottom: 8px; }
+        p { font-size: 1.22em; line-height: 1.65; margin-bottom: 14px; }
+        ul, ol { font-size: 1.14em; margin-left: 34px; margin-bottom: 14px; line-height: 1.58; }
+        li { margin-bottom: 8px; }
+        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
+        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 18px; }
+        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
+        .back-link:hover { color: #ffffff; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.98em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 9px 10px; border: 1px solid rgba(255,255,255,0.18); }
+        @media print { .slide { page-break-after: always; min-height: 100vh; } }
     </style>
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true
-            }
-        };
-    </script>
-    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
     <div class="slide title-slide">
-<p><a href="../../index.html">← Back to Course Index</a></p>
-<h1>Module 13: Final Project Launch</h1>
-<div class="title-slide">
-    <h1>Module 13</h1>
-    <h2>Final Capstone Project</h2>
-    <p>Building an Intrusion Detection System</p>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>1. The Mission</h2>
-    <p>You have learned Regression, Classification, CNNs, NLP, and Ethics. Now, put it all together.</p>
-    <div class="goal-box">
-        <h3>Scenario</h3>
-        <p>A corporate network is under attack. You have been given a raw <strong>PCAP (Packet Capture)</strong> file. Your job is to build an AI that can distinguish between normal employees and malicious hackers.</p>
+        <a href="Module_13_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
+        <h1>Module 13: End-to-End AI Engineering Capstone</h1>
+        <p><em>From Trained Models to Validated, Integrated AI Systems (Tracks A–F &bull; 10% CASS)</em></p>
+        <p style="font-size:1.05em; color:#94a3b8; margin-top:12px;">Proposal: Wk 10 (12–16 Apr) &bull; Final Delivery &amp; Defence: Wk 15–16 (17–28 May 2027)</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 4: End-to-End AI Capstone Project (ELO 7, ELO 8)</div>
     </div>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>2. The Pipeline</h2>
-    <p>You will build the full Cybersecurity Data Science pipeline:</p>
-    <ol>
-        <li><strong>Data Ingestion</strong>: Raw PCAP (packets).</li>
-        <li><strong>Feature Extraction</strong>: Convert PCAP to CSV flows (using Zeek).</li>
-        <li><strong>Preprocessing</strong>: Cleaning, Normalizing, Encoding.</li>
-        <li><strong>Modeling</strong>: Training Deep Learning models (Supervised & Unsupervised).</li>
-        <li><strong>Evaluation</strong>: Detecting the attacks.</li>
-    </ol>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>3. Techniques Required</h2>
-    <p>This project is worth 40% of your grade. Use professional tools.</p>
-    <ul>
-        <li><strong>Zeek / CICFlowMeter</strong>: To turn packets into data.</li>
-        <li><strong>Pandas</strong>: To clean the dirty data.</li>
-        <li><strong>PyTorch</strong>: To build the Brain.</li>
-        <li><strong>Autoencoders</strong>: To catch "Zero-Day" (unknown) attacks by learning what "Normal" looks like.</li>
-    </ul>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>4. Deliverables</h2>
-    <div class="checkpoint-box">
-        <h3>What you must submit</h3>
+
+    <div class="slide">
+        <h2>1. From ML Notebooks to AI Engineering Systems</h2>
+        <div class="grid-3">
+            <div class="card">
+                <h3>Model Development</h3>
+                <p><em>Does the AI model work?</em></p>
+                <p style="font-size:1em;">Clean data, baselines, candidate architectures, tuning logs &amp; test metrics.</p>
+            </div>
+            <div class="card">
+                <h3>System Integration</h3>
+                <p><em>Does it work in an application?</em></p>
+                <p style="font-size:1em;">6-layer architecture, APIs, databases, edge runtimes or simulation loops.</p>
+            </div>
+            <div class="card">
+                <h3>System Validation</h3>
+                <p><em>Does it meet requirements?</em></p>
+                <p style="font-size:1em;">P95 latency, memory limits, failure drills, XAI, POPIA &amp; safety bounds.</p>
+            </div>
+        </div>
+        <p style="margin-top:20px;"><strong>Core ELO 8 Goal:</strong> Integrate Units 1–3 (Classical ML, Deep Learning, GenAI, TinyML, Edge Gateways &amp; Robotics) into a defensible engineering solution.</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>2. The 10-Stage AI Engineering Lifecycle</h2>
+        <div class="grid-2">
+            <ol>
+                <li><strong>Problem &amp; Requirements</strong> (scope, constraints, KPIs)</li>
+                <li><strong>Data Acquisition</strong> (datasets, sensors, APIs, licensing)</li>
+                <li><strong>EDA &amp; Preparation</strong> (locked test set, leak-free pipelines)</li>
+                <li><strong>Model Selection</strong> (baseline vs. candidate architectures)</li>
+                <li><strong>Optimisation &amp; XAI</strong> (tuning logs, compression, SHAP/Grad-CAM)</li>
+            </ol>
+            <ol start="6">
+                <li><strong>System Architecture</strong> (mandatory 6-layer block diagram)</li>
+                <li><strong>Deployment</strong> (API/desktop, simulator, edge SBC, or MCU)</li>
+                <li><strong>Verification &amp; Validation</strong> (accuracy + latency/safety tests)</li>
+                <li><strong>Monitoring &amp; Drift</strong> (post-deployment reliability &amp; updates)</li>
+                <li><strong>Documentation &amp; Defence</strong> (README, 4–6 pg report, 5–7 min Q&amp;A)</li>
+            </ol>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>3. Worked Blueprint: Industrial Predictive Maintenance</h2>
+        <p>How Units 1–3 unite in one coherent industrial architecture:</p>
+        <table>
+            <tr><th>Layer</th><th>Component / Technology</th><th>EIARI4A Link</th></tr>
+            <tr><td><strong>1. Acquisition</strong></td><td>Motor vibration accelerometer / CSV stream + inspection camera</td><td>Modules 2, 10</td></tr>
+            <tr><td><strong>2. Processing</strong></td><td>Windowed FFT features + SQLite WAL store-and-forward gateway</td><td>Modules 2, 11</td></tr>
+            <tr><td><strong>3. AI Inference</strong></td><td>INT8 TinyML anomaly detector + YOLOv8 / CNN visual check</td><td>Modules 6, 7, 10</td></tr>
+            <tr><td><strong>4. Decision Logic</strong></td><td>Temporal debouncing, RUL forecast &amp; local VLM operator brief</td><td>Modules 8, 9, 11</td></tr>
+            <tr><td><strong>5. Application</strong></td><td>Operator dashboard, work-order alerts &amp; hardware-safe interlock</td><td>Modules 11, 12</td></tr>
+            <tr><td><strong>6. Monitoring</strong></td><td>P95 latency logs, confidence drift alerts &amp; retraining trigger</td><td>Modules 3, 11, 13</td></tr>
+        </table>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>4. Choose One of Six Engineering Tracks (A – F)</h2>
+        <table>
+            <tr><th>Track</th><th>Engineering Focus</th><th>Modules Connected</th></tr>
+            <tr><td><strong>Track A</strong></td><td>Intelligent Cybersecurity Systems (Network IDS &amp; SOC Triage)</td><td>M3–M6, M9, M11</td></tr>
+            <tr><td><strong>Track B</strong></td><td>Intelligent Computer Vision (CNN + XAI / YOLOv8 Inspection)</td><td>M6, M7, M9, M11</td></tr>
+            <tr><td><strong>Track C</strong></td><td>Language &amp; Decision Systems (C1: NLP/LLM &bull; C2: Recommender)</td><td>M3–M6, M8, M9</td></tr>
+            <tr><td><strong>Track D</strong></td><td>Predictive &amp; Industrial Systems (Forecasting &amp; PdM Health)</td><td>M3–M6, M8, M10–M11</td></tr>
+            <tr><td><strong>Track E</strong></td><td>Embedded &amp; Edge AI Systems (TinyML, RPi 5, Jetson, LAN VLM)</td><td>M6, M9, M10, M11</td></tr>
+            <tr><td><strong>Track F</strong></td><td>Autonomous &amp; Robotic AI (PySimVerse, SITL, BlueOS, PID Vision)</td><td>M7, M10, M11, M12</td></tr>
+        </table>
+        <p style="font-size:1.05em; margin-top:10px;"><strong>Equity Rule:</strong> Physical boards are optional—software prototypes and PySimVerse/SITL simulations meet 100% of mandatory criteria.</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>5. Mandatory System Architecture &amp; Deployment Tiers</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Mandatory Baseline (All Students)</h3>
+                <ul>
+                    <li>6-layer system architecture block diagram.</li>
+                    <li>Exported model running outside the training loop (FastAPI / Streamlit / CLI / PySimVerse / SITL).</li>
+                    <li>Measured mean &amp; P95 inference latency + artifact size.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Advanced Option (Hardware Available)</h3>
+                <ul>
+                    <li>ESP32-S3 INT8 TFLite Micro with SRAM arena audit.</li>
+                    <li>RPi 5 SQLite WAL gateway or Jetson TensorRT FP16/INT8.</li>
+                    <li>Opto-isolated GPIO or supervised ArduPilot/BlueOS testing.</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top:16px;"><strong>Safety Rule:</strong> Always separate <em>probabilistic AI inference</em> from <em>deterministic safety control</em> (E-stops, autopilot failsafes, human confirmation).</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>6. XAI, Security &amp; AI-Assisted Engineering Policy</h2>
+        <ul>
+            <li><strong>Explainability (XAI):</strong> Mandatory evidence (SHAP, Grad-CAM, feature attribution, or error inspection) explaining <em>why</em> the model predicts as it does.</li>
+            <li><strong>POPIA &amp; Security:</strong> Document data licensing, bias risks, personal-data safeguards, and network/endpoint hardening.</li>
+            <li><strong>Responsible AI Coding (Module 9 Link):</strong> Local LLMs (Ollama/Continue) or AI assistants are allowed <em>only</em> with:
+                <ul>
+                    <li>An explicit <strong>AI Assistance Disclosure</strong> in your report &amp; <code>README.md</code>;</li>
+                    <li>Full verification/testing of all generated code;</li>
+                    <li>Ability to explain any function or design choice orally in Q&amp;A.</li>
+                </ul>
+            </li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>7. Required Capstone Deliverables</h2>
         <ol>
-            <li><strong>Jupyter Notebook</strong>: Working code, graphs, and logic.</li>
-            <li><strong>Technical Report</strong>: 4-6 pages explaining *why* you made your design choices.</li>
+            <li><strong>Project Proposal (1–2 pp PDF):</strong> Submitted <strong>Wk 10 (12–16 Apr)</strong> before full build.</li>
+            <li><strong>Reproducible Codebase + <code>README.md</code>:</strong> Notebooks/scripts, dependencies, run commands &amp; AI disclosure.</li>
+            <li><strong>6-Layer System Architecture Diagram:</strong> Embedded cleanly in both report and slides.</li>
+            <li><strong>Technical Report (4–6 pp PDF):</strong> Problem, data, baselines/tuning, architecture, validation, XAI, ethics &amp; drift plan.</li>
+            <li><strong>Working Prototype Demo:</strong> Live run or backup 60–90 s video showing end-to-end execution.</li>
+            <li><strong>Technical Defence (5–7 min):</strong> 5-minute engineering pitch + 2-minute panel Q&amp;A (<strong>Wk 15</strong>).</li>
         </ol>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>5. Timeline</h2>
-    <ul>
-        <li><strong>Week 13</strong>: Data Extraction & Cleaning.</li>
-        <li><strong>Week 14</strong>: Model Training.</li>
-        <li><strong>Week 15</strong>: Evaluation & Report Writing.</li>
-        <li><strong>Deadline</strong>: End of Semester.</li>
-    </ul>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>6. Good Luck!</h2>
-    <p>This is the bridge between being a Student and being an Engineer.</p>
-    <p><em>"The best way to predict the future is to invent it."</em></p>
-</div>
 
-<p><a href="../../index.html">← Back to Course Index</a></p>
-</div>
+    <div class="slide">
+        <h2>8. Unified Assessment Rubric (100 Marks &rarr; 10% CASS)</h2>
+        <table>
+            <tr><th>Component</th><th>Weight</th><th>What Assessors Look For</th></tr>
+            <tr><td>Problem Definition &amp; Requirements</td><td><strong>10%</strong></td><td>Clear scope, KPIs, approved Wk 10 proposal</td></tr>
+            <tr><td>Data Acquisition &amp; Engineering</td><td><strong>15%</strong></td><td>EDA, leak-free split, clean pipeline</td></tr>
+            <tr><td>AI Model Development &amp; Optimisation</td><td><strong>20%</strong></td><td>Baseline vs. tuned candidates, logged experiments</td></tr>
+            <tr><td>System Architecture &amp; Integration</td><td><strong>20%</strong></td><td>6-layer diagram, working app/sim/edge integration</td></tr>
+            <tr><td>Testing, Verification &amp; Validation</td><td><strong>15%</strong></td><td>Test metrics, error analysis, latency/safety drills</td></tr>
+            <tr><td>Explainability, Ethics &amp; Security</td><td><strong>10%</strong></td><td>XAI visuals, POPIA/security, AI-tool disclosure</td></tr>
+            <tr><td>Documentation &amp; Technical Defence</td><td><strong>10%</strong></td><td>README, 4–6 pg report, clear 5–7 min defence</td></tr>
+        </table>
+        <p style="font-size:1em;">Official CASS weight: <strong>10%</strong> (ITS Mark 3, 50% Practical) &bull; Dual-pass &ge; 50% required &bull; External moderation (Rule G22).</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
 
-<script src="../../assets/slides.js"></script>
+    <div class="slide">
+        <h2>9. 2027 Schedule &amp; Defence Winning Tips</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>2027 Key Dates</h3>
+                <ul>
+                    <li><strong>Wk 10 (12–16 Apr):</strong> Proposal Due</li>
+                    <li><strong>Wk 13 (07 May):</strong> Assignment 2 Due</li>
+                    <li><strong>Wk 14 (10–14 May):</strong> Theory Assessment 2</li>
+                    <li><strong>Wk 15 (17–21 May):</strong> Final Report &amp; Defence</li>
+                    <li><strong>Wk 16 (24–28 May):</strong> Reassessments &amp; Sign-Off</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Ace Your 5–7 Min Defence</h3>
+                <ul>
+                    <li>Lead with the <strong>problem &amp; 6-layer architecture</strong>.</li>
+                    <li>Show <strong>baseline vs. final</strong> improvement honestly.</li>
+                    <li>Record a <strong>backup demo video</strong> in case Wi-Fi/hardware stalls.</li>
+                    <li>Highlight <strong>one real failure mode</strong> and how you mitigated it!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; End of Module 13</div>
+    </div>
+
+    <script src="../../assets/slides.js"></script>
 </body>
 </html>

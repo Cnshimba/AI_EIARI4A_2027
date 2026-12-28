@@ -320,12 +320,12 @@
     "text": "XAI (Explainable AI) Ethics Techniques such as Grad-CAM, SHAP, and feature importance that explain why an AI model made a specific prediction."
   },
   {
-    "title": "2027 Course Structure & Géron 3rd Ed. Textbook Alignment",
+    "title": "2027 Course Structure: Units 1–4 & Modules 1–13",
     "category": "Guide",
     "week": "All Chapters",
     "url": "course-structure.html",
-    "snippet": "Complete chapter-by-chapter mapping of Aurélien Géron 3rd Edition (Part I Ch. 1–9, Part II Ch. 10–19, Appendix A) to EIARI4A Modules 1–11.",
-    "text": "EIARI4A • 3 UNITS / 11 MODULES ALIGNED TO GÉRON (3RD EDITION) 2027 Course Structure: Units 1, 2 & 3 Organized into three structured study units aligned directly to Aurélien Géron (2022), Hands-On Machine Learning with Scikit-Learn, Keras, and TensorFlow (3rd Ed., O'Reilly) and EIARI4A's 5 compulsory CASS assessment units. Unit 1 • Modules 1 – 5 AI Foundations & Classical ML Géron Ch. 1 – 9 (Weeks 1 – 7) Assessed via Assignment 1 (20%) & Theory Assessment 1 (25%) . Unit 2 • Modules 6 – 10 Deep Learning, GenAI & Edge AI Géron Ch. 10, 11, 14 – 17 & 19 (Weeks 8 – 14) Assessed via Assignment 2 (20%) & Theory Assessment 2 (25%) . Unit 3 • Module 11 End-to-End AI Project Géron Appendix A: ML Project Checklist (Weeks 15 – 16) Assessed via End-to-End AI Project & Defence (10%) only. 1. Module-by-Module Textbook Alignment (Géron 3rd Edition) Every EIARI4A module maps directly to chapters of the prescribed textbook. Students should read the listed chapter sections alongside the online Student Notes before each laboratory session. Module & Dates Prescribed Chapter(s) Module Title & Textbook Scope ELOs Hands-On Labs UNIT 1: AI FOUNDATIONS & CLASSICAL MACHINE LEARNING (Modules 1 – 5 • Géron Ch. 1 – 9 • Weeks 1 – 7) Module 1 01–05 Feb 2027 Géron Ch. 1 Unit 1 Introduction to AI, ML Landscape & Ethics Ch. 1: The Machine Learning Landscape (Types of ML, Main Challenges, Testing & Validating) + A"
+    "snippet": "Complete 4-Unit / 13-Module EIARI4A structure covering Classical ML, Deep Learning, GenAI, TinyML, Edge Gateways, Autonomous Robotics, and the 6-Track Engineering Capstone.",
+    "text": "EIARI4A 4 Units 13 Modules Course Structure Unit 1 Classical ML Unit 2 Deep Learning GenAI Unit 3 Embedded Autonomous Edge AI TinyML ESP32 Raspberry Pi Jetson BlueOS MAVLink Unit 4 End-to-End AI Capstone Tracks A-F ELO 1-8."
   },
   {
     "title": "Module 1: Introduction to AI, ML Landscape & Ethics",
@@ -781,59 +781,83 @@
     "text": "Module 12 Quiz BlueOS ArduPilot ArduRover MAVLink2REST Zenoh PID watchdog geofence"
   },
   {
-    "title": "Module 13: End-to-End AI Capstone Project & Presentation (Unit 4)",
+    "title": "Module 13: End-to-End AI Engineering Capstone & Defence",
     "category": "Notes",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Student_Notes.html",
-    "snippet": "Unit 4 Capstone Project brief, 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4-6 pg report & 5-min panel defence.",
-    "text": "Module 13 Unit 4 Capstone Project Presentation Proposal Report Defence ELO 8"
+    "snippet": "10-Stage AI Engineering Lifecycle, 6-Layer System Architecture, Industrial Predictive Maintenance blueprint, Tracks A–F, unified 100-mark rubric (10% CASS), AI-assisted coding policy & 5–7 min defence.",
+    "text": "Module 13 Unit 4 Capstone End-to-End AI Engineering Lifecycle 10 stages 6-layer system architecture predictive maintenance Track A Cybersecurity Track B Computer Vision Track C Language Decision Track D Industrial Forecasting Track E Embedded Edge AI Track F Autonomous Robotics rubric 10% CASS proposal README report technical defence AI assistance disclosure ELO 7 ELO 8."
   },
   {
-    "title": "Module 13 – Track A: Network Intrusion Detection System (IDS)",
+    "title": "Module 13 Slides: End-to-End AI Engineering Capstone",
+    "category": "Slides",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Slides.html",
+    "snippet": "10-slide capstone launch deck covering the 10-Stage Lifecycle, Predictive Maintenance blueprint, Tracks A–F, unified rubric, AI coding policy & 2027 schedule.",
+    "text": "Module 13 slides presentation capstone project 10-stage lifecycle tracks A B C D E F predictive maintenance rubric 10% CASS defence."
+  },
+  {
+    "title": "Module 13 – Track A: Intelligent Cybersecurity Systems (IDS)",
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_IDS.html",
-    "snippet": "Capstone Track A: Cybersecurity Network IDS ML pipeline and optional Jetson deployment.",
-    "text": "Module 13 Track A Network IDS Intrusion Detection cybersecurity capstone"
+    "snippet": "End-to-end PCAP-to-flow extraction (Zeek/CICFlowMeter), supervised + Autoencoder zero-day anomaly IDS, SHAP security XAI & SOC triage integration.",
+    "text": "Module 13 Track A Cybersecurity Network IDS PCAP Zeek CICFlowMeter Autoencoder zero-day anomaly detection SOC triage dashboard SHAP POPIA."
   },
   {
-    "title": "Module 13 – Track B1: CNN Image Classification + Explainable AI (XAI)",
+    "title": "Module 13 – Track B: Intelligent Computer Vision (CNN + XAI / YOLOv8)",
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_CNN.html",
-    "snippet": "Capstone Track B1: Deep Computer Vision CNN with Grad-CAM / XAI interpretability.",
-    "text": "Module 13 Track B1 CNN XAI Grad-CAM computer vision capstone"
+    "snippet": "Multi-class CNN from scratch, transfer learning or YOLOv8 defect inspection with Grad-CAM XAI, live inspection UI & ONNX/TensorRT P95 benchmarking.",
+    "text": "Module 13 Track B Computer Vision CNN YOLOv8 defect inspection Grad-CAM XAI feature maps OpenCV Streamlit FastAPI ONNX TensorRT."
   },
   {
-    "title": "Module 13 – Track B2: NLP Sentiment & Text Analytics",
+    "title": "Module 13 – Track C1: Intelligent Language Systems (NLP & Local LLM)",
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_NLP.html",
-    "snippet": "Capstone Track B2: Natural Language Processing classification and sentiment analysis.",
-    "text": "Module 13 Track B2 NLP Sentiment text classification capstone"
+    "snippet": "NLP sentiment and support-ticket triage comparing TF-IDF baselines against LSTM/Transformers, explainable tokens & optional local Ollama LLM/RAG support.",
+    "text": "Module 13 Track C1 NLP Language Systems sentiment ticket triage TF-IDF embeddings LSTM GRU Transformer Ollama RAG local LLM XAI POPIA."
   },
   {
-    "title": "Module 13 – Track B3: Intelligent Recommender System",
+    "title": "Module 13 – Track C2: Intelligent Decision Systems (Recommender)",
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_Recommender.html",
-    "snippet": "Capstone Track B3: Collaborative and content-based recommender system.",
-    "text": "Module 13 Track B3 Recommender System collaborative filtering capstone"
+    "snippet": "Hybrid content-based and collaborative filtering recommender with cold-start handling, RMSE & Precision@K/NDCG@K evaluation, and explainable ranking API.",
+    "text": "Module 13 Track C2 Decision Systems Recommender collaborative filtering SVD cosine similarity cold start Precision@K NDCG RMSE hybrid ranking."
   },
   {
-    "title": "Module 13 – Track B4: Industrial Time-Series Forecasting",
+    "title": "Module 13 – Track D: Predictive & Intelligent Industrial Systems",
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_Forecasting.html",
-    "snippet": "Capstone Track B4: LSTM/GRU or gradient-boosted time-series forecasting.",
-    "text": "Module 13 Track B4 Time-Series Forecasting LSTM GRU capstone"
+    "snippet": "Chronological time-series forecasting and predictive maintenance (RUL, energy load, motor health) with baselines, LSTM/GRU/1D-CNN & SQLite alert dashboards.",
+    "text": "Module 13 Track D Predictive Maintenance Industrial Systems time-series forecasting chronological split LSTM GRU 1D-CNN C-MAPSS RUL energy load SQLite."
   },
   {
-    "title": "Module 13 – Edge Deployment Guide (Capstone)",
+    "title": "Module 13 – Track E: Embedded & Edge AI Systems",
     "category": "Project",
     "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_Edge_AI.html",
+    "snippet": "TinyML INT8 models (ESP32-S3 vibration/audio), RPi 5 SQLite store-and-forward gateways, Jetson TensorRT FP16/INT8 inspection & secured LAN VLM services.",
+    "text": "Module 13 Track E Embedded Edge AI TinyML ESP32-S3 INT8 quantization TFLite Micro Raspberry Pi 5 SQLite WAL Jetson TensorRT P95 latency Moondream VLM LAN security."
+  },
+  {
+    "title": "Module 13 – Track F: Autonomous & Robotic AI Systems",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_Robotics.html",
+    "snippet": "Closed-loop vision-guided drones and ground rovers using PySimVerse, ArduPilot SITL, BlueOS/MAVLink2REST, PID visual servoing, ByteTrack & 3-layer safety watchdogs.",
+    "text": "Module 13 Track F Autonomous Robotic AI drone rover PySimVerse ArduPilot SITL BlueOS MAVLink2REST NED type_mask 1479 3527 PID visual servoing ByteTrack EKF watchdog geofence."
+  },
+  {
+    "title": "Module 13 – Multi-Track System & Edge Deployment Guide",
+    "category": "Guide",
+    "week": "Module 13",
     "url": "modules/module-13/Module_13_Edge_Deployment_Guide.html",
-    "snippet": "Optional guide for deploying Capstone models onto ESP32-S3, Raspberry Pi 5, or NVIDIA Jetson.",
-    "text": "Module 13 Edge Deployment Guide ESP32 Raspberry Pi Jetson capstone"
+    "snippet": "Four-tier capstone deployment patterns: mandatory FastAPI/Streamlit/ONNX baseline, ESP32-S3 TinyML, RPi 5 & Jetson Nano/Orin Nano TensorRT + safe GPIO, and BlueOS/SITL robotics.",
+    "text": "Module 13 Multi-Track Deployment Guide FastAPI Streamlit ONNX Runtime SQLite WAL ESP32-S3 TFLite Micro Raspberry Pi 5 Jetson Nano Orin Nano TensorRT FP16 INT8 opto-isolated GPIO BlueOS ArduPilot SITL."
   }
 ]
