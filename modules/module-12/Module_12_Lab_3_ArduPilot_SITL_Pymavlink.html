@@ -475,8 +475,21 @@ pip install pymavlink opencv-python numpy</code></pre>
 </ol>
 <p class="text-sm text-slate-500 dark:text-slate-400"><em>Linux / WSL / Gazebo Advanced Option:</em> Launch <code>sim_vehicle.py -v ArduCopter --console --map</code> (or add <code>-f gazebo-iris</code> for 3D Gazebo physics/cameras) and connect via <code>--connect udp:127.0.0.1:14550</code>.</p>
 
-<h2>4. Part C: Live Sim-to-Real Inspection Script (<code>sitl_asset_inspection.py</code>)</h2>
-<p>Save as <code>sitl_asset_inspection.py</code> and run it while Mission Planner SITL is active. Watch your quadcopter arm, climb to 10 m, fly 15 m North &amp; 10 m East to inspect a substation/solar asset, emit a JSON inspection alert to <a href="../module-11/Module_11_Lab_1_RPi5_Gateway.html"><strong>Module 11 – Lab 1</strong></a> (Raspberry Pi 5 SQLite Gateway), and execute real <strong>RTL</strong> back to Home—while yielding immediately if you switch Mission Planner's flight mode out of <code>GUIDED</code>!</p>
+<h2>4. Part C: Live Dual-Mode Waypoint Patrol Script (<code>sitl_asset_inspection.py</code>)</h2>
+<p>A critical ArduPilot engineering distinction is the difference between <strong>companion-driven <code>GUIDED</code> navigation</strong> and <strong>onboard <code>AUTO</code> missions</strong>:</p>
+<div class="not-prose grid grid-cols-1 md:grid-cols-2 gap-4 my-4 text-xs sm:text-sm">
+    <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
+        <div class="font-extrabold uppercase text-sky-700 dark:text-sky-300">Mode 1 &bull; <code>GUIDED</code> Companion Patrol (<code>--mode guided-patrol</code>)</div>
+        <p class="mt-1.5 mb-0 text-slate-600 dark:text-slate-300">Python sends live Local NED coordinates (<code>mask=3576</code>) for a <strong>4-asset 20 m &times; 20 m perimeter loop</strong>. Because Python controls every leg, your AI can dynamically adapt—pausing longer for multi-frame verification when an anomaly score crosses <code>0.70</code> and sending a UDP alert to <a href="../module-11/Module_11_Lab_1_RPi5_Gateway.html" class="underline font-semibold">Module 11 – Lab 1</a>.</p>
+    </div>
+    <div class="p-4 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-200 dark:border-emerald-800">
+        <div class="font-extrabold uppercase text-emerald-800 dark:text-emerald-300">Mode 2 &bull; <code>AUTO</code> Mission Planner Route (<code>--mode auto-mission</code>)</div>
+        <p class="mt-1.5 mb-0 text-slate-600 dark:text-slate-300">Draw any custom route in Mission Planner's <strong>Plan</strong> tab and click <strong>Write</strong> (right-hand panel) to upload it into ArduPilot's mission memory. Python reads the uploaded waypoints (<code>MISSION_REQUEST_LIST</code>), climbs safely, switches to <code>AUTO</code> so the drone flies <em>your exact drawn path</em>, and triggers AI inspection as each <code>MISSION_ITEM_REACHED</code> arrives!</p>
+    </div>
+</div>
+<div class="p-3.5 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm">
+    <strong>Smart Default (<code>--mode auto-detect</code>):</strong> When you run <code>python sitl_asset_inspection.py</code> with no mode flags, the script queries ArduPilot first—if you wrote waypoints in Mission Planner's <strong>Plan</strong> tab, it automatically flies <strong>your drawn path in <code>AUTO</code></strong>; otherwise, it automatically flies the built-in <strong>4-waypoint 20 m &times; 20 m <code>GUIDED</code> box</strong>!
+</div>
 
 <pre data-no-run="hardware"><code class="language-python">#!/usr/bin/env python3
 &quot;&quot;&quot;
@@ -484,16 +497,27 @@ Module 12 – Lab 3: Sim-to-Real ArduPilot SITL &amp; pymavlink Autonomous Asset
 =====================================================================================
 Demonstrates the 3-Layer Sim-to-Real Robotics Architecture:
   Layer 1 : AI Asset Inspection &amp; Mission Policy (unchanged between SITL &amp; real drone!)
-  Layer 2 : DroneInterface Python Abstraction    (arm_and_takeoff, goto_ned, rtl)
+  Layer 2 : DroneInterface Python Abstraction    (arm_and_takeoff, fly_to_ned, run_auto_mission, rtl)
   Layer 3 : pymavlink MAVLink Transport          (ONLY the --connect endpoint changes!)
 
-Usage:
-  1. Windows Mission Planner 1-Click SITL (Simulation -&gt; Multirotor -&gt; Stable):
-       python sitl_asset_inspection.py --connect tcp:127.0.0.1:5762
-  2. Linux/WSL ArduPilot SITL / MAVProxy / BlueOS UDP:
-       python sitl_asset_inspection.py --connect udp:127.0.0.1:14550
-  3. Physical Raspberry Pi 5 -&gt; Cube/Pixhawk Flight Controller (after prop-off bench tests!):
-       python sitl_asset_inspection.py --connect /dev/ttyAMA0 --baud 921600
+Flight Modes Supported (--mode):
+  1. auto-detect (default — smartest for VS Code Run / 1-click launch!):
+       Queries ArduPilot for an uploaded Mission Planner route (Plan -&gt; Write).
+       - If waypoints exist (count &gt; 1): automatically flies YOUR drawn path in AUTO mode!
+       - If no waypoints are uploaded: automatically falls back to the 4-WP 20m x 20m GUIDED patrol!
+  2. auto-mission:
+       Strictly requires a Mission Planner Plan -&gt; Write route and flies it in AUTO mode.
+  3. guided-patrol:
+       Forces the built-in 4-waypoint 20m x 20m industrial perimeter in GUIDED mode with
+       AI-adaptive dwell time + UDP gateway alerts, followed by RTL.
+  4. single:
+       Flies to a single custom Local NED offset (--north, --east, --alt) and returns home.
+
+Usage Examples:
+  python sitl_asset_inspection.py                                # Auto-detects MP Plan or runs 20x20 box
+  python sitl_asset_inspection.py --mode auto-mission            # Force Mission Planner Plan-&gt;Write route
+  python sitl_asset_inspection.py --mode guided-patrol           # Force 20m x 20m GUIDED patrol loop
+  python sitl_asset_inspection.py --connect /dev/ttyAMA0 --baud 921600
 &quot;&quot;&quot;
 
 import argparse
@@ -510,6 +534,26 @@ MASK_POS_ONLY = 0b0000110111111000  # 3576
 
 # ArduCopter custom flight mode IDs
 COPTER_MODES = {0: &quot;STABILIZE&quot;, 3: &quot;AUTO&quot;, 4: &quot;GUIDED&quot;, 5: &quot;LOITER&quot;, 6: &quot;RTL&quot;, 9: &quot;LAND&quot;}
+COPTER_MODE_IDS = {name: mid for mid, name in COPTER_MODES.items()}
+
+MAV_CMD_NAMES = {
+    16: &quot;NAV_WAYPOINT&quot;,
+    17: &quot;NAV_LOITER_UNLIM&quot;,
+    18: &quot;NAV_LOITER_TURNS&quot;,
+    19: &quot;NAV_LOITER_TIME&quot;,
+    20: &quot;NAV_RETURN_TO_LAUNCH&quot;,
+    21: &quot;NAV_LAND&quot;,
+    22: &quot;NAV_TAKEOFF&quot;,
+    115: &quot;CONDITION_YAW&quot;,
+}
+
+# Built-in 4-asset rectangular industrial patrol (20m x 20m perimeter around Home)
+DEFAULT_PATROL_WAYPOINTS = [
+    {&quot;asset_id&quot;: &quot;SOLAR_ROW_A1&quot;,       &quot;north&quot;: 20.0, &quot;east&quot;:  0.0, &quot;sim_score&quot;: 0.18, &quot;fault_type&quot;: &quot;none&quot;},
+    {&quot;asset_id&quot;: &quot;TRANSFORMER_BAY_02&quot;, &quot;north&quot;: 20.0, &quot;east&quot;: 20.0, &quot;sim_score&quot;: 0.91, &quot;fault_type&quot;: &quot;thermal_hotspot&quot;},
+    {&quot;asset_id&quot;: &quot;INVERTER_BANK_03&quot;,   &quot;north&quot;:  0.0, &quot;east&quot;: 20.0, &quot;sim_score&quot;: 0.24, &quot;fault_type&quot;: &quot;none&quot;},
+    {&quot;asset_id&quot;: &quot;SUBSTATION_GATE_04&quot;, &quot;north&quot;:  0.0, &quot;east&quot;:  5.0, &quot;sim_score&quot;: 0.14, &quot;fault_type&quot;: &quot;none&quot;},
+]
 
 
 class PymavlinkDrone:
@@ -540,9 +584,10 @@ class PymavlinkDrone:
         self._request_telemetry_streams()
 
     def _request_telemetry_streams(self):
-        &quot;&quot;&quot;Request LOCAL_POSITION_NED (msg #32) at 10 Hz so position updates arrive on SERIAL1/TCP 5762.&quot;&quot;&quot;
+        &quot;&quot;&quot;Request LOCAL_POSITION_NED (#32), GLOBAL_POSITION_INT (#33) &amp; MISSION_CURRENT (#42) on SERIAL1/TCP 5762.&quot;&quot;&quot;
         for msg_id, hz in ((mavutil.mavlink.MAVLINK_MSG_ID_LOCAL_POSITION_NED, 10),
-                           (mavutil.mavlink.MAVLINK_MSG_ID_GLOBAL_POSITION_INT, 5)):
+                           (mavutil.mavlink.MAVLINK_MSG_ID_GLOBAL_POSITION_INT, 5),
+                           (mavutil.mavlink.MAVLINK_MSG_ID_MISSION_CURRENT, 2)):
             self.mav.mav.command_long_send(
                 self.mav.target_system, self.mav.target_component,
                 mavutil.mavlink.MAV_CMD_SET_MESSAGE_INTERVAL,
@@ -584,24 +629,25 @@ class PymavlinkDrone:
                 return
         raise TimeoutError(&quot;Timed out waiting for LOCAL_POSITION_NED (EKF not converged yet).&quot;)
 
-    def set_mode_guided(self):
-        print(&quot;[CMD] Switching flight mode -&gt; GUIDED ...&quot;)
+    def set_mode(self, mode_name, timeout_s=5.0):
+        mode_id = COPTER_MODE_IDS[mode_name]
+        print(f&quot;[CMD] Switching flight mode -&gt; {mode_name} ...&quot;)
         self.mav.mav.command_long_send(
             self.mav.target_system, self.mav.target_component,
             mavutil.mavlink.MAV_CMD_DO_SET_MODE,
-            0, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 4, 0, 0, 0, 0, 0  # 4 = Copter GUIDED
+            0, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode_id, 0, 0, 0, 0, 0
         )
-        deadline = time.time() + 5.0
+        deadline = time.time() + timeout_s
         while time.time() &lt; deadline:
-            mode, _ = self.get_heartbeat_state(timeout=0.5)
-            if mode == &quot;GUIDED&quot;:
-                print(&quot;[STATE] Confirmed mode = GUIDED&quot;)
+            mode, _ = self.get_heartbeat_state(timeout=1.0)
+            if mode == mode_name:
+                print(f&quot;[STATE] Confirmed mode = {mode_name}&quot;)
                 return
-        raise RuntimeError(&quot;Failed to confirm GUIDED mode.&quot;)
+        raise RuntimeError(f&quot;Failed to confirm {mode_name} mode.&quot;)
 
     def arm_and_takeoff(self, target_alt_m=10.0, timeout_s=35.0):
         self.wait_for_ekf_ready()
-        self.set_mode_guided()
+        self.set_mode(&quot;GUIDED&quot;)
 
         print(&quot;[CMD] Arming motors (MAV_CMD_COMPONENT_ARM_DISARM)...&quot;)
         self.mav.mav.command_long_send(
@@ -611,12 +657,12 @@ class PymavlinkDrone:
         )
         deadline = time.time() + 10.0
         while time.time() &lt; deadline:
-            _, armed = self.get_heartbeat_state(timeout=0.5)
-            if armed:
+            _, armed = self.get_heartbeat_state(timeout=1.0)
+            if armed is True:
                 print(&quot;[STATE] Motors ARMED!&quot;)
                 break
         else:
-            raise RuntimeError(&quot;Arming timed out (check PreArm messages in Mission Planner HUD).&quot;)
+            raise RuntimeError(&quot;Arming timed out (check [AP MSG] / Mission Planner HUD for PreArm alerts).&quot;)
 
         print(f&quot;[CMD] Taking off to {target_alt_m:.1f} m AGL ...&quot;)
         self.mav.mav.command_long_send(
@@ -626,9 +672,9 @@ class PymavlinkDrone:
         )
         deadline = time.time() + timeout_s
         while time.time() &lt; deadline:
-            mode, armed = self.get_heartbeat_state(timeout=0.4)
+            mode, _ = self.get_heartbeat_state(timeout=0.5)
             if mode and mode != &quot;GUIDED&quot;:
-                raise RuntimeError(f&quot;SAFETY OVERRIDE: Pilot switched to {mode} during takeoff!&quot;)
+                raise RuntimeError(f&quot;SAFETY OVERRIDE: Pilot switched to {mode} during takeoff — yielding control!&quot;)
             pos = self.get_local_ned(timeout=0.4)
             if pos:
                 alt = -pos[2]
@@ -638,10 +684,128 @@ class PymavlinkDrone:
                     return
         raise TimeoutError(&quot;Takeoff did not reach target altitude within timeout.&quot;)
 
+    def fetch_onboard_mission(self, timeout_s=8.0):
+        &quot;&quot;&quot;Download the onboard mission list uploaded from Mission Planner (Plan -&gt; Write).&quot;&quot;&quot;
+        print(&quot;[MISSION] Querying ArduPilot onboard mission list (MISSION_REQUEST_LIST)...&quot;)
+        self.mav.mav.mission_request_list_send(self.mav.target_system, self.mav.target_component)
+        mc = self.mav.recv_match(type=&quot;MISSION_COUNT&quot;, blocking=True, timeout=timeout_s)
+        if mc is None:
+            raise TimeoutError(&quot;Timed out waiting for MISSION_COUNT from ArduPilot.&quot;)
+        total = int(mc.count)
+        print(f&quot;[MISSION] Autopilot reports {total} mission slot(s) (slot 0 = Home, {max(0, total - 1)} active WP(s)).&quot;)
+        items = []
+        for seq in range(total):
+            self.mav.mav.mission_request_int_send(self.mav.target_system, self.mav.target_component, seq)
+            item = self.mav.recv_match(type=[&quot;MISSION_ITEM_INT&quot;, &quot;MISSION_ITEM&quot;], blocking=True, timeout=3.0)
+            if item is None:
+                # Fallback to legacy MISSION_REQUEST if needed
+                self.mav.mav.mission_request_send(self.mav.target_system, self.mav.target_component, seq)
+                item = self.mav.recv_match(type=[&quot;MISSION_ITEM&quot;, &quot;MISSION_ITEM_INT&quot;], blocking=True, timeout=3.0)
+            if item is not None:
+                is_int = (item.get_type() == &quot;MISSION_ITEM_INT&quot;)
+                lat = (item.x / 1e7) if is_int else float(item.x)
+                lon = (item.y / 1e7) if is_int else float(item.y)
+                items.append({
+                    &quot;seq&quot;: int(item.seq),
+                    &quot;command&quot;: int(item.command),
+                    &quot;cmd_name&quot;: MAV_CMD_NAMES.get(int(item.command), f&quot;CMD_{item.command}&quot;),
+                    &quot;lat&quot;: lat, &quot;lon&quot;: lon, &quot;alt&quot;: float(item.z),
+                })
+        return items
+
+    def run_auto_mission(self, mission_items, gateway_ip=None, timeout_s=240.0):
+        &quot;&quot;&quot;
+        Execute the waypoints uploaded from Mission Planner (Plan -&gt; Write) in AUTO mode,
+        triggering AI inspection whenever ArduPilot reports MISSION_ITEM_REACHED!
+        Returns: &#x27;COMPLETED_WITH_LANDING&#x27;, &#x27;COMPLETED_NEEDS_RTL&#x27;, &#x27;PILOT_OVERRIDE&#x27;, or &#x27;TIMEOUT&#x27;.
+        &quot;&quot;&quot;
+        active_wps = [w for w in mission_items if w[&quot;seq&quot;] &gt;= 1]
+        if not active_wps:
+            raise RuntimeError(
+                &quot;No waypoints uploaded to ArduPilot! In Mission Planner -&gt; Plan tab, draw your path &quot;
+                &quot;and click &#x27;Write&#x27; (right-hand panel) before running --mode auto-mission.&quot;
+            )
+
+        print(&quot;[MISSION] Loaded Mission Planner Route:&quot;)
+        for w in active_wps:
+            print(f&quot;   WP #{w[&#x27;seq&#x27;]:02d}: {w[&#x27;cmd_name&#x27;]:&lt;22} lat={w[&#x27;lat&#x27;]:.6f}, lon={w[&#x27;lon&#x27;]:.6f}, alt={w[&#x27;alt&#x27;]:.1f}m&quot;)
+
+        # Skip WP #1 if it is NAV_TAKEOFF (22) because we already climbed cleanly in GUIDED!
+        start_seq = active_wps[0][&quot;seq&quot;]
+        if active_wps[0][&quot;command&quot;] == 22 and len(active_wps) &gt; 1:
+            start_seq = active_wps[1][&quot;seq&quot;]
+            print(f&quot;[MISSION] WP #1 is NAV_TAKEOFF (already airborne) -&gt; starting AUTO at WP #{start_seq}.&quot;)
+
+        nav_seqs = [w[&quot;seq&quot;] for w in active_wps if w[&quot;command&quot;] in (16, 17, 18, 19)]
+        last_nav_seq = nav_seqs[-1] if nav_seqs else active_wps[-1][&quot;seq&quot;]
+        ends_with_landing = active_wps[-1][&quot;command&quot;] in (20, 21)  # RTL or LAND
+
+        # Point ArduPilot at start_seq and switch into AUTO mode
+        self.mav.mav.mission_set_current_send(self.mav.target_system, self.mav.target_component, start_seq)
+        self.set_mode(&quot;AUTO&quot;)
+
+        reached_seqs = set()
+        last_log = 0.0
+        current_seq = start_seq
+        last_pos = None
+        deadline = time.time() + timeout_s
+
+        while time.time() &lt; deadline:
+            msg = self.mav.recv_match(
+                type=[&quot;HEARTBEAT&quot;, &quot;LOCAL_POSITION_NED&quot;, &quot;MISSION_CURRENT&quot;, &quot;MISSION_ITEM_REACHED&quot;, &quot;STATUSTEXT&quot;],
+                blocking=True, timeout=0.5
+            )
+            if msg is None:
+                continue
+            mtype = msg.get_type()
+
+            if mtype == &quot;STATUSTEXT&quot;:
+                text = getattr(msg, &quot;text&quot;, &quot;&quot;)
+                if text:
+                    print(f&quot;   [AP MSG] {text}&quot;)
+            elif mtype == &quot;LOCAL_POSITION_NED&quot;:
+                last_pos = (float(msg.x), float(msg.y), float(msg.z))
+            elif mtype == &quot;MISSION_CURRENT&quot;:
+                current_seq = int(msg.seq)
+            elif mtype == &quot;MISSION_ITEM_REACHED&quot;:
+                seq = int(msg.seq)
+                if seq &gt;= 1 and seq not in reached_seqs:
+                    reached_seqs.add(seq)
+                    current_seq = seq + 1
+                    pos = last_pos or (0.0, 0.0, -10.0)
+                    print(f&quot;\n[AUTO] Reached Mission Planner WP #{seq:02d} at NED=({pos[0]:.1f}, {pos[1]:.1f}, alt={-pos[2]:.1f}m)!&quot;)
+                    # Run AI asset inspection hook (simulate anomaly on WP #2 so students see Gateway UDP alert!)
+                    score = 0.89 if seq == 2 else 0.19
+                    ftype = &quot;thermal_hotspot&quot; if score &gt;= 0.70 else &quot;none&quot;
+                    run_ai_asset_check(
+                        f&quot;PLAN_WP_{seq:02d}&quot;, pos, sim_score=score, fault_type=ftype,
+                        dwell_s=0.0, gateway_ip=gateway_ip
+                    )
+                    if (not ends_with_landing) and seq &gt;= last_nav_seq:
+                        print(f&quot;[AUTO] Final drawn waypoint (WP #{seq:02d}) inspected — returning to Home (RTL)!&quot;)
+                        return &quot;COMPLETED_NEEDS_RTL&quot;
+            elif mtype == &quot;HEARTBEAT&quot;:
+                if msg.get_srcSystem() == self.mav.target_system and msg.type != mavutil.mavlink.MAV_TYPE_GCS:
+                    mode = COPTER_MODES.get(msg.custom_mode, f&quot;MODE_{msg.custom_mode}&quot;)
+                    armed = bool(msg.base_mode &amp; mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
+                    if mode not in (&quot;AUTO&quot;, &quot;RTL&quot;, &quot;LAND&quot;):
+                        print(f&quot;\n[SAFETY OVERRIDE] Pilot switched mode to {mode} during AUTO — yielding control immediately!&quot;)
+                        return &quot;PILOT_OVERRIDE&quot;
+                    if not armed:
+                        print(&quot;\n[MISSION COMPLETE] AUTO mission landed and disarmed safely at Home!&quot;)
+                        return &quot;COMPLETED_WITH_LANDING&quot;
+                    now = time.time()
+                    if now - last_log &gt;= 1.5 and last_pos is not None:
+                        last_log = now
+                        print(f&quot;   [AUTO] Active WP=#{current_seq:02d} | Pos=({last_pos[0]:.1f}, {last_pos[1]:.1f}, alt={-last_pos[2]:.1f}m) | Mode={mode}&quot;)
+
+        print(&quot;[WARN] AUTO mission timed out — triggering safety RTL.&quot;)
+        return &quot;TIMEOUT&quot;
+
     def fly_to_ned(self, north_m, east_m, alt_m, radius_m=1.5, timeout_s=45.0):
         &quot;&quot;&quot;Fly to (North, East, -alt) in Local NED; returns &#x27;ARRIVED&#x27;, &#x27;PILOT_OVERRIDE&#x27;, or &#x27;TIMEOUT&#x27;.&quot;&quot;&quot;
         down_m = -float(alt_m)
-        print(f&quot;[NAV] Flying to Local NED (N={north_m:.1f}m, E={east_m:.1f}m, D={down_m:.1f}m) [mask={MASK_POS_ONLY}]...&quot;)
+        print(f&quot;\n[NAV] Flying to Local NED (N={north_m:.1f}m, E={east_m:.1f}m, D={down_m:.1f}m) [mask={MASK_POS_ONLY}]...&quot;)
         self.mav.mav.set_position_target_local_ned_send(
             0, self.mav.target_system, self.mav.target_component,
             mavutil.mavlink.MAV_FRAME_LOCAL_NED,
@@ -660,13 +824,13 @@ class PymavlinkDrone:
                 dist = math.sqrt((pos[0] - north_m) ** 2 + (pos[1] - east_m) ** 2 + (pos[2] - down_m) ** 2)
                 print(f&quot;   [TRANSIT] Pos=({pos[0]:.1f}, {pos[1]:.1f}, alt={-pos[2]:.1f}m) | Dist={dist:.1f} m&quot;)
                 if dist &lt;= radius_m:
-                    print(f&quot;[NAV] Arrived at inspection waypoint (within {dist:.2f} m)!&quot;)
+                    print(f&quot;[NAV] Arrived at waypoint (within {dist:.2f} m)!&quot;)
                     return &quot;ARRIVED&quot;
         print(&quot;[WARN] Waypoint transit timed out — triggering safety RTL.&quot;)
         return &quot;TIMEOUT&quot;
 
-    def return_to_launch(self, wait_land=True, timeout_s=60.0):
-        print(&quot;[CMD] Executing MAV_CMD_NAV_RETURN_TO_LAUNCH (RTL) ...&quot;)
+    def return_to_launch(self, wait_land=True, timeout_s=90.0):
+        print(&quot;\n[CMD] Executing MAV_CMD_NAV_RETURN_TO_LAUNCH (RTL) ...&quot;)
         self.mav.mav.command_long_send(
             self.mav.target_system, self.mav.target_component,
             mavutil.mavlink.MAV_CMD_NAV_RETURN_TO_LAUNCH,
@@ -693,26 +857,43 @@ class PymavlinkDrone:
 # =============================================================================
 # LAYER 1: AI ASSET INSPECTION &amp; GATEWAY REPORTING (Same in SITL &amp; Real RPi 5!)
 # =============================================================================
-def run_ai_asset_check(asset_id, pos_ned, gateway_ip=None, gateway_port=50051):
-    &quot;&quot;&quot;Placeholder for OpenCV/YOLOv8 inspection hook (reuses Module 7 vision pipeline!).&quot;&quot;&quot;
-    print(f&quot;[AI INSPECT] Running visual inspection on {asset_id} at NED={pos_ned} ...&quot;)
-    time.sleep(2.0)  # Simulate 2 s hover inspection &amp; multi-frame confirmation
+def run_ai_asset_check(asset_id, pos_ned, sim_score=0.88, fault_type=&quot;solar_hotspot_or_panel_crack&quot;,
+                       dwell_s=None, gateway_ip=None, gateway_port=50051):
+    &quot;&quot;&quot;
+    Placeholder for OpenCV/YOLOv8 inspection hook (reuses Module 7 vision pipeline!).
+    Demonstrates AI-adaptive flight: healthy assets take a quick 1 s check; detected
+    anomalies (score &gt;= 0.70) dwell 3 s for multi-frame confirmation and emit a UDP alert
+    to the Module 11 Raspberry Pi 5 SQLite Gateway!
+    &quot;&quot;&quot;
+    is_fault = sim_score &gt;= 0.70
+    if dwell_s is None:
+        dwell_s = 3.0 if is_fault else 1.0
+
+    if is_fault:
+        status_tag = &quot;ANOMALY DETECTED — EXTENDED HOVER&quot; if dwell_s &gt; 0 else &quot;ANOMALY DETECTED — UDP GATEWAY ALERT&quot;
+    else:
+        status_tag = &quot;NORMAL&quot;
+    print(f&quot;[AI INSPECT] {asset_id} @ NED=({pos_ned[0]:.1f}, {pos_ned[1]:.1f}, {pos_ned[2]:.1f}) -&gt; {status_tag} (score={sim_score:.2f})&quot;)
+    if dwell_s &gt; 0:
+        time.sleep(dwell_s)
+
     report = {
         &quot;event_id&quot;: f&quot;UAV_{asset_id}_{int(time.time()*1000)}&quot;,
         &quot;node_id&quot;: &quot;UAV_INSPECTOR_01&quot;,
         &quot;asset_id&quot;: asset_id,
-        &quot;fault_alert&quot;: True,
-        &quot;fault_type&quot;: &quot;solar_hotspot_or_panel_crack&quot;,
-        &quot;anomaly_score&quot;: 0.88,
+        &quot;fault_alert&quot;: is_fault,
+        &quot;fault_type&quot;: fault_type if is_fault else &quot;none&quot;,
+        &quot;anomaly_score&quot;: round(sim_score, 2),
         &quot;pos_ned_m&quot;: [round(v, 2) for v in pos_ned],
     }
     print(f&quot;[AI REPORT] {json.dumps(report)}&quot;)
-    if gateway_ip:
+
+    if is_fault and gateway_ip:
         try:
             sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
             sock.sendto(json.dumps(report).encode(&quot;utf-8&quot;), (gateway_ip, gateway_port))
             sock.close()
-            print(f&quot;[GATEWAY] Sent inspection alert UDP packet -&gt; {gateway_ip}:{gateway_port}&quot;)
+            print(f&quot;[GATEWAY] Sent anomaly alert UDP packet -&gt; {gateway_ip}:{gateway_port}&quot;)
         except Exception as exc:
             print(f&quot;[GATEWAY WARN] Could not send UDP report: {exc}&quot;)
     return report
@@ -720,26 +901,73 @@ def run_ai_asset_check(asset_id, pos_ned, gateway_ip=None, gateway_port=50051):
 
 def main():
     parser = argparse.ArgumentParser(description=&quot;EIARI4A Module 12 Lab 3: Sim-to-Real ArduPilot SITL Mission&quot;)
+    parser.add_argument(&quot;--mode&quot;, choices=(&quot;auto-detect&quot;, &quot;auto-mission&quot;, &quot;guided-patrol&quot;, &quot;single&quot;), default=&quot;auto-detect&quot;,
+                        help=&quot;auto-detect (default): fly MP Plan-&gt;Write path if uploaded, else 20x20 GUIDED patrol | auto-mission | guided-patrol | single&quot;)
     parser.add_argument(&quot;--connect&quot;, default=&quot;tcp:127.0.0.1:5762&quot;,
                         help=&quot;MAVLink endpoint (Windows MP SITL: tcp:127.0.0.1:5762 | UDP: udp:127.0.0.1:14550 | RPi5 UART: /dev/ttyAMA0)&quot;)
     parser.add_argument(&quot;--baud&quot;, type=int, default=921600, help=&quot;Serial baud rate for physical Pixhawk/Cube UART&quot;)
-    parser.add_argument(&quot;--alt&quot;, type=float, default=10.0, help=&quot;Inspection cruise altitude (m AGL)&quot;)
-    parser.add_argument(&quot;--north&quot;, type=float, default=15.0, help=&quot;Asset North offset from Home (m)&quot;)
-    parser.add_argument(&quot;--east&quot;, type=float, default=10.0, help=&quot;Asset East offset from Home (m)&quot;)
+    parser.add_argument(&quot;--alt&quot;, type=float, default=10.0, help=&quot;Takeoff / patrol cruise altitude (m AGL)&quot;)
+    parser.add_argument(&quot;--north&quot;, type=float, default=15.0, help=&quot;(single mode) Asset North offset from Home (m)&quot;)
+    parser.add_argument(&quot;--east&quot;, type=float, default=10.0, help=&quot;(single mode) Asset East offset from Home (m)&quot;)
     parser.add_argument(&quot;--gateway-ip&quot;, default=&quot;127.0.0.1&quot;, help=&quot;Optional Module 11 RPi 5 Gateway IP for UDP alert&quot;)
     args = parser.parse_args()
 
     drone = PymavlinkDrone(args.connect, baud=args.baud)
     try:
-        drone.arm_and_takeoff(target_alt_m=args.alt)
-        status = drone.fly_to_ned(args.north, args.east, args.alt)
-        if status == &quot;PILOT_OVERRIDE&quot;:
-            print(&quot;[HANDOFF COMPLETE] Autonomy stopped cleanly — safety pilot retains full authority.&quot;)
-            return
-        if status == &quot;ARRIVED&quot;:
-            pos = drone.get_local_ned(timeout=1.0) or (args.north, args.east, -args.alt)
-            run_ai_asset_check(&quot;SUBSTATION_BAY_02&quot;, pos, gateway_ip=args.gateway_ip)
-        drone.return_to_launch(wait_land=True)
+        effective_mode = args.mode
+        mission_items = []
+        if args.mode in (&quot;auto-detect&quot;, &quot;auto-mission&quot;):
+            mission_items = drone.fetch_onboard_mission()
+            if len(mission_items) &gt; 1:
+                print(f&quot;[MODE] Detected {len(mission_items) - 1} Mission Planner waypoint(s) -&gt; flying YOUR Plan route in AUTO mode!&quot;)
+                effective_mode = &quot;auto-mission&quot;
+            elif args.mode == &quot;auto-mission&quot;:
+                raise RuntimeError(
+                    &quot;No waypoints found in ArduPilot! Open Mission Planner -&gt; Plan tab, draw your waypoints, &quot;
+                    &quot;and click &#x27;Write&#x27; on the right-hand panel, then re-run --mode auto-mission.&quot;
+                )
+            else:
+                print(&quot;[MODE] No Mission Planner waypoints loaded -&gt; falling back to built-in 20m x 20m GUIDED patrol!&quot;)
+                effective_mode = &quot;guided-patrol&quot;
+
+        if effective_mode == &quot;auto-mission&quot;:
+            drone.arm_and_takeoff(target_alt_m=args.alt)
+            status = drone.run_auto_mission(mission_items, gateway_ip=args.gateway_ip)
+            if status == &quot;PILOT_OVERRIDE&quot;:
+                print(&quot;[HANDOFF COMPLETE] Autonomy stopped cleanly — safety pilot retains full authority.&quot;)
+                return
+            if status in (&quot;COMPLETED_NEEDS_RTL&quot;, &quot;TIMEOUT&quot;):
+                drone.return_to_launch(wait_land=True)
+
+        elif effective_mode == &quot;guided-patrol&quot;:
+            drone.arm_and_takeoff(target_alt_m=args.alt)
+            for idx, wp in enumerate(DEFAULT_PATROL_WAYPOINTS, 1):
+                print(f&quot;\n=== PATROL LEG {idx}/{len(DEFAULT_PATROL_WAYPOINTS)}: {wp[&#x27;asset_id&#x27;]} ===&quot;)
+                status = drone.fly_to_ned(wp[&quot;north&quot;], wp[&quot;east&quot;], args.alt)
+                if status == &quot;PILOT_OVERRIDE&quot;:
+                    print(&quot;[HANDOFF COMPLETE] Autonomy stopped cleanly — safety pilot retains full authority.&quot;)
+                    return
+                if status == &quot;ARRIVED&quot;:
+                    pos = drone.get_local_ned(timeout=1.0) or (wp[&quot;north&quot;], wp[&quot;east&quot;], -args.alt)
+                    run_ai_asset_check(
+                        wp[&quot;asset_id&quot;], pos, sim_score=wp[&quot;sim_score&quot;],
+                        fault_type=wp[&quot;fault_type&quot;], gateway_ip=args.gateway_ip
+                    )
+                else:
+                    break  # Timeout -&gt; proceed to safety RTL
+            drone.return_to_launch(wait_land=True)
+
+        else:  # single
+            drone.arm_and_takeoff(target_alt_m=args.alt)
+            status = drone.fly_to_ned(args.north, args.east, args.alt)
+            if status == &quot;PILOT_OVERRIDE&quot;:
+                print(&quot;[HANDOFF COMPLETE] Autonomy stopped cleanly — safety pilot retains full authority.&quot;)
+                return
+            if status == &quot;ARRIVED&quot;:
+                pos = drone.get_local_ned(timeout=1.0) or (args.north, args.east, -args.alt)
+                run_ai_asset_check(&quot;SUBSTATION_BAY_02&quot;, pos, gateway_ip=args.gateway_ip)
+            drone.return_to_launch(wait_land=True)
+
     except KeyboardInterrupt:
         print(&quot;\n[ABORT] Ctrl+C pressed — commanding RTL for safety!&quot;)
         drone.return_to_launch(wait_land=False)
@@ -780,8 +1008,9 @@ if __name__ == &quot;__main__&quot;:
 <h2>6. Lab Deliverables</h2>
 <ol>
     <li><strong>Offline 3-Layer Proof (Part A):</strong> Show passing output for both the nominal mission and the injected <code>LOITER</code> pilot-override abort.</li>
-    <li><strong>Live Mission Planner SITL Capture (Part C):</strong> Capture a screenshot of Mission Planner's map flight path + terminal output proving Takeoff (10 m) &rarr; NED Transit (15 m N, 10 m E) &rarr; AI Inspection Report &rarr; Safe RTL landing.</li>
-    <li><strong>Pilot Override Drill:</strong> Mid-transit in Mission Planner, manually switch flight mode from <code>GUIDED</code> to <code>LOITER</code> and verify your script prints <code>[SAFETY OVERRIDE]</code> and stops commanding the vehicle.</li>
+    <li><strong>Live <code>GUIDED</code> 4-Waypoint Patrol (Part C.1):</strong> Run <code>python sitl_asset_inspection.py --mode guided-patrol</code> and capture the Mission Planner rectangular flight trail + terminal log showing the 4 assets, extended anomaly hover + UDP Gateway alert at <code>TRANSFORMER_BAY_02</code>, and confirmed RTL touchdown/disarm.</li>
+    <li><strong>Custom Mission Planner <code>AUTO</code> Route (Part C.2):</strong> In Mission Planner's <strong>Plan</strong> tab, draw a custom 4–6 waypoint path around your campus or test field, click <strong>Write</strong>, then run <code>python sitl_asset_inspection.py</code> (<code>auto-detect</code>) and capture the drone flying your exact drawn path with <code>MISSION_ITEM_REACHED</code> AI triggers.</li>
+    <li><strong>Pilot Override Drill:</strong> Mid-flight in Mission Planner, manually switch flight mode from <code>GUIDED</code> or <code>AUTO</code> to <code>LOITER</code> and verify your script prints <code>[SAFETY OVERRIDE]</code> and immediately yields control without sending further commands.</li>
 </ol>
 
 </article>
