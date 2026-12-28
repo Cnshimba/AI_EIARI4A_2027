@@ -867,5 +867,13 @@
     "url": "modules/module-10/Module_10_Quiz.html",
     "snippet": "Formative self-test quiz with 17 live-Python coding labs and scenario questions on ESP32-S3 TinyML, Nyquist/FFT, INT8 quantization, TFLM lifecycle & battery budgeting.",
     "text": "Module 10 quiz test TinyML ESP32-S3 Nyquist FFT INT8 quantization Tensor Arena SRAM battery duty cycling TFLite Micro."
+  },
+  {
+    "title": "Module 12 – Lab 3: Sim-to-Real ArduPilot SITL & pymavlink Mission",
+    "category": "Lab",
+    "week": "Module 12",
+    "url": "modules/module-12/Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html",
+    "snippet": "3-layer decoupled autonomous asset inspection app (AI -> DroneInterface -> pymavlink) running on Windows Mission Planner ArduCopter SITL (tcp:127.0.0.1:5762) and transferring cleanly to Raspberry Pi 5 + Cube/Pixhawk.",
+    "text": "Module 12 Lab 3 ArduPilot SITL pymavlink Mission Planner sim-to-real Cube Pixhawk Raspberry Pi 5 DroneInterface NED position type_mask 3576 GUIDED RTL pilot override autonomous asset inspection."
   }
 ]
