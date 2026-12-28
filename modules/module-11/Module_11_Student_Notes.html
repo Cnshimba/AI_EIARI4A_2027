@@ -525,14 +525,24 @@ with closing(sqlite3.connect(DB_FILE)) as conn:
     <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 6</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Monitor</div><div class="text-[11px] text-slate-500 mt-0.5">Drift &amp; Thermals</div></div>
 </div>
 
-<h3>5.1 Hardware Camera Pipelines &amp; ONNX &rarr; TensorRT Optimization</h3>
+<h3>5.1 Stage-by-Stage Engineering Walkthrough</h3>
+<ol>
+    <li><strong>Stage 1 — Train &amp; Validate (Workstation / Cloud):</strong> Train your CNN or detector (e.g., YOLOv8n) in PyTorch or Keras using domain-representative data (lighting, angles, plant backgrounds). Lock down a <em>Golden Test Set</em> (accuracy/mAP baseline + 5 saved input/output test vectors) and document exact preprocessing (RGB vs. BGR, input size, normalization) before leaving the training environment.</li>
+    <li><strong>Stage 2 — Export Graph (Portable ONNX):</strong> Convert the framework-specific checkpoint (<code>.pt</code> / <code>.keras</code>) into a static, portable <strong>ONNX</strong> computation graph (<code>.onnx</code>) with fixed input shape (e.g., <code>1&times;3&times;640&times;640</code>). Verify that ONNX Runtime on desktop reproduces your Golden Test Vectors within tight tolerance (&le;0.01) so export bugs never sneak onto hardware.</li>
+    <li><strong>Stage 3 — Optimize (Hardware-Targeted Precision &amp; Layer Fusion):</strong> Compile or quantize the graph for the specific target silicon—for example, fusing <code>Conv + BatchNorm + ReLU</code> layers into a Jetson <strong>TensorRT</strong> <code>.engine</code> (FP16 direct cast, or INT8 with representative calibration data) or applying ONNX Runtime graph optimizations for Raspberry Pi 5 CPU. <em>Important:</em> TensorRT <code>.engine</code> files are bound to the exact target GPU architecture and TensorRT version—always build them on the target board!</li>
+    <li><strong>Stage 4 — Deploy (Runtime, Camera Pipeline &amp; Packaging):</strong> Package the optimized model, exact preprocessing code, and runtime dependencies (ideally inside a reproducible Python virtual environment or Docker container) onto the Raspberry Pi 5 or Jetson, wired to the hardware camera pipeline (<code>libcamera</code> / GStreamer NVMM) and local storage/safety interfaces.</li>
+    <li><strong>Stage 5 — Benchmark (Reproducible Field Qualification):</strong> Discard cold warm-up frames and run &ge;200 steady-state frames (plus a 10-minute sustained thermal soak) to verify Mean latency, <strong>P95 tail latency</strong>, peak RAM/VRAM, CPU/GPU load, and wattage under the target power mode—confirming the deployed system still matches your Golden Test Vectors and meets hard plant deadlines.</li>
+    <li><strong>Stage 6 — Monitor (Production MLOps &amp; Lifecycle Loop):</strong> Once running on the plant floor, continuously log anonymized confidence histograms, inference latency trends, CPU/GPU temperatures, and SQLite disk headroom. When lighting changes, dust builds up, or new defect modes cause <strong>Data Drift</strong>, feed curated edge snapshots back into <strong>Stage 1</strong> for controlled retraining and safe re-deployment!</li>
+</ol>
+
+<h3>5.2 Hardware Camera Pipelines &amp; ONNX &rarr; TensorRT Optimization</h3>
 <ul>
     <li><strong>Raspberry Pi 5 (<code>libcamera</code> / V4L2):</strong> Modern Raspberry Pi OS (Bookworm) uses <code>libcamera</code> / <code>Picamera2</code> for CSI ribbons and V4L2 (<code>/dev/video0</code>) for USB 3.0 webcams. Note that reading camera frames continuously while idling still consumes CPU—true low-power gateways open or poll capture strictly on demand.</li>
     <li><strong>Jetson GStreamer NVMM Pipeline:</strong> Raw CSI frames enter NVIDIA's zero-copy <strong>NVMM</strong> GPU memory directly, offloading YUV&rarr;BGR conversion away from the ARM CPU.</li>
     <li><strong>ONNX &rarr; TensorRT Engine Compilation:</strong> Exporting PyTorch/Keras &rarr; <strong>ONNX</strong> decouples training frameworks from edge runtimes. On Jetson, <strong>TensorRT</strong> compiles ONNX into a hardware-specific <code>.engine</code> file by fusing layers (such as <code>Conv + BatchNorm + ReLU</code>) and selecting optimal CUDA kernels. Actual speedup varies by architecture, operator support, and GPU generation—never assume a fixed multiplier without benchmarking!</li>
 </ul>
 
-<h3>5.2 Numerical Precision: FP32 vs. FP16 vs. INT8 (No Myths!)</h3>
+<h3>5.3 Numerical Precision: FP32 vs. FP16 vs. INT8 (No Myths!)</h3>
 <table class="w-full text-sm border-collapse my-5">
     <thead>
         <tr class="bg-primary text-white">
