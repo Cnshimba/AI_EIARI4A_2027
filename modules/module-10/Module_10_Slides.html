@@ -3,103 +3,201 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 10 Slides - TinyML & ESP32-S3</title>
+    <title>Module 10 Slides - TinyML &amp; Microcontroller Intelligence (ESP32-S3)</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
         .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
         .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
         .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.2em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.4em; color: #ffffff; }
-        h2 { font-size: 2.4em; color: #c9984a; margin-bottom: 26px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
-        h3 { font-size: 1.6em; color: #38bdf8; margin-top: 16px; margin-bottom: 10px; }
-        p { font-size: 1.3em; line-height: 1.7; margin-bottom: 16px; }
-        ul, ol { font-size: 1.25em; margin-left: 38px; margin-bottom: 18px; line-height: 1.65; }
-        li { margin-bottom: 10px; }
+        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.35em; color: #ffffff; }
+        h2 { font-size: 2.25em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
+        h3 { font-size: 1.45em; color: #38bdf8; margin-top: 12px; margin-bottom: 8px; }
+        p { font-size: 1.22em; line-height: 1.65; margin-bottom: 14px; }
+        ul, ol { font-size: 1.15em; margin-left: 34px; margin-bottom: 14px; line-height: 1.6; }
+        li { margin-bottom: 8px; }
         code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.0em; }
+        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 14px; border-radius: 6px; margin: 12px 0; overflow-x: auto; font-size: 0.95em; }
         pre code { color: #38bdf8; background: none; padding: 0; }
         .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 18px; }
         .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
         .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.1em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.0em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 9px 10px; border: 1px solid rgba(255,255,255,0.18); }
+        @media print { .slide { page-break-after: always; min-height: 100vh; } }
     </style>
     <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-
     <div class="slide title-slide">
         <a href="Module_10_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
         <h1>Module 10: TinyML &amp; Microcontroller Intelligence</h1>
-        <p><em>TensorFlow Lite for Microcontrollers, INT8 Quantization &amp; ESP32-S3 Anomaly Detection</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded AI</div>
+        <p><em>ESP32-S3 Hardware, FFT Signal Processing, Baselines, INT8 Quantization, TFLite Micro &amp; Energy Budgeting</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
     </div>
+
     <div class="slide">
-        <h2>1. Three Levels of Embedded Intelligence</h2>
+        <h2>1. Cloud AI vs. Edge AI vs. TinyML</h2>
         <p><em>"Edge AI means placing the appropriate level of intelligence as close as possible to the data source."</em></p>
         <table>
-            <thead><tr><th>Platform</th><th>Intelligence Tier</th><th>Unit 3 Module</th></tr></thead>
-            <tbody>
-                <tr><td><strong>ESP32-S3</strong></td><td>TinyML (Sensor-Level Anomaly Detection)</td><td><strong>Module 10</strong></td></tr>
-                <tr><td><strong>RPi 5 &amp; Jetson Nano</strong></td><td>Supervisory Gateways &amp; TensorRT Vision</td><td><strong>Module 11</strong></td></tr>
-                <tr><td><strong>BlueOS + ArduPilot</strong></td><td>Autonomous Drones &amp; Rovers (Closed-Loop Control)</td><td><strong>Module 12</strong></td></tr>
-            </tbody>
+            <tr><th>Paradigm</th><th>Hardware</th><th>Memory &amp; Power</th><th>Best Role</th></tr>
+            <tr><td><strong>Cloud AI</strong></td><td>GPU Clusters (A100/H100)</td><td>80+ GB &bull; 300–700 W</td><td>Training, frontier LLMs</td></tr>
+            <tr><td><strong>Edge AI (SBC/GPU)</strong></td><td>RPi 5, Jetson Orin Nano</td><td>4–8 GB &bull; 5–25 W</td><td>Gateways, vision, local VLMs (M11)</td></tr>
+            <tr><td><strong>TinyML (MCU)</strong></td><td>ESP32-S3, Cortex-M4/M55</td><td>~512 KB SRAM &bull; &lt;0.5 W</td><td>Always-on sensor intelligence (M10)</td></tr>
         </table>
+        <p style="font-size:1.05em; margin-top:10px;"><strong>POPIA Caveat:</strong> Local SRAM processing <em>supports</em> data minimization, but full POPIA compliance still requires lawful purpose, access control, retention rules &amp; security.</p>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+
     <div class="slide">
-        <h2>2. ESP32-S3 Feasibility Matrix &amp; Windowing Rule</h2>
-        <ul>
-            <li><strong>YES (Ideal):</strong> Motor vibration/bearing wear (~20 KB Flash), acoustic arc-fault/keyword spotting (~30 KB), inverter temperature/current anomalies (~15 KB).</li>
-            <li><strong>NO (Hand off to Mod 11):</strong> Multi-class YOLOv8 object detection or HD obstacle avoidance (&gt;512 KB SRAM!).</li>
-            <li><strong>Signal Processing Rule:</strong> Never classify a single raw accelerometer reading—always buffer a <strong>time window</strong> (e.g., 512 Hz, 1 s) and extract <strong>FFT / RMS features</strong>!</li>
-        </ul>
+        <h2>2. Understanding the ESP32-S3 as an AI Platform</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Core Architecture</h3>
+                <ul>
+                    <li>Dual-core Xtensa LX7 (240 MHz) + <strong>PIE Vector SIMD</strong> for INT8 MACs.</li>
+                    <li><strong>Flash (4–16 MB):</strong> Non-volatile firmware + read-only FlatBuffer model.</li>
+                    <li><strong>Internal SRAM (512 KB total):</strong> Shared with FreeRTOS, Wi-Fi/BLE stack, globals &amp; task stacks — NOT all free for AI!</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Industrial Sensor Interfaces</h3>
+                <ul>
+                    <li><strong>I2C / SPI:</strong> 3-axis MEMS IMUs (MPU6050 / LSM6DS3).</li>
+                    <li><strong>I2S / 12-bit ADC:</strong> Digital mics, current CTs &amp; temp sensors.</li>
+                    <li><strong>Hardware Timers &amp; Interrupts:</strong> Jitter-free 512 Hz sampling + deep sleep wake-up.</li>
+                </ul>
+            </div>
+        </div>
+        <p style="margin-top:14px;"><strong>System Flow:</strong> Physical Asset &rarr; Sensors &rarr; ESP32-S3 (Sample &rarr; Preprocess &rarr; Infer) &rarr; Decision &rarr; Local Action / Gateway Alert</p>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+
     <div class="slide">
-        <h2>3. Inside TFLite Micro (FlatBuffers, Tensor Arena &amp; OpResolver)</h2>
+        <h2>3. Sensor Intelligence First: Sampling, Nyquist &amp; FFT</h2>
         <ul>
-            <li><strong>No OS / Filesystem:</strong> Export <code>.tflite</code> to a C byte array via <code>xxd -i</code> stored directly in Flash.</li>
-            <li><strong>Zero-Copy FlatBuffers:</strong> Reads weights in place from Flash without unpacking into SRAM.</li>
-            <li><strong>Static Tensor Arena:</strong> <code>alignas(16) uint8_t tensor_arena[N]</code> eliminates <code>malloc()</code> heap fragmentation crashes!</li>
-            <li><strong>OpResolver Pruning:</strong> Swap <code>AllOpsResolver</code> for <code>MicroMutableOpResolver&lt;N&gt;</code> to cut Flash size by 100+ KB.</li>
-        </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>4. Affine INT8 Quantization, Pruning &amp; Depthwise Separable Conv</h2>
-        <pre><code>q = clip(round(r / S) + Z, -128, 127)    |    r_hat = S * (q - Z)</code></pre>
-        <ul>
-            <li><strong>Full-Integer INT8 PTQ:</strong> Uses a <code>representative_dataset</code> to calibrate activation ranges $S$ &amp; $Z$ (4&times; smaller!). Upgrade to <strong>QAT</strong> if accuracy drops &gt;1–2%.</li>
-            <li><strong>Depthwise Separable Conv2D:</strong> Splits $3\times 3$ Conv into spatial + $1\times 1$ pointwise mixer—cutting MACs by <strong>8&times;–9&times;</strong>!</li>
-        </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>5. Memory, Energy Budgeting &amp; POPIA Privacy-by-Design</h2>
-        <ul>
-            <li><strong>Peak Activation SRAM:</strong> Layer working RAM $\approx \text{Bytes(In)} + \text{Bytes(Out)}$ — use <code>stride=2</code> early!</li>
-            <li><strong>Duty Cycling &amp; Cascading:</strong> Deep sleep (~0.01 mW) vs. Wi-Fi TX (500–1200 mW) — keep Wi-Fi OFF until a verified fault triggers a ~110-byte UDP packet!</li>
-            <li><strong>POPIA Privacy:</strong> Overwrite raw sensor buffers immediately in SRAM; protect production firmware with Flash Encryption &amp; signed OTA.</li>
-        </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
-    </div>
-    <div class="slide">
-        <h2>6. Module 10 Practical Lab (ESP32-S3 Vibration Anomaly Node)</h2>
-        <ul>
-            <li><strong>Part A (Pyodide):</strong> Extract FFT bearing-wear harmonics separating healthy vs. faulty motors by ~40&times;.</li>
-            <li><strong>Part B (Colab):</strong> Train a 1D-CNN, run Full-Integer INT8 calibration, and export <code>model_data.cc</code> via <code>xxd -i</code>.</li>
-            <li><strong>Part C &amp; D:</strong> Run the duty-cycled UDP vibration emitter &amp; inspect <code>MicroMutableOpResolver&lt;4&gt;</code> C++11 firmware.</li>
+            <li><strong>Sampling Frequency ($f_s$) &amp; Period ($T_s = 1/f_s$):</strong> At $512\text{ Hz}$, $T_s \approx 1.95\text{ ms}$.</li>
+            <li><strong>Nyquist Frequency ($f_N = f_s / 2$):</strong> At $512\text{ Hz}$, max alias-free frequency is $256\text{ Hz}$.</li>
+            <li><strong>Window ($N = f_s \cdot T$) &amp; Resolution ($\Delta f = f_s / N = 1/T$):</strong> 2 s window &rarr; $N=1024$ samples &amp; $\Delta f = 0.5\text{ Hz}$.</li>
+            <li><strong>Crucial Distinction:</strong> <strong>FFT is deterministic signal processing (feature extraction)—NOT an AI model!</strong> Never classify a single raw accelerometer reading; always buffer a time window.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
 
-<script src="../../assets/slides.js"></script>
+    <div class="slide">
+        <h2>4. Baselines Before Neural Networks &amp; Feasibility</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Compare Before Using AI!</h3>
+                <ol>
+                    <li><strong>Method 1:</strong> Simple RMS threshold (&lt;1 KB) — fails under normal load shifts.</li>
+                    <li><strong>Method 2:</strong> FFT band-ratio rule (~4 KB) — strong interpretable DSP baseline.</li>
+                    <li><strong>Method 3:</strong> INT8 1D-CNN (~15–25 KB) — learns complex multi-fault patterns.</li>
+                </ol>
+            </div>
+            <div class="card">
+                <h3>ESP32-S3 Feasibility</h3>
+                <ul>
+                    <li><strong>YES:</strong> Vibration, acoustic arc-fault, keyword spotting, thermal/current triggers.</li>
+                    <li><strong>NO:</strong> Multi-class YOLOv8 or HD drone obstacle vision (hand off to Modules 11–12).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>5. Model Optimisation: INT8 Quantisation, PTQ, QAT &amp; Pruning</h2>
+        <pre><code>q = clip(round(r / S) + Z, -128, 127)    |    r_hat = S * (q - Z)</code></pre>
+        <ul>
+            <li><strong>FP32 (4 B) &rarr; INT8 (1 B):</strong> ~4&times; smaller weights + fast integer SIMD arithmetic.</li>
+            <li><strong>Full-Integer INT8 PTQ:</strong> Calibrates activations with a <code>representative_dataset</code>; upgrade to <strong>QAT</strong> if accuracy drops &gt;1–2%.</li>
+            <li><strong>Pruning Caveat:</strong> <em>Unstructured pruning</em> needs sparse kernels/storage to accelerate MCU inference; <strong>structured channel pruning</strong> directly shrinks dense layers!</li>
+            <li><strong>Depthwise Separable Conv2D:</strong> Splits $3\times 3$ spatial + $1\times 1$ pointwise — cuts params/MACs by <strong>~8&times;–9&times;</strong>.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>6. Inside TensorFlow Lite Micro (TFLM Architecture)</h2>
+        <ul>
+            <li><strong>Zero-Copy FlatBuffers (<code>xxd -i</code>):</strong> Model compiled as a C byte array read directly out of Flash (never unpacked into SRAM!).</li>
+            <li><strong>Static Tensor Arena:</strong> <code>alignas(16) uint8_t tensor_arena[N]</code> holds inputs, outputs, overlapping live activations, scratch buffers &amp; persistent planner metadata — zero <code>malloc()</code> fragmentation!</li>
+            <li><strong>Operator Resolver Pruning:</strong> Replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver&lt;N&gt;</code> to cut 100+ KB of unused Flash kernels.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>7. Correct TFLM C++11 Lifecycle &amp; Golden Vectors</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>1. <code>init_tinyml()</code> (ONCE at Boot)</h3>
+                <ul>
+                    <li>Map FlatBuffer from Flash.</li>
+                    <li>Register exact ops via <code>MicroMutableOpResolver</code>.</li>
+                    <li>Call <code>AllocateTensors()</code> <strong>once</strong> &amp; check <code>arena_used_bytes()</code>.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>2. <code>run_inference()</code> (Repeated)</h3>
+                <ul>
+                    <li>Quantize preprocessed FP32 features via <code>in_scale</code> &amp; <code>in_zp</code>!</li>
+                    <li>Call <code>interpreter-&gt;Invoke()</code>.</li>
+                    <li>Validate against desktop Python <strong>Golden Test Vectors</strong> (&plusmn;1 INT8 step).</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>8. Embedded Memory, Latency &amp; Battery Energy Budgets</h2>
+        <ul>
+            <li><strong>SRAM Margin:</strong> $\text{Free SRAM} = 512\text{ KB} - \text{RTOS/Wi-Fi} - \text{Stacks/DMA} - \text{Tensor Arena (incl. scratch/overhead)}$. <em>(Remember: FlatBuffer weights live in Flash!)</em></li>
+            <li><strong>Power vs. Energy:</strong> Distinguish <strong>Peak Power</strong> (regulator sizing during 600 mW Wi-Fi TX bursts), <strong>Average Power</strong> ($P_{\text{avg}} = \sum d_i P_i$), and <strong>Daily Energy</strong> ($P_{\text{avg}} \times 24\text{ h}$).</li>
+            <li><strong>Duty Cycling + Cascading:</strong> Sleeping 95% of each cycle with Wi-Fi OFF until an anomaly occurs multiplies battery life <strong>10&times;–50&times;</strong>.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>9. Unit 3 Distributed Progression &amp; Embedded Security</h2>
+        <table>
+            <tr><th>Module</th><th>Tier / Role</th><th>Key Technologies</th></tr>
+            <tr><td><strong>Module 10</strong></td><td>Tier 1: Sensor Intelligence (MCU)</td><td>ESP32-S3, FFT, INT8 TFLite Micro, UDP/MQTT</td></tr>
+            <tr><td><strong>Module 11</strong></td><td>Tier 2–3: Gateways &amp; GPU Vision</td><td>RPi 5 SQLite WAL, Jetson Orin Nano TensorRT, LAN VLM</td></tr>
+            <tr><td><strong>Module 12</strong></td><td>Autonomous Drones &amp; Rovers</td><td>ArduPilot FC, Companion Computer (Pi/Jetson), GCS, MAVLink</td></tr>
+            <tr><td><strong>Module 13</strong></td><td>End-to-End AI Capstone</td><td>6-Layer System Architecture across Tracks A–F</td></tr>
+        </table>
+        <p style="font-size:1.05em; margin-top:10px;"><strong>Embedded Security:</strong> Enable Flash Encryption, Secure Boot, signed OTA updates &amp; drift logging on production nodes.</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+
+    <div class="slide">
+        <h2>10. Design Challenge &amp; Progressive Lab 1</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Design Challenge</h3>
+                <p style="font-size:1em;"><strong>Remote Water Pumping Station:</strong> Specify sensors, hardware tier, baseline vs. TinyML model, intermittent comms, solar/battery duty cycle &amp; POPIA/security.</p>
+            </div>
+            <div class="card">
+                <h3>Module 10 – Lab 1</h3>
+                <ul style="font-size:0.98em;">
+                    <li><strong>Part A:</strong> 512 Hz FFT + RMS vs. FFT Baseline.</li>
+                    <li><strong>Part B:</strong> 1D-CNN + FP32 vs. INT8 accuracy &amp; Golden Vectors.</li>
+                    <li><strong>Part C–D:</strong> Fixed C++11 TFLM + UDP node &rarr; M11 Lab 1!</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; End of Module 10</div>
+    </div>
+
+    <script src="../../assets/slides.js"></script>
 </body>
 </html>

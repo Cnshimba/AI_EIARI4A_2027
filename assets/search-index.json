@@ -685,30 +685,6 @@
     "text": "quiz test revision Transformers, Hugging Face & Generative AI Self-attention, Transformer architecture, Hugging Face fine-tuning, Autoencoders/VAEs, GANs, Diffusion models & local SLMs (Ollama/Phi/Whisper)."
   },
   {
-    "title": "Module 10: TinyML & Microcontroller Intelligence (ESP32-S3)",
-    "category": "Notes",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Student_Notes.html",
-    "snippet": "INT8 Quantization (PTQ/QAT), Pruning, TFLite Micro, FlatBuffers, Tensor Arena, FFT vibration & acoustic anomaly detection.",
-    "text": "Module 10 Unit 3 TinyML ESP32-S3 TFLite Micro FlatBuffers Tensor Arena Quantization INT8 PTQ QAT Pruning FFT motor vibration acoustic"
-  },
-  {
-    "title": "Module 10 – Lab 1: ESP32-S3 Vibration & Acoustic TinyML",
-    "category": "Lab",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Lab_1_ESP32_TinyML.html",
-    "snippet": "Train an INT8 autoencoder/1D-CNN on vibration FFT features and deploy to ESP32-S3 under 0.5 W.",
-    "text": "Module 10 Lab 1 ESP32-S3 TinyML TFLite Micro vibration accelerometer FFT anomaly UDP alert"
-  },
-  {
-    "title": "Module 10 Interactive Quiz: TinyML & Microcontroller Intelligence",
-    "category": "Quiz",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Quiz.html",
-    "snippet": "15/30-question quiz with 40% live Pyodide Python coding labs on TinyML, quantization & ESP32-S3.",
-    "text": "Module 10 Quiz TinyML quantization SRAM ESP32-S3"
-  },
-  {
     "title": "Module 11: Edge Gateways, Accelerated Vision & Distributed Inference",
     "category": "Notes",
     "week": "Module 11",
@@ -859,5 +835,37 @@
     "url": "modules/module-13/Module_13_Edge_Deployment_Guide.html",
     "snippet": "Four-tier capstone deployment patterns: mandatory FastAPI/Streamlit/ONNX baseline, ESP32-S3 TinyML, RPi 5 & Jetson Nano/Orin Nano TensorRT + safe GPIO, and BlueOS/SITL robotics.",
     "text": "Module 13 Multi-Track Deployment Guide FastAPI Streamlit ONNX Runtime SQLite WAL ESP32-S3 TFLite Micro Raspberry Pi 5 Jetson Nano Orin Nano TensorRT FP16 INT8 opto-isolated GPIO BlueOS ArduPilot SITL."
+  },
+  {
+    "title": "Module 10: TinyML & Microcontroller Intelligence (ESP32-S3)",
+    "category": "Notes",
+    "week": "Module 10",
+    "url": "modules/module-10/Module_10_Student_Notes.html",
+    "snippet": "ESP32-S3 hardware & interfaces, sampling/Nyquist/FFT DSP, baselines before NNs, INT8 PTQ/QAT & structured pruning, TFLite Micro FlatBuffers/Tensor Arena/OpResolver, SRAM & battery duty-cycling budgets & POPIA governance.",
+    "text": "Module 10 TinyML ESP32-S3 Xtensa LX7 SIMD SRAM Flash GPIO ADC I2C SPI I2S UART Nyquist FFT frequency resolution RMS baselines threshold 1D-CNN INT8 quantization PTQ QAT structured pruning depthwise separable convolution TensorFlow Lite Micro TFLM FlatBuffers xxd Tensor Arena AllocateTensors MicroMutableOpResolver Golden Test Vectors battery duty cycling UDP MQTT POPIA water pumping station."
+  },
+  {
+    "title": "Module 10 – Lab 1: ESP32-S3 Vibration Anomaly TinyML Node",
+    "category": "Lab",
+    "week": "Module 10",
+    "url": "modules/module-10/Module_10_Lab_1_ESP32_TinyML.html",
+    "snippet": "Progressive TinyML lab: 512 Hz FFT DSP, RMS vs. FFT baseline comparison, 1D-CNN FP32 vs. INT8 PTQ accuracy & Golden Vectors, fixed C++11 TFLM init/inference & UDP alerts to Module 11 Lab 1.",
+    "text": "Module 10 Lab 1 ESP32-S3 vibration anomaly TinyML 512 Hz FFT RMS threshold baseline 1D-CNN INT8 PTQ Golden Test Vectors MicroMutableOpResolver AllocateTensors UDP Module 11 Lab 1."
+  },
+  {
+    "title": "Module 10 Slides: TinyML & Microcontroller Intelligence",
+    "category": "Slides",
+    "week": "Module 10",
+    "url": "modules/module-10/Module_10_Slides.html",
+    "snippet": "10-slide presentation deck covering ESP32-S3 hardware, Nyquist/FFT, baselines, INT8/PTQ/QAT, TFLM lifecycle, memory/battery budgets & water pumping station challenge.",
+    "text": "Module 10 slides TinyML ESP32-S3 Nyquist FFT baselines INT8 quantization TFLite Micro Tensor Arena duty cycling battery budget."
+  },
+  {
+    "title": "Module 10 Interactive Quiz",
+    "category": "Quiz",
+    "week": "Module 10",
+    "url": "modules/module-10/Module_10_Quiz.html",
+    "snippet": "Formative self-test quiz with 17 live-Python coding labs and scenario questions on ESP32-S3 TinyML, Nyquist/FFT, INT8 quantization, TFLM lifecycle & battery budgeting.",
+    "text": "Module 10 quiz test TinyML ESP32-S3 Nyquist FFT INT8 quantization Tensor Arena SRAM battery duty cycling TFLite Micro."
   }
 ]
