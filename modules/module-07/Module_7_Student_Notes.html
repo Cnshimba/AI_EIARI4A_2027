@@ -329,6 +329,17 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_7_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_7_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_7_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_7_Lab_1_OpenCV_Vision.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: OpenCV Vision</a><a href="Module_7_Lab_2_YOLOv8_Detection.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: YOLOv8 Detection</a>
     </div>
+</div>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 7 Learning Outcomes (NQF Level 7 &bull; ELO 5):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Explain how Convolutional layers, receptive fields, strides, padding, and Pooling extract hierarchical spatial features with dramatically fewer parameters than dense layers.</li>
+        <li>Calculate exact output tensor dimensions and parameter counts across CNN architectures from LeNet-5 and VGG to <strong>ResNet</strong> skip connections and MobileNet depthwise-separable convolutions.</li>
+        <li>Apply <strong>Transfer Learning</strong> (feature extraction &amp; fine-tuning pretrained backbones) to achieve high vision accuracy on compact engineering datasets.</li>
+        <li>Distinguish Image Classification, Object Detection (<strong>YOLOv8</strong>, IoU, Non-Max Suppression), Semantic Segmentation, and visual Explainable AI (<strong>Grad-CAM</strong>).</li>
+        <li>Build reusable <strong>OpenCV</strong> preprocessing and <strong>YOLOv8</strong> inference modules ready for Unit 3 embedded gateways and autonomous drones.</li>
+    </ol>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (AI)<br />
 <strong>Topic</strong>: Deep Computer Vision Using Convolutional Neural Networks (CNNs)<br />
@@ -342,7 +353,7 @@ By the end of this module, you will be able to:<br />
 4. <strong>Evaluate</strong> localization &amp; detection metrics (IoU, NMS, mAP), semantic segmentation (U-Net), and visual XAI (Grad-CAM).</div></div>
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 7 Goal:</strong><br />
-In Module 6, you built Multi-Layer Perceptrons (MLPs) and learned Keras training stability. In this module, you transition to <strong>Deep Computer Vision</strong>—mastering how Convolutional Neural Networks (CNNs) extract hierarchical spatial features, scale to hundreds of layers via ResNet skip connections, reuse ImageNet knowledge through Transfer Learning, and power real-time object detection (YOLO) for Module 10's embedded hardware labs.</div></div>
+In Module 6, you built Multi-Layer Perceptrons (MLPs) and learned Keras training stability. In this module, you transition to <strong>Deep Computer Vision</strong>—mastering how Convolutional Neural Networks (CNNs) extract hierarchical spatial features, scale to hundreds of layers via ResNet skip connections, reuse ImageNet knowledge through Transfer Learning, and power real-time object detection (YOLO) for Unit 3's (Modules 10–12) embedded and autonomous hardware labs.</div></div>
 
 <h2>1. Convolutional Neural Networks (CNNs) Theory</h2>
 <p>Fully Connected (Dense) networks fail badly on real-world images for two structural reasons:</p>

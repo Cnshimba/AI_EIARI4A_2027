@@ -329,6 +329,17 @@
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_6_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_6_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_6_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_6_Lab_1_FCNN_from_Scratch.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 1</a><a href="Module_6_Lab_2_Intro_to_TensorFlow.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 2</a><a href="Module_6_Lab_3_Water_Quality_Keras.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Module 6 – Lab 3</a>
     </div>
+</div>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 6 Learning Outcomes (NQF Level 7 &bull; ELO 4):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Explain biological-to-artificial neuron modeling (Perceptrons, decision boundaries) and why non-linear activation functions (ReLU, Sigmoid, Tanh, Softmax) are essential.</li>
+        <li>Trace forward propagation and derive <strong>Backpropagation</strong> (chain rule + gradient descent) inside Multi-Layer Perceptrons (MLPs) from scratch.</li>
+        <li>Diagnose and mitigate deep-network training instabilities (vanishing/exploding gradients) using He/Glorot initialization, <strong>Batch Normalization</strong>, and modern optimizers (Adam/AdamW).</li>
+        <li>Prevent overfitting in deep neural networks with <strong>Dropout</strong>, $L_2$ weight decay, learning-rate scheduling, and Early Stopping.</li>
+        <li>Build, train, tune, and export neural networks in both <strong>PyTorch</strong> and <strong>TensorFlow/Keras</strong>, preparing models for lightweight edge export.</li>
+    </ol>
 </div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
 <strong>Module</strong>: Artificial Intelligence (AI)<br />
 <strong>Topic</strong>: Neural Networks (The "Deep" in Deep Learning)<br />
@@ -343,7 +354,7 @@ By the end of this chapter, you will be able to:<br />
 <!-- break -->
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 6 Goal</strong>:<br />
-We are leaving "Classical Machine Learning" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, <strong>Neural Networks</strong> attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python—before we introduce high-level frameworks like PyTorch next week.</p></div></div>
+We are leaving "Classical Machine Learning" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, <strong>Neural Networks</strong> attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python—before scaling up with high-level frameworks (PyTorch &amp; TensorFlow/Keras) in this module.</p></div></div>
 <h2>1. The Perceptron</h2>
 <p>The smallest unit of a Neural Network is a <strong>Perceptron</strong> (or Neuron).</p>
 <h3>1.1 The Anatomy of a Neuron</h3>

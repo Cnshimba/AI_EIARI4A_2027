@@ -330,6 +330,17 @@
         <a href="Module_10_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_10_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_10_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_10_Lab_1_ESP32_TinyML.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: ESP32-S3 TinyML</a>
     </div>
 </div>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 10 Learning Outcomes (NQF Level 7 &bull; ELO 6, ELO 7):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Justify why latency, intermittent connectivity, energy budgets, and <strong>POPIA</strong> privacy motivate running neural inference on bare-metal microcontrollers (<strong>TinyML</strong>).</li>
+        <li>Right-size embedded AI across hardware tiers—selecting the <strong>ESP32-S3</strong> (&lt;0.5 W) for continuous sensor intelligence rather than heavy video pipelines.</li>
+        <li>Explain <strong>TensorFlow Lite for Microcontrollers (TFLM)</strong> internals: zero-copy <strong>FlatBuffers</strong>, static <strong>Tensor Arena</strong> SRAM allocation (no <code>malloc()</code>), and <code>MicroMutableOpResolver</code> pruning.</li>
+        <li>Apply and compare <strong>INT8 Post-Training Quantization (PTQ)</strong>, <strong>Quantization-Aware Training (QAT)</strong>, pruning, and depthwise-separable convolutions to shrink Flash and SRAM footprints.</li>
+        <li>Calculate peak activation SRAM, MAC latency, and duty-cycling / cascading wake-up energy budgets, and debug hardware accuracy drops using Golden Test Vectors.</li>
+    </ol>
+</div>
 <h2>1. Introduction to Edge AI &amp; Microcontroller Engineering</h2>
 <p>Modern machine learning models are typically trained on cloud clusters equipped with power-hungry NVIDIA A100 or H100 GPUs (300–700 W per card). While cloud clusters excel at training, running continuous inference in the cloud fails in many real-world electrical and computer systems engineering environments due to four hard constraints:</p>
 <ul>

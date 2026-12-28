@@ -334,12 +334,17 @@
 <strong>Topic</strong>: Transformers, LLMs &amp; Deep Generative Models (VAEs, GANs, Diffusion)<br />
 <strong>Estimated Reading Time</strong>: 45 Minutes</p></div></div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this module, you will be able to:<br />
-1. <strong>Compute</strong> Scaled Dot-Product Self-Attention with causal masking and explain Multi-Head Attention, Positional Encoding, and Vision Transformers (ViT).<br />
-2. <strong>Contrast</strong> LLM Pre-training, Alignment (RLHF/DPO), Decoding Strategies (Temperature, Top-K, Top-P), RAG, and LoRA/QLoRA fine-tuning.<br />
-3. <strong>Compare</strong> Deep Generative Architectures beyond LLMs: Autoencoders/VAEs, GANs, and Denoising Diffusion Models.<br />
-4. <strong>Deploy</strong> a 4-bit quantized local coding LLM via Ollama and configure it offline inside VS Code (Lab 1).</div></div>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 9 Learning Outcomes (NQF Level 7 &bull; ELO 6):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Explain how <strong>Scaled Dot-Product Self-Attention</strong>, Multi-Head Attention, and Positional Encodings power the Transformer architecture without recurrence.</li>
+        <li>Differentiate Encoder-only (BERT), Decoder-only (GPT/Llama/Qwen), and Encoder–Decoder Transformers alongside tokenization, decoding temperature, <strong>RAG</strong>, and <strong>LoRA</strong> fine-tuning.</li>
+        <li>Compare Deep Generative architectures beyond LLMs: <strong>Autoencoders / VAEs</strong>, <strong>GANs</strong> (adversarial minimax training), and <strong>Denoising Diffusion</strong> models.</li>
+        <li>Evaluate hallucinations, prompt injection, copyright, and POPIA data-privacy risks when adopting Generative AI in engineering workflows.</li>
+        <li>Deploy a 4-bit quantized local coding LLM via <strong>Ollama</strong> and configure it offline inside <strong>VS Code</strong> as a private engineering assistant.</li>
+    </ol>
+</div>
 
 <h2>1. The Transformer Architecture &amp; Self-Attention</h2>
 <p>Published in 2017 (<em>"Attention Is All You Need"</em>), the <strong>Transformer</strong> replaced sequential RNN loops with parallel <strong>Self-Attention</strong>—allowing GPUs to process entire contexts simultaneously and unlocking modern foundation models.</p>
