@@ -669,24 +669,6 @@
     "keywords": "ollama qwen2.5-coder vs code continue local coding llm offline quantized gguf api benchmark"
   },
   {
-    "title": "Module 10 – Lab 4: Distributed Edge Vision (Moondream LAN)",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-10/Module_10_Lab_4_Edge_Vision_LAN.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Deploy Moondream2 to analyze images locally and explore LAN-based inference . You will learn how to use a central Jetson Nano server as an AI provider for other computers on the same network. Part 1: Running Moondream Locally Moondream2 is a tiny yet powerful Vision-Language Model (VLM). It can \"see\" an image and answer questions about it. # Pull the moondream model (about 1.6 GB) ollama pull moondream Part 2: Distributed Inference (The LAN Setup) In many labs, we have dedicated AI b",
-    "module": "Module 10"
-  },
-  {
-    "title": "Module 10 – Lab 5: Drone Gesture Control (MediaPipe & PySimVerse)",
-    "category": "Lab",
-    "week": "Module 9",
-    "url": "modules/module-10/Module_10_Lab_5_Drone_PySimVerse.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Lab Goal Transform your webcam into a physical control interface. You will use Google's MediaPipe to map 3D hand landmarks in real-time, interpreting gestures (like \"Index Finger Up\" or \"Fist\") to simulate sending commands to a drone, robot arm, or smart home system. Part 1: The MediaPipe Architecture While models like YOLO detect where an object is (a bounding box), models like MediaPipe Hands detect the exact structural skeleton of the object. It outputs exactly 21 3D coordinates (landmarks",
-    "module": "Module 10"
-  },
-  {
     "title": "Module 9 Slides: Transformers & Generative AI",
     "category": "Slides",
     "week": "Module 9",
@@ -703,115 +685,155 @@
     "text": "quiz test revision Transformers, Hugging Face & Generative AI Self-attention, Transformer architecture, Hugging Face fine-tuning, Autoencoders/VAEs, GANs, Diffusion models & local SLMs (Ollama/Phi/Whisper)."
   },
   {
-    "title": "Module 10: Deploying Models to Mobile & Embedded Edge AI",
+    "title": "Module 10: TinyML & Microcontroller Intelligence (ESP32-S3)",
     "category": "Notes",
     "week": "Module 10",
     "url": "modules/module-10/Module_10_Student_Notes.html",
-    "snippet": "Serving models, TFLite quantization/pruning, GPU TensorRT acceleration, ESP32-S3 TinyML, Raspberry Pi 5 YOLOv8 & Jetson Nano GPIO.",
-    "text": "Deploying Models to Mobile & Embedded Edge AI Serving models, TFLite quantization/pruning, GPU TensorRT acceleration, ESP32-S3 TinyML, Raspberry Pi 5 YOLOv8 & Jetson Nano GPIO. Introduction to Edge AI Modern machine learning models are typically trained on heavy cloud clusters featuring clusters of power-hungry NVIDIA A100 or H100 GPUs. While the cloud offers massive compute capabilities, deploying model inference in the cloud is not always feasible for real-world engineering systems due to three critical barriers: Latency : An autonomous drone traveling at 15 m/s cannot afford a 100ms network round-trip to the cloud to identify an obstacle. Bandwidth & Connectivity : Systems operating in remote fields, mines, or offshore sites often face limited or non-existent internet connections. Privacy & Data Security : Streaming live video feeds or sensitive medical/industrial sensor telemetry to third-party servers raises legal and compliance issues. Edge AI solves this by running inference locally on hardware embedded within the system itself. Jargon Buster: Module 10 "
+    "snippet": "INT8 Quantization (PTQ/QAT), Pruning, TFLite Micro, FlatBuffers, Tensor Arena, FFT vibration & acoustic anomaly detection.",
+    "text": "Module 10 Unit 3 TinyML ESP32-S3 TFLite Micro FlatBuffers Tensor Arena Quantization INT8 PTQ QAT Pruning FFT motor vibration acoustic"
   },
   {
-    "title": "Module 10 – Lab 1: ESP32-S3 Motor Vibration TinyML Node",
+    "title": "Module 10 – Lab 1: ESP32-S3 Vibration & Acoustic TinyML",
     "category": "Lab",
     "week": "Module 10",
     "url": "modules/module-10/Module_10_Lab_1_ESP32_TinyML.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Objective In this lab, you will program a low-power **ESP32-S3 microcontroller** (or model it using local **Laptop Simulation Mode**) to act as a smart visual sensor node. The edge node will run a highly optimized, quantized TinyML neural network (MobileNet-SSD or lightweight custom CNN) inside limited SRAM (<512KB) to classify frames from an active camera feed. Rather than streaming heavy raw video over Wi-Fi, the node runs local inference and broadcasts extremely small, lightweight event al"
+    "snippet": "Train an INT8 autoencoder/1D-CNN on vibration FFT features and deploy to ESP32-S3 under 0.5 W.",
+    "text": "Module 10 Lab 1 ESP32-S3 TinyML TFLite Micro vibration accelerometer FFT anomaly UDP alert"
   },
   {
-    "title": "Module 10 – Lab 2: Raspberry Pi 5 Plant Diagnostics Gateway",
-    "category": "Lab",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Lab_2_RPi5_Deployment.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Objective In this lab, you will program a **Raspberry Pi 5** (or standard Laptop Simulator) to act as a **Smart IoT Edge Gateway**. The gateway hosts a local background network receiver that listens for incoming UDP event alerts from our low-power ESP32-S3 edge nodes. When a motion alert is received, the Pi 5 gateway dynamically activates its high-resolution camera feed (USB or CSI ribbon camera) and executes a local, high-accuracy object verification model utilizing **Ultralytics YOLOv8** to"
-  },
-  {
-    "title": "Module 10 – Lab 3: Jetson Nano Conveyor QC & Debounced GPIO Hub",
-    "category": "Lab",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Lab_3_Jetson_GPIO.html",
-    "snippet": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Launch in Google Colab to inspect and run cloud-compatible cells, or download .ipynb to run locally with Ollama / Edge hardware. Download .ipynb Open in Colab ↗ Objective In this lab, you will program an **NVIDIA Jetson Nano** (or Laptop Simulator) to act as a **GPU-Accelerated Perception Hub & Actuator Control**. You will learn how to interface a physical CSI Ribbon Camera, write hardware-accelerated **GStreamer pipelines** for OpenCV, and run highly optimized models. The hub runs a background socket receiver thread to capture remote alerts from ESP32-S3 nodes. When a threat is detected by either local GPU vision or by connected nodes, the Jetson Na"
-  },
-  {
-    "title": "Module 10 Slides: Deploying Models to Mobile & Embedded Edge AI",
-    "category": "Slides",
-    "week": "Module 10",
-    "url": "modules/module-10/Module_10_Slides.html",
-    "snippet": "Interactive presenter slide deck for Deploying Models to Mobile & Embedded Edge AI.",
-    "text": "slides presentation Deploying Models to Mobile & Embedded Edge AI Serving models, TFLite quantization/pruning, GPU TensorRT acceleration, ESP32-S3 TinyML, Raspberry Pi 5 YOLOv8 & Jetson Nano GPIO."
-  },
-  {
-    "title": "Module 10 Interactive Quiz",
+    "title": "Module 10 Interactive Quiz: TinyML & Microcontroller Intelligence",
     "category": "Quiz",
     "week": "Module 10",
     "url": "modules/module-10/Module_10_Quiz.html",
-    "snippet": "Formative self-test quiz for Module 10: Deploying Models to Mobile & Embedded Edge AI.",
-    "text": "quiz test revision Deploying Models to Mobile & Embedded Edge AI Serving models, TFLite quantization/pruning, GPU TensorRT acceleration, ESP32-S3 TinyML, Raspberry Pi 5 YOLOv8 & Jetson Nano GPIO."
+    "snippet": "15/30-question quiz with 40% live Pyodide Python coding labs on TinyML, quantization & ESP32-S3.",
+    "text": "Module 10 Quiz TinyML quantization SRAM ESP32-S3"
   },
   {
-    "title": "Module 11: End-to-End AI Project & Presentation",
+    "title": "Module 11: Edge Gateways, Accelerated Vision & Distributed Inference",
     "category": "Notes",
     "week": "Module 11",
     "url": "modules/module-11/Module_11_Student_Notes.html",
-    "snippet": "Apply the end-to-end ML project workflow across 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4–6 pg report & 5-min defence.",
-    "text": "End-to-End AI Project & Presentation Apply the end-to-end ML project workflow across 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4–6 pg report & 5-min defence. 1. Introduction Welcome to the final assessment of the AI Module. This capstone project requires you to apply the full AI workflow—from data acquisition to evaluation—to a real-world problem. You must choose ONE of the following project tracks. 2. Choose Your Project Track Option A: Intrusion Detection (IDS) Security Track: Detect network attacks from raw PCAP traffic. Focus on feature extraction, data engineering, and anomaly detection with Autoencoders. Option B: Developer Tracks Image Classifier (CNN) Computer Vision & Explainable AI Sentiment Analyzer (NLP) Text Processing & Sequential Modeling Recommender System Collaborative Filtering & Rankings Time-Series Forecasting Predictive Modeling for Trends 3. Required Deliverables Regardless of the track chosen, all students must submit the following: 1. Project Proposal A 1-page PDF outlining your application context, goal, and dataset ("
+    "snippet": "Raspberry Pi 5 SQLite & YOLOv8 gateways, Jetson Nano GStreamer NVMM & TensorRT FP16, 3.3 V GPIO debouncing & LAN VLMs.",
+    "text": "Module 11 Unit 3 Raspberry Pi 5 Jetson Nano TensorRT ONNX GStreamer NVMM SQLite P95 tail latency GPIO debouncing Moondream2 LAN"
   },
   {
-    "title": "Module 11 – Track A: Network IDS",
-    "category": "Project",
-    "week": "Module 11",
-    "url": "modules/module-11/Module_11_Project_IDS.html",
-    "snippet": "← Back to Project Overview Prerequisite : Midterm Project (ML-based IDS on flow CSV) 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting im",
-    "text": "← Back to Project Overview Prerequisite : Midterm Project (ML-based IDS on flow CSV) 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the project will be applied and include the following sections: Title & Project ID – concise title and identifier (e.g., “Week 12 – CNN – Plant‑Disease Detector”). Application Context – brief description of the real‑world scenario (e.g., “detecting plant diseases from leaf images in a mobile farming app”). Problem Statement – why the problem matters, constraints, and objectives. Dataset Overview – source, size, number of classes, preprocessing needs. Methodology Sketc"
-  },
-  {
-    "title": "Module 11 – Track B1: CNN + XAI",
-    "category": "Project",
-    "week": "Module 11",
-    "url": "modules/module-11/Module_11_Project_CNN.html",
-    "snippet": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the projec",
-    "text": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the project will be applied and include the following sections: Title & Project ID – concise title and identifier (e.g., “Week 12 – CNN – Plant‑Disease Detector”). Application Context – brief description of the real‑world scenario (e.g., “detecting plant diseases from leaf images in a mobile farming app”). Problem Statement – why the problem matters, constraints, and objectives. Dataset Overview – source, size, number of classes, preprocessing needs. Methodology Sketch – high‑level model/algorithm outline (e.g., “CNN with 3 "
-  },
-  {
-    "title": "Module 11 – Track B2: NLP Sentiment",
-    "category": "Project",
-    "week": "Module 11",
-    "url": "modules/module-11/Module_11_Project_NLP.html",
-    "snippet": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the projec",
-    "text": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the project will be applied and include the following sections: Title & Project ID – concise title and identifier (e.g., “Week 12 – NLP – Sentiment Analyzer”). Application Context – brief description of the real‑world scenario (e.g., “analyzing brand sentiment on social media platforms”). Problem Statement – why the problem matters, constraints, and objectives. Dataset Overview – source, size, number of classes, preprocessing needs. Methodology Sketch – high‑level model/algorithm outline. Expected Outcomes & Metrics – evalua"
-  },
-  {
-    "title": "Module 11 – Track B3: Recommender System",
-    "category": "Project",
-    "week": "Module 11",
-    "url": "modules/module-11/Module_11_Project_Recommender.html",
-    "snippet": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the projec",
-    "text": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the project will be applied and include the following sections: Title & Project ID – concise title and identifier (e.g., “Week 12 – Recommender – Movie Recommendation System”). Application Context – brief description of the real‑world scenario (e.g., “improving user engagement on a streaming platform”). Problem Statement – why the problem matters, constraints, and objectives. Dataset Overview – source, size, number of classes, preprocessing needs. Methodology Sketch – high‑level model/algorithm outline. Expected Outcomes & M"
-  },
-  {
-    "title": "Module 11 – Track B4: Time-Series Forecasting",
-    "category": "Project",
-    "week": "Module 11",
-    "url": "modules/module-11/Module_11_Project_Forecasting.html",
-    "snippet": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the projec",
-    "text": "← Back to Project Overview 1. Project Proposal (1 page) Students must submit a single‑page PDF proposal before starting implementation. The proposal should outline where the project will be applied and include the following sections: Title & Project ID – concise title and identifier (e.g., “Week 12 – Forecasting – Bitcoin Price Predictor”). Application Context – brief description of the real‑world scenario (e.g., “predicting cryptocurrency volatility for a trading dashboard”). Problem Statement – why the problem matters, constraints, and objectives. Dataset Overview – source, size, number of classes, preprocessing needs. Methodology Sketch – high‑level model/algorithm outline. Expected Outco"
-  },
-  {
-    "title": "Module 11 – Edge Deployment Guide",
+    "title": "Module 11 – Lab 1: Raspberry Pi 5 Plant Diagnostics Gateway",
     "category": "Lab",
     "week": "Module 11",
-    "url": "modules/module-11/Module_11_Edge_Deployment_Guide.html",
-    "snippet": "← Back to IDS Project Details 1. Overview Edge AI allows you to move your Intrusion Detection System from a batch-processing notebook to a real-time network appliance. This guide c",
-    "text": "← Back to IDS Project Details 1. Overview Edge AI allows you to move your Intrusion Detection System from a batch-processing notebook to a real-time network appliance. This guide covers deployment on two popular platforms: the NVIDIA Jetson Orin Nano and the Raspberry Pi . 2. Platform Comparison Feature NVIDIA Jetson Orin Nano Raspberry Pi (4/5) Primary Processor 6-core ARM v8.2 4-core ARM v8 (Pi 4) / v8.2 (Pi 5) AI Acceleration 1024-core Ampere GPU CPU-only (with NEON optimization) Max Throughput High (GBps-level processing) Medium (MBps-level processing) Library Focus TensorRT, CUDA TensorFlow Lite, OpenVINO Vision Potential Real-time 4K / Multi-stream Real-time 1080p / Single stream Best "
+    "url": "modules/module-11/Module_11_Lab_1_RPi5_Gateway.html",
+    "snippet": "Store-and-forward SQLite gateway receiving ESP32 alerts and triggering on-demand YOLOv8 verification.",
+    "text": "Module 11 Lab 1 Raspberry Pi 5 gateway SQLite UDP MQTT YOLOv8 libcamera Picamera2"
   },
   {
-    "title": "Module 11 Slides: End-to-End AI Project & Presentation",
-    "category": "Slides",
+    "title": "Module 11 – Lab 2: Jetson Nano Conveyor QC & Debounced GPIO Hub",
+    "category": "Lab",
     "week": "Module 11",
-    "url": "modules/module-11/Module_11_Slides.html",
-    "snippet": "Interactive presenter slide deck for End-to-End AI Project & Presentation.",
-    "text": "slides presentation End-to-End AI Project & Presentation Apply the end-to-end ML project workflow across 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4–6 pg report & 5-min defence."
+    "url": "modules/module-11/Module_11_Lab_2_Jetson_GPIO.html",
+    "snippet": "Compile ONNX to TensorRT FP16 on Jetson Nano with GStreamer NVMM and 3-frame debounced Pin 18 relay actuation.",
+    "text": "Module 11 Lab 2 Jetson Nano TensorRT GStreamer NVMM GPIO Pin 18 debouncing conveyor"
+  },
+  {
+    "title": "Module 11 – Lab 3: Distributed Edge Vision over LAN (Moondream2)",
+    "category": "Lab",
+    "week": "Module 11",
+    "url": "modules/module-11/Module_11_Lab_3_Edge_Vision_LAN.html",
+    "snippet": "Host Moondream2 VLM on a central Jetson or Raspberry Pi 5 over LAN (port 11434) for offline PCB inspection.",
+    "text": "Module 11 Lab 3 Moondream2 Ollama LAN 11434 VLM PCB inspection Jetson Raspberry Pi"
+  },
+  {
+    "title": "Module 11 Interactive Quiz: Edge Gateways & Accelerated Vision",
+    "category": "Quiz",
+    "week": "Module 11",
+    "url": "modules/module-11/Module_11_Quiz.html",
+    "snippet": "15/30-question quiz with 40% live Pyodide Python labs on RPi 5 gateways, TensorRT, GPIO & drift.",
+    "text": "Module 11 Quiz Raspberry Pi Jetson TensorRT SQLite GPIO P95 latency"
+  },
+  {
+    "title": "Module 12: Autonomous Drones & Rovers (BlueOS & MAVLink)",
+    "category": "Notes",
+    "week": "Module 12",
+    "url": "modules/module-12/Module_12_Student_Notes.html",
+    "snippet": "Decoupled ArduPilot/ArduRover & BlueOS Extensions, MAVLink2REST, Zenoh/ROS 2, closed-loop PID visual servoing & safety guardrails.",
+    "text": "Module 12 Unit 3 BlueOS ArduPilot ArduCopter ArduRover MAVLink2REST Zenoh ROS 2 tlog PID visual servoing SET_POSITION_TARGET_LOCAL_NED GUIDED watchdog geofence Safe Mode"
+  },
+  {
+    "title": "Module 12 – Lab 1: 3D Drone Gesture & Vision Control (PySimVerse)",
+    "category": "Lab",
+    "week": "Module 12",
+    "url": "modules/module-12/Module_12_Lab_1_Drone_PySimVerse.html",
+    "snippet": "Control a 3D simulated quadcopter using MediaPipe HandLandmarker, OpenCV Hover Deadzone HUD & fail-safe RC control.",
+    "text": "Module 12 Lab 1 PySimVerse drone MediaPipe HandLandmarker OpenCV gesture hover deadzone"
+  },
+  {
+    "title": "Module 12 – Lab 2: BlueOS MAVLink2REST Closed-Loop PID Tracker",
+    "category": "Lab",
+    "week": "Module 12",
+    "url": "modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.html",
+    "snippet": "Build a safe BlueOS visual-servoing controller for Drones & ArduRovers with SET_POSITION_TARGET_LOCAL_NED, 10 Hz watchdog & geofence.",
+    "text": "Module 12 Lab 2 BlueOS MAVLink2REST Zenoh PID tracker Drone ArduRover SET_POSITION_TARGET_LOCAL_NED watchdog geofence"
+  },
+  {
+    "title": "Module 12 Interactive Quiz: Autonomous Drones & Rovers (BlueOS)",
+    "category": "Quiz",
+    "week": "Module 12",
+    "url": "modules/module-12/Module_12_Quiz.html",
+    "snippet": "15/30-question quiz with 40% live Pyodide Python labs on BlueOS, MAVLink2REST, Zenoh, PID, ArduRover & safety guardrails.",
+    "text": "Module 12 Quiz BlueOS ArduPilot ArduRover MAVLink2REST Zenoh PID watchdog geofence"
+  },
+  {
+    "title": "Module 13: End-to-End AI Capstone Project & Presentation (Unit 4)",
+    "category": "Notes",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Student_Notes.html",
+    "snippet": "Unit 4 Capstone Project brief, 5 tracks (IDS, CNN+XAI, NLP, Recommender, Forecasting), 4-6 pg report & 5-min panel defence.",
+    "text": "Module 13 Unit 4 Capstone Project Presentation Proposal Report Defence ELO 8"
+  },
+  {
+    "title": "Module 13 – Track A: Network Intrusion Detection System (IDS)",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_IDS.html",
+    "snippet": "Capstone Track A: Cybersecurity Network IDS ML pipeline and optional Jetson deployment.",
+    "text": "Module 13 Track A Network IDS Intrusion Detection cybersecurity capstone"
+  },
+  {
+    "title": "Module 13 – Track B1: CNN Image Classification + Explainable AI (XAI)",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_CNN.html",
+    "snippet": "Capstone Track B1: Deep Computer Vision CNN with Grad-CAM / XAI interpretability.",
+    "text": "Module 13 Track B1 CNN XAI Grad-CAM computer vision capstone"
+  },
+  {
+    "title": "Module 13 – Track B2: NLP Sentiment & Text Analytics",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_NLP.html",
+    "snippet": "Capstone Track B2: Natural Language Processing classification and sentiment analysis.",
+    "text": "Module 13 Track B2 NLP Sentiment text classification capstone"
+  },
+  {
+    "title": "Module 13 – Track B3: Intelligent Recommender System",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_Recommender.html",
+    "snippet": "Capstone Track B3: Collaborative and content-based recommender system.",
+    "text": "Module 13 Track B3 Recommender System collaborative filtering capstone"
+  },
+  {
+    "title": "Module 13 – Track B4: Industrial Time-Series Forecasting",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Project_Forecasting.html",
+    "snippet": "Capstone Track B4: LSTM/GRU or gradient-boosted time-series forecasting.",
+    "text": "Module 13 Track B4 Time-Series Forecasting LSTM GRU capstone"
+  },
+  {
+    "title": "Module 13 – Edge Deployment Guide (Capstone)",
+    "category": "Project",
+    "week": "Module 13",
+    "url": "modules/module-13/Module_13_Edge_Deployment_Guide.html",
+    "snippet": "Optional guide for deploying Capstone models onto ESP32-S3, Raspberry Pi 5, or NVIDIA Jetson.",
+    "text": "Module 13 Edge Deployment Guide ESP32 Raspberry Pi Jetson capstone"
   }
 ]

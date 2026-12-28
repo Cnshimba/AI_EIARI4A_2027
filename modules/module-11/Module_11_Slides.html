@@ -3,237 +3,109 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 11 Slides - Slides</title>
+    <title>Module 11 Slides - Edge Gateways & Accelerated Vision</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
+        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
+        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
+        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
+        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
+        .title-slide h1 { font-size: 3.2em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.4em; color: #ffffff; }
+        h2 { font-size: 2.4em; color: #c9984a; margin-bottom: 26px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
+        h3 { font-size: 1.6em; color: #38bdf8; margin-top: 16px; margin-bottom: 10px; }
+        p { font-size: 1.3em; line-height: 1.7; margin-bottom: 16px; }
+        ul, ol { font-size: 1.25em; margin-left: 38px; margin-bottom: 18px; line-height: 1.65; }
+        li { margin-bottom: 10px; }
+        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
+        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.0em; }
+        pre code { color: #38bdf8; background: none; padding: 0; }
+        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
+        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
+        .back-link:hover { color: #ffffff; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.1em; }
+        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
+        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
-    <script>
-        MathJax = {
-            tex: {
-                inlineMath: [['$', '$'], ['\\(', '\\)']],
-                displayMath: [['$$', '$$'], ['\\[', '\\]']],
-                processEscapes: true
-            }
-        };
-    </script>
+    <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-    <div class="slide title-slide">
-<p><a href="../../index.html">← Back to Course Index</a></p>
-<h1>Module 11: Final Project Launch</h1>
-<div class="title-slide">
-    <h1>Module 11</h1>
-    <h2>Final Capstone Project</h2>
-    <p>Building an Intrusion Detection System</p>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>1. The Mission</h2>
-    <p>You have learned Regression, Classification, CNNs, NLP, and Ethics. Now, put it all together.</p>
-    <div class="goal-box">
-        <h3>Scenario</h3>
-        <p>A corporate network is under attack. You have been given a raw <strong>PCAP (Packet Capture)</strong> file. Your job is to build an AI that can distinguish between normal employees and malicious hackers.</p>
-    </div>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>2. The Pipeline</h2>
-    <p>You will build the full Cybersecurity Data Science pipeline:</p>
-    <ol>
-        <li><strong>Data Ingestion</strong>: Raw PCAP (packets).</li>
-        <li><strong>Feature Extraction</strong>: Convert PCAP to CSV flows (using Zeek).</li>
-        <li><strong>Preprocessing</strong>: Cleaning, Normalizing, Encoding.</li>
-        <li><strong>Modeling</strong>: Training Deep Learning models (Supervised & Unsupervised).</li>
-        <li><strong>Evaluation</strong>: Detecting the attacks.</li>
-    </ol>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>3. Techniques Required</h2>
-    <p>This project is worth 40% of your grade. Use professional tools.</p>
-    <ul>
-        <li><strong>Zeek / CICFlowMeter</strong>: To turn packets into data.</li>
-        <li><strong>Pandas</strong>: To clean the dirty data.</li>
-        <li><strong>PyTorch</strong>: To build the Brain.</li>
-        <li><strong>Autoencoders</strong>: To catch "Zero-Day" (unknown) attacks by learning what "Normal" looks like.</li>
-    </ul>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>4. Deliverables</h2>
-    <div class="checkpoint-box">
-        <h3>What you must submit</h3>
-        <ol>
-            <li><strong>Jupyter Notebook</strong>: Working code, graphs, and logic.</li>
-            <li><strong>Technical Report</strong>: 4-6 pages explaining *why* you made your design choices.</li>
-        </ol>
-    </div>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>5. Timeline</h2>
-    <ul>
-        <li><strong>Week 13</strong>: Data Extraction & Cleaning.</li>
-        <li><strong>Week 14</strong>: Model Training.</li>
-        <li><strong>Week 15</strong>: Evaluation & Report Writing.</li>
-        <li><strong>Deadline</strong>: End of Semester.</li>
-    </ul>
-</div>
-</div>
-<div class="slide">
-<div class="slide">
-    <h2>6. Good Luck!</h2>
-    <p>This is the bridge between being a Student and being an Engineer.</p>
-    <p><em>"The best way to predict the future is to invent it."</em></p>
-</div>
 
-<p><a href="../../index.html">← Back to Course Index</a></p>
-</div>
+    <div class="slide title-slide">
+        <a href="Module_11_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
+        <h1>Module 11: Edge Gateways &amp; Accelerated Vision</h1>
+        <p><em>Raspberry Pi 5 Diagnostics Gateways, Jetson Nano TensorRT &amp; Distributed LAN VLMs</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded AI</div>
+    </div>
+    <div class="slide">
+        <h2>1. Tier 2 (Raspberry Pi 5) vs. Tier 3 (NVIDIA Jetson)</h2>
+        <div class="grid-2">
+            <div class="card">
+                <h3>Raspberry Pi 5 (Supervisory Gateway)</h3>
+                <ul>
+                    <li>Quad-core Cortex-A76 (4–8 GB RAM), full Linux OS.</li>
+                    <li>Store-and-forward SQLite telemetry + MQTT/UDP broker.</li>
+                    <li>On-demand YOLOv8n verification (5–10 FPS) &amp; local SLM kiosks.</li>
+                </ul>
+            </div>
+            <div class="card">
+                <h3>Jetson Nano / Orin (Edge GPU)</h3>
+                <ul>
+                    <li>128–1024 CUDA Cores + GStreamer NVMM zero-copy CSI.</li>
+                    <li>ONNX &rarr; TensorRT FP16/INT8 layer fusion (30–45+ FPS).</li>
+                    <li>Continuous conveyor QC, PPE checks &amp; real-time GPIO control.</li>
+                </ul>
+            </div>
+        </div>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>2. Store-and-Forward SQLite &amp; P95 Tail Latency</h2>
+        <ul>
+            <li><strong>Never Rely Only on Cloud Connectivity:</strong> Persist every incoming ESP32-S3 fault packet into local <code>SQLite</code> first so zero diagnostics vanish during backhaul outages.</li>
+            <li><strong>Event-Triggered Cascading Vision:</strong> Wake YOLOv8n only on ESP32 triggers to slash Pi 5 power and heat.</li>
+            <li><strong>Measure P95 Latency:</strong> Mean FPS hides Linux OS stutters—safety SLAs track the slowest 5% of frames!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>3. Camera Pipelines (<code>libcamera</code> &amp; NVMM) &amp; TensorRT</h2>
+        <ul>
+            <li><strong>RPi 5:</strong> <code>libcamera</code> / <code>Picamera2</code> for CSI ribbons; V4L2 (<code>/dev/video0</code>) for USB 3.0 cameras.</li>
+            <li><strong>Jetson NVMM:</strong> GStreamer GPU color conversion saves ~70% CPU cycles!</li>
+            <li><strong>ONNX &rarr; TensorRT:</strong> <code>yolo export model=yolov8n.pt format=engine half=True</code> fuses layers for ~4&times; faster inference!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>4. Safe 3.3 V GPIO Actuation &amp; 3-Frame Debouncing</h2>
+        <ul>
+            <li><strong>3.3 V GPIO Warning:</strong> Never connect 5 V directly to Pi 5 / Jetson GPIO—always use opto-isolated relays!</li>
+            <li><strong>Temporal Debouncing:</strong> Require <code>conf &ge; 0.85</code> across 3 consecutive frames before firing solenoids/interlocks.</li>
+            <li><strong>Fail-Safe Cleanup:</strong> Always reset actuator pins LOW inside <code>finally: GPIO.cleanup()</code>.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>5. Distributed LAN Inference &amp; On-Device Debugging</h2>
+        <ul>
+            <li><strong>Moondream2 over LAN:</strong> Set <code>OLLAMA_HOST=0.0.0.0:11434</code> on a central Jetson/Pi 5 so clients inspect PCBs offline.</li>
+            <li><strong>Debugging 95% &rarr; 50% Drops:</strong> Audit BGR vs. RGB, Golden Test Vectors, thermal throttling, and seasonal Data Drift!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>6. Module 11 Practical Labs (Weeks 13)</h2>
+        <ul>
+            <li><strong>Lab 1 (RPi 5 Gateway):</strong> UDP listener + local SQLite logging + on-demand YOLOv8n + cross-hardware FPS benchmark.</li>
+            <li><strong>Lab 2 (Jetson QC &amp; GPIO):</strong> TensorRT FP16 + GStreamer NVMM + 3-frame debounced Pin 18 actuation.</li>
+            <li><strong>Lab 3 (Distributed Edge VLM):</strong> Moondream2 over Jetson/RPi LAN for offline PCB/circuit inspection.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
 
 <script src="../../assets/slides.js"></script>
 </body>
