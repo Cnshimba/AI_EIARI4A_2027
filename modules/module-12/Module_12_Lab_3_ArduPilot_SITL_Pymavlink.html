@@ -549,14 +549,14 @@ class PymavlinkDrone:
                 0, msg_id, int(1e6 / hz), 0, 0, 0, 0, 0
             )
 
-    def get_heartbeat_state(self, timeout=1.0):
+    def get_heartbeat_state(self, timeout=1.5):
         &quot;&quot;&quot;Read latest autopilot HEARTBEAT (filtering out GCS heartbeats &amp; printing STATUSTEXT alerts).&quot;&quot;&quot;
         deadline = time.time() + timeout
         while time.time() &lt; deadline:
             rem = max(0.05, deadline - time.time())
             msg = self.mav.recv_match(type=[&quot;HEARTBEAT&quot;, &quot;STATUSTEXT&quot;], blocking=True, timeout=rem)
             if msg is None:
-                return None, False
+                return None, None
             if msg.get_type() == &quot;STATUSTEXT&quot;:
                 text = getattr(msg, &quot;text&quot;, &quot;&quot;)
                 if text:
@@ -566,7 +566,7 @@ class PymavlinkDrone:
                 mode_name = COPTER_MODES.get(msg.custom_mode, f&quot;MODE_{msg.custom_mode}&quot;)
                 armed = bool(msg.base_mode &amp; mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
                 return mode_name, armed
-        return None, False
+        return None, None
 
     def get_local_ned(self, timeout=1.0):
         msg = self.mav.recv_match(type=&quot;LOCAL_POSITION_NED&quot;, blocking=True, timeout=timeout)
@@ -676,14 +676,16 @@ class PymavlinkDrone:
             return
         deadline = time.time() + timeout_s
         while time.time() &lt; deadline:
-            mode, armed = self.get_heartbeat_state(timeout=0.6)
-            if mode and mode not in (&quot;RTL&quot;, &quot;LAND&quot;, &quot;GUIDED&quot;):
+            mode, armed = self.get_heartbeat_state(timeout=1.5)
+            if mode is None:
+                continue
+            if mode not in (&quot;RTL&quot;, &quot;LAND&quot;, &quot;GUIDED&quot;):
                 print(f&quot;[SAFETY OVERRIDE] Pilot switched mode to {mode} during RTL — yielding control!&quot;)
                 return
             pos = self.get_local_ned(timeout=0.6)
             alt = -pos[2] if pos else -1.0
             print(f&quot;   [RTL] Mode={mode} | Armed={armed} | Alt={alt:.1f} m&quot;)
-            if not armed:
+            if armed is False:
                 print(&quot;[MISSION COMPLETE] Drone safely landed and disarmed at Home!&quot;)
                 return
 
