@@ -310,7 +310,7 @@
 
             <div class="flex flex-col 2xl:flex-row gap-6 items-start">
                 <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-                    
+
 <div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
@@ -318,12 +318,12 @@
         </div>
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 11</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 11 • LAB 3</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 6, ELO 7</span>
                 <span class="text-xs font-medium text-slate-300">03–07 May 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 11 – Lab 3: Distributed Edge Vision over LAN (Moondream2)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Host Moondream2 VLM on a central Jetson Nano / Raspberry Pi 5 LAN server for private offline PCB & industrial inspection.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 11 – Lab 3: Secured Distributed Edge Vision over LAN (Moondream2)</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Host Moondream2 VLM on a firewall-hardened LAN inference server, benchmark transmission vs. inference latency, and compare local vs. remote execution.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
@@ -335,7 +335,7 @@
         <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
         <div>
             <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
-            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Launch in Google Colab to inspect and run cloud-compatible cells, or download <code>.ipynb</code> to run locally with Edge hardware / PySimVerse.</p>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Launch in Google Colab to analyze LAN payload &amp; latency trade-offs, or download <code>.ipynb</code> to run against your local Ollama LAN server.</p>
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
@@ -343,63 +343,100 @@
         <a href="#" data-colab-path="modules/module-11/Module_11_Lab_3_Edge_Vision_LAN.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
     </div>
 </div>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Lab Goal</strong><br />
-Deploy <strong>Moondream2</strong> (a compact Vision-Language Model) for local industrial/PCB inspection and architect <strong>LAN-based distributed edge inference</strong>—hosting the VLM on a central <strong>NVIDIA Jetson Nano</strong> or <strong>Raspberry Pi 5</strong> server so low-power field laptops and gateways can query it over the local network with zero cloud exposure.</div></div>
 
-<h2>Part 1: Running Moondream2 Locally</h2>
-<p><strong>Moondream2</strong> (~1.6 GB quantized) is an edge-sized Vision-Language Model (VLM) that answers natural-language engineering questions about captured images (e.g., inspecting a PCB for burnt resistors, reading damaged labels, or checking solar-panel anomalies):</p>
-<pre><code class="language-bash"># Pull the quantized Moondream2 VLM via Ollama
-ollama pull moondream</code></pre>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300">
+    <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
+    <div class="flex-1 text-sm md:text-base"><strong>Lab Goal (Tier 4 — Distributed Edge VLM):</strong> Deploy <strong>Moondream2</strong> on a secured local inference server so Raspberry Pi 5 gateways and technician laptops can request natural-language PCB/motor inspection over the LAN—measuring network transmission vs. inference latency and enforcing industrial network security.</div>
+</div>
 
-<h2>Part 2: Distributed Edge Inference (LAN Server Setup)</h2>
-<p>In industrial labs and factory floors, instead of running heavy models on every workstation, engineers host a shared <strong>Edge Inference Server</strong> on a central <strong>NVIDIA Jetson Nano</strong> or <strong>Raspberry Pi 5</strong> and let thin clients query it over the local LAN:</p>
+<div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 text-sm">
+    <strong>Hardware &amp; Runtime Compatibility Check:</strong>
+    Always verify host RAM/VRAM before deploying a VLM! Moondream2 (~1.6 GB quantized weights + vision encoder activations) runs comfortably on a <strong>Jetson Orin Nano (8 GB)</strong>, an <strong>8 GB Raspberry Pi 5</strong> (slower CPU inference), or a <strong>lab workstation with GPU</strong>, whereas an original <strong>4 GB Jetson Nano</strong> will frequently run out of memory or require swap tuning. Verify <code>free -h</code> and runtime compatibility first!
+</div>
 
-<h3>2.1 Server Side: Expose Ollama on the Local Network</h3>
-<p>By default, Ollama binds only to <code>127.0.0.1</code> (localhost). Expose it to your lab subnet by setting <code>OLLAMA_HOST</code> on your Jetson Nano / Pi 5 server:</p>
-<pre><code class="language-bash"># Run on the central Jetson Nano or Raspberry Pi 5 server
-export OLLAMA_HOST=0.0.0.0:11434
-ollama serve</code></pre>
+<h2>Part 1: End-to-End Distributed Latency Budget (Live In-Browser Demo)</h2>
+<p>In distributed inference, total response time equals <code>encode_ms + network_tx_ms + server_infer_ms + network_rx_ms</code>. Click <strong>&#9654; Run</strong> to model how image size (RAW vs. compressed JPEG) and Wi-Fi bandwidth affect LAN VLM responsiveness compared to slow local CPU execution:</p>
 
-<h3>2.2 Client Side: Querying the Edge Vision Server via Python</h3>
-<p>Replace <code>JETSON_IP</code> with your edge server's LAN IP (or <code>127.0.0.1</code> for single-laptop testing) to submit a captured PCB or equipment snapshot for inspection:</p>
+<pre><code class="language-python"># Live In-Browser Demo: Local Edge CPU vs. Distributed LAN Server Latency Breakdown
+def analyze_distributed_latency(jpeg_kb, link_mbps, encode_ms, remote_infer_ms, local_cpu_infer_ms):
+    # Base64 encoding expands binary payload by ~33%
+    payload_bytes = jpeg_kb * 1024 * 1.333
+    tx_ms = (payload_bytes * 8.0) / (link_mbps * 1e6) * 1000.0
+    total_remote_ms = encode_ms + tx_ms + remote_infer_ms + 8.0  # +8 ms JSON response RTT
+    faster = "LAN Server" if total_remote_ms < local_cpu_infer_ms else "Local Device"
+    return round(tx_ms, 1), round(total_remote_ms, 1), faster
 
-<pre data-no-run="hardware"><code class="language-python">import requests
+for desc, kb, mbps in [
+    ("Compressed 640px JPEG over 50 Mbps Plant Wi-Fi", 85,   50.0),
+    ("Uncompressed 4K Image over 10 Mbps Weak Link",   3800, 10.0),
+]:
+    tx_ms, tot_ms, winner = analyze_distributed_latency(kb, mbps, encode_ms=15.0, remote_infer_ms=1400.0, local_cpu_infer_ms=6500.0)
+    print(f"{desc}:\n  Upload={tx_ms} ms | Total Remote={tot_ms} ms vs Local CPU=6500 ms -> Faster: {winner}")
+</code></pre>
+
+<h2>Part 2: Deploying &amp; Hardening the LAN Ollama Server</h2>
+<p>Pull Moondream2 on your designated LAN inference host (Jetson Orin Nano, 8 GB Pi 5, or lab GPU PC):</p>
+<pre><code class="language-bash">ollama pull moondream</code></pre>
+
+<h3>2.1 Exposing Ollama Safely (Security Warning!)</h3>
+<div class="p-4 my-4 rounded-xl bg-red-50 dark:bg-red-950/40 border-l-4 border-red-500 text-sm">
+    <strong>Industrial Cybersecurity Warning:</strong> Running <code>export OLLAMA_HOST=0.0.0.0:11434</code> binds Ollama to <em>every</em> network interface with <strong>zero built-in authentication</strong>! Any untrusted device on the same network could submit jobs, exhaust GPU memory (DoS), or inspect shared services.
+</div>
+<p>Before starting the server on a lab or plant LAN, apply host-level access controls:</p>
+<pre><code class="language-bash"># 1. Restrict port 11434 strictly to your trusted lab/OT VLAN subnet (Ubuntu / Raspberry Pi OS)
+sudo ufw default deny incoming
+sudo ufw allow from 192.168.10.0/24 to any port 11434 proto tcp
+sudo ufw enable
+
+# 2. Bind strictly to the private LAN interface IP (better than 0.0.0.0 when multi-homed!)
+export OLLAMA_HOST=192.168.10.50:11434
+ollama serve
+
+# Production note: place Nginx or Caddy in front with TLS (HTTPS) + Bearer Token authentication
+# so confidential PCB / plant inspection images are never sent in plaintext across untrusted networks!
+</code></pre>
+
+<h2>Part 3: Instrumented Client Script (Measuring Transmission vs. Inference Latency)</h2>
+<p>Save as <code>lan_vlm_client.py</code>. Notice how it reports compressed payload size, base64 encoding time, server-side <code>eval_duration</code> (returned by Ollama), and total network + inference round-trip latency so you can compare <code>127.0.0.1</code> (local) against your LAN server:</p>
+
+<pre data-no-run="hardware"><code class="language-python"># lan_vlm_client.py — Instrumented Distributed Edge VLM Client
+import os
+import time
 import base64
+import requests
 
-JETSON_IP = "192.168.1.100"  # Replace with your Jetson / RPi 5 LAN IP (or 127.0.0.1 locally)
+SERVER_IP = "192.168.10.50"  # Replace with your LAN server IP (or "127.0.0.1" for local comparison)
+URL = f"http://{SERVER_IP}:11434/api/generate"
 
-def image_to_base64(image_path):
-    with open(image_path, "rb") as image_file:
-        return base64.b64encode(image_file.read()).decode("utf-8")
+def inspect_image_lan(image_path, prompt):
+    t_enc0 = time.perf_counter()
+    raw_bytes = open(image_path, "rb").read()
+    img_b64 = base64.b64encode(raw_bytes).decode("utf-8")
+    encode_ms = (time.perf_counter() - t_enc0) * 1000.0
 
-def analyze_image_remote(image_path, prompt):
-    img_b64 = image_to_base64(image_path)
-    url = f"http://{JETSON_IP}:11434/api/generate"
-    data = {
-        "model": "moondream",
-        "prompt": prompt,
-        "images": [img_b64],
-        "stream": False,
-    }
-    response = requests.post(url, json=data, timeout=60)
-    response.raise_for_status()
-    return response.json()["response"]
+    payload = {"model": "moondream", "prompt": prompt, "images": [img_b64], "stream": False}
+    t_req0 = time.perf_counter()
+    resp = requests.post(URL, json=payload, timeout=90)
+    resp.raise_for_status()
+    total_rtt_ms = (time.perf_counter() - t_req0) * 1000.0
 
-print(analyze_image_remote("pcb_board.jpg", "Inspect this PCB and report any burnt or missing components."))</code></pre>
+    body = resp.json()
+    # Ollama reports server-side total duration in nanoseconds
+    server_ms = body.get("total_duration", 0) / 1e6
+    network_overhead_ms = max(0.0, total_rtt_ms - server_ms)
 
-<h2>Part 3: Distributed Code Assistant Over LAN (Optional)</h2>
-<p>You can point the VS Code <strong>Continue</strong> extension (from Module 9) at your LAN Jetson server so low-power laptops enjoy GPU-accelerated assistance without draining laptop batteries:</p>
-<pre><code class="language-json">{
-  "title": "Jetson-Edge-LLM",
-  "model": "llama3.1:8b",
-  "apiBase": "http://192.168.1.100:11434",
-  "provider": "ollama"
-}</code></pre>
+    print(f"[METRICS] File={len(raw_bytes)/1024:.1f} KB | Encode={encode_ms:.1f} ms | "
+          f"ServerInfer={server_ms:.1f} ms | NetworkOverhead={network_overhead_ms:.1f} ms | Total={encode_ms+total_rtt_ms:.1f} ms")
+    return body["response"]
+
+print(inspect_image_lan("motor_or_pcb.jpg", "Inspect this equipment photo for oil leaks, scorched wiring, or damaged components."))
+</code></pre>
 
 <h2>Lab Deliverables</h2>
 <ul>
-    <li><strong>PCB / Equipment Inspection Test:</strong> Run Moondream2 against a real photo of a circuit board, motor nameplate, or substation panel and document both its accurate observations and any hallucination failure modes.</li>
-    <li><strong>Distributed Edge Trade-off Reflection:</strong> Compare running a fast YOLOv8n detector (Lab 1/2, ~20–40 ms) versus a Vision-Language Model like Moondream2 (~1–4 s) — when should an engineer pick each in a Predictive Maintenance workflow?</li>
+    <li><strong>Local vs. Distributed Latency Comparison:</strong> Run <code>lan_vlm_client.py</code> both locally (<code>127.0.0.1</code>) and remotely across the LAN; submit a table comparing payload KB, encoding time, network overhead, server inference latency, and total wall-clock time.</li>
+    <li><strong>PCB / Motor Inspection Analysis:</strong> Document both accurate VLM findings and at least one hallucination or failure mode on a real engineering image.</li>
+    <li><strong>Edge Cybersecurity &amp; Architecture Reflection:</strong> (a) Explain why exposing <code>OLLAMA_HOST=0.0.0.0:11434</code> without firewall/VLAN/auth controls is unsafe on an industrial network, and (b) contrast fast YOLOv8n detection (Labs 1 &amp; 2, tens of milliseconds) against contextual Moondream2 VLM queries (~1–4 s) in our Motor Condition Monitoring case study.</li>
 </ul>
 
 <div class="mt-8 flex justify-center">
@@ -408,7 +445,8 @@ print(analyze_image_remote("pcb_board.jpg", "Inspect this PCB and report any bur
         Back to Module 11 Labs
     </a>
 </div>
-                </article>
+
+</article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
                     <nav id="toc-list" class="space-y-0.5"></nav>

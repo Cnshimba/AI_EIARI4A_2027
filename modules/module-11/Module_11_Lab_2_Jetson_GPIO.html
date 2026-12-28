@@ -310,7 +310,7 @@
 
             <div class="flex flex-col 2xl:flex-row gap-6 items-start">
                 <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-                    
+
 <div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
@@ -318,12 +318,12 @@
         </div>
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 11</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 11 • LAB 2</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 6, ELO 7</span>
                 <span class="text-xs font-medium text-slate-300">03–07 May 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 11 – Lab 2: Jetson Nano Conveyor QC & Debounced GPIO Hub</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">ONNX to TensorRT FP16 acceleration, GStreamer NVMM CSI capture, 3-frame temporal debouncing & 3.3 V GPIO Pin 18 safety actuation.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 11 – Lab 2: Jetson Conveyor QC, Benchmarking &amp; Safe GPIO Hub</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Reproducible FP32 vs. TensorRT FP16 benchmarking (warm-up &amp; P95), GStreamer NVMM CSI capture, 3-frame debouncing &amp; opto-isolated industrial GPIO actuation.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
@@ -335,7 +335,7 @@
         <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
         <div>
             <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
-            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Launch in Google Colab to inspect and run cloud-compatible cells, or download <code>.ipynb</code> to run locally with Ollama / Edge hardware.</p>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Launch in Google Colab to test debouncing and warm-up P95 benchmarking, or download <code>.ipynb</code> for NVIDIA Jetson / laptop simulation.</p>
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
@@ -343,28 +343,32 @@
         <a href="#" data-colab-path="modules/module-11/Module_11_Lab_2_Jetson_GPIO.ipynb" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
     </div>
 </div>
-<h2>Objective</h2>
-<p>In this lab, you will build <strong>Stage 3 of our Predictive Maintenance &amp; Industrial Automation Network</strong> on an <strong>NVIDIA Jetson Nano</strong> (or Laptop MockGPIO Simulator): a <strong>High-Speed Conveyor Quality Control &amp; Safety Interlock Hub</strong>. You will export a vision model through <strong>ONNX &rarr; TensorRT (FP16)</strong>, capture GPU-accelerated CSI camera frames using <strong>GStreamer NVMM</strong>, apply <strong>confidence gating + 3-frame temporal debouncing</strong> to prevent false mechanical chatter, and safely drive physical <strong>3.3 V GPIO Pin 18</strong> to actuate a reject diverter relay / warning LED.</p>
 
-<blockquote>
-    <p><strong>&#128161; Automatic MockGPIO Laptop Fallback</strong><br />
-    If you run this script on a Windows/macOS/Linux laptop without Jetson hardware, it automatically switches to <code>MockGPIO</code> mode and logs every Pin 18 state transition cleanly in the terminal while using your standard webcam.</p>
-</blockquote>
+<h2>Objective</h2>
+<p>In this lab, you build <strong>Tier 3 of our Industrial Edge AI System</strong> on an <strong>NVIDIA Jetson Nano / Orin Nano</strong> (or Laptop MockGPIO Simulator): an accelerated vision inspection and safe actuation hub. You will:</p>
+<ol>
+    <li>Export YOLOv8n through <strong>ONNX &rarr; TensorRT FP16</strong> and run a <strong>reproducible FP32 vs. FP16 benchmark</strong> (discarding warm-up frames and reporting Mean, P95 latency, serial FPS, and temperature).</li>
+    <li>Capture CSI camera streams using zero-copy <strong>GStreamer NVMM</strong> pipelines.</li>
+    <li>Apply <strong>confidence gating + 3-frame temporal debouncing</strong> and engineer a safe physical interface to an industrial actuator/indicator via 3.3 V GPIO Pin 18.</li>
+</ol>
+
+<div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 text-sm">
+    <strong>Important Pipeline Scope Note (Demo Proxy Classes vs. Real Quality Inspection):</strong>
+    This lab uses pretrained COCO classes (<code>bottle</code>, <code>cup</code>, <code>cell phone</code>) purely as <strong>benchtop proxy objects</strong> to verify the end-to-end TensorRT + debouncing + GPIO actuation pipeline. Pretrained COCO object detection is <em>not</em> a trained industrial defect detector—production quality control requires collecting domain-specific defect images (e.g., cracked castings, missing solder joints), retraining/fine-tuning, and validating false-reject/false-accept curves.
+</div>
 
 <h2>Step 1: Confidence Gating &amp; 3-Frame Temporal Debouncing (Live In-Browser Demo)</h2>
-<p>Before touching physical relays or solenoids, verify why engineers NEVER fire actuators off a single raw frame. Click <strong>&#9654; Run</strong> to watch our 3-frame debouncer reject a noisy <code>0.54</code> glitch frame and fire Pin 18 cleanly only on 3 consecutive high-confidence defect frames:</p>
+<p>Before wiring physical relays, verify why industrial systems NEVER fire an actuator off a single frame. Click <strong>&#9654; Run</strong> to see the debouncer ignore a noisy <code>0.54</code> glitch frame and assert Pin 18 only after 3 consecutive high-confidence detections:</p>
 
-<pre><code class="language-python"># Live In-Browser Demo: Confidence Gating + 3-Frame Temporal Debouncing for GPIO Safety
-# Prevents a single noisy camera glitch from firing a physical conveyor rejector relay!
-
+<pre><code class="language-python"># Live In-Browser Demo: Confidence Gating + 3-Frame Temporal Debouncing for Actuator Stability
 frames = [
     ("ok",     0.98),
-    ("defect", 0.54),  # Single noisy low-confidence glitch -> MUST BE IGNORED
+    ("defect", 0.54),  # Single low-confidence glitch -> IGNORED
     ("ok",     0.97),
-    ("defect", 0.91),  # Frame 1 of real defective component
-    ("defect", 0.89),  # Frame 2 of real defective component
-    ("defect", 0.94),  # Frame 3 -> CONFIRMED! Assert GPIO Pin 18 HIGH
-    ("ok",     0.96),  # Cleared -> GPIO Pin 18 LOW
+    ("defect", 0.91),  # Frame 1 of sustained detection
+    ("defect", 0.89),  # Frame 2 of sustained detection
+    ("defect", 0.94),  # Frame 3 -> CONFIRMED! Assert Pin 18 HIGH
+    ("ok",     0.96),  # Cleared -> Pin 18 LOW
 ]
 
 CONF_THRESHOLD = 0.85
@@ -372,151 +376,115 @@ REQUIRED_CONSECUTIVE = 3
 streak = 0
 
 for idx, (label, conf) in enumerate(frames, 1):
-    if label == "defect" and conf >= CONF_THRESHOLD:
-        streak += 1
-    else:
-        streak = 0
+    streak = streak + 1 if (label == "defect" and conf >= CONF_THRESHOLD) else 0
     gpio_high = streak >= REQUIRED_CONSECUTIVE
-    state = "PIN 18 HIGH [REJECT RELAY FIRED!]" if gpio_high else "PIN 18 LOW  [CONVEYOR NORMAL]"
+    state = "PIN 18 HIGH [ACTUATOR SIGNAL ON]" if gpio_high else "PIN 18 LOW  [STANDBY]"
     print(f"Frame {idx}: ({label:6s}, conf={conf:.2f}) | streak={streak} -> {state}")
 </code></pre>
 
-<h2>Step 2: Export ONNX &rarr; TensorRT Engine &amp; Wire 3.3 V GPIO Circuit</h2>
+<h2>Step 2: Export ONNX &rarr; TensorRT FP16 &amp; Safe Hardware Interfacing</h2>
 <ul>
-    <li><strong>TensorRT Compilation (on Jetson Nano):</strong> Fuse Conv+BatchNorm+ReLU layers into a hardware-tuned FP16 GPU engine:
-        <pre><code class="language-bash"># Export YOLOv8-nano to TensorRT FP16 engine directly on Jetson Nano
+    <li><strong>TensorRT FP16 Compilation (No Calibration Dataset Needed!):</strong> Remember that FP16 directly casts weights/activations without requiring an INT8 calibration dataset (unlike INT8 PTQ). Export both ONNX and FP16 TensorRT engine directly on your target Jetson:
+        <pre><code class="language-bash"># 1. Export portable ONNX graph (FP32 baseline)
+yolo export model=yolov8n.pt format=onnx imgsz=640
+
+# 2. Compile hardware-specific TensorRT FP16 engine on target Jetson (no INT8 calibration required)
 yolo export model=yolov8n.pt format=engine half=True imgsz=640
 </code></pre>
     </li>
-    <li><strong>CSI Camera &amp; Breadboard Circuit (3.3 V Logic ONLY!):</strong> Insert the IMX219 CSI ribbon into <code>CAM0</code> (silver contacts facing the heatsink; verify via <code>ls -l /dev/video0</code>). Wire the LED anode (or opto-isolated relay input) to <strong>Board Pin 18 (BCM 24)</strong> &rarr; <strong>220 &Omega; resistor</strong> &rarr; <strong>Pin 6 (GND)</strong>. Never feed 5 V back into a 3.3 V Jetson GPIO pin!</li>
+    <li><strong>Industrial Electrical &amp; Control Safety Checklist:</strong>
+        <ul>
+            <li><strong>3.3 V Logic + Isolation:</strong> For bench LED testing, wire Board Pin 18 (BCM 24) &rarr; 220 &Omega; resistor &rarr; LED &rarr; Pin 6 (GND). For any 5 V / 12 V / 24 V relay or solenoid, use an <strong>opto-isolated relay module</strong> or <strong>MOSFET/transistor driver stage</strong> with a reverse-biased <strong>flyback diode</strong> across the inductive coil.</li>
+            <li><strong>Fail-Safe Contacts &amp; Hardware E-Stop:</strong> Select <strong>Normally-Open (NO)</strong> vs. <strong>Normally-Closed (NC)</strong> contacts so power loss or a Linux crash puts the machine into its safest physical state, and always wire an independent <strong>hardware Emergency Stop (E-Stop)</strong> in series with actuator power. <em><code>GPIO.cleanup()</code> is good software practice, NOT an industrial safety system—AI must never be the sole safety interlock!</em></li>
+        </ul>
+    </li>
 </ul>
 
-<h2>Step 3: High-Speed Conveyor QC &amp; Debounced GPIO Script</h2>
-<p>Save the script below as <code>jetson_qc_hub.py</code>. It combines GStreamer NVMM capture (with laptop webcam fallback), TensorRT/YOLOv8 inference, 3-frame temporal debouncing, and safe <code>finally: GPIO.cleanup()</code> shutdown:</p>
+<h2>Step 3: High-Speed QC, Warm-Up P95 Benchmark &amp; Debounced GPIO Script</h2>
+<p>Save as <code>jetson_qc_hub.py</code>. It automatically falls back to <code>MockGPIO</code> on laptops, records steady-state latencies after a 20-frame warm-up, and prints Mean, P95, and serial FPS on exit so you can compare FP32 (<code>yolov8n.pt</code>) vs. TensorRT FP16 (<code>yolov8n.engine</code>) reproducibly:</p>
 
-<pre data-no-run="hardware"><code class="language-python"># jetson_qc_hub.py (Run on NVIDIA Jetson Nano or Laptop Simulation Mode!)
+<pre data-no-run="hardware"><code class="language-python"># jetson_qc_hub.py (Run on NVIDIA Jetson Nano/Orin or Laptop MockGPIO Simulator!)
 import cv2
 import time
-import socket
-import json
-import threading
+import numpy as np
 from ultralytics import YOLO
 
-# 1. Detect Jetson hardware vs. Laptop MockGPIO fallback
 try:
     import Jetson.GPIO as GPIO
     SIMULATION_MODE = False
     print("[JETSON HUB] Native NVIDIA Jetson.GPIO detected.")
 except ImportError:
     SIMULATION_MODE = True
-    print("[JETSON HUB] Jetson.GPIO not found -> Entering Laptop MockGPIO Simulation Mode.")
+    print("[JETSON HUB] Jetson.GPIO not found -> Laptop MockGPIO Simulation Mode.")
     class MockGPIO:
         BOARD, OUT, HIGH, LOW = "BOARD", "OUT", 1, 0
         def setmode(self, mode): pass
         def setup(self, pin, mode): pass
         def output(self, pin, state):
-            tag = "HIGH [REJECTOR RELAY / ALARM ON]" if state == 1 else "LOW  [STANDBY]"
+            tag = "HIGH [OPTO-RELAY / INDICATOR ON]" if state == 1 else "LOW  [SAFE STANDBY]"
             print(f"  [MOCK GPIO] Board Pin {pin} -> {tag}")
         def cleanup(self): pass
     GPIO = MockGPIO()
 
-# SAFETY WARNING: Jetson Nano GPIO is strictly 3.3 V logic — drive relays via opto-isolator/transistor!
+# SAFETY: 3.3 V logic ONLY. Drive inductive loads via opto-isolator + MOSFET + flyback diode + hardware E-stop!
 ACTUATOR_PIN = 18  # Physical Board Pin 18 (BCM 24)
 GPIO.setmode(GPIO.BOARD)
 GPIO.setup(ACTUATOR_PIN, GPIO.OUT)
 GPIO.output(ACTUATOR_PIN, GPIO.LOW)
 
-# 2. Optional background listener for critical ESP32-S3 plant emergency overrides (UDP 50052)
-plant_emergency = False
-last_emergency_time = 0.0
-
-def emergency_listener():
-    global plant_emergency, last_emergency_time
-    sock = socket.socket(socket.AF_INET, socket.SOCK_DGRAM)
-    sock.bind(("0.0.0.0", 50052))
-    while True:
-        try:
-            data, addr = sock.recvfrom(1024)
-            payload = json.loads(data.decode("utf-8"))
-            if payload.get("fault_alert"):
-                plant_emergency = True
-                last_emergency_time = time.time()
-                print(f"[EMERGENCY OVERRIDE] Plant fault from {addr[0]}: {payload.get('asset_id')}")
-        except Exception:
-            break
-
-threading.Thread(target=emergency_listener, daemon=True).start()
-
-# 3. Hardware-accelerated GStreamer NVMM pipeline for Jetson CSI camera
 def get_gstreamer_pipeline(width=640, height=480, fps=30):
     return (
         "nvarguscamerasrc ! "
         "video/x-raw(memory:NVMM), width=1280, height=720, format=NV12, framerate=%d/1 ! "
         "nvvidconv flip-method=0 ! "
         "video/x-raw, width=%d, height=%d, format=BGRx ! "
-        "videoconvert ! "
-        "video/x-raw, format=BGR ! appsink" % (fps, width, height)
+        "videoconvert ! video/x-raw, format=BGR ! appsink" % (fps, width, height)
     )
 
-if not SIMULATION_MODE:
-    cap = cv2.VideoCapture(get_gstreamer_pipeline(), cv2.CAP_GSTREAMER)
-    # On Jetson Nano, load compiled TensorRT engine (`yolov8n.engine`) for 40+ FPS!
-    model = YOLO("yolov8n.engine")
-else:
-    cap = cv2.VideoCapture(0)
-    cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
-    cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
-    model = YOLO("yolov8n.pt")
+MODEL_PATH = "yolov8n.engine" if not SIMULATION_MODE else "yolov8n.pt"
+model = YOLO(MODEL_PATH)
+cap = cv2.VideoCapture(get_gstreamer_pipeline(), cv2.CAP_GSTREAMER) if not SIMULATION_MODE else cv2.VideoCapture(0)
 
-# 4. High-Speed Conveyor QC / Safety Interlock Loop with 3-Frame Temporal Debouncing
 CONF_THRESHOLD = 0.75
 REQUIRED_STREAK = 3
-TARGET_CLASSES = {"bottle", "cell phone", "cup"}  # Stand-in test items representing conveyor defects
+WARMUP_FRAMES = 20
+# Benchtop proxy classes demonstrating the pipeline (NOT a trained industrial defect model!)
+DEMO_PROXY_CLASSES = {"bottle", "cell phone", "cup"}
+
 defect_streak = 0
 last_pin_state = GPIO.LOW
-
-print("\n--- Jetson High-Speed QC & Debounced GPIO Hub Active ---")
-print(f"Hold a test item ({', '.join(sorted(TARGET_CLASSES))}) in view for {REQUIRED_STREAK} frames to trigger Pin 18. Press 'q' to exit.\n")
+latencies_ms = []
+frame_idx = 0
 
 try:
     while True:
         ret, frame = cap.read()
         if not ret:
             break
-
-        if plant_emergency and (time.time() - last_emergency_time > 5.0):
-            plant_emergency = False
+        frame_idx += 1
 
         t0 = time.perf_counter()
         results = list(model(frame, verbose=False))
         latency_ms = (time.perf_counter() - t0) * 1000.0
+        if frame_idx > WARMUP_FRAMES:
+            latencies_ms.append(latency_ms)
+
         annotated = results[0].plot()
+        hit = any(
+            (model.names[int(b.cls[0])] in DEMO_PROXY_CLASSES and float(b.conf[0]) >= CONF_THRESHOLD)
+            for b in results[0].boxes
+        )
+        defect_streak = defect_streak + 1 if hit else 0
+        trigger = defect_streak >= REQUIRED_STREAK
 
-        # Check confidence-gated detections
-        frame_defect = False
-        for box in results[0].boxes:
-            cls_name = model.names[int(box.cls[0])]
-            conf = float(box.conf[0])
-            if cls_name in TARGET_CLASSES and conf >= CONF_THRESHOLD:
-                frame_defect = True
-                break
-
-        defect_streak = defect_streak + 1 if frame_defect else 0
-        trigger_active = plant_emergency or (defect_streak >= REQUIRED_STREAK)
-
-        new_state = GPIO.HIGH if trigger_active else GPIO.LOW
+        new_state = GPIO.HIGH if trigger else GPIO.LOW
         if new_state != last_pin_state:
             GPIO.output(ACTUATOR_PIN, new_state)
             last_pin_state = new_state
 
-        if trigger_active:
-            cv2.putText(annotated, f"REJECT / INTERLOCK ACTIVE: PIN 18 HIGH (streak={defect_streak})",
-                        (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (0, 0, 255), 2)
-        else:
-            cv2.putText(annotated, f"CONVEYOR QC NORMAL | {latency_ms:.1f} ms | streak={defect_streak}/{REQUIRED_STREAK}",
-                        (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (0, 255, 0), 2)
-
-        cv2.imshow("Jetson High-Speed Conveyor QC & GPIO Hub", annotated)
+        status_txt = f"ACTUATOR SIGNAL ON (streak={defect_streak})" if trigger else f"STANDBY | {latency_ms:.1f} ms | streak={defect_streak}/{REQUIRED_STREAK}"
+        cv2.putText(annotated, status_txt, (12, 32), cv2.FONT_HERSHEY_SIMPLEX, 0.60, (0, 0, 255) if trigger else (0, 255, 0), 2)
+        cv2.imshow("Jetson Conveyor QC & Safe GPIO Hub", annotated)
         if cv2.waitKey(1) & 0xFF == ord("q"):
             break
 finally:
@@ -524,24 +492,33 @@ finally:
     cv2.destroyAllWindows()
     GPIO.output(ACTUATOR_PIN, GPIO.LOW)
     GPIO.cleanup()
-    print("[JETSON HUB] GPIO safely reset to LOW and cleaned up.")
+    if latencies_ms:
+        arr = np.array(latencies_ms)
+        print(f"\n[BENCHMARK SUMMARY | {MODEL_PATH} | N={len(arr)} steady frames (dropped {WARMUP_FRAMES} warm-up)]")
+        print(f"  Mean = {arr.mean():.1f} ms | P95 = {np.percentile(arr, 95):.1f} ms | Serial FPS = {1000.0/arr.mean():.1f}")
+    print("[JETSON HUB] Software cleanup complete (remember: physical safety relies on hardware E-stop & fail-safe relays!).")
 </code></pre>
 
-<h2>Lab Deliverables &amp; Domain Adaptation</h2>
+<div class="p-4 my-5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border-l-4 border-sky-500 text-sm">
+    <strong>Why We Do NOT Wire a Bare GPIO Pin as a Drone Emergency Brake:</strong>
+    A general-purpose Linux GPIO pin must never be treated as a dependable flight-safety mechanism on an aerial UAV. In <strong>Module 12 (Autonomous Drones &amp; Rovers)</strong>, you will connect high-level vision properly over <strong>MAVLink / BlueOS</strong> while keeping flight-critical stabilization, RC override, and watchdogs inside the deterministic <strong>ArduPilot</strong> flight controller!
+</div>
+
+<h2>Lab Deliverables</h2>
 <ul>
-    <li><strong>Debounced Actuation Proof:</strong> Capture a screenshot showing <code>REJECT / INTERLOCK ACTIVE: PIN 18 HIGH (streak=3)</code> alongside terminal <code>Pin 18 -&gt; HIGH</code> output (or physical LED illuminated on Jetson).</li>
-    <li><strong>Latency &amp; Safety Analysis:</strong> Explain how GStreamer <code>NVMM</code> + TensorRT FP16 boosts FPS on Jetson Nano, why <code>finally: GPIO.cleanup()</code> is mandatory for industrial safety, and how 3-frame debouncing trades a small ~60–100 ms delay for near-zero false rejects.</li>
-    <li><strong>Domain Adaptation Challenge (Scenarios 2 &amp; 3):</strong> Describe which detection classes and GPIO actuator you would swap into <code>jetson_qc_hub.py</code> to convert it into either a <strong>Substation PPE Helmet/Vest Interlock</strong> (Scenario 2) or an <strong>Agricultural Precision Weed Spot-Sprayer Solenoid</strong> (Scenario 3).</li>
-    <li><strong>Optional Bonus Task (Autonomous Drone Return-to-Home / Obstacle Interlock):</strong> Reframe GPIO Pin 18 as an emergency <strong>Obstacle Avoidance / Return-to-Home (RTH) interlock signal</strong> to an ArduPilot/PX4 flight controller—when your 40+ FPS TensorRT detector flags an obstacle inside the central flight corridor for 3 consecutive frames, assert Pin 18 HIGH to trigger an emergency brake!</li>
+    <li><strong>FP32 vs. TensorRT FP16 Benchmark Report:</strong> Run at least 200 steady-state frames (after 20 warm-up frames) for both FP32 (<code>.pt</code>/<code>.onnx</code>) and TensorRT FP16 (<code>.engine</code>) and record Mean latency, P95 latency, serial FPS, input resolution, and power mode.</li>
+    <li><strong>Debounced Safe Actuation Proof:</strong> Capture terminal/HUD evidence of 3-frame debouncing asserting Pin 18 HIGH while ignoring single-frame glitches, plus a short schematic/description explaining your opto-isolator, flyback diode, NO/NC fail-safe choice, and hardware E-stop.</li>
+    <li><strong>Domain Inspection Reflection:</strong> Explain clearly why substituting COCO classes (<code>bottle</code>/<code>cup</code>) proves pipeline mechanics but does not qualify as a certified industrial defect detector.</li>
 </ul>
 
-                         <div class="mt-8 flex justify-center">
-                            <a href="Module_11_Student_Notes.html#labs" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 shadow-sm transition-colors no-underline">
-                                <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m7 7l-7-7 7-7"></path></svg>
-                                Back to Module 11 Labs
-                            </a>
-                         </div>
-                </article>
+<div class="mt-8 flex justify-center">
+    <a href="Module_11_Student_Notes.html#labs" class="inline-flex items-center px-6 py-3 border border-transparent text-base font-medium rounded-md text-white bg-primary hover:bg-primary/90 shadow-sm transition-colors no-underline">
+        <svg class="w-5 h-5 mr-2" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M10 19l-7-7m7 7l-7-7 7-7"></path></svg>
+        Back to Module 11 Labs
+    </a>
+</div>
+
+</article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
                     <nav id="toc-list" class="space-y-0.5"></nav>

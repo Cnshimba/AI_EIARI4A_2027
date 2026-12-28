@@ -310,7 +310,7 @@
 
             <div class="flex flex-col 2xl:flex-row gap-6 items-start">
                 <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
-                    
+
 <div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
@@ -322,83 +322,231 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 6, ELO 7</span>
                 <span class="text-xs font-medium text-slate-300">03–07 May 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Edge Gateways, Accelerated Vision & Distributed Inference</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Raspberry Pi 5 SQLite & YOLOv8 gateways, Jetson Nano GStreamer NVMM & TensorRT FP16, debounced 3.3 V GPIO actuation & distributed LAN VLMs.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Edge Gateways, Accelerated Vision &amp; Distributed Inference</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Engineering multi-tier industrial Edge AI systems: Raspberry Pi 5 store-and-forward gateways, NVIDIA Jetson ONNX/TensorRT acceleration, reproducible benchmarking, safe industrial GPIO interfacing &amp; secured distributed LAN VLMs.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
         <a href="Module_11_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Student Notes</a><a href="Module_11_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_11_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_11_Lab_1_RPi5_Gateway.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: RPi 5 Gateway</a><a href="Module_11_Lab_2_Jetson_GPIO.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: Jetson GPIO</a><a href="Module_11_Lab_3_Edge_Vision_LAN.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 3: LAN VLM</a>
     </div>
 </div>
-<h2>1. From Microcontrollers to Linux Edge Gateways &amp; Embedded GPUs</h2>
-<p>In Module 10, you saw how a milliwatt <strong>ESP32-S3</strong> excels at local sensor intelligence (vibration FFT, acoustic, and temperature anomaly triggers) inside &lt;512 KB SRAM—but cannot run multi-class YOLOv8 detection, host local SQLite telemetry databases, or serve Vision-Language Models. That is where <strong>Tier 2 (Raspberry Pi 5 Linux SBC)</strong> and <strong>Tier 3 (NVIDIA Jetson Embedded GPU)</strong> take over in our <strong>Unit 3: Embedded &amp; Autonomous Edge AI</strong> stack.</p>
+
+<h2>1. Learning Outcomes &amp; Edge Computing Foundations</h2>
+<div class="p-5 my-5 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-sm">
+    <strong class="text-primary dark:text-sky-400">Module 11 Learning Outcomes (NQF Level 7):</strong>
+    <p class="mt-1 mb-2">By the end of this module, you should be able to:</p>
+    <ol class="mt-0 mb-0 space-y-1">
+        <li>Explain the architecture and engineering role of Linux-based edge gateways in industrial networks.</li>
+        <li>Differentiate between CPU-based and GPU-accelerated AI inference and justify platform selection under real-time constraints.</li>
+        <li>Export and deploy trained computer vision models using <strong>ONNX</strong> and <strong>NVIDIA TensorRT</strong> (understanding FP32, FP16, and INT8 trade-offs).</li>
+        <li>Implement resilient two-step local telemetry persistence (<strong>SQLite store-and-forward</strong>) and queued event processing.</li>
+        <li>Design reproducible edge benchmarks measuring warm-up, mean latency, <strong>P95 tail latency</strong>, throughput, utilization, and power draw.</li>
+        <li>Design safe hardware interfacing between 3.3 V GPIO controllers and industrial actuators (isolation, flyback protection, fail-safe wiring, hardware E-stops).</li>
+        <li>Architect and secure <strong>distributed AI inference</strong> services (Edge VLMs) across a local area network (LAN).</li>
+        <li>Evaluate cybersecurity, reliability, thermal throttling, and MLOps drift in deployed Edge AI systems.</li>
+    </ol>
+</div>
+
+<h3>1.1 Core Edge Computing Concepts</h3>
+<p>Before comparing hardware boards or compiling models, make sure these six engineering principles are clear:</p>
+<table class="w-full text-sm border-collapse my-5">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Concept</th>
+            <th class="p-2.5 border text-left">Engineering Meaning &amp; Why It Matters</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Edge Computing</td><td class="p-2.5 border">Processing sensor and video data close to where it is generated rather than streaming raw data across wide-area networks.</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Edge Gateway</td><td class="p-2.5 border">A Linux supervisory node bridging low-power field microcontrollers (ESP32-S3, PLCs) to local storage, dashboards, and higher-level enterprise/cloud systems.</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Edge Inference</td><td class="p-2.5 border">Executing a trained ML/DL model locally on embedded CPUs, GPUs, or NPUs to produce predictions within strict latency and offline availability budgets.</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Distributed Inference</td><td class="p-2.5 border">Partitioning AI workloads across multiple devices over a LAN so lightweight field nodes offload heavier reasoning (e.g., Vision-Language Models) to a shared local server.</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Cloud vs. Edge Trade-off</td><td class="p-2.5 border">Cloud offers elastic training compute; Edge delivers deterministic low latency, reduced backhaul bandwidth, local privacy (POPIA), and survival during internet outages.</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Hardware Acceleration</td><td class="p-2.5 border">Using specialized silicon (CUDA cores, Tensor Cores, NPUs, hardware video engines) to dramatically lower inference latency per watt compared to general-purpose CPUs.</td></tr>
+    </tbody>
+</table>
+
+<div class="bg-slate-100 dark:bg-slate-800/70 p-5 rounded-xl border border-slate-200 dark:border-slate-700 my-6 not-prose">
+    <h4 class="mt-0 mb-3 text-sm font-extrabold uppercase tracking-wider text-primary dark:text-sky-400">Module 11 Quick-Reference Glossary</h4>
+    <div class="grid grid-cols-1 md:grid-cols-3 gap-3 text-xs text-slate-700 dark:text-slate-300">
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>NVMM:</strong> NVIDIA Memory Management — zero-copy GPU buffer memory for Jetson CSI cameras.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>ONNX:</strong> Open Neural Network Exchange — portable model graph bridging training to edge runtimes.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>TensorRT:</strong> NVIDIA's GPU inference optimizer performing layer fusion and precision optimization into <code>.engine</code> files.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>Inference Latency:</strong> Time required to execute a forward pass on one input sample (measured in ms).</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>P95 Tail Latency:</strong> The 95th percentile response time — 95% of frames finish faster; exposes worst-case OS jitter.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>Quantisation:</strong> Representing weights/activations in lower bit-widths (e.g., INT8) to reduce memory and boost speed.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>Store-and-Forward:</strong> Persisting incoming telemetry locally first so records survive connectivity loss until synced.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>Temporal Debouncing:</strong> Requiring $N$ consecutive high-confidence frames before firing an actuator to reject glitches.</div>
+        <div class="p-3 bg-white dark:bg-slate-900 rounded-lg border border-slate-200 dark:border-slate-700"><strong>VLM (Vision-Language Model):</strong> Multimodal model (e.g., Moondream2) answering natural-language queries about images.</div>
+    </div>
+</div>
+
+<h2>2. End-to-End Architecture &amp; Industrial Case Study</h2>
+<p>In Module 10, you saw how a milliwatt <strong>ESP32-S3</strong> excels at local sensor intelligence (vibration FFT and acoustic anomaly triggers) inside &lt;512 KB SRAM—but cannot host multi-node SQLite databases, run real-time multi-class YOLOv8 inspection, or answer natural-language diagnostic queries. A core engineering principle of Unit 3 is: <strong>not every AI workload belongs on the same device</strong>.</p>
+
+<div class="p-5 my-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border border-amber-300 dark:border-amber-800 text-sm">
+    <strong class="text-amber-900 dark:text-amber-300">Running Industrial Case Study — AI-Powered Motor Condition Monitoring:</strong>
+    <p class="mt-1 mb-2">A South African manufacturing plant operates dozens of critical electric motors driving cooling pumps and conveyors. Unexpected bearing failures cause costly unplanned downtime, and plant internet backhaul drops periodically. Your engineering team must design a resilient edge architecture that:</p>
+    <ul class="mt-0 mb-0 space-y-1">
+        <li>Continuously monitors motor vibration on each housing using an <strong>ESP32-S3</strong> TinyML node (Module 10).</li>
+        <li>Ingests alerts at a <strong>Raspberry Pi 5</strong> gateway, persists raw telemetry locally to SQLite, and triggers <strong>YOLOv8</strong> visual verification when faults arise (Lab 1).</li>
+        <li>Inspects high-speed moving equipment on an <strong>NVIDIA Jetson</strong> with TensorRT acceleration and safely interfaces with industrial indicator/interlock hardware (Lab 2).</li>
+        <li>Queries a secured <strong>LAN Edge VLM (Moondream2)</strong> for contextual natural-language inspection summaries (e.g., oil leaks, scorched wiring, loose guards) for maintenance technicians (Lab 3).</li>
+        <li>Remains 100% operational when external internet connectivity fails.</li>
+    </ul>
+</div>
+
+<div class="not-prose my-6 p-5 rounded-2xl bg-slate-900 text-white border border-secondary/40 shadow-md">
+    <div class="text-xs font-extrabold uppercase tracking-wider text-amber-300 mb-3">Intelligent Industrial Edge AI System (4-Tier Reference Architecture)</div>
+    <div class="grid grid-cols-1 md:grid-cols-4 gap-3">
+        <div class="p-3.5 rounded-xl bg-white/5 border border-sky-400/40">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-sky-300">Tier 1 &bull; TinyML (Mod 10)</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">ESP32-S3 Sensor Node</div>
+            <p class="text-xs text-slate-300 mt-1.5 mb-2">Vibration FFT &bull; Acoustic anomaly detection (&lt;0.5 W).</p>
+            <div class="text-[11px] font-mono text-amber-300">&rarr; UDP / MQTT Alert</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-emerald-400/40">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-emerald-300">Tier 2 &bull; Edge Gateway (Lab 1)</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">Raspberry Pi 5</div>
+            <p class="text-xs text-slate-300 mt-1.5 mb-2">Queue ingestion &bull; Two-step SQLite &bull; On-demand YOLOv8 check.</p>
+            <div class="text-[11px] font-mono text-amber-300">&rarr; Verified Event &amp; Snapshot</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-purple-400/40">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-purple-300">Tier 3 &bull; Edge GPU (Lab 2)</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">NVIDIA Jetson</div>
+            <p class="text-xs text-slate-300 mt-1.5 mb-2">GStreamer NVMM &bull; TensorRT vision &bull; Debounced safe GPIO.</p>
+            <div class="text-[11px] font-mono text-amber-300">&rarr; Controlled Actuation / LAN Req</div>
+        </div>
+        <div class="p-3.5 rounded-xl bg-white/5 border border-amber-400/50">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-amber-300">Tier 4 &bull; LAN Server (Lab 3)</div>
+            <div class="text-sm font-extrabold text-white mt-0.5">Distributed Edge VLM</div>
+            <p class="text-xs text-slate-300 mt-1.5 mb-2">Secured Moondream2 &bull; Contextual inspection &amp; operator advice.</p>
+            <div class="text-[11px] font-mono text-emerald-300">&rarr; Operator Dashboard &amp; Alarm</div>
+        </div>
+    </div>
+    <p class="text-[11px] text-slate-400 mt-3 mb-0"><em>Architectural Note:</em> Depending on plant workload and hardware capacity, Tiers 3 and 4 may run on separate machines (e.g., Jetson Nano on the line + dedicated GPU workstation/Orin for VLM) or be consolidated onto a single higher-memory edge server.</p>
+</div>
+
+<h2>3. Comparing Edge Platforms: Raspberry Pi 5, Jetson Nano &amp; Jetson Orin Nano</h2>
+<p>Choosing the right embedded Linux platform requires distinguishing hardware generations accurately—<strong>do not conflate the legacy Jetson Nano with the modern Jetson Orin Nano</strong>, as their architectures and AI throughput differ by an order of magnitude:</p>
 
 <table class="w-full text-sm border-collapse my-6">
     <thead>
         <tr class="bg-primary text-white">
             <th class="p-2.5 border text-left">Dimension</th>
-            <th class="p-2.5 border text-left">Raspberry Pi 5 (Supervisory Gateway)</th>
-            <th class="p-2.5 border text-left">NVIDIA Jetson Nano / Orin Nano (Edge GPU)</th>
+            <th class="p-2.5 border text-left">Raspberry Pi 5 (SBC Gateway)</th>
+            <th class="p-2.5 border text-left">NVIDIA Jetson Nano (Legacy Edge GPU)</th>
+            <th class="p-2.5 border text-left">NVIDIA Jetson Orin Nano (Modern Edge GPU)</th>
         </tr>
     </thead>
     <tbody>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Compute Architecture</td><td class="p-2.5 border">Quad-core ARM Cortex-A76 (2.4 GHz), 4–8 GB RAM (+ PCIe AI HAT+)</td><td class="p-2.5 border">ARM CPU + 128–1024 CUDA Cores, 4–8 GB Unified RAM</td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Camera Pipeline</td><td class="p-2.5 border"><code>libcamera</code> / <code>Picamera2</code> (CSI) &amp; V4L2 (USB)</td><td class="p-2.5 border">GStreamer <code>nvarguscamerasrc</code> &rarr; zero-copy <strong>NVMM</strong> GPU buffers</td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Inference Engine</td><td class="p-2.5 border">ONNX Runtime, TFLite, OpenCV DNN, Ollama (3B SLMs)</td><td class="p-2.5 border"><strong>ONNX &rarr; NVIDIA TensorRT</strong> (<code>.engine</code> FP16/INT8 layer fusion)</td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Typical YOLOv8n Speed</td><td class="p-2.5 border">~5–10 FPS (CPU, ideal for event-triggered verification)</td><td class="p-2.5 border"><strong>30–45+ FPS</strong> (continuous real-time conveyor / safety control)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Compute Silicon</td><td class="p-2.5 border">Quad-core ARM Cortex-A76 (2.4 GHz), 4–8 GB RAM (+ optional PCIe AI HAT+)</td><td class="p-2.5 border">Quad-core Cortex-A57 + 128-core Maxwell GPU (4 GB shared RAM; older JetPack)</td><td class="p-2.5 border">6-core Cortex-A78AE + 1024-core Ampere GPU with Tensor Cores (8 GB RAM)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Camera Pipeline</td><td class="p-2.5 border"><code>libcamera</code> / <code>Picamera2</code> (CSI) &amp; V4L2 (USB 3.0)</td><td class="p-2.5 border">GStreamer <code>nvarguscamerasrc</code> &rarr; zero-copy <strong>NVMM</strong></td><td class="p-2.5 border">GStreamer <code>nvarguscamerasrc</code> &rarr; zero-copy <strong>NVMM</strong></td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Primary Runtimes</td><td class="p-2.5 border">ONNX Runtime, TFLite, OpenCV DNN, Ollama (small models on 8 GB)</td><td class="p-2.5 border">ONNX &rarr; TensorRT (FP32 / FP16); tight memory for modern VLMs</td><td class="p-2.5 border">ONNX &rarr; TensorRT (FP16 / INT8 Tensor Cores), DeepStream, local VLMs/SLMs</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Best Engineering Role</td><td class="p-2.5 border">Supervisory plant gateway, SQLite persistence, event-triggered verification</td><td class="p-2.5 border">Entry-level CUDA/TensorRT vision learning &amp; moderate-speed inspection</td><td class="p-2.5 border">High-speed multi-stream industrial QC, robotics perception, local VLM hosting</td></tr>
     </tbody>
 </table>
 
-<h2>2. Store-and-Forward Edge Gateways &amp; Tail-Latency Engineering</h2>
-<p>Industrial Raspberry Pi 5 gateways sit at the boundary between low-power ESP32-S3 field nodes and unreliable factory/substation backhaul links. Production gateways enforce two core patterns:</p>
-<ul>
-    <li><strong>Store-and-Forward Local Persistence (SQLite):</strong> Persist every incoming UDP/MQTT anomaly packet to a local <code>SQLite</code> database immediately before attempting cloud sync or camera verification—guaranteeing zero telemetry loss during load-shedding or network drops.</li>
-    <li><strong>Event-Triggered Cascading Vision:</strong> Keep CPU-heavy YOLOv8 inference asleep until an ESP32-S3 node sends a fault trigger, cutting gateway heat and power by &gt;85% while keeping response latency under 200 ms.</li>
-    <li><strong>P95 Tail Latency (Not Just Average FPS!):</strong> Background Linux OS processes cause occasional frame stutters. Real-time SLAs always measure the <strong>95th percentile (P95)</strong> latency alongside mean latency.</li>
-</ul>
-
-<h3>2.1 Live In-Browser Demo: Gateway Telemetry Persistence &amp; P95 SLA Check</h3>
-<p>Click <strong>&#9654; Run</strong> to simulate a Raspberry Pi 5 gateway logging ESP32-S3 anomalies into SQLite and computing P95 verification latency right inside Pyodide:</p>
-
-<pre><code class="language-python">import sqlite3
-import numpy as np
-
-# 1. Local SQLite Store-and-Forward Telemetry Log
-conn = sqlite3.connect(":memory:")
-conn.execute("CREATE TABLE events (asset TEXT, score REAL, visual TEXT)")
-conn.executemany("INSERT INTO events VALUES (?,?,?)", [
-    ("PUMP_A", 0.91, "CLEAR"), ("FAN_B", 0.87, "OPERATOR_NEARBY"), ("PUMP_A", 0.96, "LEAK_SUSPECTED")
-])
-print("SQLite Logged Events per Asset:")
-for asset, cnt, peak in conn.execute("SELECT asset, COUNT(*), MAX(score) FROM events GROUP BY asset"):
-    print(f"  {asset}: {cnt} alert(s) | Peak Score = {peak:.2f}")
-
-# 2. P95 Tail Latency SLA Audit (20 verification frames in ms)
-latencies_ms = np.array([22, 24, 23, 25, 21, 26, 23, 24, 22, 27, 25, 23, 24, 26, 28, 25, 24, 31, 42, 68], dtype=float)
-mean_ms, p95_ms = float(latencies_ms.mean()), float(np.percentile(latencies_ms, 95))
-print(f"\nMean Latency = {mean_ms:.1f} ms | P95 Tail Latency = {p95_ms:.1f} ms | Meets <50ms SLA? {p95_ms < 50.0}")
-</code></pre>
-
-<div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (P95 Tail Latency &amp; Throughput SLA):</strong> Given <code>lat_ms</code> (inference latencies in milliseconds on an edge GPU), compute <code>p95 = np.percentile(lat_ms, 95)</code> and sustained FPS from the mean latency (<code>fps = 1000.0 / lat_ms.mean()</code>), printed to 1 decimal place.</p>
-<pre data-py-exercise="true" data-py-expected="P95=35.7ms FPS=45.8" data-py-hint="Compute p95 = np.percentile(lat_ms, 95) and fps = 1000.0 / np.mean(lat_ms)." data-py-solution="import numpy as np\nlat_ms = np.array([18, 19, 18, 20, 19, 21, 18, 19, 20, 19, 18, 20, 19, 21, 22, 20, 19, 24, 35, 48], dtype=float)\np95 = float(np.percentile(lat_ms, 95))\nfps = float(1000.0 / np.mean(lat_ms))\nprint(f'P95={p95:.1f}ms FPS={fps:.1f}')"><code class="language-python">import numpy as np
-
-lat_ms = np.array([18, 19, 18, 20, 19, 21, 18, 19, 20, 19, 18, 20, 19, 21, 22, 20, 19, 24, 35, 48], dtype=float)
-
-# TODO: Compute P95 tail latency (ms) and mean throughput (FPS)
-p95 = 0.0
-fps = 0.0
-
-print(f"P95={p95:.1f}ms FPS={fps:.1f}")
-</code></pre>
+<div class="p-4 my-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-secondary text-xs sm:text-sm">
+    <strong>Reproducible Benchmarking Rule:</strong> Never quote a single FPS number (e.g., "40 FPS on Jetson") as a guaranteed specification. Measured edge throughput depends heavily on <strong>(1) input resolution</strong> (320&times;320 vs. 640&times;640), <strong>(2) numerical precision</strong> (FP32 vs. FP16 vs. INT8), <strong>(3) camera frame rate</strong>, <strong>(4) CPU pre-/post-processing (letterboxing &amp; NMS)</strong>, <strong>(5) thermal throttling</strong>, and <strong>(6) power mode</strong> (e.g., 5 W vs. 15 W / MAXN). Always report full test conditions alongside your numbers!
 </div>
 
-<h2>3. Hardware Camera Pipelines, ONNX &amp; NVIDIA TensorRT</h2>
+<h2>4. Raspberry Pi 5 Gateways: Two-Step SQLite Store-and-Forward &amp; Queues</h2>
+<p>A common beginner mistake in IoT gateways is waiting until slow computer vision finishes before saving an incoming sensor alert—if the camera hangs, Python crashes, or power dips during YOLOv8 inference, the ESP32-S3 motor fault telemetry is permanently lost. Production gateways use a <strong>two-step store-and-forward pattern</strong> backed by a thread-safe queue:</p>
+<ol>
+    <li><strong>Step 1 — Persist Raw Telemetry Immediately:</strong> As soon as a UDP/MQTT packet arrives, write it inside an atomic SQLite transaction (using Write-Ahead Logging, <code>PRAGMA journal_mode=WAL</code>) with a unique <code>event_id</code> (<code>PRIMARY KEY</code>) and <code>status='PENDING_VISUAL'</code>. Use <code>INSERT OR IGNORE</code> so retransmitted duplicate UDP/MQTT packets are safely deduplicated!</li>
+    <li><strong>Step 2 — Queue &amp; Enrich Asynchronously:</strong> Push <code>event_id</code> onto a thread-safe <code>queue.Queue</code> (preventing rapid alerts from overwriting a single global variable). The vision worker dequeues each event, runs on-demand YOLOv8 inspection, and executes an atomic <code>UPDATE</code> setting <code>visual_status</code> and <code>status='VERIFIED'</code>.</li>
+</ol>
+<p><strong>Production Resilience Caveats:</strong> Storing records in local SQLite dramatically improves resilience during factory internet outages, but <strong>does not guarantee zero data loss under every failure condition</strong> (for example, SD card wear/corruption or sudden power cut before filesystem sync without an uninterruptible power supply). Production gateways also monitor free disk space (<code>shutil.disk_usage</code>), prune or archive synced rows, and query <code>WHERE status='PENDING_VISUAL'</code> on startup to recover unfinished events after an unexpected reboot.</p>
+
+<h3>4.1 Live In-Browser Demo: Two-Step SQLite Store-and-Forward &amp; Deduplication</h3>
+<p>Click <strong>&#9654; Run</strong> to test the full two-step pattern inside Pyodide—including immediate raw ingestion, duplicate packet rejection via <code>event_id</code>, closing and reopening <code>plant_telemetry.db</code> to simulate a restart, and updating pending events after visual inspection. <em>(Note: In-browser Pyodide uses a virtual filesystem; on a Raspberry Pi 5, the exact same <code>plant_telemetry.db</code> path writes to persistent storage.)</em></p>
+
+<pre><code class="language-python">import os, sqlite3
+from contextlib import closing
+
+DB_FILE = "plant_telemetry.db"
+if os.path.exists(DB_FILE):
+    os.remove(DB_FILE)
+
+# STEP 1: Persist raw ESP32-S3 telemetry IMMEDIATELY on packet receipt (atomic transaction + deduplication)
+with closing(sqlite3.connect(DB_FILE)) as conn:
+    conn.execute("PRAGMA journal_mode=WAL")
+    conn.execute("""
+        CREATE TABLE IF NOT EXISTS telemetry_events (
+            event_id TEXT PRIMARY KEY,
+            asset_id TEXT NOT NULL,
+            anomaly_score REAL NOT NULL,
+            status TEXT NOT NULL,
+            visual_status TEXT
+        )
+    """)
+    incoming_packets = [
+        ("EVT-1001", "COOLING_PUMP_A", 0.92),
+        ("EVT-1001", "COOLING_PUMP_A", 0.92),  # Duplicate UDP retransmission -> ignored!
+        ("EVT-1002", "HVAC_FAN_B",     0.88),
+    ]
+    with conn:
+        for eid, asset, score in incoming_packets:
+            conn.execute(
+                "INSERT OR IGNORE INTO telemetry_events (event_id, asset_id, anomaly_score, status) VALUES (?,?,?,?)",
+                (eid, asset, score, "PENDING_VISUAL")
+            )
+print("Step 1 complete: raw packets persisted immediately (duplicate EVT-1001 ignored).")
+
+# Simulate gateway process restart -> reopen plant_telemetry.db and recover PENDING_VISUAL events!
+with closing(sqlite3.connect(DB_FILE)) as conn:
+    pending = conn.execute("SELECT event_id, asset_id FROM telemetry_events WHERE status='PENDING_VISUAL'").fetchall()
+    print(f"After restart, recovered {len(pending)} pending event(s): {pending}")
+
+    # STEP 2: Vision worker verifies each queued event and updates its row atomically
+    vision_results = {"EVT-1001": "LEAK_SUSPECTED", "EVT-1002": "AREA_CLEAR"}
+    with conn:
+        for eid, _ in pending:
+            conn.execute(
+                "UPDATE telemetry_events SET visual_status=?, status='VERIFIED' WHERE event_id=?",
+                (vision_results[eid], eid)
+            )
+
+    print("\nFinal Persisted Gateway Table:")
+    for row in conn.execute("SELECT event_id, asset_id, anomaly_score, status, visual_status FROM telemetry_events"):
+        print(" ", row)
+</code></pre>
+
+<h2>5. Model Deployment Lifecycle: Camera Pipelines, ONNX &amp; TensorRT</h2>
+<p>Training a model in PyTorch or Keras is only half the engineering job. Deploying vision reliably onto industrial edge devices follows a six-stage lifecycle:</p>
+
+<div class="not-prose grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2.5 my-5 text-center">
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 1</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Train &amp; Validate</div><div class="text-[11px] text-slate-500 mt-0.5">PyTorch / Keras</div></div>
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 2</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Export Graph</div><div class="text-[11px] text-slate-500 mt-0.5">Portable ONNX</div></div>
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 3</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Optimize</div><div class="text-[11px] text-slate-500 mt-0.5">FP16 / INT8 TRT</div></div>
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 4</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Deploy</div><div class="text-[11px] text-slate-500 mt-0.5">RPi 5 / Jetson</div></div>
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 5</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Benchmark</div><div class="text-[11px] text-slate-500 mt-0.5">P95, RAM, Watts</div></div>
+    <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700"><div class="text-[10px] font-bold text-secondary">STAGE 6</div><div class="text-xs font-extrabold text-primary dark:text-sky-400">Monitor</div><div class="text-[11px] text-slate-500 mt-0.5">Drift &amp; Thermals</div></div>
+</div>
+
+<h3>5.1 Hardware Camera Pipelines &amp; ONNX &rarr; TensorRT Optimization</h3>
 <ul>
-    <li><strong>Raspberry Pi 5 (<code>libcamera</code>):</strong> Modern Raspberry Pi OS (Bookworm) replaced legacy <code>raspistill</code> with <code>libcamera</code> / <code>Picamera2</code> for CSI cameras and standard V4L2 (<code>/dev/video0</code>) for USB 3.0 webcams.</li>
-    <li><strong>Jetson Nano GStreamer NVMM Pipeline:</strong> Raw CSI frames enter NVIDIA's hardware <strong>NVMM</strong> GPU memory directly—avoiding burning ~70% CPU on YUV&rarr;BGR conversion.</li>
-    <li><strong>ONNX &rarr; TensorRT Compilation:</strong> Exporting PyTorch/Keras &rarr; <strong>ONNX</strong> decouples training from deployment hardware. Compiling ONNX into a Jetson-specific <strong>TensorRT (<code>.engine</code>)</strong> fuses <code>Conv + BatchNorm + ReLU</code> layers and calibrates FP16/INT8 CUDA kernels—boosting YOLOv8n from ~12 FPS to <strong>40+ FPS</strong>!</li>
+    <li><strong>Raspberry Pi 5 (<code>libcamera</code> / V4L2):</strong> Modern Raspberry Pi OS (Bookworm) uses <code>libcamera</code> / <code>Picamera2</code> for CSI ribbons and V4L2 (<code>/dev/video0</code>) for USB 3.0 webcams. Note that reading camera frames continuously while idling still consumes CPU—true low-power gateways open or poll capture strictly on demand.</li>
+    <li><strong>Jetson GStreamer NVMM Pipeline:</strong> Raw CSI frames enter NVIDIA's zero-copy <strong>NVMM</strong> GPU memory directly, offloading YUV&rarr;BGR conversion away from the ARM CPU.</li>
+    <li><strong>ONNX &rarr; TensorRT Engine Compilation:</strong> Exporting PyTorch/Keras &rarr; <strong>ONNX</strong> decouples training frameworks from edge runtimes. On Jetson, <strong>TensorRT</strong> compiles ONNX into a hardware-specific <code>.engine</code> file by fusing layers (such as <code>Conv + BatchNorm + ReLU</code>) and selecting optimal CUDA kernels. Actual speedup varies by architecture, operator support, and GPU generation—never assume a fixed multiplier without benchmarking!</li>
 </ul>
+
+<h3>5.2 Numerical Precision: FP32 vs. FP16 vs. INT8 (No Myths!)</h3>
+<table class="w-full text-sm border-collapse my-5">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Precision</th>
+            <th class="p-2.5 border text-left">Calibration Required?</th>
+            <th class="p-2.5 border text-left">Engineering Trade-offs</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">FP32 (32-bit Float)</td><td class="p-2.5 border">No</td><td class="p-2.5 border">Highest numerical fidelity (training baseline), but largest memory bandwidth and slowest edge inference.</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">FP16 (16-bit Float)</td><td class="p-2.5 border"><strong>No</strong> (direct cast)</td><td class="p-2.5 border">Halves weight memory and often runs substantially faster on FP16-capable GPUs with negligible accuracy loss—no INT8 calibration dataset needed!</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">INT8 (8-bit Integer)</td><td class="p-2.5 border"><strong>Yes</strong> (PTQ calibration or QAT)</td><td class="p-2.5 border">Potentially highest throughput and smallest footprint on INT8 Tensor Core hardware (e.g., Orin Nano), but requires a representative calibration set (PTQ) or Quantization-Aware Training (QAT) to avoid accuracy collapse.</td></tr>
+    </tbody>
+</table>
 
 <pre data-no-run="hardware"><code class="language-python"># Hardware-accelerated GStreamer NVMM CSI capture on NVIDIA Jetson
 def get_jetson_gstreamer_pipeline(width=640, height=480, fps=30):
@@ -409,34 +557,89 @@ def get_jetson_gstreamer_pipeline(width=640, height=480, fps=30):
         "video/x-raw, width=%d, height=%d, format=BGRx ! "
         "videoconvert ! video/x-raw, format=BGR ! appsink" % (fps, width, height)
     )
-# Export YOLOv8n to TensorRT FP16 engine on Jetson:
+# Export YOLOv8n to ONNX first, then compile TensorRT FP16 engine on target Jetson:
+# yolo export model=yolov8n.pt format=onnx imgsz=640
 # yolo export model=yolov8n.pt format=engine half=True imgsz=640
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (TensorRT Speedup &amp; Latency Budget):</strong> A YOLOv8n model takes <code>fp32_ms = 85.0</code> ms per frame in raw PyTorch on Jetson vs. <code>trt_ms = 22.0</code> ms after TensorRT FP16 compilation. Compute the speedup factor (<code>fp32_ms / trt_ms</code>), TensorRT FPS, and whether it meets a strict <code>35.0 ms</code> conveyor deadline.</p>
-<pre data-py-exercise="true" data-py-expected="Speedup=3.9x TRT_FPS=45.5 MeetsSLA=True" data-py-hint="speedup = fp32_ms / trt_ms; trt_fps = 1000.0 / trt_ms; meets = trt_ms <= 35.0." data-py-solution="fp32_ms, trt_ms = 85.0, 22.0\nspeedup = fp32_ms / trt_ms\ntrt_fps = 1000.0 / trt_ms\nmeets = trt_ms <= 35.0\nprint(f'Speedup={speedup:.1f}x TRT_FPS={trt_fps:.1f} MeetsSLA={meets}')"><code class="language-python">fp32_ms, trt_ms = 85.0, 22.0
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (FP32 vs. TensorRT FP16 Speedup &amp; SLA):</strong> Measured inference latency on your Jetson drops from <code>fp32_ms = 85.0</code> ms (PyTorch FP32) to <code>trt_ms = 22.0</code> ms (TensorRT FP16). Compute the speedup factor (<code>fp32_ms / trt_ms</code>), serial inference FPS (<code>1000.0 / trt_ms</code>), and whether it satisfies a strict <code>35.0 ms</code> conveyor deadline.</p>
+<pre data-py-exercise="true" data-py-expected="Speedup=3.9x SerialFPS=45.5 MeetsSLA=True" data-py-hint="speedup = fp32_ms / trt_ms; trt_fps = 1000.0 / trt_ms; meets = trt_ms <= 35.0." data-py-solution="fp32_ms, trt_ms = 85.0, 22.0\nspeedup = fp32_ms / trt_ms\ntrt_fps = 1000.0 / trt_ms\nmeets = trt_ms <= 35.0\nprint(f'Speedup={speedup:.1f}x SerialFPS={trt_fps:.1f} MeetsSLA={meets}')"><code class="language-python">fp32_ms, trt_ms = 85.0, 22.0
 
-# TODO: Compute TensorRT speedup factor, FPS, and whether trt_ms <= 35.0 ms
+# TODO: Compute TensorRT speedup factor, serial inference FPS, and whether trt_ms <= 35.0 ms
 speedup = 0.0
 trt_fps = 0.0
 meets = False
 
-print(f"Speedup={speedup:.1f}x TRT_FPS={trt_fps:.1f} MeetsSLA={meets}")
+print(f"Speedup={speedup:.1f}x SerialFPS={trt_fps:.1f} MeetsSLA={meets}")
 </code></pre>
 </div>
 
-<h2>4. Safe Physical Actuation (3.3 V GPIO), Debouncing &amp; Distributed LAN Inference</h2>
-<div class="p-4 my-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border-l-4 border-amber-500 text-sm">
-    <strong>Non-Negotiable Hardware Safety Rules:</strong>
-    <ul class="mt-1 mb-0">
-        <li><strong>3.3 V Logic Only:</strong> Both Raspberry Pi 5 and Jetson Nano use 3.3 V GPIO pins. Driving industrial relays or solenoids directly (or feeding 5 V into an input pin) permanently destroys the SoC—always use opto-isolated relay boards or MOSFET driver circuits!</li>
-        <li><strong>Confidence Gating + Temporal Debouncing:</strong> Never actuate a rejector solenoid off a single noisy frame. Require <code>conf &ge; 0.85</code> across <strong>$N$ consecutive frames</strong> (e.g., $N=3$) and always reset outputs LOW inside a <code>finally: GPIO.cleanup()</code> block.</li>
-    </ul>
-</div>
+<h2>6. Performance Engineering: Latency, P95, Power &amp; Platform Selection</h2>
+<p>Reporting only "average FPS" hides real-world failure modes on Linux edge computers. Professional edge benchmarks track <strong>five key performance indicators (KPIs)</strong>:</p>
+<ol>
+    <li><strong>Mean Inference Latency (ms):</strong> Typical processing cost per frame after warm-up.</li>
+    <li><strong>P95 Tail Latency (ms):</strong> Worst-case jitter from Linux OS scheduling, garbage collection, or thermal spikes.</li>
+    <li><strong>Throughput (FPS):</strong> Note an essential distinction—calculating <code>1000 / mean_latency_ms</code> estimates <strong>serial (single-threaded) inference throughput</strong> only. In a real <strong>pipelined</strong> vision system (overlapping camera capture, GPU inference, and NMS post-processing across threads), end-to-end throughput can differ significantly.</li>
+    <li><strong>CPU / GPU / Memory Utilization:</strong> Confirms whether the pipeline is bottlenecked on camera decode (CPU) or neural math (GPU).</li>
+    <li><strong>Power Consumption &amp; Thermals (W / &deg;C):</strong> Sustained 10-minute runs reveal thermal clock throttling when heatsinks or fans are missing.</li>
+</ol>
+<p><strong>Warm-Up &amp; Sample Size Discipline:</strong> The first 10–30 frames after starting a model incur CUDA context initialization, TensorRT engine loading, and memory paging spikes. Always <strong>discard warm-up frames</strong> and measure at least <strong>200–500 steady-state frames</strong> (never just 20!) before evaluating P95 SLAs.</p>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (3-Frame Temporal Debouncer):</strong> Scan <code>stream</code> of <code>(label, conf)</code> tuples. Count how many times the actuator triggers (requires <code>label == 'defect'</code> and <code>conf &gt;= 0.85</code> for <strong>3 consecutive frames</strong>, incrementing <code>triggers</code> on every frame where <code>streak &gt;= 3</code>).</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Warm-Up Trimming &amp; 200-Frame P95 SLA Audit):</strong> Given a 220-frame latency recording <code>raw_ms</code> where the first <strong>20 frames</strong> are cold warm-up spikes, slice off the first 20 frames (<code>steady = raw_ms[20:]</code>), compute <code>p95 = np.percentile(steady, 95)</code> and serial throughput <code>fps = 1000.0 / steady.mean()</code>, and verify whether <code>p95 &lt;= 35.0</code> ms.</p>
+<pre data-py-exercise="true" data-py-expected="P95=28.5ms SerialFPS=41.8 MeetsSLA=True" data-py-hint="Slice steady = raw_ms[20:], then p95 = float(np.percentile(steady, 95)), fps = float(1000.0 / steady.mean()), ok = p95 <= 35.0." data-py-solution="import numpy as np\nrng = np.random.default_rng(42)\nwarmup = np.linspace(120.0, 45.0, 20)\nsteady_sim = rng.normal(24.0, 3.0, 200)\nraw_ms = np.concatenate([warmup, steady_sim])\nsteady = raw_ms[20:]\np95 = float(np.percentile(steady, 95))\nfps = float(1000.0 / steady.mean())\nok = p95 <= 35.0\nprint(f'P95={p95:.1f}ms SerialFPS={fps:.1f} MeetsSLA={ok}')"><code class="language-python">import numpy as np
+
+rng = np.random.default_rng(42)
+warmup = np.linspace(120.0, 45.0, 20)
+steady_sim = rng.normal(24.0, 3.0, 200)
+raw_ms = np.concatenate([warmup, steady_sim])
+
+# TODO: Discard first 20 warm-up frames, then compute steady-state P95, serial FPS, and <=35.0 ms SLA check
+p95 = 0.0
+fps = 0.0
+ok = False
+
+print(f"P95={p95:.1f}ms SerialFPS={fps:.1f} MeetsSLA={ok}")
+</code></pre>
+</div>
+
+<h3>6.1 Engineering Decision Exercise: Selecting a Platform for a 35 ms Conveyor</h3>
+<p>Consider the <em>illustrative teaching measurements</em> below (hypothetical numbers for teaching platform selection—not guaranteed hardware benchmarks) for a plant conveyor requiring a hard <strong>P95 &le; 35 ms</strong> inspection budget:</p>
+<table class="w-full text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Candidate Platform</th>
+            <th class="p-2.5 border text-left">Mean Latency</th>
+            <th class="p-2.5 border text-left">P95 Latency</th>
+            <th class="p-2.5 border text-left">Typical Power</th>
+            <th class="p-2.5 border text-left">Meets 35 ms P95 SLA?</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Raspberry Pi 5 (CPU ONNX)</td><td class="p-2.5 border">115 ms</td><td class="p-2.5 border">148 ms</td><td class="p-2.5 border">~12 W</td><td class="p-2.5 border text-red-600 dark:text-red-400 font-bold">No (use for event-triggered gateway)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Jetson Nano (TensorRT FP16)</td><td class="p-2.5 border">29 ms</td><td class="p-2.5 border">38 ms</td><td class="p-2.5 border">~10 W</td><td class="p-2.5 border text-amber-600 dark:text-amber-400 font-bold">Marginal (mean passes, P95 misses!)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Jetson Orin Nano (TensorRT FP16)</td><td class="p-2.5 border">9 ms</td><td class="p-2.5 border">13 ms</td><td class="p-2.5 border">~10–15 W</td><td class="p-2.5 border text-emerald-600 dark:text-emerald-400 font-bold">Yes (headroom for multi-camera / tracking)</td></tr>
+    </tbody>
+</table>
+<p class="text-xs sm:text-sm"><em>Discussion Prompt:</em> Notice why the Jetson Nano's 29 ms mean looks acceptable on paper, yet its 38 ms P95 tail fails the 35 ms conveyor deadline! In engineering design, you either lower input resolution (e.g., 416&times;416), upgrade to Orin Nano, or add mechanical buffering distance on the conveyor.</p>
+
+<h2>7. Industrial GPIO Safety, Distributed LAN VLMs, Security &amp; Bridge to Module 12</h2>
+<h3>7.1 Safe Hardware Interfacing (Beyond <code>GPIO.cleanup()</code>)</h3>
+<div class="p-4 my-4 rounded-xl bg-red-50 dark:bg-red-950/40 border-l-4 border-red-500 text-sm">
+    <strong>Core Safety Principle:</strong> <strong>AI inference must NEVER be the sole safety mechanism controlling industrial machinery.</strong> Calling <code>GPIO.cleanup()</code> on exit is good hygiene, but it is <em>not</em> an industrial safety system!
+</div>
+<p>When interfacing 3.3 V edge GPIO pins (Raspberry Pi 5 / Jetson) with physical plant actuators (solenoids, pneumatic diverters, sirens, indicator lamps), apply six mandatory electrical and control engineering safeguards:</p>
+<ul>
+    <li><strong>3.3 V Logic &amp; Opto-Isolation:</strong> Never wire 5 V/12 V/24 V industrial circuits directly to bare SoC pins. Isolate control logic using <strong>opto-isolated relay modules</strong> or <strong>transistor/MOSFET driver stages</strong>.</li>
+    <li><strong>Flyback Protection (Inductive Loads):</strong> Relay coils and solenoids generate high-voltage inductive kickback spikes when switched off—always place a reverse-biased <strong>flyback diode</strong> across DC coils (or RC snubber for AC).</li>
+    <li><strong>Normally-Open (NO) vs. Normally-Closed (NC) Fail-Safe Wiring:</strong> Choose relay contacts so that if power fails, a wire breaks, or the Jetson freezes, the machine defaults to its <strong>safest physical state</strong> (e.g., de-energized stop / diverter retracted).</li>
+    <li><strong>Independent Hardware Emergency Stop (E-Stop) &amp; Watchdogs:</strong> Wire a physical mushroom-head E-stop directly in series with actuator power (independent of Linux/Python!), backed by a hardware or PLC watchdog that de-energizes outputs if the AI heartbeat stops.</li>
+    <li><strong>Confidence Gating + Temporal Debouncing:</strong> Prevent relay chatter by requiring high confidence (e.g., <code>conf &ge; 0.85</code>) across $N$ consecutive frames before asserting an output.</li>
+</ul>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (3-Frame Temporal Debouncer):</strong> Scan <code>stream</code> of <code>(label, conf)</code> tuples. Count how many frames keep the actuator output asserted (requires <code>label == 'defect'</code> and <code>conf &gt;= 0.85</code> for <strong>3 consecutive frames</strong>, incrementing <code>triggers</code> on every frame where <code>streak &gt;= 3</code>).</p>
 <pre data-py-exercise="true" data-py-expected="Triggers=2" data-py-hint="Track streak = streak + 1 if (lbl=='defect' and conf>=0.85) else 0; if streak >= 3: triggers += 1." data-py-solution="stream = [('ok',0.99),('defect',0.60),('defect',0.91),('defect',0.88),('defect',0.94),('defect',0.90),('ok',0.97)]\nstreak, triggers = 0, 0\nfor lbl, conf in stream:\n    streak = streak + 1 if (lbl == 'defect' and conf >= 0.85) else 0\n    if streak >= 3:\n        triggers += 1\nprint(f'Triggers={triggers}')"><code class="language-python">stream = [('ok',0.99), ('defect',0.60), ('defect',0.91), ('defect',0.88), ('defect',0.94), ('defect',0.90), ('ok',0.97)]
 
 # TODO: Count frames where a >=0.85 'defect' streak reaches at least 3 consecutive frames
@@ -447,35 +650,55 @@ print(f"Triggers={triggers}")
 </code></pre>
 </div>
 
-<h3>4.1 Distributed LAN Edge Inference &amp; MLOps Drift Monitoring</h3>
+<h3>7.2 Distributed LAN VLMs, Edge Cybersecurity &amp; Field MLOps</h3>
 <ul>
-    <li><strong>Shared LAN Edge Server (Lab 3):</strong> Rather than overloading weak laptops or microcontrollers, host a compact Vision-Language Model (<strong>Moondream2</strong> via Ollama with <code>OLLAMA_HOST=0.0.0.0:11434</code>) on a central Jetson Nano or Raspberry Pi 5 so field clients inspect PCBs and circuit diagrams over the local subnet with zero cloud exposure.</li>
-    <li><strong>Debugging &amp; Thermal/Drift MLOps:</strong> Always verify BGR&rarr;RGB conversion and Golden Test Vectors before blaming the model; attach active heatsinks/fans to prevent thermal clock throttling after 5 minutes; and monitor live prediction confidence distributions to detect seasonal/hardware <strong>Data Drift</strong>!</li>
+    <li><strong>Tier 4 Distributed Edge VLM (Lab 3):</strong> Fast detectors like YOLOv8n output fixed class boxes in tens of milliseconds, whereas a compact Vision-Language Model (<strong>Moondream2</strong> via Ollama) takes ~1–4 seconds but answers open-ended operator questions (<em>"Is oil leaking around the motor flange?"</em>). Always verify host RAM/VRAM compatibility: an 8 GB Raspberry Pi 5, Jetson Orin Nano, or lab GPU workstation handles Moondream2 comfortably, whereas an original 4 GB Jetson Nano often exhausts memory.</li>
+    <li><strong>Cybersecurity Warning for <code>OLLAMA_HOST=0.0.0.0:11434</code>:</strong> Binding Ollama to <code>0.0.0.0</code> makes it listen on <em>every</em> network interface with <strong>no built-in authentication</strong>! In any industrial or campus deployment, enforce:
+        <ol class="mt-1">
+            <li><strong>Network Segmentation:</strong> Place edge inference servers on an isolated OT/lab VLAN—never directly on public Wi-Fi or the internet.</li>
+            <li><strong>Host Firewall Rules:</strong> Restrict port <code>11434</code> strictly to trusted gateway IPs (e.g., <code>sudo ufw allow from 192.168.10.0/24 to any port 11434 proto tcp</code>).</li>
+            <li><strong>Reverse Proxy Authentication &amp; TLS:</strong> Put Nginx/Caddy in front of Ollama to require bearer tokens/TLS encryption and protect proprietary PCB/plant inspection images.</li>
+        </ol>
+    </li>
+    <li><strong>Debugging &amp; MLOps Drift Monitoring:</strong> When accuracy drops on device, check BGR&rarr;RGB conversion and Golden Test Vectors before retraining; mount active cooling to prevent thermal throttling; and log confidence histograms over time to detect lighting, dust, or sensor <strong>Data Drift</strong>.</li>
 </ul>
 
-<h2 id="labs">5. Hands-On Practical Laboratories (Raspberry Pi 5 &amp; Jetson Nano)</h2>
+<h3>7.3 Architectural Bridge to Module 12: From Edge Platforms to Autonomous Systems</h3>
+<div class="p-5 my-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-sm">
+    <strong class="text-emerald-900 dark:text-emerald-300">How Module 11 Powers Module 12 (Autonomous Drones &amp; Rovers):</strong>
+    <p class="mt-1 mb-2">In Module 11 you built an intelligent stationary edge platform; in <strong>Module 12</strong>, you mount that exact architecture onto mobile autonomous vehicles:</p>
+    <ul class="mt-0 mb-0 space-y-1">
+        <li><strong>ESP32-S3 (Mod 10):</strong> Onboard motor vibration and environmental sensor TinyML.</li>
+        <li><strong>Raspberry Pi 5 (Mod 11 &rarr; BlueOS):</strong> Mission telemetry, MAVLink2REST/Zenoh messaging, and supervisory logging.</li>
+        <li><strong>NVIDIA Jetson (Mod 11):</strong> Real-time TensorRT visual tracking and obstacle perception.</li>
+        <li><strong>ArduPilot Flight / Drive Controller (Mod 12):</strong> Deterministic low-level stabilization, motor mixing, RC override, and geofence safety via <strong>MAVLink</strong>.</li>
+    </ul>
+    <p class="mt-2 mb-0 font-semibold">Key Takeaway: AI makes intelligent high-level decisions, while deterministic control systems remain responsible for maintaining safe physical operation.</p>
+</div>
+
+<h2 id="labs">8. Hands-On Practical Laboratories &amp; Knowledge Assessment</h2>
 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-8">
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 1 &bull; Supervisory Gateway</span>
             <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Raspberry Pi 5 Plant Diagnostics Gateway</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Receive ESP32-S3 vibration triggers over UDP, log into local SQLite, wake YOLOv8n verification, and benchmark cross-hardware FPS.</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Implement queued two-step SQLite store-and-forward persistence, on-demand YOLOv8 verification, and prove database recovery across offline disconnects.</p>
         </div>
         <a href="Module_11_Lab_1_RPi5_Gateway.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 1 &rarr;</a>
     </div>
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 2 &bull; Accelerated Edge GPU</span>
-            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Jetson Nano Conveyor QC &amp; GPIO Hub</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Compile ONNX &rarr; TensorRT FP16, apply 3-frame temporal debouncing, stream CSI NVMM, and actuate 3.3 V GPIO Pin 18 safely.</p>
+            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Jetson Conveyor QC &amp; Safe GPIO Hub</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Benchmark FP32 vs. TensorRT FP16 (with warm-up &amp; P95), use GStreamer NVMM, apply 3-frame debouncing, and design safe opto-isolated GPIO actuation.</p>
         </div>
         <a href="Module_11_Lab_2_Jetson_GPIO.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 2 &rarr;</a>
     </div>
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
             <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 3 &bull; Distributed Edge VLM</span>
-            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Edge Vision over LAN (Moondream2)</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Serve Moondream2 from a central Jetson Nano or Raspberry Pi 5 over your lab LAN to inspect PCBs and equipment offline.</p>
+            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Secured Edge Vision over LAN (Moondream2)</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Deploy Moondream2 over a firewall-hardened LAN server, measure transmission vs. inference latency, and compare local vs. distributed performance.</p>
         </div>
         <a href="Module_11_Lab_3_Edge_Vision_LAN.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 3 &rarr;</a>
     </div>
@@ -483,10 +706,11 @@ print(f"Triggers={triggers}")
 
 <div class="mt-10 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
-    <p class="text-slate-600 dark:text-slate-300 mb-6">Check your mastery of Raspberry Pi 5 gateways, Jetson TensorRT acceleration, GPIO safety, and distributed LAN inference!</p>
+    <p class="text-slate-600 dark:text-slate-300 mb-6">Check your mastery of multi-tier edge architectures, two-step SQLite persistence, FP32/FP16/INT8 TensorRT, P95 benchmarking, industrial GPIO safety, and LAN VLM security!</p>
     <a href="Module_11_Quiz.html" class="inline-block px-8 py-3 bg-[#002F6E] hover:bg-[#002355] text-white font-bold rounded-lg transition-colors shadow-md no-underline">Start Module 11 Quiz</a>
 </div>
-                </article>
+
+</article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
                     <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
                     <nav id="toc-list" class="space-y-0.5"></nav>

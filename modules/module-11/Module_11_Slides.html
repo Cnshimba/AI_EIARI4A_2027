@@ -3,29 +3,27 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 11 Slides - Edge Gateways & Accelerated Vision</title>
+    <title>Module 11 Slides - Edge Gateways, Accelerated Vision &amp; Distributed Inference</title>
     <style>
         * { margin: 0; padding: 0; box-sizing: border-box; }
         body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
         .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
         .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
         .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.2em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.4em; color: #ffffff; }
-        h2 { font-size: 2.4em; color: #c9984a; margin-bottom: 26px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
-        h3 { font-size: 1.6em; color: #38bdf8; margin-top: 16px; margin-bottom: 10px; }
-        p { font-size: 1.3em; line-height: 1.7; margin-bottom: 16px; }
-        ul, ol { font-size: 1.25em; margin-left: 38px; margin-bottom: 18px; line-height: 1.65; }
+        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
+        .title-slide p { font-size: 1.35em; color: #ffffff; }
+        h2 { font-size: 2.3em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
+        h3 { font-size: 1.5em; color: #38bdf8; margin-top: 14px; margin-bottom: 10px; }
+        p { font-size: 1.25em; line-height: 1.65; margin-bottom: 14px; }
+        ul, ol { font-size: 1.2em; margin-left: 36px; margin-bottom: 16px; line-height: 1.65; }
         li { margin-bottom: 10px; }
         code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.0em; }
-        pre code { color: #38bdf8; background: none; padding: 0; }
         .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 30px; }
+        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
         .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
         .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
         .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.1em; }
+        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.05em; }
         th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
         td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
     </style>
@@ -33,80 +31,115 @@
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
 <body>
-
     <div class="slide title-slide">
         <a href="Module_11_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
         <h1>Module 11: Edge Gateways &amp; Accelerated Vision</h1>
-        <p><em>Raspberry Pi 5 Diagnostics Gateways, Jetson Nano TensorRT &amp; Distributed LAN VLMs</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded AI</div>
+        <p><em>Raspberry Pi 5 Store-and-Forward Gateways, Jetson ONNX/TensorRT, Safe Industrial GPIO &amp; Secured LAN VLMs</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
     </div>
     <div class="slide">
-        <h2>1. Tier 2 (Raspberry Pi 5) vs. Tier 3 (NVIDIA Jetson)</h2>
+        <h2>1. Industrial Case Study: 4-Tier Motor Condition Monitoring</h2>
+        <ul>
+            <li><strong>Engineering Principle:</strong> Not every AI workload belongs on the same device!</li>
+            <li><strong>Tier 1 (ESP32-S3, Mod 10):</strong> Continuous vibration FFT &amp; acoustic TinyML (&lt;0.5 W) &rarr; UDP/MQTT alert.</li>
+            <li><strong>Tier 2 (Raspberry Pi 5, Lab 1):</strong> Queued ingestion, two-step SQLite store-and-forward &amp; event-triggered YOLOv8 check.</li>
+            <li><strong>Tier 3 (NVIDIA Jetson, Lab 2):</strong> GStreamer NVMM + TensorRT real-time vision &amp; debounced safe GPIO.</li>
+            <li><strong>Tier 4 (LAN VLM Server, Lab 3):</strong> Secured Moondream2 natural-language inspection for plant operators.</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>2. Platform Selection: RPi 5 vs. Jetson Nano vs. Jetson Orin Nano</h2>
+        <table>
+            <tr><th>Platform</th><th>Silicon</th><th>Best Role</th></tr>
+            <tr><td><strong>Raspberry Pi 5</strong></td><td>ARM Cortex-A76 CPU (4–8 GB RAM) + optional AI HAT+</td><td>Supervisory gateway, SQLite, event-triggered verification</td></tr>
+            <tr><td><strong>Jetson Nano (Legacy)</strong></td><td>128-core Maxwell GPU (4 GB shared RAM)</td><td>Entry-level TensorRT FP16 learning &amp; moderate-speed QC</td></tr>
+            <tr><td><strong>Jetson Orin Nano</strong></td><td>1024-core Ampere GPU + Tensor Cores (8 GB RAM)</td><td>High-speed multi-stream QC, robotics &amp; local VLM hosting</td></tr>
+        </table>
+        <p style="font-size:1.05em; opacity:0.85;"><em>Benchmarking Caveat:</em> Always report input resolution, precision, power mode, and thermals—never assume guaranteed FPS!</p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>3. Two-Step SQLite Store-and-Forward &amp; Event Queues</h2>
         <div class="grid-2">
             <div class="card">
-                <h3>Raspberry Pi 5 (Supervisory Gateway)</h3>
+                <h3>Step 1: Persist Immediately</h3>
                 <ul>
-                    <li>Quad-core Cortex-A76 (4–8 GB RAM), full Linux OS.</li>
-                    <li>Store-and-forward SQLite telemetry + MQTT/UDP broker.</li>
-                    <li>On-demand YOLOv8n verification (5–10 FPS) &amp; local SLM kiosks.</li>
+                    <li>Use <code>PRAGMA journal_mode=WAL</code> &amp; unique <code>event_id</code>.</li>
+                    <li><code>INSERT OR IGNORE</code> raw ESP32 alerts BEFORE running vision!</li>
+                    <li>Prevents duplicate UDP packets &amp; survives camera stalls.</li>
                 </ul>
             </div>
             <div class="card">
-                <h3>Jetson Nano / Orin (Edge GPU)</h3>
+                <h3>Step 2: Queue &amp; Enrich</h3>
                 <ul>
-                    <li>128–1024 CUDA Cores + GStreamer NVMM zero-copy CSI.</li>
-                    <li>ONNX &rarr; TensorRT FP16/INT8 layer fusion (30–45+ FPS).</li>
-                    <li>Continuous conveyor QC, PPE checks &amp; real-time GPIO control.</li>
+                    <li>Push <code>event_id</code> into a thread-safe <code>queue.Queue</code>.</li>
+                    <li>Run YOLOv8n &rarr; <code>UPDATE</code> row to <code>VERIFIED</code>.</li>
+                    <li>Monitor free disk space &amp; recover <code>PENDING_VISUAL</code> rows on boot!</li>
                 </ul>
             </div>
         </div>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>2. Store-and-Forward SQLite &amp; P95 Tail Latency</h2>
+        <h2>4. Model Deployment Lifecycle &amp; Precision Trade-offs</h2>
+        <p><strong>Lifecycle:</strong> <code>Train &rarr; Export (ONNX) &rarr; Optimize (FP16/INT8) &rarr; Deploy &rarr; Benchmark &rarr; Monitor</code></p>
+        <table>
+            <tr><th>Precision</th><th>Calibration Needed?</th><th>Key Engineering Consideration</th></tr>
+            <tr><td><strong>FP32</strong></td><td>No</td><td>Full precision baseline; highest memory bandwidth &amp; slowest speed.</td></tr>
+            <tr><td><strong>FP16</strong></td><td><strong>No</strong> (direct cast)</td><td>Halves memory &amp; accelerates FP16 GPUs without INT8 calibration!</td></tr>
+            <tr><td><strong>INT8</strong></td><td><strong>Yes</strong> (PTQ or QAT)</td><td>Highest potential throughput on Tensor Cores; requires representative calibration data.</td></tr>
+        </table>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>5. Performance Engineering: Warm-Up, P95 &amp; Pipelined FPS</h2>
         <ul>
-            <li><strong>Never Rely Only on Cloud Connectivity:</strong> Persist every incoming ESP32-S3 fault packet into local <code>SQLite</code> first so zero diagnostics vanish during backhaul outages.</li>
-            <li><strong>Event-Triggered Cascading Vision:</strong> Wake YOLOv8n only on ESP32 triggers to slash Pi 5 power and heat.</li>
-            <li><strong>Measure P95 Latency:</strong> Mean FPS hides Linux OS stutters—safety SLAs track the slowest 5% of frames!</li>
+            <li><strong>Five KPIs:</strong> Mean latency, <strong>P95 tail latency</strong>, throughput (FPS), CPU/GPU utilization, and power draw (W).</li>
+            <li><strong>Warm-Up &amp; Sample Size:</strong> Discard the first 20–30 cold frames and log &ge;200 steady-state frames before signing off an SLA!</li>
+            <li><strong>Serial vs. Pipelined FPS:</strong> <code>1000 / mean_ms</code> estimates <em>serial</em> inference rate only—pipelined capture/inference/NMS behaves differently.</li>
+            <li><strong>Platform Selection:</strong> A board can pass mean latency (29 ms) yet fail a hard 35 ms conveyor SLA at P95 (38 ms)!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>3. Camera Pipelines (<code>libcamera</code> &amp; NVMM) &amp; TensorRT</h2>
+        <h2>6. Industrial GPIO Safety (Beyond <code>GPIO.cleanup()</code>)</h2>
         <ul>
-            <li><strong>RPi 5:</strong> <code>libcamera</code> / <code>Picamera2</code> for CSI ribbons; V4L2 (<code>/dev/video0</code>) for USB 3.0 cameras.</li>
-            <li><strong>Jetson NVMM:</strong> GStreamer GPU color conversion saves ~70% CPU cycles!</li>
-            <li><strong>ONNX &rarr; TensorRT:</strong> <code>yolo export model=yolov8n.pt format=engine half=True</code> fuses layers for ~4&times; faster inference!</li>
+            <li><strong>Golden Rule:</strong> AI inference must <strong>NEVER</strong> be the sole safety interlock on industrial machinery!</li>
+            <li><strong>Electrical Isolation:</strong> 3.3 V GPIO &rarr; opto-isolated relay or MOSFET driver + reverse-biased <strong>flyback diode</strong> across inductive coils.</li>
+            <li><strong>Fail-Safe Wiring:</strong> Choose <strong>NO vs. NC</strong> relay contacts so power loss or OS crash defaults to the safest physical state.</li>
+            <li><strong>Hardware E-Stop &amp; Debouncing:</strong> Independent physical E-stop in series + watchdogs + 3-frame temporal debouncing.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>4. Safe 3.3 V GPIO Actuation &amp; 3-Frame Debouncing</h2>
+        <h2>7. Distributed LAN VLMs &amp; Industrial Cybersecurity</h2>
         <ul>
-            <li><strong>3.3 V GPIO Warning:</strong> Never connect 5 V directly to Pi 5 / Jetson GPIO—always use opto-isolated relays!</li>
-            <li><strong>Temporal Debouncing:</strong> Require <code>conf &ge; 0.85</code> across 3 consecutive frames before firing solenoids/interlocks.</li>
-            <li><strong>Fail-Safe Cleanup:</strong> Always reset actuator pins LOW inside <code>finally: GPIO.cleanup()</code>.</li>
+            <li><strong>Hardware Verification:</strong> Moondream2 fits 8 GB Pi 5 / Orin Nano / lab GPU PCs; original 4 GB Jetson Nano is memory-tight.</li>
+            <li><strong>Latency Budget:</strong> Total LAN time = <code>encode + base64 upload + remote inference + response RTT</code>.</li>
+            <li><strong><code>OLLAMA_HOST=0.0.0.0:11434</code> Warning:</strong> Listens on all interfaces with ZERO built-in auth!</li>
+            <li><strong>Mandatory Controls:</strong> Isolate on an OT/lab VLAN, lock port <code>11434</code> with <code>ufw</code> IP allow-lists, and put TLS + Bearer Token auth via Nginx/Caddy in front!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>5. Distributed LAN Inference &amp; On-Device Debugging</h2>
+        <h2>8. Module 11 Practical Labs (Week 13)</h2>
         <ul>
-            <li><strong>Moondream2 over LAN:</strong> Set <code>OLLAMA_HOST=0.0.0.0:11434</code> on a central Jetson/Pi 5 so clients inspect PCBs offline.</li>
-            <li><strong>Debugging 95% &rarr; 50% Drops:</strong> Audit BGR vs. RGB, Golden Test Vectors, thermal throttling, and seasonal Data Drift!</li>
+            <li><strong>Lab 1 (RPi 5 Gateway):</strong> Queued two-step SQLite WAL store-and-forward + YOLOv8 + offline restart recovery.</li>
+            <li><strong>Lab 2 (Jetson QC &amp; Safe GPIO):</strong> FP32 vs. TensorRT FP16 benchmark (200+ frames, P95) + 3-frame debouncing + opto-isolated safety design.</li>
+            <li><strong>Lab 3 (Secured LAN VLM):</strong> Hardened Moondream2 server + local vs. remote transmission/inference latency comparison.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>6. Module 11 Practical Labs (Week 13)</h2>
+        <h2>9. Bridge to Module 12: From Edge Platforms to Autonomy</h2>
         <ul>
-            <li><strong>Lab 1 (RPi 5 Gateway):</strong> UDP listener + local SQLite logging + on-demand YOLOv8n + cross-hardware FPS benchmark.</li>
-            <li><strong>Lab 2 (Jetson QC &amp; GPIO):</strong> TensorRT FP16 + GStreamer NVMM + 3-frame debounced Pin 18 actuation.</li>
-            <li><strong>Lab 3 (Distributed Edge VLM):</strong> Moondream2 over Jetson/RPi LAN for offline PCB/circuit inspection.</li>
+            <li><strong>Module 11</strong> built the stationary multi-tier edge platform (ESP32 + RPi 5 + Jetson + LAN VLM).</li>
+            <li><strong>Module 12</strong> mounts it on mobile drones &amp; rovers: BlueOS (RPi 5) + TensorRT Vision (Jetson) &rarr; <strong>MAVLink</strong> &rarr; <strong>ArduPilot</strong>.</li>
+            <li><strong>Shared Engineering Truth:</strong> AI makes intelligent high-level decisions; deterministic controllers maintain physical safety!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
 <script src="../../assets/slides.js"></script>
 </body>
 </html>
