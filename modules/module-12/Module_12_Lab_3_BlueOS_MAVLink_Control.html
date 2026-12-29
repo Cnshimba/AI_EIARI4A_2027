@@ -482,24 +482,29 @@ for name, *args in tests:
     print(f"[{name:25s}] -> {ctrl.step(*args)}")
 </code></pre>
 
-<h2>4. Part C: Live BlueOS 1.4.7 Docker &amp; MAVLink2REST Flight Integration</h2>
-<p>In this section, you launch the official <strong><code>bluerobotics/blueos-core:1.4.7</code></strong> container locally on Docker Desktop, bridge it directly to your Windows <strong>Mission Planner ArduCopter SITL</strong> (<code>host.docker.internal:5762</code>) using BlueOS's built-in <code>mavlink-server</code>, inspect live vehicle telemetry in the <strong>BlueOS Web Dashboard</strong> (<code>http://localhost:8095</code> &rarr; <em>Tools &rarr; MAVLink Inspector</em>), and fly the quadcopter end-to-end over <strong>pure HTTP REST (<code>POST http://127.0.0.1:6040/v1/mavlink</code>)</strong>—with zero <code>pymavlink</code> required in the client!</p>
+<h2>4. Part C: Live BlueOS 1.4.7 Docker (Built-In ArduCopter SITL) &amp; MAVLink2REST Flight</h2>
+<p>In this section, you launch the official <strong><code>bluerobotics/blueos-core:1.4.7</code></strong> container locally on Docker Desktop, activate BlueOS's <strong>built-in ArduCopter 4.7.3 Quadrotor SITL</strong> (so the BlueOS Web Dashboard heartbeat banner turns <strong>GREEN</strong> and <em>Autopilot Parameters</em>, <em>MAVLink Endpoints</em>, <em>MAVLink Inspector</em>, and <em>Log Browser</em> all work natively!), connect Windows <strong>Mission Planner</strong> as a Ground Control Station over <code>TCP &rarr; 127.0.0.1 : 5777</code> (mirroring a physical Raspberry Pi 5!), and fly the quadcopter end-to-end over <strong>pure HTTP REST (<code>POST http://127.0.0.1:6040/v1/mavlink</code>)</strong>—with zero <code>pymavlink</code> required in the client!</p>
 
 <div class="p-4 my-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-500 text-xs sm:text-sm">
-    <strong>Verified BlueOS 1.4.7 API Endpoints:</strong>
+    <strong>Verified BlueOS 1.4.7 Live Endpoints (Single Container, Zero Sidecar):</strong>
     <ul class="mt-1.5 mb-0 space-y-1">
         <li><strong>BlueOS Web Dashboard:</strong> <code>http://localhost:8095</code> (mapped from container port <code>80</code> to avoid Windows HTTP.sys on port 80)</li>
         <li><strong>MAVLink2REST Direct API:</strong> <code>http://127.0.0.1:6040/v1/mavlink</code> (Nginx reverse proxy: <code>http://localhost:8095/mavlink2rest/v1/mavlink</code>)</li>
+        <li><strong>Mission Planner GCS Link:</strong> <code>TCP &rarr; 127.0.0.1 : 5777</code> (BlueOS internal <code>mavlink-routerd</code> TCP server — watch the drone fly on Mission Planner's map!)</li>
+        <li><strong>Zenoh Router:</strong> <code>127.0.0.1:7447</code> (BlueOS 1.4 edge-to-cloud pub/sub router)</li>
         <li><strong>Live Schema Discovery Helper:</strong> <code>GET http://127.0.0.1:6040/v1/helper/mavlink?name=SET_POSITION_TARGET_LOCAL_NED</code> or <code>COMMAND_LONG</code> — always query this endpoint to confirm exact Rust JSON field names!</li>
     </ul>
 </div>
 
-<h3>4.1 BlueOS 1.4.7 + SITL Bridge (<code>blueos_lab3/docker-compose.yml</code>)</h3>
-<p>Save as <code>blueos_lab3/docker-compose.yml</code> and launch with <code>docker compose up -d</code> while Mission Planner SITL (<em>Simulation &rarr; Multirotor &rarr; Stable</em>) is running:</p>
-<pre><code class="language-yaml"># EIARI4A Module 12 – Lab 3: Official BlueOS Core on Windows Docker Desktop
-# Maps BlueOS Web UI -&gt; http://localhost:8090 (avoids Windows PID 4 on port 80)
-# Maps MAVLink2REST  -&gt; http://localhost:6040
-# Connects to Windows Mission Planner SITL at host.docker.internal:5762!
+<h3>4.1 Official BlueOS 1.4.7 Container (<code>blueos_lab3/docker-compose.yml</code>)</h3>
+<p>Save as <code>blueos_lab3/docker-compose.yml</code> and launch with <code>docker compose up -d</code>:</p>
+<pre><code class="language-yaml"># EIARI4A Module 12 – Lab 3: Official BlueOS Core 1.4.7 on Windows Docker Desktop
+# Maps BlueOS Web UI         -&gt; http://localhost:8095 (avoids Windows PID 4 on port 80)
+# Maps MAVLink2REST          -&gt; http://localhost:6040
+# Maps MAVLink Router TCP    -&gt; 127.0.0.1:5777 (connect Windows Mission Planner via TCP!)
+# Maps Zenoh Router          -&gt; 127.0.0.1:7447 (BlueOS 1.4 Zenoh telemetry pub/sub)
+# Runs BlueOS built-in ArduCopter SITL (Quadrotor) natively so the top heartbeat banner
+# turns GREEN and Autopilot Parameters, MAVLink Inspector, and Log Browser all work!
 services:
   blueos-core:
     image: bluerobotics/blueos-core:1.4.7
@@ -513,13 +518,15 @@ services:
     ports:
       - &quot;8095:80&quot;          # BlueOS Main Web Dashboard (http://localhost:8095)
       - &quot;6040:6040&quot;        # MAVLink2REST HTTP/WebSocket API (http://localhost:6040)
-      - &quot;6020:6020&quot;        # BlueOS Autopilot Manager / ArduPilot Manager
-      - &quot;8000:8000&quot;        # BlueOS Autopilot / Endpoints API
-      - &quot;7777:7777&quot;        # BlueOS Kraken (Extensions Manager)
+      - &quot;5777:5777&quot;        # BlueOS MAVLink Router TCP Server (Mission Planner -&gt; TCP 127.0.0.1:5777)
+      - &quot;7447:7447&quot;        # BlueOS 1.4 Zenoh Router (edge-to-cloud pub/sub)
+      - &quot;6020:6020&quot;        # BlueOS Video / Camera Manager
+      - &quot;8000:8000&quot;        # BlueOS ArduPilot Manager API
+      - &quot;7777:7777&quot;        # BlueOS File Browser / Extensions support
       - &quot;8088:8088&quot;        # BlueOS Web Terminal (ttyd)
       - &quot;9090:9090&quot;        # BlueOS Video Streams Manager
       - &quot;9111:9111&quot;        # BlueOS Helper / Service Discovery
-      - &quot;2770:2770&quot;        # BlueOS Companion / Bag / Version Chooser
+      - &quot;2770:2770&quot;        # BlueOS Version Chooser / Bag
       - &quot;9000:9000&quot;        # BlueOS Log / File Browser
       - &quot;14560:14560/udp&quot;  # Optional UDP MAVLink ingest endpoint
     volumes:
@@ -528,27 +535,120 @@ services:
       - blueos_logs:/var/logs/blueos
     restart: unless-stopped
 
-  # Native BlueOS 1.4.7 mavlink-server sidecar bridging Windows Mission Planner SITL
-  # directly into BlueOS&#x27;s internal MAVLink2REST (:14001 -&gt; :6040) &amp; Camera Manager (:5777)!
-  sitl-mavlink-bridge:
-    image: bluerobotics/blueos-core:1.4.7
-    container_name: blueos-sitl-bridge
-    network_mode: &quot;service:blueos-core&quot;
-    depends_on:
-      - blueos-core
-    entrypoint: [&quot;/usr/bin/mavlink-server&quot;]
-    command:
-      - &quot;tcpclient:host.docker.internal:5762&quot;
-      - &quot;udpserver:127.0.0.1:14001&quot;
-      - &quot;tcpserver:127.0.0.1:5777&quot;
-    restart: unless-stopped
-
 volumes:
   blueos_config:
   blueos_logs:</code></pre>
 
-<h3>4.2 Live BlueOS MAVLink2REST Client (<code>test_blueos_mavlink2rest.py</code>)</h3>
-<p>Uses only Python's standard library (<code>urllib.request</code> + <code>json</code>—zero extra packages!). First run <code>python test_blueos_mavlink2rest.py</code> for a safe read-only telemetry &amp; schema probe, then run <code>python test_blueos_mavlink2rest.py --fly</code> and watch Mission Planner execute Guided takeoff, Body-NED velocity flight (<code>type_mask = 1479</code>), and real <code>MAV_CMD_NAV_RETURN_TO_LAUNCH</code> touchdown—all driven purely by HTTP REST through BlueOS!</p>
+<h3>4.2 One-Command BlueOS Built-In ArduCopter SITL Setup (<code>setup_blueos_copter.py</code>)</h3>
+<p>BlueOS defaults to ArduSub (Submarine) when its internal SITL board is enabled. Run <code>python setup_blueos_copter.py</code> once (stdlib-only — zero pip packages!) to switch BlueOS's built-in SITL to <strong>ArduCopter STABLE-4.7.3 (<code>quad</code> frame)</strong>, apply virtual SITL IMU/compass/RC calibration via pure HTTP <code>PARAM_SET</code> + Simple Accel Cal (while keeping <code>ARMING_SKIPCHK = 0</code> full PreArm safety enabled!), and turn the BlueOS heartbeat indicator <strong>GREEN</strong>:</p>
+<details class="my-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 p-4">
+    <summary class="cursor-pointer font-bold text-sm text-primary dark:text-sky-400">Complete <code>setup_blueos_copter.py</code> (Verified on BlueOS 1.4.7)</summary>
+    <pre data-no-run="hardware" class="mt-3"><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;One-command BlueOS 1.4.7 Built-In ArduCopter 4.7.3 Quadrotor SITL Provisioner.&quot;&quot;&quot;
+import argparse, json, time, urllib.parse, urllib.request
+
+COPTER_SITL_URL = &quot;https://firmware.ardupilot.org/Copter/stable-4.7.3/SITL_x86_64_linux_gnu/arducopter&quot;
+
+SITL_COPTER_PARAMS = {
+    &quot;FRAME_CLASS&quot;: 1.0, &quot;FRAME_TYPE&quot;: 1.0, &quot;BRD_SAFETY_DEFLT&quot;: 0.0,
+    &quot;FS_THR_ENABLE&quot;: 0.0, &quot;FS_GCS_ENABLE&quot;: 0.0, &quot;SIM_GPS1_ENABLE&quot;: 1.0,
+    &quot;INS_ACCSCAL_X&quot;: 1.0, &quot;INS_ACCSCAL_Y&quot;: 1.0, &quot;INS_ACCSCAL_Z&quot;: 1.0,
+    &quot;INS_ACCOFFS_X&quot;: 0.001, &quot;INS_ACCOFFS_Y&quot;: 0.001, &quot;INS_ACCOFFS_Z&quot;: 0.001,
+    &quot;INS_ACC2SCAL_X&quot;: 1.0, &quot;INS_ACC2SCAL_Y&quot;: 1.0, &quot;INS_ACC2SCAL_Z&quot;: 1.0,
+    &quot;INS_ACC2OFFS_X&quot;: 0.001, &quot;INS_ACC2OFFS_Y&quot;: 0.001, &quot;INS_ACC2OFFS_Z&quot;: 0.001,
+    &quot;INS_ACC3SCAL_X&quot;: 1.0, &quot;INS_ACC3SCAL_Y&quot;: 1.0, &quot;INS_ACC3SCAL_Z&quot;: 1.0,
+    &quot;INS_ACC3OFFS_X&quot;: 0.001, &quot;INS_ACC3OFFS_Y&quot;: 0.001, &quot;INS_ACC3OFFS_Z&quot;: 0.001,
+    &quot;COMPASS_OFS_X&quot;: 5.0, &quot;COMPASS_OFS_Y&quot;: 13.0, &quot;COMPASS_OFS_Z&quot;: -18.0,
+    &quot;COMPASS_OFS2_X&quot;: 5.0, &quot;COMPASS_OFS2_Y&quot;: 13.0, &quot;COMPASS_OFS2_Z&quot;: -18.0,
+    &quot;COMPASS_OFS3_X&quot;: 5.0, &quot;COMPASS_OFS3_Y&quot;: 13.0, &quot;COMPASS_OFS3_Z&quot;: -18.0,
+    &quot;COMPASS_USE&quot;: 1.0,
+    &quot;RC1_MIN&quot;: 1100.0, &quot;RC1_TRIM&quot;: 1500.0, &quot;RC1_MAX&quot;: 1900.0,
+    &quot;RC2_MIN&quot;: 1100.0, &quot;RC2_TRIM&quot;: 1500.0, &quot;RC2_MAX&quot;: 1900.0,
+    &quot;RC3_MIN&quot;: 1100.0, &quot;RC3_TRIM&quot;: 1500.0, &quot;RC3_MAX&quot;: 1900.0,
+    &quot;RC4_MIN&quot;: 1100.0, &quot;RC4_TRIM&quot;: 1500.0, &quot;RC4_MAX&quot;: 1900.0,
+}
+
+def req_json(url, method=&quot;GET&quot;, payload=None, timeout=10.0):
+    data = json.dumps(payload).encode(&quot;utf-8&quot;) if payload is not None else None
+    headers = {&quot;Accept&quot;: &quot;application/json&quot;}
+    if data is not None:
+        headers[&quot;Content-Type&quot;] = &quot;application/json&quot;
+    req = urllib.request.Request(url, data=data, headers=headers, method=method)
+    with urllib.request.urlopen(req, timeout=timeout) as resp:
+        raw = resp.read().decode(&quot;utf-8&quot;, errors=&quot;replace&quot;).strip()
+        return json.loads(raw) if raw else None
+
+def post_param_set(rest, name, value):
+    chars = list(name[:16]) + [&quot;\x00&quot;] * max(0, 16 - len(name))
+    return req_json(f&quot;{rest}/mavlink&quot;, method=&quot;POST&quot;, payload={
+        &quot;header&quot;: {&quot;system_id&quot;: 250, &quot;component_id&quot;: 190, &quot;sequence&quot;: 0},
+        &quot;message&quot;: {&quot;type&quot;: &quot;PARAM_SET&quot;, &quot;target_system&quot;: 1, &quot;target_component&quot;: 1,
+                    &quot;param_id&quot;: chars, &quot;param_value&quot;: float(value),
+                    &quot;param_type&quot;: {&quot;type&quot;: &quot;MAV_PARAM_TYPE_REAL32&quot;}},
+    }, timeout=5.0)
+
+def wait_quad_hb(rest, timeout_s=45):
+    t0 = time.time()
+    while time.time() - t0 &lt; timeout_s:
+        try:
+            hb = req_json(f&quot;{rest}/mavlink/vehicles/1/components/1/messages/HEARTBEAT&quot;, timeout=2.0)
+            if hb.get(&quot;message&quot;, {}).get(&quot;mavtype&quot;, {}).get(&quot;type&quot;) == &quot;MAV_TYPE_QUADROTOR&quot;:
+                return hb[&quot;message&quot;]
+        except Exception:
+            pass
+        time.sleep(1.5)
+    raise RuntimeError(&quot;Timed out waiting for MAV_TYPE_QUADROTOR heartbeat!&quot;)
+
+def main():
+    p = argparse.ArgumentParser()
+    p.add_argument(&quot;--host&quot;, default=&quot;127.0.0.1&quot;)
+    p.add_argument(&quot;--ui-port&quot;, type=int, default=8095)
+    p.add_argument(&quot;--rest-port&quot;, type=int, default=6040)
+    a = p.parse_args()
+    apm, rest = f&quot;http://{a.host}:{a.ui_port}/ardupilot-manager/v1.0&quot;, f&quot;http://{a.host}:{a.rest_port}/v1&quot;
+
+    board = req_json(f&quot;{apm}/board&quot;)
+    if not board or board.get(&quot;name&quot;) != &quot;SITL&quot;:
+        req_json(f&quot;{apm}/board?sitl_frame=quad&quot;, method=&quot;POST&quot;, payload={
+            &quot;name&quot;: &quot;SITL&quot;, &quot;manufacturer&quot;: &quot;ArduPilot Team&quot;,
+            &quot;platform&quot;: &quot;SITL_x86_64_linux_gnu&quot;, &quot;path&quot;: None, &quot;flags&quot;: []}, timeout=20.0)
+        time.sleep(3.0)
+
+    vtype = None
+    for ep in (&quot;firmware_vehicle_type&quot;, &quot;vehicle_type&quot;):
+        try:
+            vtype = req_json(f&quot;{apm}/{ep}&quot;, timeout=8.0)
+            if vtype: break
+        except Exception: pass
+    if vtype not in (&quot;Quadrotor&quot;, &quot;Copter&quot;, &quot;ArduCopter&quot;):
+        q = urllib.parse.urlencode({&quot;url&quot;: COPTER_SITL_URL, &quot;make_default&quot;: &quot;true&quot;})
+        req_json(f&quot;{apm}/install_firmware_from_url?{q}&quot;, method=&quot;POST&quot;, timeout=120.0)
+        time.sleep(4.0)
+
+    req_json(f&quot;{apm}/sitl_frame?frame=quad&quot;, method=&quot;POST&quot;, timeout=15.0)
+    wait_quad_hb(rest)
+    for k, v in SITL_COPTER_PARAMS.items():
+        post_param_set(rest, k, v); time.sleep(0.05)
+    time.sleep(1.5)
+    req_json(f&quot;{apm}/restart&quot;, method=&quot;POST&quot;, timeout=20.0)
+    time.sleep(5.0); wait_quad_hb(rest)
+    # Trigger virtual Simple Accel Calibration (param5=4) so full PreArm checks pass!
+    req_json(f&quot;{rest}/mavlink&quot;, method=&quot;POST&quot;, payload={
+        &quot;header&quot;: {&quot;system_id&quot;: 250, &quot;component_id&quot;: 190, &quot;sequence&quot;: 0},
+        &quot;message&quot;: {&quot;type&quot;: &quot;COMMAND_LONG&quot;, &quot;target_system&quot;: 1, &quot;target_component&quot;: 1,
+                    &quot;command&quot;: {&quot;type&quot;: &quot;MAV_CMD_PREFLIGHT_CALIBRATION&quot;}, &quot;confirmation&quot;: 0,
+                    &quot;param1&quot;: 0.0, &quot;param2&quot;: 0.0, &quot;param3&quot;: 0.0, &quot;param4&quot;: 0.0,
+                    &quot;param5&quot;: 4.0, &quot;param6&quot;: 0.0, &quot;param7&quot;: 0.0},
+    }, timeout=5.0)
+    time.sleep(4.0)
+    print(&quot;[READY] BlueOS ArduCopter 4.7.3 SITL LIVE! UI: http://localhost:8095 | Mission Planner: TCP 127.0.0.1:5777&quot;)
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+</details>
+
+<h3>4.3 Live BlueOS MAVLink2REST Flight Client (<code>test_blueos_mavlink2rest.py</code>)</h3>
+<p>Uses only Python's standard library (<code>urllib.request</code> + <code>json</code>—zero extra packages!). Notice how it <strong>unconditionally requests a fresh 10 Hz <code>LOCAL_POSITION_NED</code> stream</strong> on startup so MAVLink2REST never serves a stale cached packet across autopilot restarts. Open Windows <strong>Mission Planner</strong>, connect via <strong>TCP &rarr; <code>127.0.0.1</code> &rarr; <code>5777</code></strong>, run <code>python test_blueos_mavlink2rest.py --probe</code>, and then run <code>python test_blueos_mavlink2rest.py --fly</code> to watch Guided takeoff (8 m), Body-NED velocity flight (<code>type_mask = 1479</code>), and real <code>MAV_CMD_NAV_RETURN_TO_LAUNCH</code> touchdown—all driven purely by HTTP REST through BlueOS!</p>
 <details class="my-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 p-4" open>
     <summary class="cursor-pointer font-bold text-sm text-primary dark:text-sky-400">Complete <code>test_blueos_mavlink2rest.py</code> (Verified on BlueOS 1.4.7)</summary>
     <pre data-no-run="hardware" class="mt-3"><code class="language-python">#!/usr/bin/env python3
@@ -556,7 +656,7 @@ volumes:
 Module 12 – Lab 3: Live BlueOS MAVLink2REST Verification &amp; Flight Client
 ========================================================================
 Tests real HTTP GET (telemetry) and HTTP POST (MAVLink command &amp; velocity)
-against a live BlueOS container (http://localhost:6040) linked to ArduPilot SITL!
+against a live BlueOS container (http://localhost:6040) running ArduCopter SITL!
 
 Usage:
   1. Probe BlueOS &amp; print live MAVLink2REST schemas + telemetry (read-only safe test):
@@ -657,6 +757,7 @@ def main():
     parser = argparse.ArgumentParser(description=&quot;Live BlueOS MAVLink2REST Verification Client&quot;)
     parser.add_argument(&quot;--host&quot;, default=&quot;127.0.0.1&quot;)
     parser.add_argument(&quot;--port&quot;, type=int, default=6040)
+    parser.add_argument(&quot;--probe&quot;, action=&quot;store_true&quot;, help=&quot;Read-only schema &amp; telemetry probe (default when --fly is omitted)&quot;)
     parser.add_argument(&quot;--fly&quot;, action=&quot;store_true&quot;, help=&quot;Execute live Takeoff -&gt; Velocity -&gt; RTL flight via HTTP POST&quot;)
     args = parser.parse_args()
 
@@ -675,18 +776,15 @@ def main():
             except Exception as exc:
                 print(f&quot;[SCHEMA WARN] {msg_name}: {exc}&quot;)
 
-    # 2. Check live vehicle HEARTBEAT &amp; LOCAL_POSITION_NED
+    # 2. Check live vehicle HEARTBEAT &amp; request fresh 10 Hz LOCAL_POSITION_NED stream
+    # (Always request the stream explicitly so MAVLink2REST never serves a stale cached packet!)
     mode, armed, _ = get_heartbeat(base)
     print(f&quot;[TELEM] Vehicle 1 HEARTBEAT -&gt; Mode={mode}, Armed={armed}&quot;)
-    try:
-        n, e, d = get_local_ned(base)
-        print(f&quot;[TELEM] LOCAL_POSITION_NED -&gt; N={n:.2f}m, E={e:.2f}m, Alt={-d:.2f}m&quot;)
-    except Exception as exc:
-        print(f&quot;[TELEM] LOCAL_POSITION_NED not streaming yet ({exc}) — requesting 10 Hz interval...&quot;)
-        post_cmd_long(base, &quot;MAV_CMD_SET_MESSAGE_INTERVAL&quot;, p1=32, p2=100000)
-        time.sleep(1.0)
-        n, e, d = get_local_ned(base)
-        print(f&quot;[TELEM] LOCAL_POSITION_NED -&gt; N={n:.2f}m, E={e:.2f}m, Alt={-d:.2f}m&quot;)
+    post_cmd_long(base, &quot;MAV_CMD_SET_MESSAGE_INTERVAL&quot;, p1=32, p2=100000)  # 10 Hz LOCAL_POSITION_NED
+    post_cmd_long(base, &quot;MAV_CMD_SET_MESSAGE_INTERVAL&quot;, p1=33, p2=200000)  #  5 Hz GLOBAL_POSITION_INT
+    time.sleep(0.6)
+    n, e, d = get_local_ned(base)
+    print(f&quot;[TELEM] LOCAL_POSITION_NED (live 10 Hz) -&gt; N={n:.2f}m, E={e:.2f}m, Alt={-d:.2f}m&quot;)
 
     if not args.fly:
         print(&quot;[OK] Read-only BlueOS MAVLink2REST probe succeeded! Pass --fly to execute a live HTTP flight test.&quot;)
@@ -705,6 +803,12 @@ def main():
             break
         time.sleep(0.5)
     else:
+        try:
+            st = http_get_json(f&quot;{base}/mavlink/vehicles/1/components/1/messages/STATUSTEXT&quot;)
+            txt = &quot;&quot;.join(c for c in st.get(&quot;message&quot;, {}).get(&quot;text&quot;, []) if c != &quot;\x00&quot;)
+            print(f&quot;[PREARM STATUSTEXT] {txt}&quot;)
+        except Exception:
+            pass
         raise RuntimeError(&quot;Arming timed out via BlueOS MAVLink2REST!&quot;)
 
     target_alt = 8.0
@@ -750,7 +854,7 @@ if __name__ == &quot;__main__&quot;:
 </details>
 
 <div class="p-4 my-5 rounded-xl bg-sky-50 dark:bg-sky-950/30 border-l-4 border-sky-500 text-xs sm:text-sm">
-    <strong>Next Step — Physical Raspberry Pi 5 with BlueOS:</strong> When you flash BlueOS onto a real Raspberry Pi 5 connected to a physical Cube/Pixhawk flight controller, you remove the <code>sitl-mavlink-bridge</code> sidecar (BlueOS's Autopilot Manager connects directly to the flight controller USB/UART!) and simply point your client to <code>--host blueos.local --port 6040</code> (or <code>http://blueos.local/mavlink2rest/v1/mavlink</code>).
+    <strong>Next Step — Physical Raspberry Pi 5 with BlueOS:</strong> Because Lab 3 already uses BlueOS's native <code>ardupilot-manager</code> and <code>mavlink-routerd</code> architecture (zero sidecar!), moving to a real Raspberry Pi 5 connected to a Cube/Pixhawk over USB/UART requires <strong>zero code changes</strong>: BlueOS auto-detects the physical flight controller board instead of <code>SITL</code>, and you simply run <code>python test_blueos_mavlink2rest.py --host blueos.local --port 6040</code>!
 </div>
 
 <h2>5. Deliverables &amp; Sign-Off Checklist</h2>
@@ -758,7 +862,7 @@ if __name__ == &quot;__main__&quot;:
     <li><strong>Bitmask Proof:</strong> Show your binary calculation proving why <code>1479</code> activates <code>(vx, vy, vz, yaw_rate)</code> and <code>3527</code> activates <code>(vx, vy, vz)</code> only (explaining why bit 9 must remain 0).</li>
     <li><strong>Drone &amp; Rover Tracking Output:</strong> Execute the notebook demonstrating Body-NED drone tracking commands (noting $+z$ = DOWN) and ArduRover differential wheel speeds using track width $T$.</li>
     <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's ~3 s Guided command timeout, and GCS/RC failsafes.</li>
-    <li><strong>Live BlueOS 1.4.7 &amp; MAVLink2REST Flight Proof (Part C):</strong> Capture (a) the BlueOS Web Dashboard (<code>http://localhost:8095</code>) MAVLink Inspector showing live Mission Planner SITL messages and (b) terminal + Mission Planner output from <code>python test_blueos_mavlink2rest.py --fly</code> completing takeoff, Body-NED velocity flight (<code>type_mask=1479</code>), and confirmed <code>RTL</code> disarm over pure HTTP REST.</li>
+    <li><strong>Live BlueOS 1.4.7 &amp; MAVLink2REST Flight Proof (Part C):</strong> Capture (a) the BlueOS Web Dashboard (<code>http://localhost:8095</code>) showing a <strong>GREEN ArduCopter 4.7.3 heartbeat</strong> and live MAVLink Inspector messages, and (b) terminal + Mission Planner (<code>TCP 127.0.0.1:5777</code>) output from <code>python test_blueos_mavlink2rest.py --fly</code> completing Guided takeoff (8 m), Body-NED velocity flight (<code>type_mask=1479</code>), and confirmed <code>RTL</code> touchdown &amp; disarm over pure HTTP REST.</li>
 </ol>
 
 </article>
