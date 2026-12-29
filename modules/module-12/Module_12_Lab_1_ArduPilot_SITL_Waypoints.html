@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 12 – Lab 3: Sim-to-Real ArduPilot SITL &amp; pymavlink | EIARI4A Artificial Intelligence 2027</title>
+    <title>Module 12 – Lab 1: ArduPilot SITL &amp; Autonomous Waypoints (pymavlink) | EIARI4A Artificial Intelligence 2027</title>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -256,7 +256,12 @@
                 <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </summary>
             <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
-                <a href="../../modules/module-12/Module_12_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-12/Module_12_Lab_1_Drone_PySimVerse.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 1: Drone Control (PySimVerse)</a><a href="../../modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 2: BlueOS &amp; MAVLink PID</a><a href="../../modules/module-12/Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 12 – Lab 3: ArduPilot SITL (pymavlink)</a><a href="../../modules/module-12/Module_12_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-12/Module_12_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+                <a href="../../modules/module-12/Module_12_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a>
+<a href="../../modules/module-12/Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 12 – Lab 1: ArduPilot SITL Waypoints</a>
+<a href="../../modules/module-12/Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 2: Pi 5 Gesture Docker</a>
+<a href="../../modules/module-12/Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 3: BlueOS &amp; MAVLink PID</a>
+<a href="../../modules/module-12/Module_12_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+<a href="../../modules/module-12/Module_12_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
             </div>
         </details>
         <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 4: End-to-End AI Capstone Project</div>
@@ -314,19 +319,19 @@
 <div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
-            <img src="../../images/week_12_icon.webp" alt="Module 12 Lab 3" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+            <img src="../../images/week_12_icon.webp" alt="Module 12 Lab 1" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
         </div>
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 3</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 1</span>
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-emerald-500/20 text-emerald-200 border border-emerald-400/40">Sim-to-Real • ArduPilot SITL + pymavlink</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 3: Sim-to-Real ArduPilot SITL &amp; <code>pymavlink</code> Mission</h1>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 1: ArduPilot SITL &amp; Autonomous Waypoints (<code>pymavlink</code>)</h1>
             <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Build a 3-layer decoupled Python drone application that runs on Windows Mission Planner SITL and transfers cleanly to a Raspberry Pi 5 + Cube/Pixhawk flight controller.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
-        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_Drone_PySimVerse.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: PySimVerse</a><a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: BlueOS &amp; PID</a><a href="Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 3: ArduPilot SITL</a>
+        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 1: ArduPilot SITL</a><a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: Pi 5 Gesture Docker</a><a href="Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 3: BlueOS &amp; PID</a>
     </div>
 </div>
 
@@ -339,13 +344,13 @@
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
-        <a href="Module_12_Lab_3_ArduPilot_SITL_Pymavlink.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
-        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_3_ArduPilot_SITL_Pymavlink.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+        <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_1_ArduPilot_SITL_Waypoints.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
     </div>
 </div>
 
 <h2>1. Why ArduPilot SITL + <code>pymavlink</code>? (Sim-to-Real Engineering)</h2>
-<p>In Lab 1, PySimVerse gave you a fast visual introduction to gesture control—but PySimVerse uses a simulator-specific JSON protocol that cannot talk to a real flight controller. In industrial robotics, engineers develop autonomous software against <strong>ArduPilot SITL (Software-in-the-Loop)</strong>, which runs the <em>exact same ArduCopter flight-control firmware</em> that flies on physical <strong>Cube / Pixhawk</strong> flight controllers.</p>
+<p>Before adding computer vision or Dockerized companion apps, you first master the real flight-control backbone used in industrial UAVs: <strong>ArduPilot SITL (Software-in-the-Loop)</strong> + <strong><code>pymavlink</code></strong>. ArduPilot SITL runs the <em>exact same ArduCopter flight-control firmware</em> that flies on physical <strong>Cube / Pixhawk</strong> flight controllers—so your Python autonomy code transfers directly to real hardware without rewriting the control stack.</p>
 <p>By separating your Python code into <strong>three clean architectural layers</strong>, you never rewrite your AI or mission logic when moving from your laptop simulator to a physical <strong>Raspberry Pi 5 companion computer</strong>—you only swap the MAVLink connection string:</p>
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-3 my-5 text-xs">
@@ -493,7 +498,7 @@ pip install pymavlink opencv-python numpy</code></pre>
 
 <pre data-no-run="hardware"><code class="language-python">#!/usr/bin/env python3
 &quot;&quot;&quot;
-Module 12 – Lab 3: Sim-to-Real ArduPilot SITL &amp; pymavlink Autonomous Asset Inspection
+Module 12 – Lab 1: Sim-to-Real ArduPilot SITL &amp; pymavlink Autonomous Asset Inspection
 =====================================================================================
 Demonstrates the 3-Layer Sim-to-Real Robotics Architecture:
   Layer 1 : AI Asset Inspection &amp; Mission Policy (unchanged between SITL &amp; real drone!)
@@ -900,7 +905,7 @@ def run_ai_asset_check(asset_id, pos_ned, sim_score=0.88, fault_type=&quot;solar
 
 
 def main():
-    parser = argparse.ArgumentParser(description=&quot;EIARI4A Module 12 Lab 3: Sim-to-Real ArduPilot SITL Mission&quot;)
+    parser = argparse.ArgumentParser(description=&quot;EIARI4A Module 12 Lab 1: Sim-to-Real ArduPilot SITL Mission&quot;)
     parser.add_argument(&quot;--mode&quot;, choices=(&quot;auto-detect&quot;, &quot;auto-mission&quot;, &quot;guided-patrol&quot;, &quot;single&quot;), default=&quot;auto-detect&quot;,
                         help=&quot;auto-detect (default): fly MP Plan-&gt;Write path if uploaded, else 20x20 GUIDED patrol | auto-mission | guided-patrol | single&quot;)
     parser.add_argument(&quot;--connect&quot;, default=&quot;tcp:127.0.0.1:5762&quot;,
@@ -1021,13 +1026,13 @@ if __name__ == &quot;__main__&quot;:
             </div>
 
             <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
-                <a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+                <a href="Module_12_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
                     <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">&larr; Previous</div>
-                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 2: BlueOS &amp; MAVLink PID Tracker</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 12 Student Notes</div>
                 </a>
-                <a href="Module_12_Quiz.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+                <a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
                     <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next &rarr;</div>
-                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 12 Interactive Quiz</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 2: Virtual Pi 5 Hand-Gesture Docker Companion</div>
                 </a>
             </div>
         </div>

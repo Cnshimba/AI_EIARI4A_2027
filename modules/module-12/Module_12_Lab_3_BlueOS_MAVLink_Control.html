@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 12 – Lab 1: 3D Drone Gesture & Vision Control (PySimVerse) | EIARI4A Artificial Intelligence 2027</title>
+    <title>Module 12 – Lab 3: BlueOS MAVLink2REST Closed-Loop PID Tracker | EIARI4A 2027</title>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -256,7 +256,12 @@
                 <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
             </summary>
             <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
-                <a href="../../modules/module-12/Module_12_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-12/Module_12_Lab_1_Drone_PySimVerse.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 12 – Lab 1: Drone Control (PySimVerse)</a><a href="../../modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 2: BlueOS &amp; MAVLink PID</a><a href="../../modules/module-12/Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 3: ArduPilot SITL (pymavlink)</a><a href="../../modules/module-12/Module_12_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-12/Module_12_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+                <a href="../../modules/module-12/Module_12_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a>
+<a href="../../modules/module-12/Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 1: ArduPilot SITL Waypoints</a>
+<a href="../../modules/module-12/Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 2: Pi 5 Gesture Docker</a>
+<a href="../../modules/module-12/Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 12 – Lab 3: BlueOS &amp; MAVLink PID</a>
+<a href="../../modules/module-12/Module_12_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+<a href="../../modules/module-12/Module_12_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
             </div>
         </details>
         <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 4: End-to-End AI Capstone Project</div>
@@ -290,12 +295,12 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / 3D Drone Gesture & Vision Control (PySimVerse)</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 2: BlueOS & MAVLink</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="mark-done-btn" data-page-id="module-12-Module_12_Lab_1_Drone_PySimVerse" type="button"></button>
+                    <button id="mark-done-btn" data-page-id="module-12-lab-2" type="button"></button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         <span>PDF</span>
@@ -314,19 +319,19 @@
 <div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-primary via-[#002354] to-slate-900 text-white p-6 sm:p-7 shadow-lg border border-secondary/30 overflow-hidden">
     <div class="flex flex-col sm:flex-row sm:items-center gap-4">
         <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
-            <img src="../../images/week_12_icon.webp" alt="Module 12 Lab 1" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+            <img src="../../images/week_12_icon.webp" alt="Module 12 Lab 3" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
         </div>
         <div class="min-w-0 flex-1">
             <div class="flex flex-wrap items-center gap-2 mb-1.5">
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 1</span>
-                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">MediaPipe + OpenCV + PySimVerse</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 3</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">MAVLink + ArduPilot SITL / BlueOS</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 1: 3D Drone Gesture &amp; Vision Control (PySimVerse)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Build a single-hand MediaPipe perception loop, proportional Hover Deadzone controller, explicit 5-state flight state machine &amp; loss-of-tracking safety recovery.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 3: BlueOS &amp; MAVLink Closed-Loop PID Tracker (Drone &amp; Rover)</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Compute exact MAVLink NED bitmasks (<code>1479</code> &amp; <code>3527</code>), implement practical PID tracking for Drone &amp; ArduRover (track width $T$), emit genuine MAVLink RTL/HOLD geofence commands &amp; test progressively via SITL.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
-        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_Drone_PySimVerse.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 1: PySimVerse</a><a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: BlueOS &amp; PID</a><a href="Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 3: ArduPilot SITL</a>
+        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: ArduPilot SITL</a><a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 2: Pi 5 Gesture Docker</a><a href="Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 3: BlueOS &amp; PID</a>
     </div>
 </div>
 
@@ -335,560 +340,174 @@
         <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
         <div>
             <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
-            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Test the 5-state controller &amp; deadzone velocity equations in Colab, or download <code>.ipynb</code> to run with the local PySimVerse 3D simulator.</p>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Validate MAVLink payloads, NED geofences, and SITL fault injection interactively in Colab or locally.</p>
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
-        <a href="Module_12_Lab_1_Drone_PySimVerse.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
-        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_1_Drone_PySimVerse.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+        <a href="Module_12_Lab_3_BlueOS_MAVLink_Control.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_3_BlueOS_MAVLink_Control.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
     </div>
 </div>
 
-<h2>Objective</h2>
-<p>In this lab, you build a complete <strong>Perception &rarr; State Machine &rarr; Proportional Control</strong> pipeline piloting a 3D simulated quadcopter in <strong>PySimVerse</strong> using your laptop webcam, <strong>OpenCV</strong> (reusing Module 7 HUD/frame utilities), and Google's <strong>MediaPipe Tasks API</strong> (<code>HandLandmarker</code> extracting 21 3D hand landmarks).</p>
-
-<h2>Part 1: 5-State Safety Controller &amp; Deadzone Math (Live In-Browser Demo)</h2>
-<p>Rather than toggling a simple boolean flag, safe robotics controllers enforce an explicit <strong>Finite State Machine (FSM)</strong> where safety states always override normal movement commands:</p>
-<div class="not-prose grid grid-cols-2 sm:grid-cols-5 gap-2 my-4 text-center text-xs">
-    <div class="p-3 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700"><div class="font-extrabold text-slate-800 dark:text-white">GROUNDED</div><div class="text-[11px] text-slate-500 mt-0.5">Wait for 4-finger open-hand confirmation</div></div>
-    <div class="p-3 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-800"><div class="font-extrabold text-sky-800 dark:text-sky-300">TAKING_OFF</div><div class="text-[11px] text-slate-500 mt-0.5">Async thread; block RC until confirmed</div></div>
-    <div class="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-300 dark:border-emerald-800"><div class="font-extrabold text-emerald-800 dark:text-emerald-300">FLYING</div><div class="text-[11px] text-slate-500 mt-0.5">Proportional deadzone &amp; speed control</div></div>
-    <div class="p-3 rounded-xl bg-red-50 dark:bg-red-950/40 border border-red-300 dark:border-red-800"><div class="font-extrabold text-red-800 dark:text-red-300">HOLD_SAFE</div><div class="text-[11px] text-slate-500 mt-0.5">Top priority on lost tracking; requires re-confirm</div></div>
-    <div class="p-3 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800"><div class="font-extrabold text-amber-800 dark:text-amber-300">LANDING</div><div class="text-[11px] text-slate-500 mt-0.5">Fist gesture &rarr; async land &rarr; GROUNDED</div></div>
-</div>
-
-<p>Click <strong>&#9654; Run</strong> to test BOTH the proportional deadzone velocity law and the 5-state safety transitions (including lost-tracking <code>HOLD_SAFE</code> priority and deliberate re-confirmation) live in Pyodide:</p>
-
-<pre><code class="language-python">def compute_rc_velocities(x_pos, y_pos, hand_dist, mode="drive"):
-    """Computes proportional PySimVerse RC velocity requests with a central Hover Deadzone."""
-    if hand_dist > 0.40:
-        speed_mult, speed_label = 2.0, "BOOST"
-    elif hand_dist < 0.15:
-        speed_mult, speed_label = 0.5, "PRECISION"
-    else:
-        speed_mult, speed_label = 1.0, "NORMAL"
-
-    lr_vel = fb_vel = ud_vel = y_vel = 0
-    if mode == "drive":
-        if x_pos < 0.35:   lr_vel = -min(100, int((0.5 - x_pos) * 100 * speed_mult))
-        elif x_pos > 0.65: lr_vel =  min(100, int((x_pos - 0.5) * 100 * speed_mult))
-        if y_pos < 0.40:   fb_vel =  min(100, int((0.575 - y_pos) * 100 * speed_mult))
-        elif y_pos > 0.75: fb_vel = -min(100, int((y_pos - 0.575) * 100 * speed_mult))
-    elif mode == "alt_yaw":
-        if y_pos < 0.40:   ud_vel =  min(100, int((0.575 - y_pos) * 100 * speed_mult))
-        elif y_pos > 0.75: ud_vel = -min(100, int((y_pos - 0.575) * 100 * speed_mult))
-        # PySimVerse expects small float yaw rates (~0.0-0.60; built-in rotate() sends 15/70 ≈ 0.214!)
-        if x_pos < 0.35:   y_vel  = -round(min(0.60, (0.35 - x_pos) * 1.20 * speed_mult), 3)
-        elif x_pos > 0.65: y_vel  =  round(min(0.60, (x_pos - 0.65) * 1.20 * speed_mult), 3)
-    return speed_label, (lr_vel, fb_vel, ud_vel, y_vel)
-
-# 1. Verify deadzone & proportional speed modes
-for label, x, y, dist, m in [
-    ("Center Deadzone (Zero Req)", 0.50, 0.55, 0.25, "drive"),
-    ("1-Finger Top-Right (Boost)", 0.80, 0.20, 0.45, "drive"),
-    ("2-Finger Top-Left (Precise)",0.20, 0.25, 0.12, "alt_yaw"),
-]:
-    sp, rc = compute_rc_velocities(x, y, dist, m)
-    print(f"{label:28s} | {sp:9s} -> send_rc_control{rc}")
-
-# 2. Verify 5-state safety transitions (HOLD_SAFE overrides joystick until re-confirmed!)
-state = "GROUNDED"
-events = ["OPEN_HAND_4F", "TAKEOFF_DONE", "INDEX_DRIVE", "HAND_LOST", "INDEX_DRIVE", "OPEN_HAND_4F", "FIST_LAND", "LAND_DONE"]
-print("\n5-State Safety Machine Trace:")
-for ev in events:
-    prev = state
-    if state == "GROUNDED" and ev == "OPEN_HAND_4F": state = "TAKING_OFF"
-    elif state == "TAKING_OFF" and ev == "TAKEOFF_DONE": state = "FLYING"
-    elif state == "FLYING" and ev == "HAND_LOST": state = "HOLD_SAFE"
-    elif state == "HOLD_SAFE" and ev == "OPEN_HAND_4F": state = "FLYING"  # Deliberate confirmation required!
-    elif state in ("FLYING", "HOLD_SAFE") and ev == "FIST_LAND": state = "LANDING"
-    elif state == "LANDING" and ev == "LAND_DONE": state = "GROUNDED"
-    print(f"  {prev:10s} --({ev:12s})--> {state}")
-</code></pre>
-
-<h2>Part 2: Environment Setup (PySimVerse + MediaPipe Tasks Model)</h2>
+<h2>1. Safe Progressive Testing Sequence (Never Jump Straight to Armed Hardware!)</h2>
+<p>Before ever commanding a physical drone or rover, robotics engineers follow a strict six-step verification ladder:</p>
 <ol>
-    <li><strong>Launch PySimVerse Desktop App:</strong> Start the <code>PySimVerse</code> 3D simulator from VUTela and keep it running in the background.</li>
-    <li><strong>Install Packages &amp; Download <code>hand_landmarker.task</code>:</strong>
-        <pre><code class="language-bash">python -m venv drone_venv
-# Windows: drone_venv\Scripts\activate   |   Linux/macOS: source drone_venv/bin/activate
-pip install pysimverse mediapipe opencv-python
-
-curl -L -o hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task</code></pre>
-    </li>
+    <li><strong>Offline Payload Generation:</strong> Build <code>SET_POSITION_TARGET_LOCAL_NED</code> and <code>COMMAND_LONG</code> (RTL/HOLD) messages in Python.</li>
+    <li><strong>Schema &amp; Bitmask Validation:</strong> Verify NED axis signs ($+z$ = DOWN), <code>type_mask</code> bit calculations, and velocity saturation limits.</li>
+    <li><strong>Read Simulated Telemetry:</strong> Poll <code>HEARTBEAT</code> (armed/mode), <code>VFR_HUD</code>, and <code>LOCAL_POSITION_NED</code> from ArduPilot SITL (or BlueOS MAVLink Inspector).</li>
+    <li><strong>Command ArduPilot SITL:</strong> Fly/drive your closed-loop tracker against simulated vehicle physics.</li>
+    <li><strong>Inject Safety Faults:</strong> Simulate RC mode switch to <code>LOITER</code>/<code>HOLD</code>, stale camera watchdogs (&gt;500 ms), disarmed state, and NED geofence breaches.</li>
+    <li><strong>Supervised Physical Testing:</strong> Only after 100% pass rate in SITL, test on physical hardware with an RC safety pilot ready to override!</li>
 </ol>
 
-<h2>Part 3: Single-Hand Gesture Rules &amp; Interactive Visual Guide</h2>
-<p>The controller tracks your <strong>4 non-thumb fingertips</strong> (landmarks <code>8, 12, 16, 20</code>) relative to their middle PIP joints (<code>6, 10, 14, 18</code>), and uses your middle knuckle (<code>lm[9]</code>) inside the camera frame to steer relative to the <strong>Hover Deadzone</strong>:</p>
-
-<!-- Visual Gesture Diagrams + Interactive Hover Deadzone Explorer -->
-<div class="not-prose my-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
-    <!-- 4 Core Hand Poses -->
-    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
-        <!-- Open Palm -->
-        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
-            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Open Palm Takeoff">
-                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#10b981" stroke-width="2.5"/>
-                <path d="M44 102 L22 86" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
-                <line x1="53" y1="74" x2="50" y2="26" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
-                <line x1="68" y1="72" x2="68" y2="18" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
-                <line x1="83" y1="73" x2="86" y2="23" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
-                <line x1="97" y1="78" x2="104" y2="38" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
-                <circle cx="50" cy="26" r="4" fill="#0f172a"/><circle cx="68" cy="18" r="4" fill="#0f172a"/>
-                <circle cx="86" cy="23" r="4" fill="#0f172a"/><circle cx="104" cy="38" r="4" fill="#0f172a"/>
-                <path d="M126 112 L126 60 M119 68 L126 58 L133 68" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">4 UP: TAKEOFF</text>
-            </svg>
-            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Open Palm (4 Fingers)</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Take off / Resume from HOLD_SAFE</div>
-        </div>
-        <!-- Closed Fist -->
-        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
-            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Closed Fist Land">
-                <rect x="44" y="64" width="62" height="58" rx="18" fill="none" stroke="#ef4444" stroke-width="2.5"/>
-                <rect x="47" y="64" width="13" height="22" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
-                <rect x="61" y="61" width="14" height="24" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
-                <rect x="76" y="63" width="13" height="23" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
-                <rect x="90" y="67" width="13" height="20" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
-                <line x1="46" y1="92" x2="72" y2="88" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
-                <path d="M126 58 L126 110 M119 102 L126 112 L133 102" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
-                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">0 UP: LAND</text>
-            </svg>
-            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Closed Fist (0 Fingers)</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Zero velocity &amp; Safe Land</div>
-        </div>
-        <!-- 1 Finger Drive -->
-        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
-            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="One Finger Drive">
-                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#0284c7" stroke-width="2.5"/>
-                <line x1="54" y1="74" x2="54" y2="20" stroke="#0284c7" stroke-width="9" stroke-linecap="round"/>
-                <circle cx="54" cy="20" r="4" fill="#0f172a"/>
-                <rect x="64" y="72" width="13" height="20" rx="6" fill="#94a3b8" opacity="0.35"/>
-                <rect x="78" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
-                <rect x="91" y="77" width="12" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
-                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
-                <path d="M124 62 L124 98 M112 80 L136 80" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
-                <polygon points="124,56 120,64 128,64" fill="#0284c7"/><polygon points="124,104 120,96 128,96" fill="#0284c7"/>
-                <polygon points="106,80 114,76 114,84" fill="#0284c7"/><polygon points="142,80 134,76 134,84" fill="#0284c7"/>
-                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">1 UP: DRIVE</text>
-            </svg>
-            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">1 Finger (Index Only)</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Strafe L/R &amp; Forward/Back</div>
-        </div>
-        <!-- 2 Fingers Alt/Yaw -->
-        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
-            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Two Fingers Altitude and Yaw">
-                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#9333ea" stroke-width="2.5"/>
-                <line x1="54" y1="74" x2="48" y2="22" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
-                <line x1="69" y1="72" x2="75" y2="18" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
-                <circle cx="48" cy="22" r="4" fill="#0f172a"/><circle cx="75" cy="18" r="4" fill="#0f172a"/>
-                <rect x="80" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
-                <rect x="93" y="77" width="11" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
-                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
-                <path d="M124 58 L124 102" stroke="#9333ea" stroke-width="2.2" stroke-linecap="round"/>
-                <polygon points="124,52 120,60 128,60" fill="#9333ea"/><polygon points="124,108 120,100 128,100" fill="#9333ea"/>
-                <path d="M112 78 A14 8 0 1 1 136 78" fill="none" stroke="#f59e0b" stroke-width="2"/>
-                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">2 UP: ALT/YAW</text>
-            </svg>
-            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">2 Fingers (Index + Mid)</div>
-            <div class="text-[11px] text-slate-500 dark:text-slate-400">Ascend/Descend &amp; Yaw L/R</div>
-        </div>
-    </div>
-
-    <!-- Interactive Deadzone Simulator & Speed Multiplier -->
-    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-200 dark:border-slate-700">
-        <div class="lg:col-span-7 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2.5">
-            <div class="flex flex-wrap items-center justify-between gap-2">
-                <div class="flex items-center gap-1.5">
-                    <button id="dz-btn-drive" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer">1 Finger: Drive</button>
-                    <button id="dz-btn-alt" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">2 Fingers: Alt &amp; Yaw</button>
-                </div>
-                <span id="dz-rc-badge" class="font-mono text-xs font-bold text-primary dark:text-sky-400">send_rc_control(0, 0, 0, 0)</span>
-            </div>
-            <svg id="lab1-deadzone-svg" viewBox="0 0 360 210" class="w-full h-auto rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-900 cursor-crosshair select-none">
-                <rect x="0" y="0" width="360" height="84" fill="#0284c7" opacity="0.16"/>
-                <rect x="0" y="157.5" width="360" height="52.5" fill="#0284c7" opacity="0.16"/>
-                <rect x="0" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
-                <rect x="234" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
-                <!-- Hover Deadzone x: 0.35..0.65 (126..234), y: 0.40..0.75 (84..157.5) -->
-                <rect x="126" y="84" width="108" height="73.5" rx="6" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3"/>
-                <text x="180" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#34d399">HOVER</text>
-                <text x="180" y="133" text-anchor="middle" font-size="12" fill="#34d399">DEADZONE</text>
-                <text id="dz-top" x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">FORWARD (+fb)</text>
-                <text id="dz-bot" x="180" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">BACKWARD (-fb)</text>
-                <text id="dz-left" x="63" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">LEFT (-lr)</text>
-                <text id="dz-right" x="297" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">RIGHT (+lr)</text>
-                <circle id="dz-dot" cx="180" cy="120.7" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
-            </svg>
-            <div id="dz-readout" class="text-xs text-slate-600 dark:text-slate-300">Hover or click anywhere inside the simulated camera frame to preview proportional velocity output.</div>
-        </div>
-
-        <div class="lg:col-span-5 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
-            <div>
-                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400 mb-1.5">What Is the Hover Deadzone For?</div>
-                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 pl-4 m-0">
-                    <li><strong>Suppresses Hand Jitter:</strong> Natural hand tremors &amp; landmark noise inside the box produce zero velocity instead of drone drift.</li>
-                    <li><strong>Instant Brake:</strong> Move your knuckle back into the box to hover smoothly without switching gestures.</li>
-                    <li><strong>Safe Mode Switching:</strong> Prevents unintended jumps while raising 1 or 2 fingers.</li>
-                </ul>
-            </div>
-            <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700">
-                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-sky-400 mb-1.5">Speed Multiplier (Thumb 4 &harr; Pinky 20)</div>
-                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
-                    <div class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800"><div class="font-extrabold text-sky-700 dark:text-sky-300">0.5&times;</div><div>Precision<br/><code>&lt; 0.15</code></div></div>
-                    <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-extrabold text-emerald-700 dark:text-emerald-300">1.0&times;</div><div>Normal<br/><code>0.15–0.40</code></div></div>
-                    <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800"><div class="font-extrabold text-red-700 dark:text-red-300">2.0&times;</div><div>Boost<br/><code>&gt; 0.40</code></div></div>
-                </div>
-            </div>
-        </div>
-    </div>
-</div>
-<script>
-(function(){
-    var mode = 'drive';
-    var svg = document.getElementById('lab1-deadzone-svg');
-    var dot = document.getElementById('dz-dot');
-    var badge = document.getElementById('dz-rc-badge');
-    var readout = document.getElementById('dz-readout');
-    var bDrive = document.getElementById('dz-btn-drive');
-    var bAlt = document.getElementById('dz-btn-alt');
-    function setMode(m) {
-        mode = m;
-        bDrive.className = m === 'drive' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
-        bAlt.className = m === 'alt_yaw' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
-        document.getElementById('dz-top').textContent = m === 'drive' ? 'FORWARD (+fb)' : 'ASCEND (+ud)';
-        document.getElementById('dz-bot').textContent = m === 'drive' ? 'BACKWARD (-fb)' : 'DESCEND (-ud)';
-        document.getElementById('dz-left').textContent = m === 'drive' ? 'LEFT (-lr)' : 'YAW LEFT (-yaw)';
-        document.getElementById('dz-right').textContent = m === 'drive' ? 'RIGHT (+lr)' : 'YAW RIGHT (+yaw)';
-        calc(0.50, 0.575);
-    }
-    function calc(x, y) {
-        dot.setAttribute('cx', (x * 360).toFixed(1));
-        dot.setAttribute('cy', (y * 210).toFixed(1));
-        var lr = 0, fb = 0, ud = 0, yaw = 0;
-        if (mode === 'drive') {
-            if (x < 0.35) lr = -Math.min(100, Math.trunc((0.5 - x) * 100));
-            else if (x > 0.65) lr = Math.min(100, Math.trunc((x - 0.5) * 100));
-            if (y < 0.40) fb = Math.min(100, Math.trunc((0.575 - y) * 100));
-            else if (y > 0.75) fb = -Math.min(100, Math.trunc((y - 0.575) * 100));
-        } else {
-            if (y < 0.40) ud = Math.min(100, Math.trunc((0.575 - y) * 100));
-            else if (y > 0.75) ud = -Math.min(100, Math.trunc((y - 0.575) * 100));
-            if (x < 0.35) yaw = -Number(Math.min(0.60, (0.35 - x) * 1.20).toFixed(2));
-            else if (x > 0.65) yaw = Number(Math.min(0.60, (x - 0.65) * 1.20).toFixed(2));
-        }
-        badge.textContent = 'send_rc_control(' + lr + ', ' + fb + ', ' + ud + ', ' + yaw + ')';
-        var acts = [];
-        if (lr < 0) acts.push('Strafe Left'); else if (lr > 0) acts.push('Strafe Right');
-        if (fb > 0) acts.push('Forward'); else if (fb < 0) acts.push('Backward');
-        if (ud > 0) acts.push('Ascend'); else if (ud < 0) acts.push('Descend');
-        if (yaw < 0) acts.push('Yaw Left'); else if (yaw > 0) acts.push('Yaw Right');
-        readout.innerHTML = acts.length
-            ? 'Knuckle (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>' + acts.join(' + ') + '</strong>'
-            : 'Inside Hover Deadzone (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>Hover / Stop (0, 0, 0, 0)</strong>';
-    }
-    function onPtr(e) {
-        var r = svg.getBoundingClientRect();
-        var cx = e.touches ? e.touches[0].clientX : e.clientX;
-        var cy = e.touches ? e.touches[0].clientY : e.clientY;
-        calc(Math.max(0, Math.min(1, (cx - r.left) / r.width)), Math.max(0, Math.min(1, (cy - r.top) / r.height)));
-    }
-    if (svg) {
-        svg.addEventListener('mousemove', onPtr);
-        svg.addEventListener('click', onPtr);
-        svg.addEventListener('touchmove', function(e){ e.preventDefault(); onPtr(e); }, { passive: false });
-        bDrive.addEventListener('click', function(){ setMode('drive'); });
-        bAlt.addEventListener('click', function(){ setMode('alt_yaw'); });
-    }
-})();
-</script>
-
-<table class="w-full text-sm border-collapse my-4">
-    <thead>
-        <tr class="bg-primary text-white">
-            <th class="p-2.5 border text-left">Gesture (Single Primary Hand: <code>num_hands=1</code>)</th>
-            <th class="p-2.5 border text-left">4-Finger Landmark Rule (Thumb Not Checked)</th>
-            <th class="p-2.5 border text-left">State Machine Action</th>
-        </tr>
-    </thead>
-    <tbody>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Open Hand (4 Non-Thumb Fingers Up)</td><td class="p-2.5 border">Index (8&lt;6), Middle (12&lt;10), Ring (16&lt;14) &amp; Pinky (20&lt;18) extended</td><td class="p-2.5 border"><code>GROUNDED &rarr; TAKING_OFF</code> (async thread) OR confirms recovery from <code>HOLD_SAFE &rarr; FLYING</code></td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">1 Finger (Index Only)</td><td class="p-2.5 border">Only Index extended (Middle/Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Drive Mode (in <code>FLYING</code>):</strong> Proportional <code>lr_vel</code> &amp; <code>fb_vel</code></td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">2 Fingers (Index + Middle)</td><td class="p-2.5 border">Index &amp; Middle extended (Ring/Pinky curled)</td><td class="p-2.5 border"><strong>Altitude &amp; Yaw Mode (in <code>FLYING</code>):</strong> Proportional <code>ud_vel</code> &amp; <code>y_vel</code></td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Closed Fist (0 Fingers)</td><td class="p-2.5 border">Strict wrist-distance fist held steadily for <code>0.8 s</code> (prevents 1-frame accidental landing!)</td><td class="p-2.5 border"><code>FLYING / HOLD_SAFE &rarr; LANDING &rarr; GROUNDED</code> (async thread)</td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Inside Hover Deadzone / Neutral Gesture</td><td class="p-2.5 border">Knuckle inside center box (<code>x: 0.35–0.65, y: 0.40–0.75</code>) or 3 fingers</td><td class="p-2.5 border">Remains in <code>FLYING</code> and sends simulated stop/hover request <code>send_rc_control(0, 0, 0, 0)</code></td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Lost Hand Tracking (&gt;1.5 s)</td><td class="p-2.5 border">No hand detected for &gt;1.5 s (instant hover on frame 1)</td><td class="p-2.5 border">Transitions to top-priority <strong><code>HOLD_SAFE</code></strong> (zero-velocity stop) until deliberate 4-finger Open Hand confirmation</td></tr>
-    </tbody>
-</table>
-
-<h2>Part 4: Robust PySimVerse + MediaPipe Tasks UAV Controller</h2>
-<p>Save as <code>drone_gesture_control.py</code> alongside <code>hand_landmarker.task</code>. Notice five key engineering improvements: (1) <strong><code>num_hands=1</code></strong> eliminates conflicting dual-hand commands; (2) <strong>explicit 5-state FSM</strong> with top-priority <code>HOLD_SAFE</code>; (3) <strong>thread-safe locked async <code>take_off</code>/<code>land</code></strong> with exception handling and state confirmation; (4) <strong>safe landmark rendering</strong> scoped strictly inside the detected hand block; and (5) zero-velocity commands accurately treated as simulated stop/hover requests:</p>
-
-<pre data-no-run="hardware"><code class="language-python"># drone_gesture_control.py — Module 12 Lab 1: Single-Hand 5-State PySimVerse Controller
-# Includes wrist-distance finger geometry + temporal hold debouncing (prevents accidental landing!)
-import os
-import math
-import time
-import threading
-import cv2
-import mediapipe as mp
-from mediapipe.tasks import python
-from mediapipe.tasks.python import vision
-from pysimverse import Drone
-
-drone = Drone()
-print(&quot;[SYSTEM] Connecting to PySimVerse simulator...&quot;)
-drone.connect()
-
-# Explicit 5-State Controller: GROUNDED | TAKING_OFF | FLYING | HOLD_SAFE | LANDING
-state_lock = threading.Lock()
-flight_state = &quot;GROUNDED&quot;
-last_rc_time = 0.0
-last_hand_seen = time.time()
-
-# Temporal debouncing timers (prevent 1-frame glitches from triggering takeoff, landing, or premature lock!)
-FIST_HOLD_SEC = 0.80        # Must hold closed fist steadily for 0.8 s to land
-PALM_HOLD_SEC = 0.50        # Must hold open palm steadily for 0.5 s to take off / resume
-HAND_LOST_LOCK_SEC = 1.50   # Instant hover on frame 1; lock into HOLD_SAFE after 1.5 s without a hand
-# PySimVerse expects small float yaw values (built-in Drone.rotate() sends 15/70 ≈ 0.214, NOT ±100!)
-MAX_YAW_RATE = 0.60
-YAW_GAIN = 1.20
-fist_hold_start = None
-palm_hold_start = None
-was_moving = False
-
-
-def get_state():
-    with state_lock:
-        return flight_state
-
-
-def set_state(new_state):
-    global flight_state
-    with state_lock:
-        flight_state = new_state
-
-
-def run_async_transition(action_fn, target_state, fallback_state):
-    &quot;&quot;&quot;Runs blocking takeoff/land safely in a daemon thread with exception handling &amp; state confirmation.&quot;&quot;&quot;
-    def worker():
-        try:
-            action_fn()
-            set_state(target_state)
-            print(f&quot;[STATE CONFIRMED] -&gt; {target_state}&quot;)
-        except Exception as exc:
-            print(f&quot;[VEHICLE ERROR] {exc} -&gt; Entering {fallback_state}&quot;)
-            set_state(fallback_state)
-    threading.Thread(target=worker, daemon=True).start()
-
-
-def send_rc_rate_limited(lr, fb, ud, yaw, min_interval=0.1):
-    &quot;&quot;&quot;Rate-limited (10 Hz) velocity request, with immediate zero-stop when halting.&quot;&quot;&quot;
-    global last_rc_time, was_moving
-    now = time.time()
-    is_zero = (lr == 0 and fb == 0 and ud == 0 and yaw == 0)
-    # Bypass rate limit on the exact transition from moving -&gt; stop so rotation halts immediately!
-    effective_interval = 0.0 if (is_zero and was_moving) else min_interval
-    if now - last_rc_time &gt;= effective_interval:
-        try:
-            drone.send_rc_control(lr, fb, ud, yaw)
-        except Exception as exc:
-            print(f&quot;[RC ERROR] {exc}&quot;)
-        last_rc_time = now
-        was_moving = not is_zero
-
-
-def finger_state(lm, tip_idx, pip_idx):
-    &quot;&quot;&quot;
-    Orientation-robust finger check using wrist-to-joint distances with hysteresis:
-      - Returns &#x27;UP&#x27;     if fingertip is clearly farther from wrist than PIP joint (ratio &gt; 1.15)
-                         OR tip is clearly above PIP in Y with reasonable extension.
-      - Returns &#x27;CURLED&#x27; ONLY if fingertip is tucked near/inside PIP distance (ratio &lt; 1.02)
-                         AND tip is below PIP in Y (strict fist check!).
-      - Returns &#x27;MID&#x27;    in the ambiguous gap (treated as neutral hover, never triggers land!).
-    &quot;&quot;&quot;
-    wrist = lm[0]
-    tip = lm[tip_idx]
-    pip = lm[pip_idx]
-    d_tip = math.hypot(tip.x - wrist.x, tip.y - wrist.y)
-    d_pip = math.hypot(pip.x - wrist.x, pip.y - wrist.y) + 1e-6
-    ratio = d_tip / d_pip
-
-    if ratio &gt; 1.15:
-        return &quot;UP&quot;
-    if ratio &lt; 1.02 and tip.y &gt; pip.y:
-        return &quot;CURLED&quot;
-    return &quot;MID&quot;
-
-
-# Restrict to num_hands=1 so two hands in view can NEVER issue conflicting commands!
-MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), &quot;hand_landmarker.task&quot;)
-base_options = python.BaseOptions(model_asset_path=MODEL_PATH)
-options = vision.HandLandmarkerOptions(base_options=base_options, num_hands=1)
-detector = vision.HandLandmarker.create_from_options(options)
-
-cap = cv2.VideoCapture(0)
-print(&quot;[SYSTEM] Ready! Hold Open Palm (0.5s) = Takeoff/Resume | 1 Finger = Drive | 2 Fingers = Alt/Yaw | Hold Fist (0.8s) = Land | &#x27;q&#x27; = Quit&quot;)
-
-try:
-    while cap.isOpened():
-        ok, image = cap.read()
-        if not ok:
-            break
-
-        image = cv2.flip(image, 1)
-        h, w, _ = image.shape
-        dz_start, dz_end = (int(0.35 * w), int(0.40 * h)), (int(0.65 * w), int(0.75 * h))
-        cv2.rectangle(image, dz_start, dz_end, (255, 255, 255), 2)
-        cv2.putText(image, &quot;HOVER DEADZONE&quot;, (dz_start[0], dz_start[1] - 8),
-                    cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
-
-        mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=cv2.cvtColor(image, cv2.COLOR_BGR2RGB))
-        result = detector.detect(mp_image)
-        st = get_state()
-        now = time.time()
-        hud_action = &quot;IDLE&quot;
-
-        if result.hand_landmarks:
-            last_hand_seen = now
-            lm = result.hand_landmarks[0]  # Primary single hand only
-
-            for pt in lm:
-                cv2.circle(image, (int(pt.x * w), int(pt.y * h)), 4, (0, 255, 0), -1)
-            # Highlight tracked middle knuckle (lm[9]) in amber
-            cv2.circle(image, (int(lm[9].x * w), int(lm[9].y * h)), 7, (0, 180, 255), -1)
-
-            # Orientation-robust 4 non-thumb finger classification with hysteresis
-            f_idx = finger_state(lm, 8, 6)
-            f_mid = finger_state(lm, 12, 10)
-            f_rng = finger_state(lm, 16, 14)
-            f_pnk = finger_state(lm, 20, 18)
-
-            is_open_palm = (f_idx == &quot;UP&quot; and f_mid == &quot;UP&quot; and f_rng == &quot;UP&quot; and f_pnk == &quot;UP&quot;)
-            is_strict_fist = (f_idx == &quot;CURLED&quot; and f_mid == &quot;CURLED&quot; and f_rng == &quot;CURLED&quot; and f_pnk == &quot;CURLED&quot;)
-            is_drive_or_alt = (f_idx == &quot;UP&quot; and f_rng != &quot;UP&quot; and f_pnk != &quot;UP&quot;)
-
-            # 1. Open Palm (held 0.5s): Takeoff OR deliberate confirmation out of HOLD_SAFE
-            if is_open_palm:
-                fist_hold_start = None
-                if st in (&quot;GROUNDED&quot;, &quot;HOLD_SAFE&quot;):
-                    if palm_hold_start is None:
-                        palm_hold_start = now
-                    held = now - palm_hold_start
-                    pct = min(100, int((held / PALM_HOLD_SEC) * 100))
-                    hud_action = f&quot;HOLD PALM ({pct}%)&quot;
-                    if held &gt;= PALM_HOLD_SEC:
-                        palm_hold_start = None
-                        if st == &quot;GROUNDED&quot;:
-                            set_state(&quot;TAKING_OFF&quot;)
-                            run_async_transition(drone.take_off, target_state=&quot;FLYING&quot;, fallback_state=&quot;GROUNDED&quot;)
-                        else:
-                            set_state(&quot;FLYING&quot;)
-                            print(&quot;[RECOVERY CONFIRMED] HOLD_SAFE -&gt; FLYING&quot;)
-                elif st == &quot;FLYING&quot;:
-                    hud_action = &quot;PALM HOVER (STOP)&quot;
-                    send_rc_rate_limited(0, 0, 0, 0)
-
-            # 2. Strict Closed Fist (held 0.8s continuously): Safe Land from FLYING or HOLD_SAFE
-            elif is_strict_fist:
-                palm_hold_start = None
-                if st in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;):
-                    if fist_hold_start is None:
-                        fist_hold_start = now
-                    held = now - fist_hold_start
-                    pct = min(100, int((held / FIST_HOLD_SEC) * 100))
-                    hud_action = f&quot;HOLD FIST TO LAND ({pct}%)&quot;
-                    # Hover safely while counting down so the drone never drifts
-                    send_rc_rate_limited(0, 0, 0, 0)
-                    # Visual countdown bar on HUD
-                    cv2.rectangle(image, (20, 88), (220, 106), (255, 255, 255), 1)
-                    cv2.rectangle(image, (22, 90), (22 + int(1.96 * pct), 104), (0, 0, 255), -1)
-                    if held &gt;= FIST_HOLD_SEC:
-                        fist_hold_start = None
-                        set_state(&quot;LANDING&quot;)
-                        send_rc_rate_limited(0, 0, 0, 0, min_interval=0.0)
-                        run_async_transition(drone.land, target_state=&quot;GROUNDED&quot;, fallback_state=&quot;HOLD_SAFE&quot;)
-                else:
-                    hud_action = &quot;GROUNDED (FIST)&quot;
-
-            # 3. Proportional Control (ONLY permitted in confirmed FLYING state!)
-            elif st == &quot;FLYING&quot; and is_drive_or_alt:
-                fist_hold_start = None
-                palm_hold_start = None
-                mode = &quot;alt_yaw&quot; if f_mid == &quot;UP&quot; else &quot;drive&quot;
-                hand_dist = math.hypot(lm[4].x - lm[20].x, lm[4].y - lm[20].y)
-                if hand_dist &gt; 0.40:
-                    mult, sp_lbl = 2.0, &quot;BOOST&quot;
-                elif hand_dist &lt; 0.15:
-                    mult, sp_lbl = 0.5, &quot;PRECISION&quot;
-                else:
-                    mult, sp_lbl = 1.0, &quot;NORMAL&quot;
-
-                x_pos, y_pos = lm[9].x, lm[9].y
-                lr = fb = ud = yaw = 0
-                if mode == &quot;drive&quot;:
-                    if x_pos &lt; 0.35:   lr = -min(100, int((0.5 - x_pos) * 100 * mult))
-                    elif x_pos &gt; 0.65: lr =  min(100, int((x_pos - 0.5) * 100 * mult))
-                    if y_pos &lt; 0.40:   fb =  min(100, int((0.575 - y_pos) * 100 * mult))
-                    elif y_pos &gt; 0.75: fb = -min(100, int((y_pos - 0.575) * 100 * mult))
-                    hud_action = f&quot;DRIVE [{sp_lbl}] LR={lr} FB={fb}&quot;
-                else:
-                    if y_pos &lt; 0.40:   ud  =  min(100, int((0.575 - y_pos) * 100 * mult))
-                    elif y_pos &gt; 0.75: ud  = -min(100, int((y_pos - 0.575) * 100 * mult))
-                    # Smooth float yaw matching PySimVerse&#x27;s small angular-rate scale (~0.0–0.60, not ±100!)
-                    if x_pos &lt; 0.35:   yaw = -round(min(MAX_YAW_RATE, (0.35 - x_pos) * YAW_GAIN * mult), 3)
-                    elif x_pos &gt; 0.65: yaw =  round(min(MAX_YAW_RATE, (x_pos - 0.65) * YAW_GAIN * mult), 3)
-                    hud_action = f&quot;ALT/YAW [{sp_lbl}] UD={ud} YAW={yaw:.2f}&quot;
-                send_rc_rate_limited(lr, fb, ud, yaw)
-
-            # 4. Neutral or blocked while in HOLD_SAFE -&gt; reset hold timers &amp; hover safely!
-            else:
-                fist_hold_start = None
-                palm_hold_start = None
-                if st == &quot;HOLD_SAFE&quot;:
-                    hud_action = &quot;LOCKED: HOLD OPEN PALM (0.5s) TO RESUME&quot;
-                    send_rc_rate_limited(0, 0, 0, 0)
-                elif st == &quot;FLYING&quot;:
-                    hud_action = &quot;NEUTRAL HOVER (0,0,0,0)&quot;
-                    send_rc_rate_limited(0, 0, 0, 0)
-        else:
-            fist_hold_start = None
-            palm_hold_start = None
-            lost_for = now - last_hand_seen
-            if st == &quot;FLYING&quot; and (lost_for &gt; HAND_LOST_LOCK_SEC):
-                set_state(&quot;HOLD_SAFE&quot;)
-                print(f&quot;[SAFETY] Hand tracking lost (&gt;{HAND_LOST_LOCK_SEC:.1f} s) -&gt; HOLD_SAFE (hold open palm 0.5s to resume)&quot;)
-            if get_state() == &quot;HOLD_SAFE&quot;:
-                hud_action = &quot;LOCKED: HOLD OPEN PALM (0.5s) TO RESUME&quot;
-                send_rc_rate_limited(0, 0, 0, 0)
-            elif get_state() == &quot;FLYING&quot;:
-                rem = max(0.0, HAND_LOST_LOCK_SEC - lost_for)
-                hud_action = f&quot;NO HAND -&gt; HOVER (LOCK IN {rem:.1f}s)&quot;
-                send_rc_rate_limited(0, 0, 0, 0)
-
-        cv2.putText(image, f&quot;STATE: {get_state()}&quot;, (20, 38), cv2.FONT_HERSHEY_SIMPLEX, 0.85,
-                    (0, 0, 255) if get_state() == &quot;HOLD_SAFE&quot; else (0, 255, 0), 2)
-        cv2.putText(image, hud_action, (20, 72), cv2.FONT_HERSHEY_SIMPLEX, 0.65, (0, 255, 255), 2)
-        cv2.imshow(&quot;Module 12 Lab 1 - PySimVerse 5-State Controller&quot;, image)
-        if cv2.waitKey(1) &amp; 0xFF == ord(&quot;q&quot;):
-            break
-finally:
-    if get_state() in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;):
-        try:
-            drone.send_rc_control(0, 0, 0, 0)
-            drone.land()
-        except Exception:
-            pass
-    cap.release()
-    cv2.destroyAllWindows()
-    drone.shutdown()</code></pre>
-
-<h2>Lab Deliverables</h2>
+<h2>2. Part A: Exact MAVLink <code>type_mask</code> Bitmasks &amp; Real RTL/HOLD Payloads</h2>
+<p>In MAVLink's <code>SET_POSITION_TARGET_LOCAL_NED</code>, setting a bit to <code>1</code> tells ArduPilot to <strong>IGNORE</strong> that field (keeping Bit 9 <code>FORCE_SET = 0</code>!):</p>
 <ul>
-    <li><strong>5-State Flight Demonstration:</strong> Capture HUD screenshots or short clip showing <code>GROUNDED &rarr; TAKING_OFF &rarr; FLYING</code>, proportional Drive &amp; Altitude/Yaw control, and <code>LANDING</code>.</li>
-    <li><strong>Loss-of-Tracking Safety Proof:</strong> Hide your hand for &gt;1.5 s while flying (observing instant hover first, then automatic lock into <code>HOLD_SAFE</code>), verify automatic transition into <code>HOLD_SAFE</code> (simulated zero-velocity stop request), confirm index-finger gestures are ignored in <code>HOLD_SAFE</code>, and demonstrate deliberate 4-finger open-hand re-confirmation to resume.</li>
-    <li><strong>Engineering Reflection:</strong> Explain why restricting <code>num_hands=1</code>, wrapping async threads in <code>try/except</code>, and treating <code>send_rc_control(0,0,0,0)</code> as a simulated stop request (not a physical hover guarantee) are essential for safe autonomous testing.</li>
+    <li><strong><code>1479</code> (<code>0b010111000111</code>):</strong> Ignore position (bits 0,1,2), accel (bits 6,7,8), and yaw angle (bit 10) &rarr; commands <strong><code>vx, vy, vz, yaw_rate</code></strong>.</li>
+    <li><strong><code>3527</code> (<code>0b110111000111</code>):</strong> Also ignore yaw rate (bit 11 = 2048) &rarr; commands <strong><code>vx, vy, vz</code> ONLY</strong>! <em>(Check: $1479 + 2048 = 3527$; never set bit 9 = 512!)</em></li>
 </ul>
+
+<p>Click <strong>&#9654; Run</strong> to calculate both bitmasks from first principles and generate BOTH a velocity payload AND a genuine MAVLink <strong>Return-To-Launch (<code>MAV_CMD_NAV_RETURN_TO_LAUNCH</code> = cmd 20)</strong> payload for geofence enforcement:</p>
+
+<pre><code class="language-python">import json
+
+def calc_type_mask(ignore_bits):
+    """Computes MAVLink POSITION_TARGET_TYPEMASK from ignored bit indices (Bit 9 FORCE_SET kept 0!)."""
+    assert 9 not in ignore_bits, "Bit 9 is FORCE_SET (not an ignore bit) — keep it 0!"
+    return sum(1 << b for b in ignore_bits)
+
+MASK_VEL_YAWRATE = calc_type_mask([0, 1, 2, 6, 7, 8, 10])      # 1479: vx, vy, vz, yaw_rate
+MASK_VEL_ONLY    = calc_type_mask([0, 1, 2, 6, 7, 8, 10, 11])  # 3527: vx, vy, vz only
+print(f"Verified Bitmasks -> VEL+YAWRATE={MASK_VEL_YAWRATE} (0b{MASK_VEL_YAWRATE:012b}) | VEL_ONLY={MASK_VEL_ONLY} (0b{MASK_VEL_ONLY:012b})")
+
+def build_ned_velocity_payload(vx, vy, vz, yaw_rate=0.0, use_yaw_rate=True, v_max=1.5):
+    """Builds a Body-Relative NED velocity payload (+X=Forward, +Y=Right, +Z=DOWN)."""
+    clamp = lambda v: round(max(-v_max, min(v_max, float(v))), 3)
+    return {
+        "header": {"system_id": 255, "component_id": 190, "sequence": 0},
+        "message": {
+            "type": "SET_POSITION_TARGET_LOCAL_NED",
+            "time_boot_ms": 0, "target_system": 1, "target_component": 1,
+            "coordinate_frame": {"type": "MAV_FRAME_BODY_OFFSET_NED"},
+            "type_mask": {"bits": MASK_VEL_YAWRATE if use_yaw_rate else MASK_VEL_ONLY},
+            "x": 0.0, "y": 0.0, "z": 0.0,
+            "vx": clamp(vx), "vy": clamp(vy), "vz": clamp(vz),
+            "afx": 0.0, "afy": 0.0, "afz": 0.0,
+            "yaw": 0.0, "yaw_rate": round(max(-0.8, min(0.8, float(yaw_rate))), 3),
+        },
+    }
+
+def build_geofence_rtl_command(vehicle="drone"):
+    """Builds an ACTUAL MAVLink COMMAND_LONG payload triggering RTL (drone) or HOLD mode (rover)."""
+    if vehicle == "drone":
+        return {"message": {"type": "COMMAND_LONG", "target_system": 1, "target_component": 1,
+                            "command": {"type": "MAV_CMD_NAV_RETURN_TO_LAUNCH", "id": 20}, "confirmation": 0}}
+    return {"message": {"type": "COMMAND_LONG", "target_system": 1, "target_component": 1,
+                        "command": {"type": "MAV_CMD_DO_SET_MODE", "id": 176}, "param1": 1, "param2": 4}}  # Rover HOLD
+
+print("\nVelocity Payload:", json.dumps(build_ned_velocity_payload(0.95, 0.0, -0.4, 0.35)["message"], indent=2))
+print("\nGeofence RTL Command:", json.dumps(build_geofence_rtl_command("drone")["message"], indent=2))
+</code></pre>
+
+<h2>3. Part B: Closed-Loop NED Visual Servoing, Track-Width Rover &amp; Fault Injection</h2>
+<p>Below we simulate our <strong>Drone-Tracking-Rover</strong> controller in consistent <strong>Local NED</strong> coordinates (<code>pos_ned = (north, east, down)</code> where altitude is <code>alt = -down</code>), using <strong>track width $T = 0.40$ m</strong> for the differential-drive ArduRover, checking <strong>armed state + GUIDED mode + 500 ms application watchdog + COMMAND_ACK</strong>, and issuing a real MAVLink RTL/HOLD command on geofence breach! Click <strong>&#9654; Run</strong>:</p>
+
+<pre><code class="language-python">import math
+import numpy as np
+
+class AutonomousSafetyController:
+    def __init__(self, img_w=640, img_h=480, kp=1.6, v_max=1.5, max_radius=50.0, max_alt=25.0, app_watchdog_ms=500, track_width_m=0.40):
+        self.img_w, self.img_h = img_w, img_h
+        self.kp, self.v_max = kp, v_max
+        self.max_radius, self.max_alt = max_radius, max_alt
+        self.app_watchdog_ms = app_watchdog_ms  # Application-level watchdog (distinct from ArduPilot ~3s Guided timeout!)
+        self.track_width_m = track_width_m      # Lateral distance between left & right rover wheels
+
+    def bbox_to_error(self, bbox):
+        x1, y1, x2, y2 = bbox
+        cx, cy = (x1 + x2) / 2.0, (y1 + y2) / 2.0
+        ex = (cx - self.img_w / 2.0) / (self.img_w / 2.0)
+        ey = (cy - self.img_h / 2.0) / (self.img_h / 2.0)
+        area = ((x2 - x1) * (y2 - y1)) / (self.img_w * self.img_h)
+        return ex, ey, area
+
+    def step(self, armed, mode, telem_age_ms, pos_ned, bbox, vehicle="drone"):
+        north, east, down = pos_ned
+        alt = -down  # NED convention: +down is downward, so altitude above home = -down!
+
+        # 1. Pre-flight / Runtime Authority Gates
+        if not armed:
+            return {"status": "DISARMED_BLOCK", "mavlink_action": "NONE"}
+        if mode != "GUIDED":
+            return {"status": "RC_MODE_OVERRIDE", "reason": f"Mode={mode}", "mavlink_action": "YIELD_TO_PILOT"}
+        if telem_age_ms > self.app_watchdog_ms:
+            return {"status": "APP_WATCHDOG_HOLD", "reason": f"Stale {telem_age_ms}ms > {self.app_watchdog_ms}ms",
+                    "mavlink_action": "SET_POSITION_TARGET_LOCAL_NED(vx=0,vy=0,vz=0)"}
+
+        # 2. NED Cylindrical Geofence -> Emit ACTUAL MAVLink RTL / HOLD command!
+        if math.hypot(north, east) > self.max_radius or (vehicle == "drone" and alt > self.max_alt):
+            cmd = "MAV_CMD_NAV_RETURN_TO_LAUNCH" if vehicle == "drone" else "MAV_CMD_DO_SET_MODE(HOLD)"
+            return {"status": "GEOFENCE_BREACH", "ned_alt": alt, "mavlink_action": f"COMMAND_LONG({cmd})"}
+
+        # 3. Closed-Loop IBVS with 0.05 Deadband
+        ex, ey, area = self.bbox_to_error(bbox)
+        ex = 0.0 if abs(ex) <= 0.05 else ex
+        ey = 0.0 if abs(ey) <= 0.05 else ey
+        vx = float(np.clip(self.kp * (0.12 - area) * 4.0, -self.v_max, self.v_max))
+        yaw_rate = float(np.clip(self.kp * ex, -0.8, 0.8))
+
+        if vehicle == "rover":
+            T = self.track_width_m
+            v_l = round(vx - 0.5 * T * yaw_rate, 3)
+            v_r = round(vx + 0.5 * T * yaw_rate, 3)
+            return {"status": "GUIDED_OK", "ack": "MAV_RESULT_ACCEPTED",
+                    "rover_wheels_mps": (v_l, v_r), "cmd_body_ned": (round(vx, 3), 0.0, 0.0, round(yaw_rate, 3))}
+
+        # In Body NED, target below image center (+ey) means descend (+vz)
+        vz = float(np.clip(self.kp * ey, -0.8, 0.8))
+        return {"status": "GUIDED_OK", "ack": "MAV_RESULT_ACCEPTED",
+                "cmd_body_ned": (round(vx, 3), 0.0, round(vz, 3), round(yaw_rate, 3))}
+
+ctrl = AutonomousSafetyController()
+tests = [
+    ("Drone Track (NED z=-10m)", True,  "GUIDED", 50,  (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("Rover Track (T=0.40m)",    True,  "GUIDED", 60,  (15, 5, 0),    (390, 200, 490, 320), "rover"),
+    ("Vehicle Disarmed",         False, "GUIDED", 40,  (0, 0, 0),     (410, 180, 510, 280), "drone"),
+    ("App Watchdog (720ms)",     True,  "GUIDED", 720, (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("RC Switch -> LOITER",      True,  "LOITER", 45,  (12, 8, -10),  (410, 180, 510, 280), "drone"),
+    ("NED Fence Breach (r=58m)", True,  "GUIDED", 50,  (40, 42, -10), (410, 180, 510, 280), "drone"),
+]
+for name, *args in tests:
+    print(f"[{name:25s}] -> {ctrl.step(*args)}")
+</code></pre>
+
+<h2>4. Part C: Verifying BlueOS MAVLink2REST Endpoints &amp; SITL Integration</h2>
+<p>Before running live HTTP requests against ArduPilot SITL or a BlueOS companion computer, always confirm the exact active REST endpoint in the <strong>BlueOS MAVLink Inspector</strong> (on modern BlueOS versions, MAVLink2REST is proxied under <code>http://blueos.local/mavlink2rest/mavlink/...</code> or directly on port <code>6040</code> depending on your Docker/host configuration):</p>
+
+<pre data-no-run="hardware"><code class="language-python"># Live SITL / BlueOS MAVLink2REST Reference (run ONLY after Step 1-2 offline verification!)
+import requests
+
+# Verify your exact BlueOS version endpoint via BlueOS -> Tools -> MAVLink Inspector!
+MAV2REST_BASE = "http://blueos.local/mavlink2rest/mavlink"  # or "http://127.0.0.1:6040/mavlink"
+
+def read_heartbeat():
+    r = requests.get(f"{MAV2REST_BASE}/vehicles/1/components/1/messages/HEARTBEAT", timeout=0.5)
+    r.raise_for_status()
+    return r.json()["message"]
+
+def post_mavlink_command(payload):
+    r = requests.post(MAV2REST_BASE, json=payload, timeout=0.3)
+    r.raise_for_status()
+    # Always verify COMMAND_ACK / vehicle state telemetry after sending mode or RTL commands!
+    return r.status_code
+</code></pre>
+
+<h2>5. Deliverables &amp; Sign-Off Checklist</h2>
+<ol>
+    <li><strong>Bitmask Proof:</strong> Show your binary calculation proving why <code>1479</code> activates <code>(vx, vy, vz, yaw_rate)</code> and <code>3527</code> activates <code>(vx, vy, vz)</code> only (explaining why bit 9 must remain 0).</li>
+    <li><strong>Drone &amp; Rover Tracking Output:</strong> Execute the notebook demonstrating Body-NED drone tracking commands (noting $+z$ = DOWN) and ArduRover differential wheel speeds using track width $T$.</li>
+    <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's ~3 s Guided command timeout, and GCS/RC failsafes.</li>
+</ol>
 
 </article>
                 <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
@@ -898,14 +517,14 @@ finally:
             </div>
 
             <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
-                <a href="Module_12_Student_Notes.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
-        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">&larr; Previous</div>
-        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 12 Student Notes</div>
-    </a>
-                <a href="Module_12_Lab_2_BlueOS_MAVLink_Control.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
-        <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next &rarr;</div>
-        <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 2: BlueOS MAVLink2REST Closed-Loop Tracker</div>
-    </a>
+                <a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">&larr; Previous</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 2: Virtual Pi 5 Hand-Gesture Docker Companion</div>
+                </a>
+                <a href="Module_12_Quiz.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next &rarr;</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Module 12 Interactive Quiz</div>
+                </a>
             </div>
         </div>
     </div>

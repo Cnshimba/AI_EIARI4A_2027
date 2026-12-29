@@ -1,0 +1,1793 @@
+<!DOCTYPE html>
+<html lang="en" data-root="../../">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Module 12 – Lab 2: Virtual Pi 5 Hand-Gesture Docker Companion | EIARI4A Artificial Intelligence 2027</title>
+    <script>
+        if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
+            document.documentElement.classList.add('dark');
+        }
+    </script>
+    <script src="https://cdn.tailwindcss.com?plugins=typography"></script>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <script>
+        tailwind.config = {
+            darkMode: 'class',
+            theme: {
+                extend: {
+                    fontFamily: { sans: ['Inter', 'system-ui', 'sans-serif'], mono: ['JetBrains Mono', 'monospace'] },
+                    colors: {
+                        primary: '#002F6E',
+                        secondary: '#c9984a',
+                    },
+                    typography: {
+                        DEFAULT: {
+                            css: {
+                                color: '#334155', maxWidth: '100%',
+                                h1: { color: '#002F6E' },
+                                h2: { color: '#002F6E', borderBottom: '2px solid #c9984a', paddingBottom: '0.4rem' },
+                                h3: { color: '#002F6E' },
+                                a: { color: '#002F6E', '&:hover': { color: '#c9984a' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.08)', color: '#475569' },
+                                code: { color: '#be185d', backgroundColor: '#f1f5f9', borderRadius: '0.25rem', padding: '0.15rem 0.35rem', fontWeight: '500' },
+                                'code::before': { content: '""' }, 'code::after': { content: '""' }
+                            }
+                        },
+                        dark: {
+                            css: {
+                                color: '#cbd5e1',
+                                h1: { color: '#38bdf8' },
+                                h2: { color: '#facc15', borderBottomColor: '#c9984a' },
+                                h3: { color: '#38bdf8' },
+                                a: { color: '#38bdf8', '&:hover': { color: '#facc15' } },
+                                blockquote: { borderLeftColor: '#c9984a', backgroundColor: 'rgba(201,152,74,0.12)', color: '#94a3b8' },
+                                code: { color: '#f472b6', backgroundColor: '#1e293b' }
+                            }
+                        }
+                    }
+                }
+            }
+        };
+    </script>
+    <link rel="stylesheet" href="../../assets/site.css">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
+    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
+    <script>document.addEventListener('DOMContentLoaded', () => hljs.highlightAll());</script>
+    <script>
+        window.MathJax = {
+            tex: { inlineMath: [['$', '$'], ['\\(', '\\)']], displayMath: [['$$', '$$'], ['\\[', '\\]']] }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
+</head>
+<body class="bg-slate-50 dark:bg-slate-950 text-slate-700 dark:text-slate-300 pt-20 transition-colors">
+<div id="reading-progress"></div>
+<nav class="fixed top-0 left-0 right-0 bg-white/90 dark:bg-slate-900/90 backdrop-blur-md shadow-sm z-50 border-b border-slate-200 dark:border-slate-800 transition-colors">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 h-16 flex items-center justify-between gap-4">
+        <a href="../../index.html" class="flex items-center gap-3 no-underline group">
+            <div class="w-9 h-9 rounded-lg bg-primary text-amber-400 font-extrabold text-sm flex items-center justify-center shadow-sm border border-secondary/60 group-hover:scale-105 transition-transform">AI</div>
+            <div class="flex flex-col leading-tight">
+                <span class="font-bold text-base tracking-tight text-primary dark:text-white">Artificial Intelligence</span>
+                <span class="text-[11px] font-semibold text-slate-500 dark:text-slate-400">EIARI4A • VUT 2027</span>
+            </div>
+        </a>
+        <div class="hidden md:flex items-center gap-6">
+            <a href="../../index.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Home</a>
+            <a href="../../course-structure.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Course Structure</a>
+            <a href="../../assessments.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Assessments</a>
+            <a href="../../maths-refresher.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Maths</a>
+            <a href="../../glossary.html" class="text-sm font-medium text-slate-600 dark:text-slate-300 hover:text-primary dark:hover:text-sky-400 transition-colors no-underline">Glossary</a>
+        </div>
+        <div class="flex items-center gap-2">
+            <button type="button" data-open-search class="inline-flex items-center gap-2 px-3 py-1.5 rounded-lg text-xs font-medium bg-slate-100 dark:bg-slate-800 text-slate-600 dark:text-slate-300 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer" title="Search course (Ctrl+K)">
+                <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M21 21l-6-6m2-5a7 7 0 11-14 0 7 7 0 0114 0z"/></svg>
+                <span class="hidden sm:inline">Search</span>
+                <kbd class="hidden lg:inline-block px-1.5 py-0.5 text-[10px] font-mono bg-white dark:bg-slate-900 rounded border border-slate-300 dark:border-slate-600">Ctrl K</kbd>
+            </button>
+            <button id="theme-toggle" type="button" class="p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300 transition-colors cursor-pointer" aria-label="Toggle theme">
+                <svg id="icon-sun" class="w-5 h-5 text-amber-400 hidden" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M12 3v1m0 16v1m9-9h-1M4 12H3m15.364 6.364l-.707-.707M6.343 6.343l-.707-.707m12.728 0l-.707.707M6.343 17.657l-.707.707M16 12a4 4 0 11-8 0 4 4 0 018 0z"/></svg>
+                <svg id="icon-moon" class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M20.354 15.354A9 9 0 018.646 3.646 9.003 9.003 0 0012 21a9.003 9.003 0 008.354-5.646z"/></svg>
+            </button>
+            <button id="mobile-menu-btn" type="button" class="md:hidden p-2 rounded-lg hover:bg-slate-100 dark:hover:bg-slate-800 text-slate-600 dark:text-slate-300" aria-label="Open menu">
+                <svg class="w-5 h-5" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h16M4 18h16"/></svg>
+            </button>
+        </div>
+    </div>
+    <div id="mobile-menu" class="hidden md:hidden border-t border-slate-200 dark:border-slate-800 bg-white dark:bg-slate-900 px-4 py-3 space-y-2">
+        <a href="../../index.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Home</a>
+        <a href="../../course-structure.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Course Structure</a>
+        <a href="../../assessments.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Assessments &amp; Schedule</a>
+        <a href="../../maths-refresher.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Maths Refresher</a>
+        <a href="../../glossary.html" class="block py-1.5 text-sm font-medium text-slate-700 dark:text-slate-200 no-underline">Glossary</a>
+    </div>
+</nav>
+<main class="max-w-[90rem] mx-auto px-4 sm:px-6 pt-3 pb-10">
+    <div class="flex items-start gap-6">
+        <div id="course-sidebar-overlay" class="lg:hidden"></div>
+<aside id="course-sidebar" class="fixed lg:sticky top-0 lg:top-20 left-0 z-70 lg:z-20 w-72 lg:w-64 h-screen lg:h-[calc(100vh-5.5rem)] bg-white dark:bg-slate-900 border-r lg:border border-slate-200 dark:border-slate-800 lg:rounded-2xl shadow-xl lg:shadow-sm transform -translate-x-full lg:translate-x-0 transition-transform duration-200 flex flex-col flex-shrink-0 overflow-hidden">
+    <div class="flex items-center justify-between px-4 py-3 border-b border-slate-200 dark:border-slate-800 bg-slate-50/80 dark:bg-slate-900">
+        <span class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400">Course Modules</span>
+        <button id="close-sidebar-btn" type="button" class="lg:hidden p-1 rounded-lg text-slate-500 hover:bg-slate-200 dark:hover:bg-slate-800 cursor-pointer" aria-label="Close sidebar">✕</button>
+    </div>
+    <div class="flex-1 overflow-y-auto sidebar-scroll p-2.5 space-y-1">
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 1: AI Foundations & Classical ML</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-01" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M1: Introduction to AI, ML Landscape & Ethics</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-01/Module_1_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-01/Module_1_Lab_1_AI_Tools_and_Setup.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 1: AI Tools &amp; Setup</a><a href="../../modules/module-01/Module_1_Lab_2_Ethics_Bias_Audit.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 1 – Lab 2: Ethics &amp; Bias Audit</a><a href="../../modules/module-01/Module_1_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-01/Module_1_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-02" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M2: End-to-End Data Prep, Python & Maths</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-02/Module_2_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-02/Module_2_Lab_1_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 2 – Lab 1: Python Data Science &amp; Cleaning</a><a href="../../modules/module-02/Module_2_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-02/Module_2_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-03" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M3: ML Pipelines & Classification Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-03/Module_3_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-03/Module_3_Lab_1_ML_Workflow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 3 – Lab 1: ML Workflow &amp; Pipelines</a><a href="../../modules/module-03/Module_3_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-03/Module_3_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-04" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M4: Training Supervised Models (Linear, SVM, Trees & Ensembles)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-04/Module_4_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-04/Module_4_Lab_1_Linear_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 1: Linear Regression</a><a href="../../modules/module-04/Module_4_Lab_2_Linear_Regression_Expansion.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 2: Linear Regression Expansion</a><a href="../../modules/module-04/Module_4_Lab_3_Logistic_Regression.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 3: Logistic Regression</a><a href="../../modules/module-04/Module_4_Lab_4_Decision_Trees.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 4: Decision Trees</a><a href="../../modules/module-04/Module_4_Lab_5_Random_Forest.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 4 – Lab 5: Random Forest</a><a href="../../modules/module-04/Module_4_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-04/Module_4_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-05" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M5: Dimensionality Reduction & Unsupervised Learning</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-05/Module_5_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-05/Module_5_Lab_1_KMeans_Clustering.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Lab 1: K-Means Clustering</a><a href="../../modules/module-05/Module_5_Semester_Assignment.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 5 – Assignment 1: ML Pipeline (20%)</a><a href="../../modules/module-05/Module_5_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-05/Module_5_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 2: Deep Learning & Generative AI</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-06" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M6: Artificial Neural Networks & Training Deep Nets</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-06/Module_6_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</a><a href="../../modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 2: Intro to TensorFlow</a><a href="../../modules/module-06/Module_6_Lab_3_Water_Quality_Keras.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 6 – Lab 3: Classification &amp; Tuning (Keras)</a><a href="../../modules/module-06/Module_6_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-06/Module_6_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-07" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M7: Deep Computer Vision Using CNNs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-07/Module_7_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-07/Module_7_Lab_1_OpenCV_Vision.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 1: OpenCV Computer Vision</a><a href="../../modules/module-07/Module_7_Lab_2_YOLOv8_Detection.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 7 – Lab 2: YOLOv8 Object Detection</a><a href="../../modules/module-07/Module_7_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-07/Module_7_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-08" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M8: Sequence Modeling, RNNs & NLP Foundations</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-08/Module_8_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-08/Module_8_Lab_1_Text_Classification.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 1: Text Classification</a><a href="../../modules/module-08/Module_8_Lab_2_Sequence_Modeling.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Lab 2: Sequence Modeling</a><a href="../../modules/module-08/Module_8_Assignment_2_Brief.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 8 – Assignment 2: Applied AI Brief (20%)</a><a href="../../modules/module-08/Module_8_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-08/Module_8_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-09" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M9: Transformers & Generative AI</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-09/Module_9_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-09/Module_9_Lab_1_Local_Coding_LLM.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 9 – Lab 1: Local Coding LLM &amp; VS Code</a><a href="../../modules/module-09/Module_9_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-09/Module_9_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 3: Embedded & Autonomous Edge AI</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-10" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M10: TinyML & Microcontroller Intelligence (ESP32-S3)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-10/Module_10_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-10/Module_10_Lab_1_ESP32_TinyML.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 10 – Lab 1: ESP32-S3 Vibration TinyML</a><a href="../../modules/module-10/Module_10_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-10/Module_10_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-11" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M11: Edge Gateways, Accelerated Vision & LAN VLMs</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-11/Module_11_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-11/Module_11_Lab_1_RPi5_Gateway.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Lab 1: RPi 5 Diagnostics Gateway</a><a href="../../modules/module-11/Module_11_Lab_2_Jetson_GPIO.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Lab 2: Jetson Nano QC &amp; GPIO</a><a href="../../modules/module-11/Module_11_Lab_3_Edge_Vision_LAN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 11 – Lab 3: Edge Vision LAN (Moondream)</a><a href="../../modules/module-11/Module_11_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a><a href="../../modules/module-11/Module_11_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <details open class="group rounded-xl border border-transparent bg-slate-50/90 dark:bg-slate-800/40 border-slate-200 dark:border-slate-800">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-12" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-primary dark:text-amber-400 truncate">M12: Autonomous Drones & Rovers (BlueOS & MAVLink)</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-12/Module_12_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a>
+<a href="../../modules/module-12/Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 1: ArduPilot SITL Waypoints</a>
+<a href="../../modules/module-12/Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate bg-primary text-white font-semibold shadow-sm">Module 12 – Lab 2: Pi 5 Gesture Docker</a>
+<a href="../../modules/module-12/Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Module 12 – Lab 3: BlueOS &amp; MAVLink PID</a>
+<a href="../../modules/module-12/Module_12_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+<a href="../../modules/module-12/Module_12_Quiz.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Interactive Quiz</a>
+            </div>
+        </details>
+        <div class="pt-2.5 pb-1 px-2 text-[10px] font-extrabold uppercase tracking-wider text-secondary">Unit 4: End-to-End AI Capstone Project</div>
+        <details class="group rounded-xl border border-transparent ">
+            <summary class="flex items-center justify-between gap-2 px-2.5 py-2 rounded-xl cursor-pointer list-none hover:bg-slate-100 dark:hover:bg-slate-800/70 transition-colors select-none">
+                <div class="flex items-center gap-2 min-w-0">
+                    <span data-sidebar-done="module-13" class="w-2 h-2 rounded-full bg-slate-300 dark:bg-slate-600 flex-shrink-0"></span>
+                    <span class="text-xs font-bold text-slate-700 dark:text-slate-200 truncate">M13: End-to-End AI Capstone &amp; Defence</span>
+                </div>
+                <svg class="w-3.5 h-3.5 text-slate-400 flex-shrink-0 transition-transform group-open:rotate-90" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9 5l7 7-7 7"/></svg>
+            </summary>
+            <div class="pl-4 pr-1.5 pb-2 pt-0.5 space-y-0.5">
+                <a href="../../modules/module-13/Module_13_Student_Notes.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Student Notes</a><a href="../../modules/module-13/Module_13_Project_IDS.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track A: Cybersecurity (IDS)</a><a href="../../modules/module-13/Module_13_Project_CNN.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track B: Computer Vision</a><a href="../../modules/module-13/Module_13_Project_NLP.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track C1: Language (NLP)</a><a href="../../modules/module-13/Module_13_Project_Recommender.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track C2: Recommender</a><a href="../../modules/module-13/Module_13_Project_Forecasting.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track D: Industrial &amp; PdM</a><a href="../../modules/module-13/Module_13_Project_Edge_AI.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track E: Embedded &amp; Edge AI</a><a href="../../modules/module-13/Module_13_Project_Robotics.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Track F: Autonomous Robotics</a><a href="../../modules/module-13/Module_13_Edge_Deployment_Guide.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Deployment Guide (All Tracks)</a><a href="../../modules/module-13/Module_13_Slides.html" class="block px-2.5 py-1.5 rounded-lg text-xs transition-colors no-underline truncate text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 hover:text-primary dark:hover:text-sky-400">Lecture Slides ↗</a>
+            </div>
+        </details>
+        <div class="pt-3 mt-3 border-t border-slate-200 dark:border-slate-800 space-y-1 px-1">
+            <div class="text-[10px] font-bold uppercase tracking-wider text-slate-400 px-2 mb-1">Course Hubs</div>
+            <a href="../../assessments.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">2027 Assessments (25/25/50)</a>
+            <a href="../../maths-refresher.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Maths for AI Refresher</a>
+            <a href="../../course-structure.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Course Structure &amp; ELOs</a>
+            <a href="../../glossary.html" class="block px-2.5 py-1.5 rounded-lg text-xs font-medium text-slate-600 dark:text-slate-300 hover:bg-slate-100 dark:hover:bg-slate-800 no-underline">Glossary (36 Terms)</a>
+        </div>
+    </div>
+</aside>
+        <div class="flex-1 min-w-0">
+            <div class="flex flex-wrap items-center justify-between gap-3 mb-4 no-print">
+                <div class="text-xs sm:text-sm text-slate-500 dark:text-slate-400 flex items-center gap-2 flex-wrap">
+                    <button id="open-sidebar-btn" type="button" class="lg:hidden inline-flex items-center gap-1.5 px-2.5 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-primary dark:text-sky-400 border border-slate-200 dark:border-slate-700 cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M4 6h16M4 12h10M4 18h16"/></svg>
+                        <span>Modules</span>
+                    </button>
+                    <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
+                    <span>/</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 3: ArduPilot SITL &amp; pymavlink</span>
+                    <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
+                    <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
+                </div>
+                <div class="flex items-center gap-2">
+                    <button id="mark-done-btn" data-page-id="module-12-Module_12_Lab_3_ArduPilot_SITL_Pymavlink" type="button"></button>
+                    <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
+                        <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
+                        <span>PDF</span>
+                    </button>
+                </div>
+            </div>
+
+            <details id="mobile-toc" class="2xl:hidden mb-5 bg-white dark:bg-slate-900 rounded-xl border border-slate-200 dark:border-slate-800 p-3 no-print">
+                <summary class="text-xs font-bold uppercase tracking-wider text-primary dark:text-sky-400 cursor-pointer select-none">On This Page</summary>
+                <nav id="mobile-toc-list" class="mt-2 space-y-0.5"></nav>
+            </details>
+
+            <div class="flex flex-col 2xl:flex-row gap-6 items-start">
+                <article class="prose lg:prose-lg dark:prose-invert max-w-none flex-1 min-w-0 w-full bg-white dark:bg-slate-900 p-6 sm:p-10 rounded-2xl shadow-sm border border-slate-200 dark:border-slate-800">
+
+<div class="not-prose mb-8 rounded-2xl bg-gradient-to-br from-slate-900 via-primary to-slate-900 text-white p-6 sm:p-8 shadow-lg border border-secondary/30 relative overflow-hidden">
+    <div class="flex flex-col sm:flex-row sm:items-center gap-4">
+        <div class="w-14 h-14 rounded-2xl bg-white/10 border-2 border-secondary/70 flex-shrink-0 flex items-center justify-center p-2 shadow-inner">
+            <img src="../../images/week_12_icon.webp" alt="Module 12 Lab 2" class="no-zoom w-full h-full object-contain grayscale invert mix-blend-screen">
+        </div>
+        <div class="min-w-0 flex-1">
+            <div class="flex flex-wrap items-center gap-2 mb-1.5">
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-secondary/25 text-amber-300 border border-secondary/50">UNIT 3 • MODULE 12 • LAB 2</span>
+                <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">Docker Virtual Pi 5 • MediaPipe • MAVLink 1479</span>
+            </div>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 12 – Lab 2: Virtual Raspberry Pi 5 Hand-Gesture Drone Control</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Package OpenCV, MediaPipe Tasks (<code>VIDEO</code> mode), a 5-state flight FSM, and <code>pymavlink</code> body-frame velocity control (<code>type_mask=1479</code>) inside a Debian Bookworm Docker container flying Mission Planner ArduPilot SITL—with a live Web HUD on <code>localhost:8080</code>.</p>
+        </div>
+    </div>
+    <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
+        <a href="Module_12_Student_Notes.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Student Notes</a><a href="Module_12_Slides.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Slides</a><a href="Module_12_Quiz.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Interactive Quiz</a><a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 1: ArduPilot SITL</a><a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-secondary text-slate-950 font-bold shadow-sm">Lab 2: Pi 5 Gesture Docker</a><a href="Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="px-3 py-1.5 rounded-lg text-xs transition-colors no-underline whitespace-nowrap bg-white/10 hover:bg-white/20 text-white/90 font-medium border border-white/15">Lab 3: BlueOS &amp; PID</a>
+    </div>
+</div>
+
+<div class="not-prose mb-8 p-5 rounded-2xl bg-gradient-to-r from-slate-900 to-primary text-white border border-secondary/40 shadow-md flex flex-col sm:flex-row sm:items-center justify-between gap-4">
+    <div class="flex items-start gap-3">
+        <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
+        <div>
+            <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Verify MAVLink body-frame velocity &amp; Hover Deadzone math in Colab, then build and launch the Debian Bookworm Virtual Pi 5 container locally with Docker Desktop + Mission Planner SITL.</p>
+        </div>
+    </div>
+    <div class="flex flex-wrap gap-2 flex-shrink-0">
+        <a href="Module_12_Lab_2_Pi5_Docker_Gesture_Control.ipynb" download class="px-4 py-2 bg-secondary hover:bg-amber-500 text-slate-950 text-xs sm:text-sm font-bold rounded-xl transition-colors shadow-sm no-underline whitespace-nowrap">Download .ipynb</a>
+        <a href="https://colab.research.google.com/github/Cnshimba/AI_EIARI4A_2027/blob/main/modules/module-12/Module_12_Lab_2_Pi5_Docker_Gesture_Control.ipynb" target="_blank" rel="noopener" class="px-4 py-2 bg-white/10 hover:bg-white/20 text-white text-xs sm:text-sm font-semibold rounded-xl border border-white/20 transition-colors no-underline whitespace-nowrap">Open in Colab ↗</a>
+    </div>
+</div>
+
+<h2>1. Why Containerize a Virtual Raspberry Pi 5?</h2>
+<p>In <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html"><strong>Lab 1</strong></a>, you mastered waypoint autonomy against <strong>ArduPilot SITL</strong>. In real field deployments, your Python computer-vision stack runs on a Linux companion computer (such as a <strong>Raspberry Pi 5</strong> running 64-bit <strong>Debian Bookworm</strong>) inside a reproducible <strong>Docker container</strong>. By packaging your AI gesture controller in a multi-arch <code>python:3.11-slim-bookworm</code> container today, the <em>exact same container image</em> deploys onto a physical Raspberry Pi 5 later by changing only two environment variables (<code>CAMERA_SOURCE</code> and <code>MAVLINK_CONNECT</code>)!</p>
+
+<pre data-no-run="architecture"><code class="language-text">[Windows Laptop]                                      [Docker: pi5-gesture-companion (Debian Bookworm)]
+  Webcam ──► win_host_bridge.py (:8081 /frame.jpg) ──► Zero-Lag HTTP Pull + MediaPipe VIDEO HandLandmarker
+                                                           │
+  Browser ◄── Live Gesture HUD (localhost:8080) ◄──────────┤  5-State FSM + Hover Deadzone + Telemetry
+                                                           │
+  Mission Planner SITL (:5762 ◄─ relay :5765) ◄── pymavlink┘  MAV_FRAME_BODY_OFFSET_NED (type_mask = 1479)</code></pre>
+
+<div class="p-4 my-4 rounded-xl bg-sky-50 dark:bg-sky-950/30 border-l-4 border-sky-500 text-xs sm:text-sm">
+    <strong>Engineering Lesson — Why Pull-on-Demand <code>/frame.jpg</code> Instead of Push MJPEG?</strong><br>
+    On Windows, Docker Desktop cannot mount the laptop webcam as <code>/dev/video0</code>. If a host bridge pushes 30 FPS over TCP while MediaPipe processes at ~12 FPS inside Docker, the OS TCP buffer queues 2–4 seconds of stale frames—making drone control dangerously laggy! Switching to persistent HTTP/1.1 Keep-Alive <strong>on-demand <code>GET /frame.jpg</code></strong> plus MediaPipe <strong><code>RunningMode.VIDEO</code></strong> (tracking the hand ROI instead of re-running full palm detection every frame) cuts camera latency to <strong>&lt; 100 ms</strong>.
+</div>
+
+<h2>2. Part A: Verify MAVLink Body-Frame Velocity &amp; Deadzone Math (Live Pyodide)</h2>
+<p>Unlike simulator-only RC protocols, ArduCopter's <code>SET_POSITION_TARGET_LOCAL_NED</code> with <code>MAV_FRAME_BODY_OFFSET_NED</code> and <strong><code>type_mask = 1479</code></strong> (<code>0b0000010111000111</code>) commands real physical velocities in <strong>m/s</strong> and yaw rate in <strong>rad/s</strong> relative to the drone's nose (remember NED: <strong>negative <code>vz</code> climbs</strong>, <strong>positive <code>vz</code> descends</strong>!). Click <strong>&#9654; Run</strong>:</p>
+
+<pre><code class="language-python">import math
+
+# Exact Lab 2 MAVLink bitmask: Ignore pos(0-2), accel(6-8), yaw(10); USE vx,vy,vz(3-5) + yaw_rate(11)!
+MASK_VEL_YAWRATE = 0b0000010111000111  # 1479
+
+MIN_HORIZ_MPS, MAX_HORIZ_MPS, BASE_HORIZ_GAIN = 2.5, 10.0, 18.0
+MAX_VERT_MPS, BASE_VERT_GAIN = 3.0, 6.0
+MAX_YAW_RADPS, BASE_YAW_GAIN = 0.85, 1.60
+
+def compute_body_velocities(x_pos, y_pos, hand_dist, mode=&quot;drive&quot;):
+    &quot;&quot;&quot;
+    Maps MediaPipe middle-knuckle position (x_pos, y_pos in 0..1) outside the Hover Deadzone
+    (x: 0.35..0.65, y: 0.40..0.75) to ArduPilot MAV_FRAME_BODY_OFFSET_NED velocities:
+      vx_fwd   (+m/s Forward, -m/s Backward)
+      vy_right (+m/s Right,   -m/s Left)
+      vz_down  (+m/s Descend, -m/s Climb!  NED +z points DOWN)
+      yaw_rate (+rad/s Right CW, -rad/s Left CCW)
+    &quot;&quot;&quot;
+    mult = 1.6 if hand_dist &gt; 0.40 else (0.5 if hand_dist &lt; 0.15 else 1.0)
+    vx = vy = vz = yaw_rate = 0.0
+    if mode == &quot;drive&quot;:
+        if x_pos &lt; 0.35:   vy = -min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (0.35 - x_pos) * BASE_HORIZ_GAIN) * mult)
+        elif x_pos &gt; 0.65: vy =  min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (x_pos - 0.65) * BASE_HORIZ_GAIN) * mult)
+        if y_pos &lt; 0.40:   vx =  min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (0.40 - y_pos) * BASE_HORIZ_GAIN) * mult)
+        elif y_pos &gt; 0.75: vx = -min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (y_pos - 0.75) * BASE_HORIZ_GAIN) * mult)
+    elif mode == &quot;alt_yaw&quot;:
+        if y_pos &lt; 0.40:   vz = -min(MAX_VERT_MPS, (0.40 - y_pos) * BASE_VERT_GAIN * mult)  # Negative vz = Climb!
+        elif y_pos &gt; 0.75: vz =  min(MAX_VERT_MPS, (y_pos - 0.75) * BASE_VERT_GAIN * mult)  # Positive vz = Descend!
+        if x_pos &lt; 0.35:   yaw_rate = -min(MAX_YAW_RADPS, (0.35 - x_pos) * BASE_YAW_GAIN * mult)
+        elif x_pos &gt; 0.65: yaw_rate =  min(MAX_YAW_RADPS, (x_pos - 0.65) * BASE_YAW_GAIN * mult)
+    return (round(vx, 2), round(vy, 2), round(vz, 2), round(yaw_rate, 2))
+
+print(f&quot;Body-Frame Velocity + Yaw-Rate type_mask = {MASK_VEL_YAWRATE} (binary: {MASK_VEL_YAWRATE:012b})&quot;)
+print(&quot;Center Deadzone  :&quot;, compute_body_velocities(0.50, 0.55, 0.25, &quot;drive&quot;))
+print(&quot;1-Finger Fwd+Rgt :&quot;, compute_body_velocities(0.82, 0.18, 0.25, &quot;drive&quot;))
+print(&quot;2-Finger Climb   :&quot;, compute_body_velocities(0.50, 0.15, 0.25, &quot;alt_yaw&quot;))
+print(&quot;2-Finger Yaw Left:&quot;, compute_body_velocities(0.15, 0.55, 0.25, &quot;alt_yaw&quot;))</code></pre>
+
+<h2>3. Part B: Single-Hand Gesture Rules &amp; Interactive MAVLink Deadzone Explorer</h2>
+<p>The controller tracks your <strong>4 non-thumb fingertips</strong> using orientation-robust wrist-distance hysteresis (<code>ratio &gt; 1.15</code> = UP; <code>ratio &lt; 1.02</code> &amp; tip below PIP = CURLED) plus temporal hold debouncing (<code>0.5 s</code> Open Palm, <code>0.8 s</code> Closed Fist) so a 1-frame glitch can never trigger an accidental takeoff or landing:</p>
+
+<!-- Visual Gesture Diagrams + Interactive MAVLink Hover Deadzone Explorer -->
+<div class="not-prose my-6 p-4 sm:p-5 rounded-2xl bg-slate-50 dark:bg-slate-900/80 border border-slate-200 dark:border-slate-700 shadow-sm space-y-4">
+    <div class="grid grid-cols-2 lg:grid-cols-4 gap-3">
+        <!-- Open Palm -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Open Palm Takeoff">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#10b981" stroke-width="2.5"/>
+                <path d="M44 102 L22 86" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                <line x1="53" y1="74" x2="50" y2="26" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="68" y1="72" x2="68" y2="18" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="83" y1="73" x2="86" y2="23" stroke="#10b981" stroke-width="8" stroke-linecap="round"/>
+                <line x1="97" y1="78" x2="104" y2="38" stroke="#10b981" stroke-width="7" stroke-linecap="round"/>
+                <circle cx="50" cy="26" r="4" fill="#0f172a"/><circle cx="68" cy="18" r="4" fill="#0f172a"/>
+                <circle cx="86" cy="23" r="4" fill="#0f172a"/><circle cx="104" cy="38" r="4" fill="#0f172a"/>
+                <path d="M126 112 L126 60 M119 68 L126 58 L133 68" fill="none" stroke="#10b981" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#10b981">4 UP: TAKEOFF</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Open Palm (Hold 0.5 s)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">GUIDED Arm + 10 m Takeoff / Resume</div>
+        </div>
+        <!-- Closed Fist -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Closed Fist Land">
+                <rect x="44" y="64" width="62" height="58" rx="18" fill="none" stroke="#ef4444" stroke-width="2.5"/>
+                <rect x="47" y="64" width="13" height="22" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="61" y="61" width="14" height="24" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="76" y="63" width="13" height="23" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <rect x="90" y="67" width="13" height="20" rx="6" fill="#ef4444" opacity="0.25" stroke="#ef4444" stroke-width="1.8"/>
+                <line x1="46" y1="92" x2="72" y2="88" stroke="#94a3b8" stroke-width="6" stroke-linecap="round" opacity="0.6"/>
+                <path d="M126 58 L126 110 M119 102 L126 112 L133 102" fill="none" stroke="#ef4444" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#ef4444">0 UP: LAND</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">Closed Fist (Hold 0.8 s)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Brake (0,0,0,0) &amp; MAV_CMD_NAV_LAND</div>
+        </div>
+        <!-- 1 Finger Drive -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="One Finger Drive">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#0284c7" stroke-width="2.5"/>
+                <line x1="54" y1="74" x2="54" y2="20" stroke="#0284c7" stroke-width="9" stroke-linecap="round"/>
+                <circle cx="54" cy="20" r="4" fill="#0f172a"/>
+                <rect x="64" y="72" width="13" height="20" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="78" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="91" y="77" width="12" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
+                <path d="M124 62 L124 98 M112 80 L136 80" stroke="#0284c7" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="124,56 120,64 128,64" fill="#0284c7"/><polygon points="124,104 120,96 128,96" fill="#0284c7"/>
+                <polygon points="106,80 114,76 114,84" fill="#0284c7"/><polygon points="142,80 134,76 134,84" fill="#0284c7"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#0284c7">1 UP: DRIVE</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">1 Finger (Index Only)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Body-frame vx (Fwd/Bk) &amp; vy (L/R)</div>
+        </div>
+        <!-- 2 Fingers Alt/Yaw -->
+        <div class="p-3 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col items-center text-center shadow-sm">
+            <svg viewBox="0 0 150 155" class="w-full max-w-[130px] h-auto" aria-label="Two Fingers Altitude and Yaw">
+                <rect x="44" y="72" width="62" height="54" rx="16" fill="none" stroke="#9333ea" stroke-width="2.5"/>
+                <line x1="54" y1="74" x2="48" y2="22" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
+                <line x1="69" y1="72" x2="75" y2="18" stroke="#9333ea" stroke-width="8.5" stroke-linecap="round"/>
+                <circle cx="48" cy="22" r="4" fill="#0f172a"/><circle cx="75" cy="18" r="4" fill="#0f172a"/>
+                <rect x="80" y="74" width="12" height="19" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <rect x="93" y="77" width="11" height="17" rx="6" fill="#94a3b8" opacity="0.35"/>
+                <circle cx="70" cy="84" r="4.5" fill="#f59e0b"/>
+                <path d="M124 58 L124 102" stroke="#9333ea" stroke-width="2.2" stroke-linecap="round"/>
+                <polygon points="124,52 120,60 128,60" fill="#9333ea"/><polygon points="124,108 120,100 128,100" fill="#9333ea"/>
+                <path d="M112 78 A14 8 0 1 1 136 78" fill="none" stroke="#f59e0b" stroke-width="2"/>
+                <text x="75" y="146" text-anchor="middle" font-size="12" font-weight="700" fill="#9333ea">2 UP: ALT/YAW</text>
+            </svg>
+            <div class="text-xs font-bold text-slate-800 dark:text-slate-100 mt-1">2 Fingers (Index + Mid)</div>
+            <div class="text-[11px] text-slate-500 dark:text-slate-400">Climb/Descend (vz) &amp; Yaw Rate (rad/s)</div>
+        </div>
+    </div>
+
+    <!-- Interactive Deadzone Simulator -->
+    <div class="grid grid-cols-1 lg:grid-cols-12 gap-4 pt-3 border-t border-slate-200 dark:border-slate-700">
+        <div class="lg:col-span-7 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 space-y-2.5">
+            <div class="flex flex-wrap items-center justify-between gap-2">
+                <div class="flex items-center gap-1.5">
+                    <button id="dz-btn-drive" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer">1 Finger: Drive</button>
+                    <button id="dz-btn-alt" type="button" class="px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer">2 Fingers: Alt &amp; Yaw</button>
+                </div>
+                <span id="dz-rc-badge" class="font-mono text-xs font-bold text-primary dark:text-sky-400">NED vel=(0.0, 0.0, 0.0) yaw=0.00</span>
+            </div>
+            <svg id="lab2-deadzone-svg" viewBox="0 0 360 210" class="w-full h-auto rounded-lg border border-slate-300 dark:border-slate-600 bg-slate-900 cursor-crosshair select-none">
+                <rect x="0" y="0" width="360" height="84" fill="#0284c7" opacity="0.16"/>
+                <rect x="0" y="157.5" width="360" height="52.5" fill="#0284c7" opacity="0.16"/>
+                <rect x="0" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
+                <rect x="234" y="0" width="126" height="210" fill="#9333ea" opacity="0.12"/>
+                <rect x="126" y="84" width="108" height="73.5" rx="6" fill="#10b981" opacity="0.2" stroke="#10b981" stroke-width="2" stroke-dasharray="5 3"/>
+                <text x="180" y="116" text-anchor="middle" font-size="12" font-weight="700" fill="#34d399">HOVER</text>
+                <text x="180" y="133" text-anchor="middle" font-size="12" fill="#34d399">DEADZONE</text>
+                <text id="dz-top" x="180" y="24" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">FORWARD (+vx m/s)</text>
+                <text id="dz-bot" x="180" y="191" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">BACKWARD (-vx m/s)</text>
+                <text id="dz-left" x="63" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">LEFT (-vy)</text>
+                <text id="dz-right" x="297" y="124" text-anchor="middle" font-size="12" font-weight="700" fill="#f8fafc">RIGHT (+vy)</text>
+                <circle id="dz-dot" cx="180" cy="120.7" r="7" fill="#f59e0b" stroke="#ffffff" stroke-width="2"/>
+            </svg>
+            <div id="dz-readout" class="text-xs text-slate-600 dark:text-slate-300">Hover or click anywhere in the simulated camera frame to preview live MAVLink <code>type_mask=1479</code> velocities.</div>
+        </div>
+        <div class="lg:col-span-5 p-3.5 rounded-xl bg-white dark:bg-slate-800 border border-slate-200 dark:border-slate-700 flex flex-col justify-between space-y-3">
+            <div>
+                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-amber-400 mb-1.5">What Is the Hover Deadzone For?</div>
+                <ul class="text-xs text-slate-600 dark:text-slate-300 space-y-1.5 pl-4 m-0">
+                    <li><strong>Suppresses Hand Jitter:</strong> Natural hand tremors &amp; landmark noise inside the white box command <code>(0, 0, 0, 0)</code> instead of causing drone drift.</li>
+                    <li><strong>Instant GPS Brake:</strong> Return your knuckle inside the box to halt ArduCopter cleanly in <code>GUIDED</code> hover.</li>
+                    <li><strong>Safe Mode Transitions:</strong> Prevents sudden jumps while switching between 1-finger and 2-finger poses.</li>
+                </ul>
+            </div>
+            <div class="pt-2.5 border-t border-slate-200 dark:border-slate-700">
+                <div class="text-xs font-extrabold uppercase tracking-wider text-primary dark:text-sky-400 mb-1.5">Speed Multiplier (Thumb 4 &harr; Pinky 20)</div>
+                <div class="grid grid-cols-3 gap-1.5 text-center text-[11px]">
+                    <div class="p-2 rounded-lg bg-sky-50 dark:bg-sky-950/40 border border-sky-200 dark:border-sky-800"><div class="font-extrabold text-sky-700 dark:text-sky-300">0.5&times;</div><div>Precision<br/><code>&lt; 0.15</code></div></div>
+                    <div class="p-2 rounded-lg bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800"><div class="font-extrabold text-emerald-700 dark:text-emerald-300">1.0&times;</div><div>Normal<br/><code>0.15–0.40</code></div></div>
+                    <div class="p-2 rounded-lg bg-red-50 dark:bg-red-950/40 border border-red-200 dark:border-red-800"><div class="font-extrabold text-red-700 dark:text-red-300">1.6&times;</div><div>Boost<br/><code>&gt; 0.40</code></div></div>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+<script>
+(function(){
+    var mode = 'drive';
+    var svg = document.getElementById('lab2-deadzone-svg');
+    var dot = document.getElementById('dz-dot');
+    var badge = document.getElementById('dz-rc-badge');
+    var readout = document.getElementById('dz-readout');
+    var bDrive = document.getElementById('dz-btn-drive');
+    var bAlt = document.getElementById('dz-btn-alt');
+    function setMode(m) {
+        mode = m;
+        bDrive.className = m === 'drive' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
+        bAlt.className = m === 'alt_yaw' ? 'px-2.5 py-1 rounded-md text-xs font-bold bg-primary text-white cursor-pointer' : 'px-2.5 py-1 rounded-md text-xs font-bold bg-slate-100 dark:bg-slate-700 text-slate-700 dark:text-slate-200 cursor-pointer';
+        document.getElementById('dz-top').textContent = m === 'drive' ? 'FORWARD (+vx m/s)' : 'CLIMB (-vz m/s)';
+        document.getElementById('dz-bot').textContent = m === 'drive' ? 'BACKWARD (-vx m/s)' : 'DESCEND (+vz m/s)';
+        document.getElementById('dz-left').textContent = m === 'drive' ? 'LEFT (-vy)' : 'YAW LEFT (-rad/s)';
+        document.getElementById('dz-right').textContent = m === 'drive' ? 'RIGHT (+vy)' : 'YAW RIGHT (+rad/s)';
+        calc(0.50, 0.575);
+    }
+    function calc(x, y) {
+        dot.setAttribute('cx', (x * 360).toFixed(1));
+        dot.setAttribute('cy', (y * 210).toFixed(1));
+        var vx = 0, vy = 0, vz = 0, yaw = 0;
+        if (mode === 'drive') {
+            if (x < 0.35) vy = -Math.min(10.0, Math.max(2.5, (0.35 - x) * 18.0));
+            else if (x > 0.65) vy = Math.min(10.0, Math.max(2.5, (x - 0.65) * 18.0));
+            if (y < 0.40) vx = Math.min(10.0, Math.max(2.5, (0.40 - y) * 18.0));
+            else if (y > 0.75) vx = -Math.min(10.0, Math.max(2.5, (y - 0.75) * 18.0));
+        } else {
+            if (y < 0.40) vz = -Math.min(3.0, (0.40 - y) * 6.0);
+            else if (y > 0.75) vz = Math.min(3.0, (y - 0.75) * 6.0);
+            if (x < 0.35) yaw = -Math.min(0.85, (0.35 - x) * 1.60);
+            else if (x > 0.65) yaw = Math.min(0.85, (x - 0.65) * 1.60);
+        }
+        badge.textContent = 'NED vel=(' + vx.toFixed(1) + ', ' + vy.toFixed(1) + ', ' + vz.toFixed(1) + ') yaw=' + yaw.toFixed(2);
+        var acts = [];
+        if (vx > 0) acts.push('Forward ' + vx.toFixed(1) + ' m/s'); else if (vx < 0) acts.push('Back ' + Math.abs(vx).toFixed(1) + ' m/s');
+        if (vy < 0) acts.push('Left ' + Math.abs(vy).toFixed(1) + ' m/s'); else if (vy > 0) acts.push('Right ' + vy.toFixed(1) + ' m/s');
+        if (vz < 0) acts.push('Climb ' + Math.abs(vz).toFixed(1) + ' m/s'); else if (vz > 0) acts.push('Descend ' + vz.toFixed(1) + ' m/s');
+        if (yaw < 0) acts.push('Yaw Left ' + Math.abs(yaw).toFixed(2) + ' rad/s'); else if (yaw > 0) acts.push('Yaw Right ' + yaw.toFixed(2) + ' rad/s');
+        readout.innerHTML = acts.length
+            ? 'Knuckle (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>' + acts.join(' + ') + '</strong>'
+            : 'Inside Hover Deadzone (' + x.toFixed(2) + ', ' + y.toFixed(2) + ') &rarr; <strong>Brake / Hold (0.0, 0.0, 0.0, 0.0)</strong>';
+    }
+    function onPtr(e) {
+        var r = svg.getBoundingClientRect();
+        var cx = e.touches ? e.touches[0].clientX : e.clientX;
+        var cy = e.touches ? e.touches[0].clientY : e.clientY;
+        calc(Math.max(0, Math.min(1, (cx - r.left) / r.width)), Math.max(0, Math.min(1, (cy - r.top) / r.height)));
+    }
+    if (svg) {
+        svg.addEventListener('mousemove', onPtr);
+        svg.addEventListener('click', onPtr);
+        svg.addEventListener('touchmove', function(e){ e.preventDefault(); onPtr(e); }, { passive: false });
+        bDrive.addEventListener('click', function(){ setMode('drive'); });
+        bAlt.addEventListener('click', function(){ setMode('alt_yaw'); });
+    }
+})();
+</script>
+
+<h2>4. Part C: Building &amp; Launching the Virtual Pi 5 Docker Stack</h2>
+<p>Create a folder called <code>pi5_container/</code> and download Google's official MediaPipe hand model into it:</p>
+<pre><code class="language-bash">curl -L -o pi5_container/hand_landmarker.task https://storage.googleapis.com/mediapipe-models/hand_landmarker/hand_landmarker/float16/latest/hand_landmarker.task</code></pre>
+
+<h3>4.1 Multi-Arch Debian Bookworm <code>Dockerfile</code></h3>
+<pre><code class="language-dockerfile"># Multi-arch Dockerfile matching 64-bit Raspberry Pi OS Bookworm!
+# Runs natively on Windows Docker Desktop (linux/amd64 -&gt; 25-30 FPS MediaPipe)
+# AND builds/deploys identically on a physical Raspberry Pi 5 (linux/arm64)!
+FROM python:3.11-slim-bookworm
+
+ENV PYTHONDONTWRITEBYTECODE=1 \
+    PYTHONUNBUFFERED=1 \
+    DEBIAN_FRONTEND=noninteractive
+
+# System libraries required by OpenCV &amp; MediaPipe Tasks on Debian Bookworm
+RUN apt-get update &amp;&amp; apt-get install -y --no-install-recommends \
+        libglib2.0-0 \
+        libgl1 \
+        libgles2 \
+        libegl1 \
+        libgomp1 \
+        ca-certificates \
+    &amp;&amp; rm -rf /var/lib/apt/lists/*
+
+WORKDIR /app
+
+RUN pip install --no-cache-dir \
+    &quot;pymavlink&gt;=2.4.41&quot; \
+    &quot;opencv-python-headless&gt;=4.10.0&quot; \
+    &quot;mediapipe&gt;=0.10.14&quot; \
+    &quot;numpy&gt;=1.26.0,&lt;2.3.0&quot;
+
+COPY hand_landmarker.task /app/hand_landmarker.task
+COPY pi5_gesture_companion.py /app/pi5_gesture_companion.py
+
+EXPOSE 8080
+
+CMD [&quot;python&quot;, &quot;-u&quot;, &quot;/app/pi5_gesture_companion.py&quot;]</code></pre>
+
+<h3>4.2 <code>docker-compose.yml</code> (Laptop SITL &amp; Physical Pi 5 Ready)</h3>
+<pre><code class="language-yaml">services:
+  pi5-gesture-companion:
+    build:
+      context: .
+      dockerfile: Dockerfile
+    image: eiari4a/pi5-gesture-companion:latest
+    container_name: pi5-gesture-companion
+    # Uncomment the next line ONLY when cross-building / verifying strict ARM64 Pi 5 emulation:
+    # platform: linux/arm64
+    ports:
+      - &quot;8080:8080&quot;
+    extra_hosts:
+      - &quot;host.docker.internal:host-gateway&quot;
+    environment:
+      # Windows Docker -&gt; reads webcam &amp; SITL via win_host_bridge.py:
+      CAMERA_SOURCE: &quot;http://host.docker.internal:8081/frame.jpg&quot;
+      MAVLINK_CONNECT: &quot;tcp:host.docker.internal:5765&quot;
+      MAVLINK_BAUD: &quot;921600&quot;
+      TAKEOFF_ALT_M: &quot;10.0&quot;
+      HUD_PORT: &quot;8080&quot;
+      # ------------------------------------------------------------------
+      # REAL RASPBERRY PI 5 DEPLOYMENT (swap only these 2 env vars + devices):
+      #   CAMERA_SOURCE: &quot;0&quot;
+      #   MAVLINK_CONNECT: &quot;/dev/ttyAMA0&quot;   # or &quot;udp:127.0.0.1:14550&quot; (BlueOS)
+      #   devices:
+      #     - &quot;/dev/video0:/dev/video0&quot;
+      #     - &quot;/dev/ttyAMA0:/dev/ttyAMA0&quot;
+      # ------------------------------------------------------------------
+    restart: unless-stopped</code></pre>
+
+<h3>4.3 Windows Webcam &amp; MAVLink Relay (<code>win_host_bridge.py</code>)</h3>
+<p>Run this tiny host helper in your Lab 1 virtual environment (<code>python win_host_bridge.py</code>) while Mission Planner SITL is active. It exposes zero-lag <code>/frame.jpg</code> frames on port <code>8081</code> and relays MAVLink port <code>5765 &harr; 127.0.0.1:5762</code> into Docker. <em>(Not needed on a physical Raspberry Pi 5!)</em></p>
+<details class="my-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 p-4">
+    <summary class="cursor-pointer font-bold text-sm text-primary dark:text-sky-400">Show complete <code>win_host_bridge.py</code> (Windows Host Helper)</summary>
+    <pre data-no-run="hardware" class="mt-3"><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;
+Windows Host Bridge for the Virtual Raspberry Pi 5 Docker Container
+===================================================================
+Why this exists on Windows:
+  Docker Desktop on Windows runs Linux containers inside a WSL2 VM that cannot
+  mount the Windows laptop webcam (/dev/video0) directly and may need a clean
+  LAN-bound bridge into localhost-only Mission Planner SITL sockets.
+
+This tiny host helper provides two local bridges:
+  1. Webcam MJPEG Stream : http://0.0.0.0:8081/video   (read by Pi 5 container via host.docker.internal:8081)
+  2. MAVLink TCP Relay   : 0.0.0.0:5765 &lt;-&gt; 127.0.0.1:5762 (bridges container &lt;-&gt; Mission Planner SITL)
+
+On a real Raspberry Pi 5 later, you do NOT need this file at all — the container
+reads /dev/video0 and /dev/ttyAMA0 (or BlueOS) directly!
+&quot;&quot;&quot;
+
+import argparse
+import socket
+import threading
+import time
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+import cv2
+
+
+class SharedCamera:
+    def __init__(self, cam_index=0, width=480, height=360, jpeg_quality=68):
+        self.cam_index = cam_index
+        self.width = width
+        self.height = height
+        self.jpeg_quality = jpeg_quality
+        self._lock = threading.Lock()
+        self._latest_jpg = None
+        self._frame_id = 0
+        self._running = True
+
+        # CAP_DSHOW opens Windows laptop webcams faster and more reliably
+        self.cap = cv2.VideoCapture(cam_index, cv2.CAP_DSHOW)
+        if not self.cap.isOpened():
+            self.cap = cv2.VideoCapture(cam_index)
+        if not self.cap.isOpened():
+            raise RuntimeError(f&quot;Could not open Windows webcam index {cam_index}!&quot;)
+
+        self.cap.set(cv2.CAP_PROP_FRAME_WIDTH, 640)
+        self.cap.set(cv2.CAP_PROP_FRAME_HEIGHT, 480)
+        self.cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+        print(f&quot;[CAM-BRIDGE] Opened Windows webcam #{cam_index} -&gt; serving {width}x{height} zero-lag frames&quot;)
+        threading.Thread(target=self._capture_loop, daemon=True).start()
+
+    def _capture_loop(self):
+        params = [int(cv2.IMWRITE_JPEG_QUALITY), self.jpeg_quality]
+        while self._running:
+            ok, frame = self.cap.read()
+            if not ok:
+                time.sleep(0.02)
+                continue
+            if frame.shape[1] != self.width or frame.shape[0] != self.height:
+                frame = cv2.resize(frame, (self.width, self.height))
+            ok_enc, buf = cv2.imencode(&quot;.jpg&quot;, frame, params)
+            if ok_enc:
+                with self._lock:
+                    self._latest_jpg = buf.tobytes()
+                    self._frame_id += 1
+            time.sleep(0.025)  # Cap capture at ~30-35 Hz max without saturating CPU
+
+    def get_frame(self):
+        with self._lock:
+            return self._latest_jpg, self._frame_id
+
+    def close(self):
+        self._running = False
+        try:
+            self.cap.release()
+        except Exception:
+            pass
+
+
+def make_handler(camera: SharedCamera):
+    class MJPEGHandler(BaseHTTPRequestHandler):
+        protocol_version = &quot;HTTP/1.1&quot;
+
+        def log_message(self, fmt, *args):
+            return  # Keep terminal clean
+
+        def do_GET(self):
+            if self.path == &quot;/health&quot;:
+                jpg, fid = camera.get_frame()
+                body = f&#x27;{{&quot;status&quot;:&quot;ok&quot;,&quot;frame_id&quot;:{fid},&quot;has_frame&quot;:{str(jpg is not None).lower()}}}&#x27;.encode()
+                self.send_response(200)
+                self.send_header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+                self.send_header(&quot;Content-Length&quot;, str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+
+            if self.path.startswith(&quot;/frame.jpg&quot;):
+                jpg, fid = camera.get_frame()
+                if jpg is None:
+                    self.send_response(503)
+                    self.send_header(&quot;Content-Length&quot;, &quot;0&quot;)
+                    self.end_headers()
+                    return
+                self.send_response(200)
+                self.send_header(&quot;Content-Type&quot;, &quot;image/jpeg&quot;)
+                self.send_header(&quot;Cache-Control&quot;, &quot;no-store&quot;)
+                self.send_header(&quot;X-Frame-Id&quot;, str(fid))
+                self.send_header(&quot;Content-Length&quot;, str(len(jpg)))
+                self.end_headers()
+                self.wfile.write(jpg)
+                return
+
+            if self.path != &quot;/video&quot;:
+                self.send_response(404)
+                self.end_headers()
+                return
+
+            self.send_response(200)
+            self.send_header(&quot;Age&quot;, &quot;0&quot;)
+            self.send_header(&quot;Cache-Control&quot;, &quot;no-cache, private&quot;)
+            self.send_header(&quot;Pragma&quot;, &quot;no-cache&quot;)
+            self.send_header(&quot;Content-Type&quot;, &quot;multipart/x-mixed-replace; boundary=frame&quot;)
+            self.end_headers()
+            last_id = -1
+            try:
+                while True:
+                    jpg, fid = camera.get_frame()
+                    if jpg is None or fid == last_id:
+                        time.sleep(0.01)
+                        continue
+                    last_id = fid
+                    self.wfile.write(
+                        b&quot;--frame\r\nContent-Type: image/jpeg\r\nContent-Length: &quot;
+                        + str(len(jpg)).encode()
+                        + b&quot;\r\n\r\n&quot;
+                        + jpg
+                        + b&quot;\r\n&quot;
+                    )
+            except (BrokenPipeError, ConnectionResetError, OSError):
+                pass
+
+    return MJPEGHandler
+
+
+def start_mavlink_tcp_relay(listen_port, target_host, target_port):
+    &quot;&quot;&quot;Bidirectional TCP relay: Docker container (:5765) &lt;-&gt; Mission Planner SITL (127.0.0.1:5762).&quot;&quot;&quot;
+    def pipe(src, dst):
+        try:
+            while True:
+                data = src.recv(4096)
+                if not data:
+                    break
+                dst.sendall(data)
+        except OSError:
+            pass
+        finally:
+            try:
+                dst.shutdown(socket.SHUT_WR)
+            except OSError:
+                pass
+
+    def handle_client(client_sock, addr):
+        print(f&quot;[MAV-RELAY] Container connected from {addr} -&gt; connecting to {target_host}:{target_port} ...&quot;)
+        try:
+            upstream = socket.create_connection((target_host, target_port), timeout=5.0)
+            upstream.settimeout(None)
+        except OSError as exc:
+            print(f&quot;[MAV-RELAY WARN] Could not reach Mission Planner SITL at {target_host}:{target_port}: {exc}&quot;)
+            client_sock.close()
+            return
+        t1 = threading.Thread(target=pipe, args=(client_sock, upstream), daemon=True)
+        t2 = threading.Thread(target=pipe, args=(upstream, client_sock), daemon=True)
+        t1.start()
+        t2.start()
+        t1.join()
+        t2.join()
+        client_sock.close()
+        upstream.close()
+        print(f&quot;[MAV-RELAY] Session closed for {addr}&quot;)
+
+    def accept_loop():
+        srv = socket.socket(socket.AF_INET, socket.SOCK_STREAM)
+        srv.setsockopt(socket.SOL_SOCKET, socket.SO_REUSEADDR, 1)
+        srv.bind((&quot;0.0.0.0&quot;, listen_port))
+        srv.listen(5)
+        print(f&quot;[MAV-RELAY] Listening on 0.0.0.0:{listen_port} -&gt; Mission Planner SITL {target_host}:{target_port}&quot;)
+        while True:
+            client_sock, addr = srv.accept()
+            threading.Thread(target=handle_client, args=(client_sock, addr), daemon=True).start()
+
+    threading.Thread(target=accept_loop, daemon=True).start()
+
+
+def main():
+    parser = argparse.ArgumentParser(description=&quot;Windows Webcam + MAVLink TCP Bridge for Pi 5 Docker Container&quot;)
+    parser.add_argument(&quot;--cam&quot;, type=int, default=0, help=&quot;Windows webcam index (default: 0)&quot;)
+    parser.add_argument(&quot;--http-port&quot;, type=int, default=8081, help=&quot;MJPEG stream HTTP port (default: 8081)&quot;)
+    parser.add_argument(&quot;--relay-port&quot;, type=int, default=5765, help=&quot;MAVLink relay listen port (default: 5765)&quot;)
+    parser.add_argument(&quot;--sitl-port&quot;, type=int, default=5762, help=&quot;Mission Planner SITL TCP port (default: 5762)&quot;)
+    args = parser.parse_args()
+
+    cam = SharedCamera(cam_index=args.cam)
+    start_mavlink_tcp_relay(args.relay_port, &quot;127.0.0.1&quot;, args.sitl_port)
+
+    server = ThreadingHTTPServer((&quot;0.0.0.0&quot;, args.http_port), make_handler(cam))
+    print(f&quot;[CAM-BRIDGE] Serving MJPEG stream at http://0.0.0.0:{args.http_port}/video  (Ctrl+C to stop)&quot;)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print(&quot;\n[BRIDGE] Shutting down...&quot;)
+    finally:
+        server.server_close()
+        cam.close()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+</details>
+
+<h3>4.4 Virtual Pi 5 Companion Controller (<code>pi5_gesture_companion.py</code>)</h3>
+<p>Save as <code>pi5_container/pi5_gesture_companion.py</code>, launch <strong>Mission Planner &rarr; Simulation &rarr; Multirotor &rarr; Stable</strong>, start <code>python win_host_bridge.py</code>, run <code>docker compose up --build</code> inside <code>pi5_container/</code>, and open <strong><code>http://localhost:8080</code></strong> side-by-side with Mission Planner!</p>
+<details class="my-4 rounded-xl border border-slate-200 dark:border-slate-700 bg-slate-50/70 dark:bg-slate-900/50 p-4" open>
+    <summary class="cursor-pointer font-bold text-sm text-primary dark:text-sky-400">Complete <code>pi5_gesture_companion.py</code> (Runs inside Docker &amp; Real Pi 5)</summary>
+    <pre data-no-run="hardware" class="mt-3"><code class="language-python">#!/usr/bin/env python3
+&quot;&quot;&quot;
+Module 12 – Virtual Raspberry Pi 5 Companion Container (Gesture -&gt; MAVLink)
+===========================================================================
+Runs inside a Debian Bookworm Docker container (emulating Raspberry Pi 5 OS)
+and deploys UNCHANGED onto a physical Raspberry Pi 5!
+
+Architecture:
+  - Input Video  : CAMERA_SOURCE env var
+                   * Windows Docker: http://host.docker.internal:8081/video (from win_host_bridge.py)
+                   * Physical Pi 5 : 0 (local USB/CSI camera /dev/video0) or BlueOS RTSP/MJPEG URL
+  - Vision &amp; FSM : MediaPipe Tasks HandLandmarker + wrist-distance hysteresis + 5-state FSM
+  - MAVLink Link : pymavlink Companion (SysID=250) -&gt; SET_POSITION_TARGET_LOCAL_NED
+                   in MAV_FRAME_BODY_OFFSET_NED with exact Lab 2 bitmask 1479 (vx, vy, vz, yaw_rate)
+  - Web HUD      : BlueOS-style live dashboard at http://localhost:8080
+&quot;&quot;&quot;
+
+import http.client
+import json
+import math
+import os
+import platform
+import socket
+import threading
+import time
+import urllib.parse
+from http.server import BaseHTTPRequestHandler, ThreadingHTTPServer
+
+import cv2
+import mediapipe as mp
+import numpy as np
+from mediapipe.tasks import python as mp_python
+from mediapipe.tasks.python import vision as mp_vision
+from pymavlink import mavutil
+
+# ==============================================================================
+# CONFIGURATION (Environment variables make Laptop Docker &lt;-&gt; Real Pi 5 seamless)
+# ==============================================================================
+CAMERA_SOURCE = os.environ.get(&quot;CAMERA_SOURCE&quot;, &quot;http://host.docker.internal:8081/frame.jpg&quot;)
+MAVLINK_CONNECT = os.environ.get(&quot;MAVLINK_CONNECT&quot;, &quot;tcp:host.docker.internal:5765&quot;)
+MAVLINK_BAUD = int(os.environ.get(&quot;MAVLINK_BAUD&quot;, &quot;921600&quot;))
+TAKEOFF_ALT_M = float(os.environ.get(&quot;TAKEOFF_ALT_M&quot;, &quot;10.0&quot;))
+HUD_PORT = int(os.environ.get(&quot;HUD_PORT&quot;, &quot;8080&quot;))
+MODEL_PATH = os.path.join(os.path.dirname(os.path.abspath(__file__)), &quot;hand_landmarker.task&quot;)
+
+# Exact Lab 2 MAVLink bitmask: Ignore pos(0-2), accel(6-8), yaw(10); USE vx,vy,vz(3-5) + yaw_rate(11)!
+MASK_VEL_YAWRATE = 0b0000010111000111  # 1479
+
+COPTER_MODES = {0: &quot;STABILIZE&quot;, 3: &quot;AUTO&quot;, 4: &quot;GUIDED&quot;, 5: &quot;LOITER&quot;, 6: &quot;RTL&quot;, 9: &quot;LAND&quot;}
+
+# Gesture debouncing &amp; speed limits (calibrated for live ArduCopter flight!)
+FIST_HOLD_SEC = 0.80
+PALM_HOLD_SEC = 0.50
+HAND_LOST_LOCK_SEC = 3.50   # Instant hover brake on frame 1; lock into HOLD_SAFE after 3.5s
+MIN_HORIZ_MPS = 2.5         # Immediate noticeable speed outside deadzone on MP satellite map!
+MAX_HORIZ_MPS = 10.0        # Clamped max horizontal speed (m/s)
+BASE_HORIZ_GAIN = 18.0      # Responsive proportional ramp from 2.5 m/s up to 10 m/s
+MAX_VERT_MPS = 3.0          # Clamped max climb/descent speed (m/s)
+BASE_VERT_GAIN = 6.0
+MAX_YAW_RADPS = 0.85        # Clamped max yaw rate (~49 deg/s)
+BASE_YAW_GAIN = 1.60
+
+
+# ==============================================================================
+# ZERO-LAG ON-DEMAND HTTP FRAME / LOCAL CAMERA READER
+# ==============================================================================
+class CameraReader:
+    &quot;&quot;&quot;
+    Pulls the LATEST frame on demand via persistent HTTP/1.1 Keep-Alive (/frame.jpg)
+    so TCP buffers NEVER queue stale frames (zero latency!), or opens /dev/videoX on real Pi 5.
+    &quot;&quot;&quot;
+
+    def __init__(self, source):
+        self.source = str(source).strip()
+        self.is_http = self.source.startswith((&quot;http://&quot;, &quot;https://&quot;))
+        self._conn = None
+        self._parsed = urllib.parse.urlparse(self.source) if self.is_http else None
+        self._cap = None
+        self._local_lock = threading.Lock()
+        self._local_frame = None
+        self._local_ok = False
+        if not self.is_http:
+            threading.Thread(target=self._cv_loop, daemon=True).start()
+
+    def _cv_loop(self):
+        dev = int(self.source) if self.source.isdigit() else self.source
+        while True:
+            cap = cv2.VideoCapture(dev)
+            if not cap.isOpened():
+                with self._local_lock:
+                    self._local_ok = False
+                time.sleep(2.0)
+                continue
+            cap.set(cv2.CAP_PROP_BUFFERSIZE, 1)
+            print(f&quot;[CAM] Opened local camera device {dev}&quot;)
+            while cap.isOpened():
+                ok, img = cap.read()
+                if not ok:
+                    break
+                with self._local_lock:
+                    self._local_frame = img
+                    self._local_ok = True
+            cap.release()
+            with self._local_lock:
+                self._local_ok = False
+            time.sleep(1.0)
+
+    def get_frame(self):
+        if not self.is_http:
+            with self._local_lock:
+                if self._local_frame is None:
+                    return None, False
+                return self._local_frame.copy(), self._local_ok
+
+        # Persistent Keep-Alive HTTP GET /frame.jpg -&gt; guaranteed newest frame, zero queue lag!
+        path = self._parsed.path or &quot;/frame.jpg&quot;
+        if path == &quot;/video&quot;:
+            path = &quot;/frame.jpg&quot;
+        try:
+            if self._conn is None:
+                host = self._parsed.hostname or &quot;host.docker.internal&quot;
+                port = self._parsed.port or 8081
+                self._conn = http.client.HTTPConnection(host, port, timeout=3.0)
+            self._conn.request(&quot;GET&quot;, path, headers={&quot;Connection&quot;: &quot;keep-alive&quot;})
+            resp = self._conn.getresponse()
+            data = resp.read()
+            if resp.status == 200 and data:
+                img = cv2.imdecode(np.frombuffer(data, dtype=np.uint8), cv2.IMREAD_COLOR)
+                if img is not None:
+                    return img, True
+            return None, False
+        except Exception:
+            try:
+                if self._conn is not None:
+                    self._conn.close()
+            except Exception:
+                pass
+            self._conn = None
+            return None, False
+
+
+# ==============================================================================
+# LAYER 2 + 3: ARDUPILOT PYMAVLINK VELOCITY COMPANION BACKEND
+# ==============================================================================
+class Pi5MavlinkController:
+    &quot;&quot;&quot;Connects to ArduPilot (SITL or real Cube/Pixhawk), tracks telemetry, and sends body-frame velocities.&quot;&quot;&quot;
+
+    def __init__(self, connect_str, baud=921600):
+        self.connect_str = connect_str
+        self.baud = baud
+        self._lock = threading.Lock()
+        self.mav = None
+        self.connected = False
+        self.mode = &quot;DISCONNECTED&quot;
+        self.armed = False
+        self.pos_ned = (0.0, 0.0, 0.0)
+        self.last_ap_msg = &quot;&quot;
+        self.last_hb_ts = 0.0
+        self._last_cmd_ts = 0.0
+        self._was_moving = False
+        threading.Thread(target=self._telemetry_loop, daemon=True).start()
+
+    def _connect(self):
+        print(f&quot;[MAVLINK] Connecting to &#x27;{self.connect_str}&#x27; (Companion SysID=250) ...&quot;)
+        if self.connect_str.startswith((&quot;tcp:&quot;, &quot;udp:&quot;, &quot;udpin:&quot;, &quot;udpout:&quot;)):
+            m = mavutil.mavlink_connection(self.connect_str, source_system=250)
+        else:
+            m = mavutil.mavlink_connection(self.connect_str, baud=self.baud, source_system=250)
+
+        deadline = time.time() + 10.0
+        while time.time() &lt; deadline:
+            hb = m.recv_match(type=&quot;HEARTBEAT&quot;, blocking=True, timeout=1.0)
+            if hb and hb.type != mavutil.mavlink.MAV_TYPE_GCS:
+                m.target_system = hb.get_srcSystem()
+                m.target_component = hb.get_srcComponent()
+                break
+        else:
+            try:
+                m.close()
+            except Exception:
+                pass
+            raise TimeoutError(&quot;No autopilot HEARTBEAT within 10s&quot;)
+
+        # Request 10 Hz Local NED position updates
+        for msg_id, hz in ((mavutil.mavlink.MAVLINK_MSG_ID_LOCAL_POSITION_NED, 10),
+                           (mavutil.mavlink.MAVLINK_MSG_ID_GLOBAL_POSITION_INT, 5)):
+            m.mav.command_long_send(
+                m.target_system, m.target_component,
+                mavutil.mavlink.MAV_CMD_SET_MESSAGE_INTERVAL,
+                0, msg_id, int(1e6 / hz), 0, 0, 0, 0, 0
+            )
+        print(f&quot;[MAVLINK] Connected to autopilot (sys={m.target_system}, comp={m.target_component})&quot;)
+        return m
+
+    def _telemetry_loop(self):
+        while True:
+            try:
+                m = self._connect()
+                with self._lock:
+                    self.mav = m
+                    self.connected = True
+                    self.last_hb_ts = time.time()
+
+                last_tx_hb = 0.0
+                while True:
+                    now_loop = time.time()
+                    # Send 1 Hz Companion Computer HEARTBEAT (official ArduPilot best practice!)
+                    if now_loop - last_tx_hb &gt;= 1.0:
+                        try:
+                            m.mav.heartbeat_send(
+                                mavutil.mavlink.MAV_TYPE_ONBOARD_CONTROLLER,
+                                mavutil.mavlink.MAV_AUTOPILOT_INVALID,
+                                0, 0, 0
+                            )
+                        except Exception:
+                            pass
+                        last_tx_hb = now_loop
+
+                    msg = m.recv_match(
+                        type=[&quot;HEARTBEAT&quot;, &quot;LOCAL_POSITION_NED&quot;, &quot;STATUSTEXT&quot;],
+                        blocking=True, timeout=0.5
+                    )
+                    if msg is None:
+                        if time.time() - self.last_hb_ts &gt; 12.0:
+                            raise ConnectionError(&quot;Autopilot telemetry lost (&gt;12s)&quot;)
+                        continue
+                    mtype = msg.get_type()
+                    if mtype == &quot;HEARTBEAT&quot;:
+                        if msg.get_srcSystem() == m.target_system and msg.type != mavutil.mavlink.MAV_TYPE_GCS:
+                            mode_name = COPTER_MODES.get(msg.custom_mode, f&quot;MODE_{msg.custom_mode}&quot;)
+                            armed = bool(msg.base_mode &amp; mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
+                            with self._lock:
+                                self.mode = mode_name
+                                self.armed = armed
+                                self.last_hb_ts = time.time()
+                    elif mtype == &quot;LOCAL_POSITION_NED&quot;:
+                        with self._lock:
+                            self.pos_ned = (float(msg.x), float(msg.y), float(msg.z))
+                            self.last_hb_ts = time.time()
+                    elif mtype == &quot;STATUSTEXT&quot;:
+                        txt = getattr(msg, &quot;text&quot;, &quot;&quot;)
+                        if txt:
+                            print(f&quot;   [AP MSG] {txt}&quot;)
+                            with self._lock:
+                                self.last_ap_msg = txt
+            except Exception as exc:
+                print(f&quot;[MAVLINK] Link offline ({exc}) — retrying in 2s...&quot;)
+                with self._lock:
+                    if self.mav is not None:
+                        try:
+                            self.mav.close()
+                        except Exception:
+                            pass
+                    self.mav = None
+                    self.connected = False
+                    self.mode = &quot;DISCONNECTED&quot;
+                    self.armed = False
+                time.sleep(2.0)
+
+    def snapshot(self):
+        with self._lock:
+            return {
+                &quot;connected&quot;: self.connected,
+                &quot;mode&quot;: self.mode,
+                &quot;armed&quot;: self.armed,
+                &quot;north&quot;: round(self.pos_ned[0], 2),
+                &quot;east&quot;: round(self.pos_ned[1], 2),
+                &quot;alt&quot;: round(-self.pos_ned[2], 2),
+                &quot;last_ap_msg&quot;: self.last_ap_msg,
+            }
+
+    def arm_and_takeoff(self, target_alt_m):
+        with self._lock:
+            m = self.mav
+        if m is None:
+            raise RuntimeError(&quot;MAVLink not connected&quot;)
+
+        # 1. Switch to GUIDED (custom mode 4)
+        m.mav.command_long_send(
+            m.target_system, m.target_component,
+            mavutil.mavlink.MAV_CMD_DO_SET_MODE,
+            0, mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, 4, 0, 0, 0, 0, 0
+        )
+        deadline = time.time() + 5.0
+        while time.time() &lt; deadline:
+            if self.snapshot()[&quot;mode&quot;] == &quot;GUIDED&quot;:
+                break
+            time.sleep(0.1)
+        else:
+            raise RuntimeError(&quot;Failed to enter GUIDED mode&quot;)
+
+        # 2. Arm motors
+        m.mav.command_long_send(
+            m.target_system, m.target_component,
+            mavutil.mavlink.MAV_CMD_COMPONENT_ARM_DISARM,
+            0, 1, 0, 0, 0, 0, 0, 0
+        )
+        deadline = time.time() + 10.0
+        while time.time() &lt; deadline:
+            if self.snapshot()[&quot;armed&quot;]:
+                break
+            time.sleep(0.1)
+        else:
+            raise RuntimeError(&quot;Arming timed out (check PreArm alerts)&quot;)
+
+        # 3. Takeoff
+        m.mav.command_long_send(
+            m.target_system, m.target_component,
+            mavutil.mavlink.MAV_CMD_NAV_TAKEOFF,
+            0, 0, 0, 0, 0, 0, 0, float(target_alt_m)
+        )
+        deadline = time.time() + 30.0
+        while time.time() &lt; deadline:
+            s = self.snapshot()
+            if s[&quot;mode&quot;] != &quot;GUIDED&quot;:
+                raise RuntimeError(f&quot;Pilot override ({s[&#x27;mode&#x27;]}) during takeoff&quot;)
+            if s[&quot;alt&quot;] &gt;= target_alt_m - 0.8:
+                return
+            time.sleep(0.2)
+        raise TimeoutError(&quot;Takeoff altitude timeout&quot;)
+
+    def send_body_velocity(self, vx_fwd, vy_right, vz_down, yaw_rate_rad, min_interval=0.10):
+        &quot;&quot;&quot;
+        Send body-frame velocity + yaw rate via SET_POSITION_TARGET_LOCAL_NED (type_mask = 1479).
+        Uses MAV_FRAME_BODY_OFFSET_NED (frame 9):
+          vx &gt; 0 Forward, vy &gt; 0 Right, vz &gt; 0 Down (vz &lt; 0 Climb!), yaw_rate &gt; 0 Turn Right (CW).
+        &quot;&quot;&quot;
+        now = time.time()
+        is_zero = (abs(vx_fwd) &lt; 1e-3 and abs(vy_right) &lt; 1e-3 and abs(vz_down) &lt; 1e-3 and abs(yaw_rate_rad) &lt; 1e-3)
+        effective_interval = 0.0 if (is_zero and self._was_moving) else min_interval
+        if now - self._last_cmd_ts &lt; effective_interval:
+            return
+        with self._lock:
+            m = self.mav
+            ok_guided = self.connected and self.mode == &quot;GUIDED&quot; and self.armed
+        if not ok_guided or m is None:
+            return
+        try:
+            m.mav.set_position_target_local_ned_send(
+                0, m.target_system, m.target_component,
+                mavutil.mavlink.MAV_FRAME_BODY_OFFSET_NED,
+                MASK_VEL_YAWRATE,
+                0.0, 0.0, 0.0,
+                float(vx_fwd), float(vy_right), float(vz_down),
+                0.0, 0.0, 0.0,
+                0.0, float(yaw_rate_rad)
+            )
+            self._last_cmd_ts = now
+            self._was_moving = not is_zero
+        except Exception as exc:
+            print(f&quot;[MAVLINK CMD ERR] {exc}&quot;)
+
+    def land_and_wait(self, use_rtl=False):
+        with self._lock:
+            m = self.mav
+        if m is None:
+            return
+        cmd = mavutil.mavlink.MAV_CMD_NAV_RETURN_TO_LAUNCH if use_rtl else mavutil.mavlink.MAV_CMD_NAV_LAND
+        m.mav.command_long_send(m.target_system, m.target_component, cmd, 0, 0, 0, 0, 0, 0, 0, 0)
+        deadline = time.time() + 90.0
+        while time.time() &lt; deadline:
+            s = self.snapshot()
+            if not s[&quot;armed&quot;]:
+                return
+            if s[&quot;mode&quot;] not in (&quot;LAND&quot;, &quot;RTL&quot;, &quot;GUIDED&quot;):
+                print(f&quot;[SAFETY] Pilot switched to {s[&#x27;mode&#x27;]} during landing — yielding!&quot;)
+                return
+            time.sleep(0.3)
+
+
+# ==============================================================================
+# LAYER 1: GESTURE RECOGNITION &amp; 5-STATE FLIGHT CONTROLLER
+# ==============================================================================
+def finger_state(lm, tip_idx, pip_idx):
+    wrist, tip, pip = lm[0], lm[tip_idx], lm[pip_idx]
+    ratio = math.hypot(tip.x - wrist.x, tip.y - wrist.y) / (math.hypot(pip.x - wrist.x, pip.y - wrist.y) + 1e-6)
+    if ratio &gt; 1.15:
+        return &quot;UP&quot;
+    if ratio &lt; 1.02 and tip.y &gt; pip.y:
+        return &quot;CURLED&quot;
+    return &quot;MID&quot;
+
+
+class GestureCompanionApp:
+    def __init__(self):
+        self.cam = CameraReader(CAMERA_SOURCE)
+        self.drone = Pi5MavlinkController(MAVLINK_CONNECT, baud=MAVLINK_BAUD)
+        self._state_lock = threading.Lock()
+        self.flight_state = &quot;GROUNDED&quot;
+        self.hud_action = &quot;WAITING FOR CAMERA &amp; MAVLINK...&quot;
+        self.last_vel = (0.0, 0.0, 0.0, 0.0)
+        self.fps = 0.0
+
+        self._jpg_lock = threading.Lock()
+        self._latest_hud_jpg = None
+        self._hud_fid = 0
+
+        base_options = mp_python.BaseOptions(model_asset_path=MODEL_PATH)
+        # RunningMode.VIDEO tracks the hand ROI across frames instead of re-running full palm detection every frame (2-3x faster!)
+        options = mp_vision.HandLandmarkerOptions(
+            base_options=base_options,
+            running_mode=mp_vision.RunningMode.VIDEO,
+            num_hands=1,
+            min_hand_detection_confidence=0.45,
+            min_hand_presence_confidence=0.45,
+            min_tracking_confidence=0.45,
+        )
+        self.detector = mp_vision.HandLandmarker.create_from_options(options)
+        threading.Thread(target=self._vision_loop, daemon=True).start()
+
+    def get_state(self):
+        with self._state_lock:
+            return self.flight_state
+
+    def set_state(self, st):
+        with self._state_lock:
+            self.flight_state = st
+
+    def _run_async(self, fn, target_state, fallback_state):
+        def worker():
+            try:
+                fn()
+                self.set_state(target_state)
+                print(f&quot;[FSM] Transition confirmed -&gt; {target_state}&quot;)
+            except Exception as exc:
+                print(f&quot;[FSM ERROR] {exc} -&gt; {fallback_state}&quot;)
+                self.set_state(fallback_state)
+        threading.Thread(target=worker, daemon=True).start()
+
+    def trigger_emergency_land(self, use_rtl=False):
+        st = self.get_state()
+        if st in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;, &quot;TAKING_OFF&quot;, &quot;PILOT_OVERRIDE&quot;):
+            self.set_state(&quot;LANDING&quot;)
+            self.drone.send_body_velocity(0, 0, 0, 0, min_interval=0.0)
+            self._run_async(lambda: self.drone.land_and_wait(use_rtl=use_rtl), &quot;GROUNDED&quot;, &quot;HOLD_SAFE&quot;)
+
+    def telemetry_json(self):
+        snap = self.drone.snapshot()
+        snap.update({
+            &quot;fsm_state&quot;: self.get_state(),
+            &quot;hud_action&quot;: self.hud_action,
+            &quot;vx_fwd&quot;: round(self.last_vel[0], 2),
+            &quot;vy_right&quot;: round(self.last_vel[1], 2),
+            &quot;vz_down&quot;: round(self.last_vel[2], 2),
+            &quot;yaw_rate&quot;: round(self.last_vel[3], 2),
+            &quot;fps&quot;: round(self.fps, 1),
+            &quot;container_os&quot;: f&quot;{platform.system()} {platform.machine()} (Debian Bookworm)&quot;,
+            &quot;mavlink_endpoint&quot;: MAVLINK_CONNECT,
+        })
+        return snap
+
+    def get_hud_jpg(self):
+        with self._jpg_lock:
+            return self._latest_hud_jpg, self._hud_fid
+
+    def _make_placeholder(self, msg):
+        img = np.zeros((480, 640, 3), dtype=np.uint8)
+        img[:] = (24, 28, 38)
+        cv2.putText(img, &quot;VIRTUAL PI 5 CONTAINER (DEBIAN BOOKWORM)&quot;, (32, 180),
+                    cv2.FONT_HERSHEY_SIMPLEX, 0.7, (56, 189, 248), 2)
+        cv2.putText(img, msg, (32, 230), cv2.FONT_HERSHEY_SIMPLEX, 0.62, (250, 204, 21), 2)
+        cv2.putText(img, f&quot;Camera : {CAMERA_SOURCE}&quot;, (32, 285), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (203, 213, 225), 1)
+        cv2.putText(img, f&quot;MAVLink: {MAVLINK_CONNECT}&quot;, (32, 315), cv2.FONT_HERSHEY_SIMPLEX, 0.5, (203, 213, 225), 1)
+        return img
+
+    def _publish_hud(self, img):
+        ok, buf = cv2.imencode(&quot;.jpg&quot;, img, [int(cv2.IMWRITE_JPEG_QUALITY), 68])
+        if ok:
+            with self._jpg_lock:
+                self._latest_hud_jpg = buf.tobytes()
+                self._hud_fid += 1
+
+    def _vision_loop(self):
+        last_hand_seen = time.time()
+        fist_hold_start = None
+        palm_hold_start = None
+        frame_count = 0
+        fps_t0 = time.time()
+        last_ts_ms = 0
+
+        while True:
+            image, cam_ok = self.cam.get_frame()
+            if image is None or not cam_ok:
+                self.hud_action = &quot;WAITING FOR WINDOWS CAMERA BRIDGE (:8081)...&quot;
+                self._publish_hud(self._make_placeholder(&quot;Waiting for webcam stream from win_host_bridge.py...&quot;))
+                time.sleep(0.1)
+                continue
+
+            image = cv2.flip(image, 1)
+            h, w, _ = image.shape
+            dz_start, dz_end = (int(0.35 * w), int(0.40 * h)), (int(0.65 * w), int(0.75 * h))
+            cv2.rectangle(image, dz_start, dz_end, (255, 255, 255), 2)
+            cv2.putText(image, &quot;HOVER DEADZONE&quot;, (dz_start[0], dz_start[1] - 8),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.5, (255, 255, 255), 1)
+
+            snap = self.drone.snapshot()
+            st = self.get_state()
+            now = time.time()
+
+            # Autopilot Safety Synchronization (respect Mission Planner mode switches!)
+            if snap[&quot;connected&quot;]:
+                if st in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;) and snap[&quot;mode&quot;] != &quot;GUIDED&quot;:
+                    self.set_state(&quot;PILOT_OVERRIDE&quot;)
+                    st = &quot;PILOT_OVERRIDE&quot;
+                    print(f&quot;[SAFETY OVERRIDE] Mission Planner switched to {snap[&#x27;mode&#x27;]} -&gt; autonomy paused!&quot;)
+                elif st == &quot;PILOT_OVERRIDE&quot; and snap[&quot;mode&quot;] == &quot;GUIDED&quot; and snap[&quot;armed&quot;]:
+                    self.set_state(&quot;HOLD_SAFE&quot;)
+                    st = &quot;HOLD_SAFE&quot;
+                    print(&quot;[SAFETY] Returned to GUIDED -&gt; HOLD_SAFE (hold Open Palm 0.5s to resume)&quot;)
+                elif st in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;, &quot;PILOT_OVERRIDE&quot;) and (not snap[&quot;armed&quot;]) and snap[&quot;alt&quot;] &lt; 0.8:
+                    self.set_state(&quot;GROUNDED&quot;)
+                    st = &quot;GROUNDED&quot;
+
+            # Fast 256x192 VIDEO-mode tracking (normalized 0..1 landmarks draw crisply on 480x360 HUD!)
+            small_rgb = cv2.cvtColor(cv2.resize(image, (256, 192)), cv2.COLOR_BGR2RGB)
+            mp_image = mp.Image(image_format=mp.ImageFormat.SRGB, data=small_rgb)
+            ts_ms = max(last_ts_ms + 1, int(time.monotonic() * 1000))
+            last_ts_ms = ts_ms
+            result = self.detector.detect_for_video(mp_image, ts_ms)
+            vx = vy = vz = yaw_rate = 0.0
+            hud_action = &quot;IDLE&quot;
+
+            if not snap[&quot;connected&quot;]:
+                hud_action = &quot;MAVLINK OFFLINE — START MISSION PLANNER SITL&quot;
+            elif st == &quot;PILOT_OVERRIDE&quot;:
+                hud_action = f&quot;PILOT OVERRIDE ({snap[&#x27;mode&#x27;]}) — AUTONOMY PAUSED&quot;
+            elif st in (&quot;TAKING_OFF&quot;, &quot;LANDING&quot;):
+                hud_action = f&quot;{st} ... (Alt={snap[&#x27;alt&#x27;]:.1f}m, Mode={snap[&#x27;mode&#x27;]})&quot;
+            elif result.hand_landmarks:
+                last_hand_seen = now
+                lm = result.hand_landmarks[0]
+                for pt in lm:
+                    cv2.circle(image, (int(pt.x * w), int(pt.y * h)), 4, (0, 255, 0), -1)
+                cv2.circle(image, (int(lm[9].x * w), int(lm[9].y * h)), 7, (0, 180, 255), -1)
+
+                f_idx = finger_state(lm, 8, 6)
+                f_mid = finger_state(lm, 12, 10)
+                f_rng = finger_state(lm, 16, 14)
+                f_pnk = finger_state(lm, 20, 18)
+
+                is_open_palm = (f_idx == &quot;UP&quot; and f_mid == &quot;UP&quot; and f_rng == &quot;UP&quot; and f_pnk == &quot;UP&quot;)
+                is_strict_fist = (f_idx == &quot;CURLED&quot; and f_mid == &quot;CURLED&quot; and f_rng == &quot;CURLED&quot; and f_pnk == &quot;CURLED&quot;)
+                is_drive_or_alt = (f_idx == &quot;UP&quot; and f_rng != &quot;UP&quot; and f_pnk != &quot;UP&quot;)
+
+                if is_open_palm:
+                    fist_hold_start = None
+                    if st in (&quot;GROUNDED&quot;, &quot;HOLD_SAFE&quot;):
+                        if palm_hold_start is None:
+                            palm_hold_start = now
+                        held = now - palm_hold_start
+                        pct = min(100, int((held / PALM_HOLD_SEC) * 100))
+                        hud_action = f&quot;HOLD PALM TO {&#x27;TAKE OFF&#x27; if st == &#x27;GROUNDED&#x27; else &#x27;RESUME&#x27;} ({pct}%)&quot;
+                        cv2.rectangle(image, (20, 96), (220, 114), (255, 255, 255), 1)
+                        cv2.rectangle(image, (22, 98), (22 + int(1.96 * pct), 112), (0, 230, 118), -1)
+                        if held &gt;= PALM_HOLD_SEC:
+                            palm_hold_start = None
+                            if st == &quot;GROUNDED&quot;:
+                                self.set_state(&quot;TAKING_OFF&quot;)
+                                self._run_async(
+                                    lambda: self.drone.arm_and_takeoff(TAKEOFF_ALT_M),
+                                    &quot;FLYING&quot;, &quot;GROUNDED&quot;
+                                )
+                            else:
+                                self.set_state(&quot;FLYING&quot;)
+                                print(&quot;[FSM] Recovery confirmed: HOLD_SAFE -&gt; FLYING&quot;)
+                    elif st == &quot;FLYING&quot;:
+                        hud_action = &quot;PALM HOVER (BRAKE 0,0,0,0)&quot;
+                        self.drone.send_body_velocity(0, 0, 0, 0)
+
+                elif is_strict_fist:
+                    palm_hold_start = None
+                    if st in (&quot;FLYING&quot;, &quot;HOLD_SAFE&quot;):
+                        if fist_hold_start is None:
+                            fist_hold_start = now
+                        held = now - fist_hold_start
+                        pct = min(100, int((held / FIST_HOLD_SEC) * 100))
+                        hud_action = f&quot;HOLD FIST TO LAND ({pct}%)&quot;
+                        self.drone.send_body_velocity(0, 0, 0, 0)
+                        cv2.rectangle(image, (20, 96), (220, 114), (255, 255, 255), 1)
+                        cv2.rectangle(image, (22, 98), (22 + int(1.96 * pct), 112), (0, 0, 255), -1)
+                        if held &gt;= FIST_HOLD_SEC:
+                            fist_hold_start = None
+                            self.set_state(&quot;LANDING&quot;)
+                            self.drone.send_body_velocity(0, 0, 0, 0, min_interval=0.0)
+                            self._run_async(lambda: self.drone.land_and_wait(use_rtl=False), &quot;GROUNDED&quot;, &quot;HOLD_SAFE&quot;)
+                    else:
+                        hud_action = &quot;GROUNDED (OPEN PALM 0.5s TO TAKE OFF)&quot;
+
+                elif st == &quot;FLYING&quot; and is_drive_or_alt:
+                    fist_hold_start = None
+                    palm_hold_start = None
+                    mode = &quot;alt_yaw&quot; if f_mid == &quot;UP&quot; else &quot;drive&quot;
+                    hand_dist = math.hypot(lm[4].x - lm[20].x, lm[4].y - lm[20].y)
+                    if hand_dist &gt; 0.40:
+                        mult, sp_lbl = 1.6, &quot;BOOST&quot;
+                    elif hand_dist &lt; 0.15:
+                        mult, sp_lbl = 0.5, &quot;PRECISION&quot;
+                    else:
+                        mult, sp_lbl = 1.0, &quot;NORMAL&quot;
+
+                    x_pos, y_pos = lm[9].x, lm[9].y
+                    if mode == &quot;drive&quot;:
+                        if x_pos &lt; 0.35:
+                            vy = -min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (0.35 - x_pos) * BASE_HORIZ_GAIN) * mult)
+                        elif x_pos &gt; 0.65:
+                            vy = min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (x_pos - 0.65) * BASE_HORIZ_GAIN) * mult)
+                        if y_pos &lt; 0.40:
+                            vx = min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (0.40 - y_pos) * BASE_HORIZ_GAIN) * mult)
+                        elif y_pos &gt; 0.75:
+                            vx = -min(MAX_HORIZ_MPS, max(MIN_HORIZ_MPS, (y_pos - 0.75) * BASE_HORIZ_GAIN) * mult)
+                        hud_action = f&quot;DRIVE [{sp_lbl}] Fwd={vx:+.1f} Right={vy:+.1f} m/s&quot;
+                        # Draw clear cyan velocity vector arrow from deadzone center so movement is obvious!
+                        cx, cy = int(0.50 * w), int(0.575 * h)
+                        cv2.arrowedLine(image, (cx, cy), (cx + int(vy * 14), cy - int(vx * 14)), (255, 255, 0), 3, tipLength=0.25)
+                    else:
+                        # NED Vertical: Hand UP -&gt; climb -&gt; NEGATIVE vz! Hand DOWN -&gt; descend -&gt; POSITIVE vz!
+                        if y_pos &lt; 0.40:
+                            vz = -min(MAX_VERT_MPS, (0.40 - y_pos) * BASE_VERT_GAIN * mult)
+                        elif y_pos &gt; 0.75:
+                            vz = min(MAX_VERT_MPS, (y_pos - 0.75) * BASE_VERT_GAIN * mult)
+                        if x_pos &lt; 0.35:
+                            yaw_rate = -min(MAX_YAW_RADPS, (0.35 - x_pos) * BASE_YAW_GAIN * mult)
+                        elif x_pos &gt; 0.65:
+                            yaw_rate = min(MAX_YAW_RADPS, (x_pos - 0.65) * BASE_YAW_GAIN * mult)
+                        hud_action = f&quot;ALT/YAW [{sp_lbl}] Climb={-vz:+.1f}m/s Yaw={yaw_rate:+.2f}rad/s&quot;
+                    self.drone.send_body_velocity(vx, vy, vz, yaw_rate)
+
+                else:
+                    fist_hold_start = None
+                    palm_hold_start = None
+                    if st == &quot;HOLD_SAFE&quot;:
+                        hud_action = &quot;LOCKED: HOLD OPEN PALM (0.5s) TO RESUME&quot;
+                        self.drone.send_body_velocity(0, 0, 0, 0)
+                    elif st == &quot;FLYING&quot;:
+                        hud_action = &quot;NEUTRAL HOVER (0,0,0,0)&quot;
+                        self.drone.send_body_velocity(0, 0, 0, 0)
+                    else:
+                        hud_action = &quot;GROUNDED (HOLD OPEN PALM 0.5s TO TAKE OFF)&quot;
+            else:
+                fist_hold_start = None
+                palm_hold_start = None
+                lost_for = now - last_hand_seen
+                if st == &quot;FLYING&quot; and lost_for &gt; HAND_LOST_LOCK_SEC:
+                    self.set_state(&quot;HOLD_SAFE&quot;)
+                    st = &quot;HOLD_SAFE&quot;
+                    print(f&quot;[SAFETY] Hand lost &gt;{HAND_LOST_LOCK_SEC:.1f}s -&gt; HOLD_SAFE&quot;)
+                if st == &quot;HOLD_SAFE&quot;:
+                    hud_action = &quot;LOCKED: HOLD OPEN PALM (0.5s) TO RESUME&quot;
+                    self.drone.send_body_velocity(0, 0, 0, 0)
+                elif st == &quot;FLYING&quot;:
+                    rem = max(0.0, HAND_LOST_LOCK_SEC - lost_for)
+                    hud_action = f&quot;NO HAND -&gt; HOVER (LOCK IN {rem:.1f}s)&quot;
+                    self.drone.send_body_velocity(0, 0, 0, 0)
+                else:
+                    hud_action = &quot;SHOW OPEN PALM (0.5s) TO TAKE OFF&quot;
+
+            self.hud_action = hud_action
+            self.last_vel = (vx, vy, vz, yaw_rate)
+
+            # Draw Telemetry Overlay on Frame
+            st_now = self.get_state()
+            st_col = (0, 0, 255) if st_now in (&quot;HOLD_SAFE&quot;, &quot;PILOT_OVERRIDE&quot;) else (0, 255, 0)
+            cv2.rectangle(image, (0, 0), (w, 88), (15, 23, 42), -1)
+            cv2.putText(image, f&quot;PI5 CONTAINER | STATE: {st_now}&quot;, (16, 32),
+                        cv2.FONT_HERSHEY_SIMPLEX, 0.72, st_col, 2)
+            cv2.putText(image, hud_action, (16, 62), cv2.FONT_HERSHEY_SIMPLEX, 0.58, (0, 255, 255), 2)
+            cv2.putText(
+                image,
+                f&quot;AP:{snap[&#x27;mode&#x27;]}  Alt:{snap[&#x27;alt&#x27;]:.1f}m  NED:({snap[&#x27;north&#x27;]:.1f},{snap[&#x27;east&#x27;]:.1f})  FPS:{self.fps:.0f}&quot;,
+                (16, h - 14), cv2.FONT_HERSHEY_SIMPLEX, 0.52, (226, 232, 240), 1
+            )
+            self._publish_hud(image)
+
+            frame_count += 1
+            if now - fps_t0 &gt;= 1.0:
+                self.fps = frame_count / (now - fps_t0)
+                frame_count = 0
+                fps_t0 = now
+
+
+# ==============================================================================
+# BLUEOS-STYLE WEB DASHBOARD (http://localhost:8080)
+# ==============================================================================
+DASHBOARD_HTML = &quot;&quot;&quot;&lt;!DOCTYPE html&gt;
+&lt;html lang=&quot;en&quot;&gt;
+&lt;head&gt;
+&lt;meta charset=&quot;utf-8&quot;&gt;
+&lt;title&gt;Virtual Pi 5 Gesture Companion — ArduPilot SITL&lt;/title&gt;
+&lt;style&gt;
+  body { margin:0; font-family:system-ui,-apple-system,sans-serif; background:#0f172a; color:#e2e8f0; }
+  .wrap { max-width:1100px; margin:0 auto; padding:18px; }
+  .hdr { display:flex; flex-wrap:wrap; justify-content:space-between; align-items:center; gap:12px; border-bottom:1px solid #334155; padding-bottom:12px; margin-bottom:16px; }
+  .badge { padding:4px 10px; border-radius:999px; font-size:12px; font-weight:700; background:#1e293b; border:1px solid #38bdf8; color:#38bdf8; }
+  .grid { display:grid; grid-template-columns:1.6fr 1fr; gap:18px; align-items:start; }
+  @media(max-width:850px){ .grid { grid-template-columns:1fr; } }
+  .card { background:#1e293b; border:1px solid #334155; border-radius:14px; padding:14px; }
+  .video { width:100%; border-radius:10px; display:block; background:#020617; }
+  .kv { display:flex; justify-content:space-between; padding:7px 0; border-bottom:1px solid #334155; font-size:13px; }
+  .kv:last-child { border-bottom:none; }
+  .k { color:#94a3b8; } .v { font-family:ui-monospace,monospace; font-weight:700; }
+  .btns { display:flex; gap:10px; margin-top:12px; }
+  button { flex:1; padding:10px; border:none; border-radius:10px; font-weight:700; cursor:pointer; font-size:13px; }
+  .btn-land { background:#f59e0b; color:#0f172a; }
+  .btn-rtl  { background:#ef4444; color:#fff; }
+  .gestures { display:grid; grid-template-columns:repeat(4,1fr); gap:10px; margin-top:16px; font-size:12px; }
+  @media(max-width:700px){ .gestures { grid-template-columns:1fr 1fr; } }
+  .gcard { background:#0f172a; border:1px solid #334155; border-radius:10px; padding:10px; }
+  .gcard b { color:#38bdf8; display:block; margin-bottom:4px; }
+&lt;/style&gt;
+&lt;/head&gt;
+&lt;body&gt;
+&lt;div class=&quot;wrap&quot;&gt;
+  &lt;div class=&quot;hdr&quot;&gt;
+    &lt;div&gt;
+      &lt;h2 style=&quot;margin:0;font-size:20px;&quot;&gt;Virtual Raspberry Pi 5 Companion &amp;bull; Gesture &amp;rarr; MAVLink&lt;/h2&gt;
+      &lt;div style=&quot;font-size:12px;color:#94a3b8;margin-top:3px;&quot;&gt;Dockerized Debian Bookworm &amp;bull; MediaPipe HandLandmarker &amp;bull; ArduPilot &lt;code&gt;type_mask=1479&lt;/code&gt; (&lt;code&gt;BODY_OFFSET_NED&lt;/code&gt;)&lt;/div&gt;
+    &lt;/div&gt;
+    &lt;span class=&quot;badge&quot; id=&quot;os-badge&quot;&gt;Loading...&lt;/span&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;grid&quot;&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;img class=&quot;video&quot; src=&quot;/stream&quot; alt=&quot;Live Gesture HUD&quot;&gt;
+    &lt;/div&gt;
+    &lt;div class=&quot;card&quot;&gt;
+      &lt;div style=&quot;font-weight:800;font-size:13px;color:#facc15;text-transform:uppercase;margin-bottom:8px;&quot;&gt;Live MAVLink Telemetry&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;FSM State&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;fsm&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;MAVLink Link&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;link&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Autopilot Mode&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;mode&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Armed&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;armed&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Altitude (AGL)&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;alt&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Local NED (N, E)&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;ned&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Cmd (vx, vy, vz)&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;vel&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Cmd Yaw Rate&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;yaw&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;kv&quot;&gt;&lt;span class=&quot;k&quot;&gt;Vision FPS&lt;/span&gt;&lt;span class=&quot;v&quot; id=&quot;fps&quot;&gt;-&lt;/span&gt;&lt;/div&gt;
+      &lt;div class=&quot;btns&quot;&gt;
+        &lt;button class=&quot;btn-land&quot; onclick=&quot;fetch(&#x27;/api/land&#x27;,{method:&#x27;POST&#x27;})&quot;&gt;Emergency LAND&lt;/button&gt;
+        &lt;button class=&quot;btn-rtl&quot;  onclick=&quot;fetch(&#x27;/api/rtl&#x27;,{method:&#x27;POST&#x27;})&quot;&gt;Emergency RTL&lt;/button&gt;
+      &lt;/div&gt;
+    &lt;/div&gt;
+  &lt;/div&gt;
+  &lt;div class=&quot;gestures&quot;&gt;
+    &lt;div class=&quot;gcard&quot;&gt;&lt;b&gt;Open Palm (0.5 s)&lt;/b&gt;Arm &amp;amp; Takeoff to 10 m, or unlock from HOLD_SAFE.&lt;/div&gt;
+    &lt;div class=&quot;gcard&quot;&gt;&lt;b&gt;1 Finger (Index)&lt;/b&gt;Drive Fwd/Back (vx) &amp;amp; Left/Right (vy) outside white box.&lt;/div&gt;
+    &lt;div class=&quot;gcard&quot;&gt;&lt;b&gt;2 Fingers (Peace)&lt;/b&gt;Climb/Descend (vz) &amp;amp; Rotate Yaw Left/Right outside box.&lt;/div&gt;
+    &lt;div class=&quot;gcard&quot;&gt;&lt;b&gt;Closed Fist (0.8 s)&lt;/b&gt;Safe MAV_CMD_NAV_LAND &amp;amp; disarm. Switch MP to LOITER to override!&lt;/div&gt;
+  &lt;/div&gt;
+&lt;/div&gt;
+&lt;script&gt;
+async function poll(){
+  try{
+    const r = await fetch(&#x27;/telemetry&#x27;);
+    const d = await r.json();
+    document.getElementById(&#x27;os-badge&#x27;).textContent = d.container_os;
+    document.getElementById(&#x27;fsm&#x27;).textContent = d.fsm_state;
+    document.getElementById(&#x27;link&#x27;).textContent = d.connected ? &#x27;CONNECTED&#x27; : &#x27;OFFLINE&#x27;;
+    document.getElementById(&#x27;link&#x27;).style.color = d.connected ? &#x27;#4ade80&#x27; : &#x27;#f87171&#x27;;
+    document.getElementById(&#x27;mode&#x27;).textContent = d.mode;
+    document.getElementById(&#x27;armed&#x27;).textContent = d.armed ? &#x27;ARMED&#x27; : &#x27;DISARMED&#x27;;
+    document.getElementById(&#x27;alt&#x27;).textContent = d.alt.toFixed(1) + &#x27; m&#x27;;
+    document.getElementById(&#x27;ned&#x27;).textContent = &#x27;(&#x27; + d.north.toFixed(1) + &#x27;, &#x27; + d.east.toFixed(1) + &#x27;) m&#x27;;
+    document.getElementById(&#x27;vel&#x27;).textContent = &#x27;(&#x27; + d.vx_fwd.toFixed(1) + &#x27;, &#x27; + d.vy_right.toFixed(1) + &#x27;, &#x27; + d.vz_down.toFixed(1) + &#x27;) m/s&#x27;;
+    document.getElementById(&#x27;yaw&#x27;).textContent = d.yaw_rate.toFixed(2) + &#x27; rad/s&#x27;;
+    document.getElementById(&#x27;fps&#x27;).textContent = d.fps.toFixed(1) + &#x27; FPS&#x27;;
+  }catch(e){}
+}
+setInterval(poll, 250);
+poll();
+&lt;/script&gt;
+&lt;/body&gt;
+&lt;/html&gt;
+&quot;&quot;&quot;.encode(&quot;utf-8&quot;)
+
+
+def make_web_handler(app: GestureCompanionApp):
+    class Handler(BaseHTTPRequestHandler):
+        def log_message(self, fmt, *args):
+            return
+
+        def do_GET(self):
+            if self.path == &quot;/&quot; or self.path == &quot;/index.html&quot;:
+                self.send_response(200)
+                self.send_header(&quot;Content-Type&quot;, &quot;text/html; charset=utf-8&quot;)
+                self.send_header(&quot;Content-Length&quot;, str(len(DASHBOARD_HTML)))
+                self.end_headers()
+                self.wfile.write(DASHBOARD_HTML)
+                return
+
+            if self.path == &quot;/telemetry&quot;:
+                body = json.dumps(app.telemetry_json()).encode(&quot;utf-8&quot;)
+                self.send_response(200)
+                self.send_header(&quot;Content-Type&quot;, &quot;application/json&quot;)
+                self.send_header(&quot;Cache-Control&quot;, &quot;no-cache&quot;)
+                self.send_header(&quot;Content-Length&quot;, str(len(body)))
+                self.end_headers()
+                self.wfile.write(body)
+                return
+
+            if self.path == &quot;/stream&quot;:
+                try:
+                    self.connection.setsockopt(socket.IPPROTO_TCP, socket.TCP_NODELAY, 1)
+                except Exception:
+                    pass
+                self.send_response(200)
+                self.send_header(&quot;Age&quot;, &quot;0&quot;)
+                self.send_header(&quot;Cache-Control&quot;, &quot;no-cache, private&quot;)
+                self.send_header(&quot;Content-Type&quot;, &quot;multipart/x-mixed-replace; boundary=frame&quot;)
+                self.end_headers()
+                last_fid = -1
+                try:
+                    while True:
+                        jpg, fid = app.get_hud_jpg()
+                        if jpg is None or fid == last_fid:
+                            time.sleep(0.02)
+                            continue
+                        last_fid = fid
+                        self.wfile.write(
+                            b&quot;--frame\r\nContent-Type: image/jpeg\r\nContent-Length: &quot;
+                            + str(len(jpg)).encode()
+                            + b&quot;\r\n\r\n&quot;
+                            + jpg
+                            + b&quot;\r\n&quot;
+                        )
+                except (BrokenPipeError, ConnectionResetError, OSError):
+                    pass
+                return
+
+            self.send_response(404)
+            self.end_headers()
+
+        def do_POST(self):
+            if self.path == &quot;/api/land&quot;:
+                app.trigger_emergency_land(use_rtl=False)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b&#x27;{&quot;ok&quot;:true,&quot;action&quot;:&quot;LAND&quot;}&#x27;)
+                return
+            if self.path == &quot;/api/rtl&quot;:
+                app.trigger_emergency_land(use_rtl=True)
+                self.send_response(200)
+                self.end_headers()
+                self.wfile.write(b&#x27;{&quot;ok&quot;:true,&quot;action&quot;:&quot;RTL&quot;}&#x27;)
+                return
+            self.send_response(404)
+            self.end_headers()
+
+    return Handler
+
+
+def main():
+    print(f&quot;[PI5-CONTAINER] Starting Virtual Pi 5 Gesture Companion on {platform.system()} {platform.machine()}&quot;)
+    print(f&quot;[PI5-CONTAINER] CAMERA_SOURCE   = {CAMERA_SOURCE}&quot;)
+    print(f&quot;[PI5-CONTAINER] MAVLINK_CONNECT = {MAVLINK_CONNECT}&quot;)
+    app = GestureCompanionApp()
+    server = ThreadingHTTPServer((&quot;0.0.0.0&quot;, HUD_PORT), make_web_handler(app))
+    print(f&quot;[PI5-CONTAINER] Live Web HUD ready at http://localhost:{HUD_PORT}&quot;)
+    try:
+        server.serve_forever()
+    except KeyboardInterrupt:
+        print(&quot;\n[PI5-CONTAINER] Shutting down...&quot;)
+    finally:
+        server.server_close()
+
+
+if __name__ == &quot;__main__&quot;:
+    main()</code></pre>
+</details>
+
+<h2>5. Lab Deliverables</h2>
+<ol>
+    <li><strong>Offline Velocity Verification (Part A):</strong> Run the Pyodide test verifying <code>type_mask = 1479</code>, zeroing inside the Hover Deadzone, and negative NED <code>vz</code> for climb.</li>
+    <li><strong>Live Dockerized Web HUD Capture:</strong> Capture a side-by-side screenshot of <code>http://localhost:8080</code> (showing <code>Linux ... (Debian Bookworm)</code>, <code>MAVLink: CONNECTED</code>, landmarks &amp; cyan velocity arrow) next to Mission Planner's map showing the quadcopter moving under 1-finger <code>DRIVE</code> and rotating under 2-finger <code>ALT/YAW</code>.</li>
+    <li><strong>Safety FSM &amp; Override Proof:</strong> Demonstrate (a) hiding your hand for <code>&gt;3.5 s</code> to trigger instant hover + <code>HOLD_SAFE</code> lock, (b) deliberate <code>0.5 s</code> Open Palm recovery, (c) switching Mission Planner to <code>LOITER</code> to trigger <code>PILOT_OVERRIDE</code>, and (d) <code>0.8 s</code> Closed Fist landing + disarm.</li>
+</ol>
+
+</article>
+                <aside id="toc-sidebar" class="hidden 2xl:block w-60 flex-shrink-0 sticky top-20 max-h-[calc(100vh-6rem)] overflow-y-auto sidebar-scroll bg-white/90 dark:bg-slate-900/90 backdrop-blur rounded-2xl border border-slate-200 dark:border-slate-800 p-4">
+                    <div class="text-xs font-bold uppercase tracking-wider text-slate-400 mb-3">On This Page</div>
+                    <nav id="toc-list" class="space-y-0.5"></nav>
+                </aside>
+            </div>
+
+            <div class="page-nav-footer flex flex-col sm:flex-row items-stretch gap-4 mt-8">
+                <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline group shadow-sm">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">&larr; Previous</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 1: ArduPilot SITL &amp; Autonomous Waypoints</div>
+                </a>
+                <a href="Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="flex-1 p-4 rounded-xl bg-white dark:bg-slate-900 border border-slate-200 dark:border-slate-800 hover:border-secondary transition-colors no-underline text-right group shadow-sm">
+                    <div class="text-[11px] text-slate-400 uppercase font-bold tracking-wider">Next &rarr;</div>
+                    <div class="text-sm font-bold text-primary dark:text-sky-400 group-hover:text-secondary mt-0.5">Lab 3: BlueOS &amp; MAVLink2REST PID Tracker</div>
+                </a>
+            </div>
+        </div>
+    </div>
+</main>
+<footer class="border-t border-slate-200 dark:border-slate-800 bg-white/60 dark:bg-slate-900/60 mt-16 py-8 text-center text-xs sm:text-sm text-slate-500 dark:text-slate-400">
+    <div class="max-w-7xl mx-auto px-4 flex flex-col sm:flex-row items-center justify-between gap-2">
+        <span>Vaal University of Technology • Faculty of Engineering &amp; Technology • EIARI4A (2027)</span>
+        <div class="flex items-center gap-4">
+            <a href="../../assessments.html" class="hover:text-secondary no-underline">2027 Schedule</a>
+            <a href="../../course-structure.html" class="hover:text-secondary no-underline">Course Structure</a>
+            <a href="../../glossary.html" class="hover:text-secondary no-underline">Glossary</a>
+        </div>
+    </div>
+</footer>
+<script src="../../assets/site.js"></script>
+<script src="../../assets/pyodide-runner.js"></script>
+</body>
+</html>

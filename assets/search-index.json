@@ -588,7 +588,7 @@
     "url": "modules/module-07/Module_7_Lab_1_OpenCV_Vision.html",
     "module": "Module 7",
     "type": "Lab",
-    "keywords": "opencv hsv contour centroid steering drone pysimverse canny edges hud"
+    "keywords": "opencv hsv contour centroid steering drone ArduPilot SITL canny edges hud"
   },
   {
     "title": "Module 7 – Lab 2: Real-Time Object Detection with YOLOv8",
@@ -733,22 +733,6 @@
     "text": "Module 12 Unit 3 BlueOS ArduPilot ArduCopter ArduRover MAVLink2REST Zenoh ROS 2 tlog PID visual servoing SET_POSITION_TARGET_LOCAL_NED GUIDED watchdog geofence Safe Mode"
   },
   {
-    "title": "Module 12 – Lab 1: 3D Drone Gesture & Vision Control (PySimVerse)",
-    "category": "Lab",
-    "week": "Module 12",
-    "url": "modules/module-12/Module_12_Lab_1_Drone_PySimVerse.html",
-    "snippet": "Control a 3D simulated quadcopter using MediaPipe HandLandmarker, OpenCV Hover Deadzone HUD & fail-safe RC control.",
-    "text": "Module 12 Lab 1 PySimVerse drone MediaPipe HandLandmarker OpenCV gesture hover deadzone"
-  },
-  {
-    "title": "Module 12 – Lab 2: BlueOS MAVLink2REST Closed-Loop PID Tracker",
-    "category": "Lab",
-    "week": "Module 12",
-    "url": "modules/module-12/Module_12_Lab_2_BlueOS_MAVLink_Control.html",
-    "snippet": "Build a safe BlueOS visual-servoing controller for Drones & ArduRovers with SET_POSITION_TARGET_LOCAL_NED, 10 Hz watchdog & geofence.",
-    "text": "Module 12 Lab 2 BlueOS MAVLink2REST Zenoh PID tracker Drone ArduRover SET_POSITION_TARGET_LOCAL_NED watchdog geofence"
-  },
-  {
     "title": "Module 12 Interactive Quiz: Autonomous Drones & Rovers (BlueOS)",
     "category": "Quiz",
     "week": "Module 12",
@@ -825,8 +809,8 @@
     "category": "Project",
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_Robotics.html",
-    "snippet": "Closed-loop vision-guided drones and ground rovers using PySimVerse, ArduPilot SITL, BlueOS/MAVLink2REST, PID visual servoing, ByteTrack & 3-layer safety watchdogs.",
-    "text": "Module 13 Track F Autonomous Robotic AI drone rover PySimVerse ArduPilot SITL BlueOS MAVLink2REST NED type_mask 1479 3527 PID visual servoing ByteTrack EKF watchdog geofence."
+    "snippet": "Closed-loop vision-guided drones and ground rovers using ArduPilot SITL, ArduPilot SITL, BlueOS/MAVLink2REST, PID visual servoing, ByteTrack & 3-layer safety watchdogs.",
+    "text": "Module 13 Track F Autonomous Robotic AI drone rover ArduPilot SITL Docker Virtual Pi 5 BlueOS MAVLink2REST NED type_mask 1479 3527 3576 PID visual servoing ByteTrack EKF watchdog geofence."
   },
   {
     "title": "Module 13 – Multi-Track System & Edge Deployment Guide",
@@ -869,11 +853,24 @@
     "text": "Module 10 quiz test TinyML ESP32-S3 Nyquist FFT INT8 quantization Tensor Arena SRAM battery duty cycling TFLite Micro."
   },
   {
-    "title": "Module 12 – Lab 3: Sim-to-Real ArduPilot SITL & pymavlink Mission",
-    "category": "Lab",
-    "week": "Module 12",
-    "url": "modules/module-12/Module_12_Lab_3_ArduPilot_SITL_Pymavlink.html",
-    "snippet": "3-layer decoupled autonomous asset inspection app (AI -> DroneInterface -> pymavlink) running on Windows Mission Planner ArduCopter SITL (tcp:127.0.0.1:5762) and transferring cleanly to Raspberry Pi 5 + Cube/Pixhawk.",
-    "text": "Module 12 Lab 3 ArduPilot SITL pymavlink Mission Planner sim-to-real Cube Pixhawk Raspberry Pi 5 DroneInterface NED position type_mask 3576 GUIDED RTL pilot override autonomous asset inspection."
+    "title": "Module 12 – Lab 1: ArduPilot SITL & Autonomous Waypoints (pymavlink)",
+    "url": "modules/module-12/Module_12_Lab_1_ArduPilot_SITL_Waypoints.html",
+    "module": "Module 12",
+    "type": "Lab",
+    "snippet": "3-layer Sim-to-Real pymavlink architecture with 1-click Mission Planner ArduCopter SITL, dual-mode GUIDED 4-asset patrol and Mission Planner Plan->Write AUTO routes, type_mask 3576, and LOITER pilot override."
+  },
+  {
+    "title": "Module 12 – Lab 2: Virtual Raspberry Pi 5 Hand-Gesture Docker Companion",
+    "url": "modules/module-12/Module_12_Lab_2_Pi5_Docker_Gesture_Control.html",
+    "module": "Module 12",
+    "type": "Lab",
+    "snippet": "Debian Bookworm Docker container emulating a Raspberry Pi 5 companion computer running MediaPipe VIDEO hand tracking, Hover Deadzone, 5-state FSM, MAVLink body-frame velocities (type_mask 1479), and live Web HUD on localhost:8080."
+  },
+  {
+    "title": "Module 12 – Lab 3: BlueOS & MAVLink2REST Closed-Loop PID Tracker",
+    "url": "modules/module-12/Module_12_Lab_3_BlueOS_MAVLink_Control.html",
+    "module": "Module 12",
+    "type": "Lab",
+    "snippet": "MAVLink type_mask bitmasks (1479 vs 3527), BlueOS MAVLink2REST visual servoing for drones and track-width differential-drive ArduRover control, geofence RTL/HOLD, and safety watchdogs."
   }
 ]

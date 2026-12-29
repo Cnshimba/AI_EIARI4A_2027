@@ -25,7 +25,7 @@
 2. **Data Processing:** [Cleaning / Windowing / FFT / OpenCV / SQLite WAL]
 3. **AI Inference:** [Baseline Model(s) vs. Candidate Deep / Edge Model]
 4. **Decision Logic:** [Thresholding / Debouncing / PID / Ranking / Local LLM]
-5. **Application / Actuation:** [Web App / FastAPI / Dashboard / PySimVerse / SITL / Hardware]
+5. **Application / Actuation:** [Web App / FastAPI / Dashboard / ArduPilot SITL / Docker Pi 5 / Hardware]
 6. **Monitoring & Safety:** [Latency Logs / Drift Indicators / Watchdog / Failsafe]
 
 ### 5. Baseline, Model Selection & Deployment Tier
@@ -41,6 +41,6 @@
 - **Week 15 (17–21 May):** Codebase + `README.md`, 4–6 page Technical Report PDF, working Demo & 5–7 minute Panel Defence.
 
 ### 7. Tools, Risks & Responsible AI-Assistance Plan
-- **Libraries / Platforms:** [Python, Scikit-Learn, PyTorch/Keras, ONNX/TFLite, FastAPI/Streamlit, PySimVerse/SITL, etc.]
+- **Libraries / Platforms:** [Python, Scikit-Learn, PyTorch/Keras, ONNX/TFLite, FastAPI/Streamlit, ArduPilot SITL / Docker Pi 5, etc.]
 - **Top Technical Risks & Mitigations:** [e.g., class imbalance -> stratified split + F1/PR-AUC; hardware delay -> simulation fallback]
 - **Planned AI-Assisted Coding Tools (Module 9 Policy):** [State whether you plan to use Ollama/Continue or another assistant; confirm all generated code will be disclosed, tested, and defended orally.]
