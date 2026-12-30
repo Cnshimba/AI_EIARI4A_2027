@@ -546,6 +546,22 @@ print(f"N={n_samples} Ts={ts_ms:.2f}ms Nyq={nyquist_hz:.1f}Hz dF={df_hz:.2f}Hz")
 <hr />
 
 <h2>5. Model Optimisation: Quantisation, PTQ, QAT, Pruning &amp; Depthwise Conv</h2>
+<div class="p-4 my-4 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-xs sm:text-sm">
+    <strong>How Module 10 Builds on Module 6 (Export vs. Bare-Metal Embedded Deployment):</strong>
+    <table class="w-full text-xs sm:text-sm border-collapse mt-2 mb-0">
+        <thead>
+            <tr class="bg-primary text-white">
+                <th class="p-2 border text-left">Module 6 (Model Export Intro)</th>
+                <th class="p-2 border text-left">Module 10 (Microcontroller TinyML Engineering)</th>
+            </tr>
+        </thead>
+        <tbody>
+            <tr class="bg-white dark:bg-slate-900"><td class="p-2 border">What is <code>.tflite</code> export &amp; basic dynamic quantization?</td><td class="p-2 border">Full-integer INT8 PTQ/QAT math ($S, Z$) with a representative dataset</td></tr>
+            <tr class="bg-slate-50 dark:bg-slate-800"><td class="p-2 border">Python <code>tf.lite.Interpreter</code> on OS-backed devices</td><td class="p-2 border">Bare-metal C++11 <strong>TFLite Micro (TFLM)</strong> with zero OS &amp; zero <code>malloc</code></td></tr>
+            <tr class="bg-white dark:bg-slate-900"><td class="p-2 border">Conceptual size reduction (~4&times;)</td><td class="p-2 border">Strict Flash, usable SRAM <code>Tensor Arena</code>, MACs &amp; battery budgeting</td></tr>
+        </tbody>
+    </table>
+</div>
 <p>Before a neural network can fit inside a microcontroller's Flash and SRAM, engineers reduce its parameter size and compute cost. Start with the fundamental trade-off between standard <strong>FP32</strong> and embedded <strong>INT8</strong> representation:</p>
 
 <table class="w-full text-sm border-collapse my-5">

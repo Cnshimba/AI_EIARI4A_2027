@@ -521,14 +521,33 @@ print(f"Full={full} LoRA={lora} Saved={saved_pct:.2f}%")
     <strong>Looking for Edge Vision (Moondream LAN), YOLOv8 Hardware Benchmarking, or MediaPipe &amp; ArduPilot SITL Drone Control?</strong> All hardware, gateway &amp; robotics labs live in <strong>Unit 3</strong>: <a href="../module-10/Module_10_Student_Notes.html" class="font-bold underline">Module 10 (TinyML)</a>, <a href="../module-11/Module_11_Student_Notes.html" class="font-bold underline">Module 11 (Edge Gateways &amp; Vision)</a>, and <a href="../module-12/Module_12_Student_Notes.html" class="font-bold underline">Module 12 (Autonomous Drones &amp; Rovers)</a>!
 </div>
 
+<h3>4.1 From Language Models to Multimodal &amp; Distributed Edge AI</h3>
+<p>In Lab 1 you ran a local text-only coding model on your laptop via Ollama. In real industrial inspection and robotics systems (Unit 3), language intelligence rapidly expands into <strong>multimodal</strong> and <strong>distributed edge</strong> architectures—notice the exact distinction between four related terms you will use in Modules 10–12:</p>
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Technology</th>
+            <th class="p-2.5 border text-left">Core Capability</th>
+            <th class="p-2.5 border text-left">Course Role</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">LLM (Large Language Model)</td><td class="p-2.5 border">Understands &amp; generates text/code across huge parameter counts</td><td class="p-2.5 border">Cloud &amp; workstation reasoning (Module 9)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">SLM (Small Language Model)</td><td class="p-2.5 border">Compact 1B–4B quantized model running privately on modest CPUs/RAM</td><td class="p-2.5 border"><code>qwen2.5-coder:1.5b</code> offline VS Code assistant (Module 9 Lab 1)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">VLM (Vision-Language Model)</td><td class="p-2.5 border">Combines a vision encoder + language decoder to answer open-ended questions about images</td><td class="p-2.5 border"><strong>Moondream2</strong> industrial PCB/equipment diagnostics (<strong>Module 11 Lab 3</strong>)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Distributed Edge Inference</td><td class="p-2.5 border">Splits AI across MCU sensors, Linux gateways, edge GPUs &amp; local LAN servers</td><td class="p-2.5 border">4-tier plant monitoring &amp; autonomous drones (<strong>Modules 10–12</strong>)</td></tr>
+    </tbody>
+</table>
+<p class="text-xs sm:text-sm"><strong>Bridge to Unit 3 (Five Ways to Deploy Intelligence):</strong> Starting in Module 10, we move from training models to deploying them across progressively richer hardware tiers: (1) bare-metal <strong>microcontrollers</strong> (Mod 10), (2) <strong>Linux edge gateways</strong> &amp; (3) <strong>GPU-accelerated edge vision</strong> (Mod 11), (4) <strong>distributed LAN VLM servers</strong> (Mod 11), and (5) <strong>mobile autonomous drones &amp; rovers</strong> (Mod 12)!</p>
+
 <hr />
 <h2>5. Summary &amp; Key Takeaways</h2>
 <ul>
     <li><strong>Transformers</strong> replaced sequential recurrence with parallel Scaled Dot-Product Multi-Head Attention, causal masking, positional encodings, and Vision Transformers (ViT).</li>
-    <li><strong>LLMs</strong> combine next-token pre-training with alignment (RLHF/DPO); engineers control outputs via Temperature/Top-K/Top-P decoding and customize them via RAG, LoRA (&lt;1% weights), and 4-bit GGUF quantization.</li>
-    <li><strong>Deep Generative Models</strong> span VAEs (reparameterization + anomaly detection), GANs (adversarial training / mode collapse), and Latent Diffusion (iterative denoising in VAE latent space).</li>
+    <li><strong>LLMs &amp; SLMs</strong> combine next-token pre-training with alignment (RLHF/DPO); engineers control outputs via Temperature/Top-K/Top-P decoding and customize them via RAG, LoRA (&lt;1% weights), and 4-bit GGUF quantization.</li>
+    <li><strong>Deep Generative &amp; Multimodal Models</strong> span VAEs (reparameterization + anomaly detection), GANs (adversarial training / mode collapse), Latent Diffusion (iterative denoising in VAE latent space), and Vision-Language Models (VLMs) for local industrial inspection.</li>
 </ul>
-<p><strong>Next Module:</strong> Module 10 &mdash; Deploying Models to Mobile &amp; Embedded Edge AI (ESP32-S3 TinyML, Raspberry Pi 5 Gateways, Jetson Nano TensorRT &amp; Autonomous Inspection Drones).</p>
+<p><strong>Next Unit (Unit 3 — Embedded &amp; Autonomous Edge AI):</strong> <a href="../module-10/Module_10_Student_Notes.html">Module 10</a> (TinyML &amp; ESP32-S3 Microcontroller Intelligence) &rarr; <a href="../module-11/Module_11_Student_Notes.html">Module 11</a> (Raspberry Pi 5 Gateways, Jetson TensorRT &amp; LAN Moondream2 VLMs) &rarr; <a href="../module-12/Module_12_Student_Notes.html">Module 12</a> (Autonomous Drones &amp; Rovers with ArduPilot, BlueOS &amp; MAVLink).</p>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>

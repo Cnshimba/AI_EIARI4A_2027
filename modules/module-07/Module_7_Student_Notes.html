@@ -552,7 +552,7 @@ model.compile(optimizer=tf.keras.optimizers.Adam(1e-3),
 <p>Computer vision engineering extends well beyond assigning one label to a whole image:</p>
 <ul>
     <li><strong>Localization &amp; IoU (Intersection over Union):</strong> Predicting <em>where</em> an object is adds a 4-number bounding-box regression head <code>[x_center, y_center, width, height]</code>. Accuracy is evaluated via <strong>IoU</strong> ($\text{Area of Overlap} / \text{Area of Union}$), where $\text{IoU} \ge 0.50$ typically counts as a true detection.</li>
-    <li><strong>Real-Time Object Detection (YOLO, NMS &amp; mAP):</strong> Single-stage detectors like <strong>YOLOv8</strong> (used in Module 10 Labs 2–3) divide an image into a grid and predict class scores + boxes in one forward pass. Duplicate overlapping boxes around the same object are pruned via <strong>Non-Max Suppression (NMS)</strong>, and overall detector quality is measured via <strong>mAP (Mean Average Precision)</strong> across IoU thresholds.</li>
+    <li><strong>Real-Time Object Detection (YOLO, NMS &amp; mAP):</strong> Single-stage detectors like <strong>YOLOv8</strong> (deployed on Raspberry Pi 5 and Jetson in <strong>Module 11 Labs 1–2</strong>) divide an image into a grid and predict class scores + boxes in one forward pass. Duplicate overlapping boxes around the same object are pruned via <strong>Non-Max Suppression (NMS)</strong>, and overall detector quality is measured via <strong>mAP (Mean Average Precision)</strong> across IoU thresholds.</li>
     <li><strong>Semantic Segmentation (FCN / U-Net):</strong> Classifies <em>every single pixel</em> using an encoder-decoder path with <strong>Transposed Convolutions</strong> (upsampling) and U-Net skip connections—vital for medical tumors, road lanes, and solar-panel crack masks.</li>
     <li><strong>Visual Explainability (Grad-CAM XAI):</strong> Computes gradients of the predicted class score with respect to the last Conv2D feature map to overlay a heatmap showing <em>where</em> the CNN looked—catching dangerous dataset shortcuts (e.g., looking at a hospital text label instead of lungs! Used in Capstone Track B1).</li>
 </ul>
@@ -572,12 +572,30 @@ print(f"Inter={inter} Union={union} IoU={iou:.3f}")
 </div>
 
 <hr />
-<h2>5. Lab Preview &amp; Summary</h2>
+<h2>5. Lab Preview, Vision-to-Action Bridge &amp; Summary</h2>
 <ul>
-    <li><strong>Module 7 – Lab 1 (<a href="Module_7_Lab_1_OpenCV_Vision.html">OpenCV Computer Vision Toolkit</a>):</strong> Build reusable <code>drone_vision_utils.py</code> (BGR&rarr;HSV color masking, morphological filtering, contour centroid tracking, Canny edges &amp; pilot HUD)—directly reused in Module 10's ArduPilot SITL drone simulation!</li>
-    <li><strong>Module 7 – Lab 2 (<a href="Module_7_Lab_2_YOLOv8_Detection.html">Real-Time Object Detection with YOLOv8</a>):</strong> Build reusable <code>yolo_detector_utils.py</code> (YOLOv8-nano bounding boxes, confidence gating, class filtering &amp; central obstacle corridor alerts)—reused across Module 10's Raspberry Pi 5, Jetson Nano &amp; drone labs!</li>
+    <li><strong>Module 7 – Lab 1 (<a href="Module_7_Lab_1_OpenCV_Vision.html">OpenCV Computer Vision Toolkit</a>):</strong> Build reusable <code>drone_vision_utils.py</code> (BGR&rarr;HSV color masking, morphological filtering, contour centroid tracking, Canny edges &amp; pilot HUD)—directly reused in <strong>Module 12's ArduPilot SITL &amp; BlueOS autonomous drone labs</strong>!</li>
+    <li><strong>Module 7 – Lab 2 (<a href="Module_7_Lab_2_YOLOv8_Detection.html">Real-Time Object Detection with YOLOv8</a>):</strong> Build reusable <code>yolo_detector_utils.py</code> (YOLOv8-nano bounding boxes, confidence gating, class filtering &amp; central obstacle corridor alerts)—reused across <strong>Module 11's Raspberry Pi 5 &amp; Jetson Nano edge vision gateways</strong> and <strong>Module 12's autonomous robotics stack</strong>!</li>
     <li><strong>Key Takeaways:</strong> CNNs exploit local receptive fields and weight sharing; <code>GlobalAveragePooling2D</code> curbs Dense head overfitting; ResNet skip connections enable deep stacks; Two-Phase Transfer Learning unlocks high accuracy on small datasets; and IoU / NMS / mAP / Grad-CAM bridge classification to production object detection and XAI.</li>
 </ul>
+
+<h3>5.1 From Computer Vision to Intelligent Machines</h3>
+<p>A critical engineering insight: <strong>the output of a vision model is not automatically a robot action.</strong> Knowing where a defect, person, or rover sits in a single image is only the perception step—moving a machine safely requires estimating target identity across frames, computing a closed-loop control response, and transmitting validated commands to an autopilot or actuator:</p>
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Vision Capability</th>
+            <th class="p-2.5 border text-left">Core Question Answered</th>
+            <th class="p-2.5 border text-left">Where Mastered in EIARI4A</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">1. Image Classification</td><td class="p-2.5 border"><em>What</em> is in the image? (e.g., healthy vs. defective PCB)</td><td class="p-2.5 border"><strong>Module 7</strong> (CNNs &amp; Transfer Learning)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">2. Object Detection</td><td class="p-2.5 border"><em>Where</em> is each object in this frame? (bounding box + class)</td><td class="p-2.5 border"><strong>Module 7</strong> (YOLOv8) &rarr; <strong>Module 11</strong> (Pi 5 &amp; Jetson TensorRT)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">3. Object Tracking</td><td class="p-2.5 border">Is this the <em>same</em> object across consecutive frames?</td><td class="p-2.5 border"><strong>Module 12</strong> (ByteTrack / DeepSORT &amp; persistent IDs)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">4. Visual Servoing</td><td class="p-2.5 border"><em>How should the drone/rover move</em> based on pixel error?</td><td class="p-2.5 border"><strong>Module 12</strong> (PID velocity control via MAVLink &amp; BlueOS)</td></tr>
+    </tbody>
+</table>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>

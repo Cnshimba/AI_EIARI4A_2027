@@ -340,7 +340,7 @@
         <div class="w-10 h-10 rounded-xl bg-secondary/20 border border-secondary/50 flex items-center justify-center flex-shrink-0 text-amber-300 font-mono font-bold text-xs">.ipynb</div>
         <div>
             <div class="font-bold text-base text-white">Interactive Jupyter Notebook Ready</div>
-            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Run image &amp; Colab cells online, or download <code>.ipynb</code> to run live webcam tracking locally and reuse in Module 10's ArduPilot SITL drone lab.</p>
+            <p class="text-xs sm:text-sm text-slate-300 m-0 mt-0.5">Run image &amp; Colab cells online, or download <code>.ipynb</code> to run live webcam detection locally and reuse across Module 11 (RPi 5 &amp; Jetson) and Module 12 (Autonomous Drones).</p>
         </div>
     </div>
     <div class="flex flex-wrap gap-2 flex-shrink-0">
@@ -352,7 +352,7 @@
     <svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg>
     <div class="flex-1 text-sm md:text-base">
         <strong>Lab Goal &amp; Edge / Drone Reuse</strong><br />
-        Deploy a pre-trained single-stage CNN object detector (<strong>Ultralytics YOLOv8-nano</strong>) with OpenCV to extract real-time bounding boxes, confidence scores, and target centroids. Build reusable <code>yolo_detector_utils.py</code> functions that power <strong>Module 10's Raspberry Pi 5 Diagnostics Gateway (Lab 2), Jetson Nano TensorRT Interlock (Lab 3), and ArduPilot SITL Drone Obstacle Avoidance (Lab 5)</strong>!
+        Deploy a pre-trained single-stage CNN object detector (<strong>Ultralytics YOLOv8-nano</strong>) with OpenCV to extract real-time bounding boxes, confidence scores, and target centroids. Build reusable <code>yolo_detector_utils.py</code> functions that power <strong>Module 11's Raspberry Pi 5 Diagnostics Gateway (Lab 1) &amp; Jetson Nano TensorRT Hub (Lab 2)</strong> as well as <strong>Module 12's autonomous drone perception stack</strong>!
     </div>
 </div>
 
@@ -393,7 +393,7 @@ print("UAV Corridor Decision:", "EMERGENCY BRAKE / AVOID!" if obstacle_alert els
 <pre><code class="language-bash">pip install ultralytics opencv-python</code></pre>
 <p>Save the reusable detector wrapper below as <code>yolo_detector_utils.py</code> (or run the Colab notebook cell to test YOLOv8n on sample images first):</p>
 
-<pre data-no-run="hardware"><code class="language-python"># yolo_detector_utils.py — SAVE THIS MODULE! Reused in Module 10 (RPi 5, Jetson & ArduPilot Drone)!
+<pre data-no-run="hardware"><code class="language-python"># yolo_detector_utils.py — SAVE THIS MODULE! Reused in Module 11 (RPi 5 & Jetson) & Module 12 (Drones)!
 import cv2
 from ultralytics import YOLO
 

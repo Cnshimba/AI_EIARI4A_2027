@@ -463,6 +463,16 @@ print(f"NaiveMAE={naive_mae:.2f} MA3MAE={ma3_mae:.2f}")
 </code></pre>
 </div>
 
+<div class="p-4 my-5 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-secondary text-xs sm:text-sm">
+    <strong>Recurring Engineering Thread — Industrial Motor Condition Monitoring (Modules 8 &rarr; 10 &rarr; 11):</strong>
+    <p class="mt-1 mb-0">Sliding-window time-series framing is not just for financial charts or hourly power loads—it is the exact mathematical foundation for embedded predictive maintenance later in this course:</p>
+    <ul class="mt-1.5 mb-0 space-y-1">
+        <li><strong>Module 8 (Here):</strong> Frame temporal streams into leak-free chronological windows and establish simple baselines before training deep sequence models.</li>
+        <li><strong>Module 10 (TinyML):</strong> Capture 512 Hz accelerometer vibration windows on an <strong>ESP32-S3</strong>, extract FFT frequency features, and classify normal vs. worn motor bearings on-chip.</li>
+        <li><strong>Module 11 (Edge Gateways):</strong> Aggregate vibration alerts on a <strong>Raspberry Pi 5</strong> SQLite gateway and trigger camera verification when a motor anomaly persists.</li>
+    </ul>
+</div>
+
 <hr />
 <h2>3. NLP Foundations: Tokenization, TF-IDF &amp; Word Embeddings</h2>
 <p>Computers cannot multiply raw strings—NLP translates discrete text into continuous vectors:</p>
@@ -517,7 +527,7 @@ model = models.Sequential([
     <li><strong>Module 8 – Lab 1 (Text Classification):</strong> Build an IMDB sentiment pipeline with <code>TextVectorization</code>, <code>Embedding</code>, 1D pooling/CNN, and RNN comparison.</li>
     <li><strong>Module 8 – Lab 2 (Sequence Modeling):</strong> Build Functional-API LSTM/GRU sequence models on time-series waveforms and evaluate multi-step forecasts.</li>
     <li><strong>Module 8 – Assignment 2 Brief (20%):</strong> Review Unit 2 portfolio deliverables due Week 13.</li>
-    <li><strong>Key Takeaways:</strong> Match RNN topology (`return_sequences`) to the task; use LSTM/GRU + gradient clipping + LayerNorm to tame BPTT; enforce strict chronological splits and Naive baselines for forecasting; and use `mask_zero=True` + Bidirectional RNNs for NLP classification.</li>
+    <li><strong>Key Takeaways:</strong> Match RNN topology (<code>return_sequences</code>) to the task; use LSTM/GRU + gradient clipping + LayerNorm to tame BPTT; enforce strict chronological splits and Naive baselines for forecasting (directly reused for motor vibration windows in <strong>Module 10</strong>); and use <code>mask_zero=True</code> + Bidirectional RNNs for NLP classification.</li>
 </ul>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">

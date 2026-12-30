@@ -456,6 +456,60 @@ While ReLU solves many problems, it is not perfect. Some neurons can become perm
 <p>This entire process (as illustrated in Figure 4) — forward propagation, loss calculation, backpropagation, and weight updates — is repeated over and over with many training examples. With each cycle, the network gradually improves its predictions.</p>
 <p><img alt="Figure 4: The Cycle of Backpropagation" src="images/backprop_flow.webp" /><br />
 <em>Figure 4: The Cycle of Backpropagation. Training is an iterative loop of guessing, measuring error, and assigning blame to update weights.</em></p>
+
+<h3>4.1 The Mathematics of Learning: Gradient Descent &amp; Backpropagation</h3>
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base">Neural networks start as random guessers. They learn by measuring error and stepping downhill using <em>Calculus</em> — specifically <strong>Gradient Descent</strong> and the <strong>Chain Rule</strong>.</div></div>
+<p><strong>A. The Gradient &amp; Gradient Descent:</strong> Imagine standing on a foggy mountain (the Loss Function) wanting to reach the valley (minimum error). The <strong>Gradient</strong> points uphill, so <strong>Gradient Descent</strong> repeatedly steps in the opposite direction:</p>
+<p>$$ \theta_{new} = \theta_{old} - \alpha \nabla f $$</p>
+<pre><code class="language-python">x  = 10.0  # Start position (model weight)
+lr = 0.1   # Learning rate (step size)
+
+for step in range(20):
+    grad = 2 * x      # Gradient of f(x) = x^2 is 2x
+    x    = x - lr * grad  # Step downhill
+    print(f"Step {step+1}: x = {x:.4f}")
+</code></pre>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Gradient Descent Update Loop):</strong> Minimize $f(x) = (x - 4)^2$ (whose gradient is $2(x - 4)$) starting from <code>x = 12.0</code> with learning rate <code>lr = 0.2</code> for <strong>15 steps</strong>, then print <code>Final x=...</code> to 4 decimal places.</p>
+<pre data-py-exercise="true" data-py-expected="Final x=4.0038" data-py-hint="In each iteration of range(15), compute grad = 2 * (x - 4) and update x = x - lr * grad." data-py-solution="x = 12.0\nlr = 0.2\nfor _ in range(15):\n    grad = 2 * (x - 4)\n    x = x - lr * grad\nprint(f'Final x={x:.4f}')"><code class="language-python">x = 12.0
+lr = 0.2
+
+# TODO: Run 15 Gradient Descent steps on f(x) = (x - 4)^2
+
+print(f"Final x={x:.4f}")
+</code></pre>
+</div>
+
+<p><strong>B. The Chain Rule &amp; Backpropagation:</strong> Deep networks compose nested layers $y = f_3(f_2(f_1(x)))$. The <strong>Chain Rule</strong> ripples error sensitivity backwards through every layer so even the earliest weights know how to update:</p>
+<p>$$ \frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx} $$</p>
+
+<h3>4.2 Training Deep Neural Networks Reliably</h3>
+<p>Stacking many hidden layers introduces unstable gradients and overfitting. Use this engineering checklist when building deep MLPs and CNNs:</p>
+<table>
+    <thead>
+        <tr><th>Challenge</th><th>Recommended Default</th><th>Why It Works</th></tr>
+    </thead>
+    <tbody>
+        <tr><td><strong>Vanishing / Exploding Gradients</strong></td><td><strong>He Initialization</strong> + <strong>ReLU / GELU / Swish</strong> + <strong>Batch Normalization</strong></td><td>Keeps activation and gradient variances stable across deep layers.</td></tr>
+        <tr><td><strong>Slow Convergence</strong></td><td><strong>Adam / AdamW</strong> optimizer + <strong>Cosine / OneCycle LR Schedule</strong></td><td>Adaptive momentum accelerates convergence without manual step tuning.</td></tr>
+        <tr><td><strong>Overfitting</strong></td><td><strong>Dropout (0.2–0.5)</strong> + <strong>Early Stopping</strong> + <strong>L2 Weight Decay</strong></td><td>Forces redundant feature representations and stops training at minimum validation loss.</td></tr>
+        <tr><td><strong>Limited Training Data</strong></td><td><strong>Transfer Learning</strong> (freeze pretrained lower layers, fine-tune head)</td><td>Reuses general low-level representations learned on massive datasets.</td></tr>
+    </tbody>
+</table>
+<pre data-no-run="colab"><code class="language-python">import tensorflow as tf
+
+model = tf.keras.Sequential([
+    tf.keras.layers.Input(shape=(20,)),
+    tf.keras.layers.Dense(128, kernel_initializer="he_normal", use_bias=False),
+    tf.keras.layers.BatchNormalization(),
+    tf.keras.layers.Activation("relu"),
+    tf.keras.layers.Dropout(0.3),
+    tf.keras.layers.Dense(64, kernel_initializer="he_normal", activation="relu"),
+    tf.keras.layers.Dense(1, activation="sigmoid")
+])
+model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="binary_crossentropy", metrics=["accuracy"])
+</code></pre>
 <hr />
 <h2>5. Lab Preview: Building it from Scratch</h2>
 <p>In this week's lab (Experiment 1), we will <strong>not</strong> use <code>sklearn</code> or <code>PyTorch</code>.<br />
@@ -467,7 +521,8 @@ We will use pure Python and <code>numpy</code> to build:<br />
 <p>If you can build this, you understand AI.</p>
 <hr />
 <h2>6. Introduction to TensorFlow &amp; Keras</h2>
-<h3>6.1 What is TensorFlow?</h3>
+<h3>6.1 What is TensorFlow? (Course Framework Pathway)</h3>
+<p><strong>TensorFlow &amp; Keras</strong> serve as the <strong>primary practical deep-learning pathway</strong> across Modules 6, 7, 8, and 10 (where Keras models export directly to TensorFlow Lite and TFLite Micro). Lab 1 also introduces PyTorch/NumPy from scratch so you understand framework-agnostic fundamentals and can compare ecosystems cleanly.</p>
 <p><strong>TensorFlow</strong> is an end-to-end open-source platform for machine learning, developed by <strong>Google</strong>. While it is famous for Deep Learning, it is essentially a library for <strong>numerical computation</strong> using data flow graphs.</p>
 <p>Key features:</p>
 <ul>
@@ -787,22 +842,21 @@ prediction = "Safe ✅" if output[0][0] > 0.5 else "Not Safe ❌"
 print(f"Water Quality Prediction: {prediction}  (confidence: {output[0][0]:.2%})")
 </code></pre>
 <div class="mt-4 p-4 bg-white dark:bg-slate-700/50 rounded-lg border border-gray-100 dark:border-gray-600 shadow-sm text-sm">
-    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> Unlike regular Keras inference (<code>model.predict()</code>), the TFLite Interpreter works with raw tensor buffers. You must manually: (1) retrieve the input tensor index, (2) copy your data in, (3) call <code>invoke()</code>, and (4) read the output tensor. This low-level API is intentional — it lets the runtime run on microcontrollers with no operating system.
+    <strong class="text-primary dark:text-sky-400">What's happening here — TFLite Interpreter vs. TFLite Micro!</strong> Unlike regular Keras inference (<code>model.predict()</code>), the <strong>TFLite Interpreter</strong> works with explicit tensor buffers: retrieve the input index, copy data in, call <code>invoke()</code>, and read the output tensor. <strong>Important technical distinction:</strong> this Python <code>tf.lite.Interpreter</code> targets <strong>OS-backed edge devices</strong> (Linux, Raspberry Pi, Android) that have dynamic RAM allocation. Deploying onto a bare-metal microcontroller like an <strong>ESP32-S3</strong> requires a separate C++11 runtime — <strong>TensorFlow Lite for Microcontrollers (TFLite Micro / TFLM)</strong> with zero OS and a fixed static SRAM <em>Tensor Arena</em>, which we engineer in depth in <strong>Module 10</strong>!
 </div>
 
-<h3>7.5.5 TFLite vs Full TensorFlow — When to Use Which</h3>
+<h3>7.5.5 Full TensorFlow vs. TFLite Interpreter vs. TFLite Micro</h3>
 <table>
 <thead>
-<tr><th>Feature</th><th>TensorFlow (Full)</th><th>TensorFlow Lite</th></tr>
+<tr><th>Feature</th><th>TensorFlow (Full)</th><th>TFLite Interpreter (LiteRT)</th><th>TFLite Micro / TFLM (Module 10)</th></tr>
 </thead>
 <tbody>
-<tr><td>Use case</td><td>Training, research, cloud</td><td>Deployment, edge, mobile</td></tr>
-<tr><td>Target hardware</td><td>GPU / TPU server</td><td>CPU-only, phone, MCU</td></tr>
-<tr><td>Model format</td><td><code>SavedModel</code> / <code>.keras</code></td><td><code>.tflite</code></td></tr>
-<tr><td>Can train?</td><td>Yes</td><td>No (inference only)</td></tr>
-<tr><td>Typical model size</td><td>Megabytes to gigabytes</td><td>Kilobytes to low MB</td></tr>
-<tr><td>Latency</td><td>High (network round-trip)</td><td>Ultra-low (on-device)</td></tr>
-<tr><td>Privacy</td><td>Data sent to server</td><td>Data never leaves device</td></tr>
+<tr><td>Primary Role</td><td>Training, research, cloud</td><td>OS-backed edge &amp; mobile inference</td><td>Bare-metal microcontroller inference</td></tr>
+<tr><td>Target Hardware</td><td>GPU / TPU / workstation</td><td>Raspberry Pi, Android, Linux SBC</td><td>ESP32-S3, Cortex-M MCUs (&lt;512 KB RAM)</td></tr>
+<tr><td>Operating System</td><td>Linux / Windows / macOS</td><td>Linux / Android / iOS required</td><td>None (bare-metal or RTOS, C++11)</td></tr>
+<tr><td>Memory Model</td><td>Gigabytes dynamic RAM</td><td>Megabytes dynamic RAM</td><td>Kilobytes static SRAM (<code>Tensor Arena</code>)</td></tr>
+<tr><td>Model Format</td><td><code>SavedModel</code> / <code>.keras</code></td><td><code>.tflite</code> FlatBuffer</td><td><code>.tflite</code> compiled as C byte array (<code>model_data.cc</code>)</td></tr>
+<tr><td>Course Coverage</td><td>Modules 6–9</td><td>Module 6 (export intro) &amp; Module 11</td><td><strong>Module 10 (TinyML deep dive)</strong></td></tr>
 </tbody>
 </table>
 
@@ -813,83 +867,9 @@ print(f"Water Quality Prediction: {prediction}  (confidence: {output[0][0]:.2%})
 <strong>Water Quality Monitoring:</strong> Your Lab 3 model could run on a cheap ESP32 microcontroller dropped into a dam — checking potability continuously, 24/7.</div></div>
 
 <hr />
-<h2>8. Summary</h2>
-<p>Neural Networks are built from layers of perceptrons. Activation functions such as ReLU give these networks the power to model complex patterns. Forward propagation is how the network makes predictions, while backpropagation is how it learns from its mistakes.</p>
-<p>In <strong>Module 7</strong>, we expand into Deep Computer Vision with Convolutional Neural Networks (CNNs).</p>
-            
-            
-<hr />
-<h2>The Mathematics of Learning: Gradient Descent &amp; Backpropagation</h2>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base">Neural networks start as dumb random guessers. They learn by making mistakes and correcting them using <em>Calculus</em>. Here we explain the two key ideas — Gradient Descent and the Chain Rule — that make deep learning possible.</div></div>
-
-<h3>A. The Gradient &amp; Gradient Descent</h3>
-<p><strong>1. Concept (Intuition)</strong><br />
-Imagine standing on a foggy mountain (the Loss Function) at night wanting to reach the valley (minimum error). You can't see the bottom, but you can feel the slope.</p>
-<ul>
-<li><p><strong>Gradient</strong>: The slope vector that tells you which way is <em>Uphill</em>.</p></li>
-<li><p><strong>Gradient Descent</strong>: You step in the <em>opposite</em> direction (Downhill) — repeatedly.</p></li>
-</ul>
-<p><strong>2. Formula &amp; Code</strong><br />
-$$ \theta_{new} = \theta_{old} - \alpha \nabla f $$</p>
-<pre><code class="language-python">x  = 10.0  # Start position (model weight)
-lr = 0.1   # Learning rate (step size)
-
-for step in range(20):
-    grad = 2 * x      # Gradient of f(x) = x^2 is 2x
-    x    = x - lr * grad  # Step downhill
-    print(f"Step {step+1}: x = {x:.4f}")
-</code></pre>
-
-<div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Gradient Descent Update Loop):</strong> Minimize $f(x) = (x - 4)^2$ (whose gradient is $2(x - 4)$) starting from <code>x = 12.0</code> with learning rate <code>lr = 0.2</code> for <strong>15 steps</strong>, then print <code>Final x=...</code> to 4 decimal places.</p>
-<pre data-py-exercise="true" data-py-expected="Final x=4.0038" data-py-hint="In each iteration of range(15), compute grad = 2 * (x - 4) and update x = x - lr * grad." data-py-solution="x = 12.0\nlr = 0.2\nfor _ in range(15):\n    grad = 2 * (x - 4)\n    x = x - lr * grad\nprint(f'Final x={x:.4f}')"><code class="language-python">x = 12.0
-lr = 0.2
-
-# TODO: Run 15 Gradient Descent steps on f(x) = (x - 4)^2
-
-print(f"Final x={x:.4f}")
-</code></pre>
-</div>
-<p><strong>3. AI Application</strong><br />
-Gradient Descent is how <strong>ALL</strong> neural networks learn. Training iterates: forward pass → measure loss → compute gradient → nudge weights downhill. After millions of steps the model "arrives" at a good solution.</p>
-
-<h3>B. The Chain Rule &amp; Backpropagation</h3>
-<p><strong>1. Concept (Intuition)</strong><br />
-Neural networks are <em>deep</em> — layers upon layers of functions: $y = f_3(f_2(f_1(x)))$. When the output is wrong, who is to blame — Layer 3, Layer 2, or Layer 1?<br />
-The <strong>Chain Rule</strong> ripples the blame (gradient) backwards through the chain, assigning responsibility to each layer.</p>
-<p><strong>2. Formula</strong><br />
-$$ \frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx} $$</p>
-<p><strong>3. AI Application</strong><br />
-This is the mathematical backbone of <strong>Backpropagation</strong>. Without the Chain Rule we could measure the error but could not know <em>how</em> to update the weights in the very first layer of a 100-layer network. The Chain Rule is what makes deep learning possible — it turns arbitrary network depth into a trainable system.</p>
-
-
-<hr />
-<h2>Training Deep Neural Networks Reliably</h2>
-<p>Stacking many hidden layers introduces unstable gradients and overfitting. Use this engineering checklist when building deep MLPs and CNNs:</p>
-<table>
-    <thead>
-        <tr><th>Challenge</th><th>Recommended Default</th><th>Why It Works</th></tr>
-    </thead>
-    <tbody>
-        <tr><td><strong>Vanishing / Exploding Gradients</strong></td><td><strong>He Initialization</strong> + <strong>ReLU / GELU / Swish</strong> + <strong>Batch Normalization</strong></td><td>Keeps activation and gradient variances stable across deep layers.</td></tr>
-        <tr><td><strong>Slow Convergence</strong></td><td><strong>Adam / AdamW</strong> optimizer + <strong>Cosine / OneCycle LR Schedule</strong></td><td>Adaptive momentum accelerates convergence without manual step tuning.</td></tr>
-        <tr><td><strong>Overfitting</strong></td><td><strong>Dropout (0.2–0.5)</strong> + <strong>Early Stopping</strong> + <strong>L2 Weight Decay</strong></td><td>Forces redundant feature representations and stops training at minimum validation loss.</td></tr>
-        <tr><td><strong>Limited Training Data</strong></td><td><strong>Transfer Learning</strong> (freeze pretrained lower layers, fine-tune head)</td><td>Reuses general low-level representations learned on massive datasets.</td></tr>
-    </tbody>
-</table>
-<pre><code class="language-python">import tensorflow as tf
-
-model = tf.keras.Sequential([
-    tf.keras.layers.Input(shape=(20,)),
-    tf.keras.layers.Dense(128, kernel_initializer="he_normal", use_bias=False),
-    tf.keras.layers.BatchNormalization(),
-    tf.keras.layers.Activation("relu"),
-    tf.keras.layers.Dropout(0.3),
-    tf.keras.layers.Dense(64, kernel_initializer="he_normal", activation="relu"),
-    tf.keras.layers.Dense(1, activation="sigmoid")
-])
-model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="binary_crossentropy", metrics=["accuracy"])
-</code></pre>
+<h2>8. Summary &amp; Course Bridge</h2>
+<p>Neural Networks are built from layers of perceptrons paired with non-linear activation functions (ReLU/GELU/Softmax). Forward propagation computes predictions, Gradient Descent and the Chain Rule (Backpropagation) update weights reliably using He initialization, BatchNorm, Adam, and Dropout, and exporting to <code>.tflite</code> bridges trained models toward edge deployment.</p>
+<p><strong>Where This Leads:</strong> In <strong>Module 7</strong>, we specialize neural networks for spatial imagery with Convolutional Neural Networks (CNNs) and YOLOv8; later in <strong>Module 10</strong>, we take the <code>.tflite</code> export introduced here all the way into full INT8 quantization and static-SRAM <strong>TFLite Micro</strong> C++ deployment on an ESP32-S3.</p>
 
 <div class="mt-12 p-8 bg-[#002F6E]/10 dark:bg-[#002F6E]/20 rounded-xl border border-[#002F6E] text-center">
     <h3 class="text-2xl font-bold text-slate-900 dark:text-white mb-4">Test Your Knowledge</h3>
