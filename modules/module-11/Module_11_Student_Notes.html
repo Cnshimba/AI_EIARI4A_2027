@@ -678,17 +678,16 @@ print(f"Triggers={triggers}")
     <li><strong>Debugging &amp; MLOps Drift Monitoring:</strong> When accuracy drops on device, check BGR&rarr;RGB conversion and Golden Test Vectors before retraining; mount active cooling to prevent thermal throttling; and log confidence histograms over time to detect lighting, dust, or sensor <strong>Data Drift</strong>.</li>
 </ul>
 
-<h3>7.3 Architectural Bridge to Module 12: From Edge Platforms to Autonomous Systems</h3>
+<h3>7.3 Architectural Bridge to Module 12: Companion Computers &amp; Robotics Communication</h3>
 <div class="p-5 my-5 rounded-xl bg-emerald-50/70 dark:bg-emerald-950/30 border border-emerald-300 dark:border-emerald-800 text-sm">
-    <strong class="text-emerald-900 dark:text-emerald-300">How Module 11 Powers Module 12 (Autonomous Drones &amp; Rovers):</strong>
-    <p class="mt-1 mb-2">In Module 11 you built an intelligent stationary edge platform; in <strong>Module 12</strong>, you mount that exact architecture onto mobile autonomous vehicles:</p>
+    <strong class="text-emerald-900 dark:text-emerald-300">From Stationary Edge Platforms to Mobile Companion Computers:</strong>
+    <p class="mt-1 mb-2">In Module 11 you built an intelligent stationary edge platform using Linux application processors (Raspberry Pi 5 &amp; Jetson). In <strong>Module 12</strong>, you mount that exact board onto a drone or rover as a <strong>companion computer</strong> paired with a separate <strong>real-time flight/drive controller</strong> (e.g., Pixhawk running ArduPilot):</p>
     <ul class="mt-0 mb-0 space-y-1">
-        <li><strong>ESP32-S3 (Mod 10):</strong> Onboard motor vibration and environmental sensor TinyML.</li>
-        <li><strong>Raspberry Pi 5 (Mod 11 &rarr; BlueOS):</strong> Mission telemetry, MAVLink2REST/Zenoh messaging, and supervisory logging.</li>
-        <li><strong>NVIDIA Jetson (Mod 11):</strong> Real-time TensorRT visual tracking and obstacle perception.</li>
-        <li><strong>ArduPilot Flight / Drive Controller (Mod 12):</strong> Deterministic low-level stabilization, motor mixing, RC override, and geofence safety via <strong>MAVLink</strong>.</li>
+        <li><strong>Why Separate Processors?</strong> A Linux SBC excels at camera AI and networking, but non-deterministic OS scheduling makes it unsuitable for 400+ Hz motor stabilization—so the real-time flight controller handles attitude, motors, and safety failsafes.</li>
+        <li><strong>ESP32-S3 (Mod 10) + Pi 5 / Jetson (Mod 11):</strong> Onboard sensor TinyML, mission logging, and real-time visual tracking inside Docker containers (e.g., on Linux or BlueOS).</li>
+        <li><strong>Next Up — Communication Bridge (Mod 12):</strong> You will learn <strong>MAVLink</strong> (the standard drone communication protocol), <strong><code>pymavlink</code></strong> (direct Python messaging), and <strong>MAVLink2REST</strong> (HTTP/WebSocket web APIs) to turn AI perception into safe autonomous flight and ground navigation.</li>
     </ul>
-    <p class="mt-2 mb-0 font-semibold">Key Takeaway: AI makes intelligent high-level decisions, while deterministic control systems remain responsible for maintaining safe physical operation.</p>
+    <p class="mt-2 mb-0 font-semibold">Key Takeaway: AI makes intelligent high-level decisions on the companion computer, while the deterministic flight controller remains responsible for safe physical operation.</p>
 </div>
 
 <h2 id="labs">8. Hands-On Practical Laboratories &amp; Knowledge Assessment</h2>

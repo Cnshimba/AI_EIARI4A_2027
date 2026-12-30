@@ -343,7 +343,7 @@
     <ol class="mt-0 mb-0 space-y-1">
         <li>Distinguish cleanly between autopilot firmware (<strong>ArduPilot</strong>), companion-computer platforms (e.g., <strong>BlueOS</strong> or standard Linux), hardware (<strong>Raspberry Pi 5 / Jetson</strong>), communication protocols (<strong>MAVLink</strong>), and middleware (<strong>ROS 2 / Zenoh</strong>).</li>
         <li>Explain how onboard <strong>Extended Kalman Filter (EKF)</strong> sensor fusion estimates vehicle state while AI models estimate visual scene semantics.</li>
-        <li>Construct valid MAVLink <code>SET_POSITION_TARGET_LOCAL_NED</code> payloads with accurate coordinate frames (Local NED vs. Body NED vs. ENU) and <code>type_mask</code> bitmasks.</li>
+        <li>Differentiate <strong>MAVLink</strong> (protocol), <strong><code>pymavlink</code></strong> (Python library), and <strong>MAVLink2REST</strong> (HTTP/WebSocket API service), decode telemetry messages, and construct valid <code>SET_POSITION_TARGET_LOCAL_NED</code> commands using accurate NED/ENU frames and <code>type_mask</code> bitmasks.</li>
         <li>Differentiate frame-by-frame object detection (<strong>YOLO</strong>) from multi-frame object tracking (<strong>ByteTrack / DeepSORT</strong>) and apply practical <strong>PID visual servoing</strong> (deadband, anti-windup, derivative filtering, target-loss handling).</li>
         <li>Design layered safety guardrails separating <strong>AI application watchdogs</strong>, <strong>ArduPilot Guided command timeouts</strong>, <strong>vehicle failsafes</strong>, and <strong>RC mode-based handoff</strong>.</li>
         <li>Evaluate autonomous tracking systems quantitatively (tracking error, settling time, overshoot, command rate, and safety fault response) through progressive simulation-first testing.</li>
@@ -450,17 +450,146 @@
     <strong>How does it work?</strong> In a continuous <em>Predict &rarr; Measure &rarr; Update</em> cycle, the EKF predicts vehicle motion from the fast IMU, then corrects drift whenever GPS, barometer, compass, rangefinder, or visual odometry measurements arrive—weighting each sensor by its uncertainty!
 </div>
 
-<h2>4. MAVLink Communication, Coordinate Frames &amp; Telemetry</h2>
-<div class="p-4 my-4 rounded-xl bg-slate-100 dark:bg-slate-800/80 border-l-4 border-primary text-xs sm:text-sm">
-    <strong>TECHNOLOGY SPOTLIGHT — What is MAVLink?</strong><br>
-    <strong>Definition:</strong> MAVLink (Micro Air Vehicle Link) is a compact binary communication protocol designed to exchange telemetry and commands between an autopilot, a companion computer, and a ground-control station (GCS).<br>
-    <strong>How it works:</strong> Defines typed messages including <code>HEARTBEAT</code> (mode/armed state), <code>VFR_HUD</code> (altitude/groundspeed), <code>GLOBAL_POSITION_INT</code>, <code>SET_POSITION_TARGET_LOCAL_NED</code> (movement commands), and <code>COMMAND_ACK</code> (confirming whether the autopilot accepted or rejected a command).<br>
-    <strong>Remember:</strong> MAVLink is a <em>communication protocol</em>—it is NOT an AI model, operating system, or autopilot!
+<h2>4. MAVLink Communication, APIs &amp; Vehicle Control</h2>
+<div class="p-4 my-4 rounded-xl bg-blue-50/70 dark:bg-slate-800/80 border-l-4 border-primary text-xs sm:text-sm">
+    <strong>Core Mental Model — Protocol &rarr; Library &rarr; Service &rarr; Application:</strong><br>
+    Students often mistake <strong>MAVLink</strong>, <strong><code>pymavlink</code></strong>, and <strong>MAVLink2REST</strong> for competing protocols. They actually operate at <strong>different architectural layers</strong>:
+    <ul class="mt-1.5 mb-0 space-y-1">
+        <li><strong>MAVLink (Protocol):</strong> Defines the binary message language exchanged between flight controllers, companion computers, and ground-control stations.</li>
+        <li><strong><code>pymavlink</code> (Python Library):</strong> Lets a Python application construct, transmit, and decode MAVLink packets directly over Serial, UDP, or TCP (<strong>Labs 1 &amp; 2</strong>).</li>
+        <li><strong>MAVLink2REST (Gateway Service):</strong> Bridges MAVLink to standard web technologies (HTTP REST JSON &amp; WebSockets) so <em>any</em> language or browser dashboard can talk to a drone (<strong>Lab 3</strong>). <em>Important:</em> MAVLink2REST is <strong>not exclusive to BlueOS</strong>—it can run standalone on any Linux computer or Raspberry Pi (e.g., port <code>8088</code>), while BlueOS 1.4.7 ships it pre-configured on port <code>6040</code>!</li>
+    </ul>
 </div>
 
-<p><strong>BlueOS Communication Tools:</strong> Instead of writing raw serial parsers in C++ or low-level <code>pymavlink</code> loops, BlueOS exposes live MAVLink messages over <strong>MAVLink2REST</strong> (standard HTTP <code>GET</code>/<code>POST</code> JSON &amp; WebSockets—ideal for Python prototyping), logs traffic across all endpoints into downloadable <code>.tlog</code> files via the <strong>Log Browser</strong> for offline dataset pairing, and optionally bridges telemetry via <strong>Zenoh</strong> (BlueOS 1.4+) into ROS 2 or topside GPU workstations.</p>
+<h3>4.1 Introduction to MAVLink: Packet Anatomy &amp; MAVLink 1 vs. MAVLink 2</h3>
+<p>A drone's flight controller must continuously exchange structured state data with a Ground Control Station (Mission Planner), a companion computer (Raspberry Pi 5 / Jetson), telemetry radios, and cameras—each running different hardware, operating systems, and languages. <strong>MAVLink (Micro Air Vehicle Link)</strong> is the open, lightweight binary communication protocol shared across ArduPilot and PX4 that gives all these subsystems a common language.</p>
 
-<h3>4.1 Coordinate Frames: Local NED vs. Body NED vs. ENU (Critical!)</h3>
+<div class="grid grid-cols-1 md:grid-cols-3 gap-3 my-4 not-prose text-xs text-center">
+    <div class="p-3.5 rounded-xl bg-slate-100 dark:bg-slate-800 border border-slate-300 dark:border-slate-700">
+        <div class="font-extrabold text-primary dark:text-sky-400">1. Header</div>
+        <p class="m-0 mt-1 text-slate-600 dark:text-slate-300">Start byte, payload length, flags, sequence number, System ID, Component ID, Message ID</p>
+    </div>
+    <div class="p-3.5 rounded-xl bg-sky-50 dark:bg-sky-950/40 border border-sky-300 dark:border-sky-800">
+        <div class="font-extrabold text-sky-800 dark:text-sky-300">2. Binary Payload</div>
+        <p class="m-0 mt-1 text-slate-600 dark:text-slate-300">Compact typed fields (e.g., <code>lat</code>, <code>lon</code>, <code>relative_alt</code>, <code>vx</code>, <code>vy</code>, <code>vz</code>)</p>
+    </div>
+    <div class="p-3.5 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-300 dark:border-amber-800">
+        <div class="font-extrabold text-amber-800 dark:text-amber-300">3. Checksum (+ Optional Signature)</div>
+        <p class="m-0 mt-1 text-slate-600 dark:text-slate-300">CRC-16 integrity check to reject corrupted frames (+ optional 13-byte MAVLink 2 signature)</p>
+    </div>
+</div>
+
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Protocol Feature</th>
+            <th class="p-2.5 border text-left">MAVLink 1 (Legacy)</th>
+            <th class="p-2.5 border text-left">MAVLink 2 (Modern Default)</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Message ID Space</td><td class="p-2.5 border">8-bit (0–255 messages)</td><td class="p-2.5 border">24-bit (16M+ messages &amp; custom dialects)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Message Extensions &amp; Zero-Trimming</td><td class="p-2.5 border">No</td><td class="p-2.5 border">Yes (smaller packets over slow radio links)</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Packet Signing</td><td class="p-2.5 border">No</td><td class="p-2.5 border">Optional SHA-256 timestamped signature</td></tr>
+    </tbody>
+</table>
+<p class="text-xs sm:text-sm"><strong>Cybersecurity Clarification:</strong> MAVLink 2 packet signing provides <strong>message authentication</strong> (helping block spoofed or injected commands), but it does <strong>not encrypt</strong> payloads! Confidential telemetry over Wi-Fi/LTE still requires VPN, TLS, or link-layer encryption.</p>
+
+<h3>4.2 Core Messages, System/Component IDs &amp; Telemetry vs. Commands</h3>
+<p>Every device on a MAVLink network carries a <strong>System ID</strong> (which vehicle/station) and <strong>Component ID</strong> (which subsystem inside it)—for example, Autopilot <code>(Sys=1, Comp=1)</code>, Onboard Camera <code>(1, 100)</code>, Companion AI Script <code>(250, 190)</code>, and Ground Control Station <code>(255, 190)</code>. Always separate <strong>Telemetry</strong> (vehicle &rarr; companion read-only sensor/state reports) from <strong>Commands</strong> (companion &rarr; vehicle requests):</p>
+
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">MAVLink Message</th>
+            <th class="p-2.5 border text-left">Direction</th>
+            <th class="p-2.5 border text-left">Key Fields &amp; Engineering Notes</th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-mono font-bold">HEARTBEAT</td><td class="p-2.5 border">Telemetry (1 Hz)</td><td class="p-2.5 border">Proves vehicle is alive; reports vehicle type, <code>custom_mode</code> (e.g., <code>4 = GUIDED</code>, <code>3 = AUTO</code>), and <code>base_mode</code> bit 7 (<code>&amp; 128</code> = Armed).</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-mono font-bold">ATTITUDE</td><td class="p-2.5 border">Telemetry (10+ Hz)</td><td class="p-2.5 border"><code>roll</code>, <code>pitch</code>, <code>yaw</code> (radians) and angular rates—essential for transforming camera vectors into world NED coordinates.</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-mono font-bold">GLOBAL_POSITION_INT</td><td class="p-2.5 border">Telemetry (5–10 Hz)</td><td class="p-2.5 border"><strong>Scaled integers:</strong> <code>lat</code> &amp; <code>lon</code> in $\text{deg} \times 10^7$ (divide by $10^7$); <code>alt</code> &amp; <code>relative_alt</code> in <strong>mm</strong> (divide by $1000$). Drives Mission Planner's live map!</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-mono font-bold">LOCAL_POSITION_NED</td><td class="p-2.5 border">Telemetry (10 Hz)</td><td class="p-2.5 border">Local metric coordinates <code>(x=N, y=E, z=Down)</code> in metres from home (altitude $= -z$). Primary feedback for geofencing &amp; visual servoing.</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-mono font-bold">VFR_HUD / STATUSTEXT</td><td class="p-2.5 border">Telemetry</td><td class="p-2.5 border"><code>VFR_HUD</code> reports groundspeed/heading/throttle; <code>STATUSTEXT</code> prints critical autopilot diagnostics (e.g., <code>PreArm:</code> failures, EKF origin set).</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-mono font-bold">COMMAND_LONG &amp; COMMAND_ACK</td><td class="p-2.5 border">Command &harr; Reply</td><td class="p-2.5 border">Requests discrete actions (<code>DO_SET_MODE</code>, <code>ARM_DISARM</code>, <code>NAV_TAKEOFF</code>, <code>NAV_RETURN_TO_LAUNCH</code>, <code>SET_MESSAGE_INTERVAL</code>). <strong>Never assume execution</strong>—always check <code>COMMAND_ACK</code> and live <code>HEARTBEAT</code>!</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-mono font-bold">SET_POSITION_TARGET_LOCAL_NED</td><td class="p-2.5 border">Command (5–20 Hz)</td><td class="p-2.5 border">Continuous closed-loop position/velocity/yaw-rate setpoints controlled by <code>coordinate_frame</code> and <code>type_mask</code> (Sections 4.6–4.7).</td></tr>
+    </tbody>
+</table>
+
+<h3>4.3 Direct MAVLink Programming with <code>pymavlink</code> (Labs 1 &amp; 2)</h3>
+<p>Without a library, your Python code would have to pack raw binary structs, compute CRC-16 checksums, and parse message IDs manually. <strong><code>pymavlink</code></strong> handles framing, checksums, dialect definitions, and transport connections (UART serial, USB, UDP, or TCP—e.g., <code>tcp:127.0.0.1:5762</code> for Mission Planner SITL or <code>tcp:127.0.0.1:5777</code> for BlueOS's <code>mavlink-routerd</code>):</p>
+<pre data-no-run="hardware"><code class="language-python">from pymavlink import mavutil
+
+# Transport-agnostic: swap tcp:127.0.0.1:5777 (BlueOS SITL) for /dev/ttyAMA0 on a real Pi 5!
+master = mavutil.mavlink_connection("tcp:127.0.0.1:5777", source_system=250)
+master.wait_heartbeat()
+print(f"Connected to Vehicle SysID={master.target_system}, CompID={master.target_component}")
+
+# Read decoded GLOBAL_POSITION_INT telemetry and convert scaled integers to standard units
+msg = master.recv_match(type="GLOBAL_POSITION_INT", blocking=True, timeout=3)
+if msg:
+    print(f"GPS=({msg.lat / 1e7:.6f}, {msg.lon / 1e7:.6f}) | RelAlt={msg.relative_alt / 1000:.2f} m")
+
+# Request GUIDED mode (remember: requesting a mode is NOT a guarantee — always confirm via HEARTBEAT!)
+mode_id = master.mode_mapping()["GUIDED"]
+master.set_mode(mode_id)</code></pre>
+
+<h3>4.4 API-Based Robotics with <code>MAVLink2REST</code>: HTTP, JSON &amp; WebSockets (Lab 3)</h3>
+<p>When you want a web dashboard, a browser HUD, a mobile app, or a Dockerized AI microservice (in Python, JavaScript, Go, or Rust) to communicate with an autopilot <em>without</em> embedding binary MAVLink libraries inside every app, <strong>MAVLink2REST</strong> acts as a lightweight gateway service that translates live MAVLink traffic into <strong>HTTP REST JSON</strong> and <strong>WebSocket</strong> streams:</p>
+<ul>
+    <li><strong>HTTP REST (<code>GET</code> / <code>POST</code>):</strong> Read the latest cached message (e.g., <code>GET http://localhost:6040/v1/mavlink/vehicles/1/components/1/messages/ATTITUDE</code>) or transmit commands (<code>POST http://localhost:6040/v1/mavlink</code>). Inside Docker on the BlueOS network, containers call <code>http://blueos-core:6040/v1/mavlink</code> directly. <em>(If running standalone <code>mavlink2rest</code> on standard Linux outside BlueOS, specify any port such as <code>--server 0.0.0.0:8088</code>.)</em></li>
+    <li><strong>WebSockets (Push Subscriptions vs. Polling):</strong> Sending repeated HTTP <code>GET</code> requests at 20 Hz creates avoidable HTTP overhead. Opening a persistent WebSocket (<code>ws://localhost:6040/v1/ws/mavlink?filter=ATTITUDE</code>) lets MAVLink2REST push live JSON packets automatically as they arrive—ideal for real-time ground dashboards!</li>
+    <li><strong>Explicit Stream Rate Lesson (<code>MAV_CMD_SET_MESSAGE_INTERVAL</code>):</strong> ArduPilot defaults to slow ~2 Hz GPS/position updates, and MAVLink2REST retains the last cached packet across autopilot restarts. Always send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> on startup (e.g., <strong>10 Hz = 100,000 &mu;s</strong> for message <code>32 = LOCAL_POSITION_NED</code> and <code>33 = GLOBAL_POSITION_INT</code>) so both visual servoing and Mission Planner's map glide smoothly without jumping or reading stale telemetry!</li>
+</ul>
+<pre data-no-run="hardware"><code class="language-python"># Python REST GET (zero pymavlink needed — stdlib or requests!)
+import json, urllib.request
+url = "http://localhost:6040/v1/mavlink/vehicles/1/components/1/messages/ATTITUDE"
+data = json.loads(urllib.request.urlopen(url, timeout=3).read())
+att = data["message"]
+print(f"Roll={att['roll']:.2f} rad, Pitch={att['pitch']:.2f} rad, Yaw={att['yaw']:.2f} rad")</code></pre>
+<pre data-no-run="hardware"><code class="language-javascript">// Browser WebSocket subscription (zero HTTP polling overhead!)
+const ws = new WebSocket("ws://localhost:6040/v1/ws/mavlink?filter=ATTITUDE");
+ws.onmessage = (ev) => {
+    const { roll, pitch, yaw } = JSON.parse(ev.data).message;
+    console.log("Live Attitude:", roll.toFixed(2), pitch.toFixed(2), yaw.toFixed(2));
+};</code></pre>
+<p class="text-xs sm:text-sm"><strong>BlueOS Ecosystem Bonus:</strong> Alongside MAVLink2REST (<code>:6040</code>) and <code>mavlink-routerd</code> (<code>TCP :5777</code>), BlueOS 1.4.7 records downloadable <code>.tlog</code> files across all endpoints in its <strong>Log Browser</strong> and ships a built-in <strong>Zenoh</strong> router (<code>:7447</code>) for edge-to-cloud / ROS 2 pub/sub bridging.</p>
+
+<h3>4.5 Comparing MAVLink, <code>pymavlink</code> &amp; <code>MAVLink2REST</code></h3>
+<table class="w-full text-xs sm:text-sm border-collapse my-4">
+    <thead>
+        <tr class="bg-primary text-white">
+            <th class="p-2.5 border text-left">Dimension</th>
+            <th class="p-2.5 border text-left">MAVLink</th>
+            <th class="p-2.5 border text-left"><code>pymavlink</code></th>
+            <th class="p-2.5 border text-left"><code>MAVLink2REST</code></th>
+        </tr>
+    </thead>
+    <tbody>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Architectural Layer</td><td class="p-2.5 border">Binary Protocol Standard</td><td class="p-2.5 border">Python Client Library</td><td class="p-2.5 border">HTTP/WebSocket Gateway Service</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Transport / Format</td><td class="p-2.5 border">Serial / UDP / TCP binary frames</td><td class="p-2.5 border">Direct binary MAVLink objects</td><td class="p-2.5 border">HTTP JSON &amp; WebSocket streams</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Language Support</td><td class="p-2.5 border">Any (via code generators)</td><td class="p-2.5 border">Python</td><td class="p-2.5 border">Any language / Web browser</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Best Engineering Use</td><td class="p-2.5 border">Universal UAV/UGV interoperability</td><td class="p-2.5 border">Tight onboard Python autonomy loops</td><td class="p-2.5 border">Dockerized AI apps, dashboards &amp; multi-service integration</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Module 12 Lab Mapping</td><td class="p-2.5 border">Labs 1, 2 &amp; 3</td><td class="p-2.5 border"><strong>Lab 1</strong> (Waypoints) &amp; <strong>Lab 2</strong> (Pi 5 Gestures)</td><td class="p-2.5 border"><strong>Lab 3</strong> (BlueOS Dockerized AI App &amp; PID Inspection)</td></tr>
+    </tbody>
+</table>
+
+<div class="py-exercise-box">
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Decode MAVLink Scaled Telemetry &amp; Armed Bit):</strong> MAVLink transmits <code>GLOBAL_POSITION_INT</code> coordinates as scaled integers (<code>lat</code>, <code>lon</code> in $\text{deg}\times 10^7$; <code>relative_alt</code> in mm) and encodes the armed flag in bit 7 (<code>128</code>) of <code>HEARTBEAT.base_mode</code>. Decode <code>lat_deg</code>, <code>alt_m</code>, and <code>armed</code> from the JSON packet below:</p>
+<pre data-py-exercise="true" data-py-expected="Lat=-27.5630 Alt=7.98m Armed=True" data-py-hint="lat_deg = gps['lat'] / 1e7; alt_m = gps['relative_alt'] / 1000.0; armed = bool(hb['base_mode_bits'] & 128)." data-py-solution="gps = {'lat': -275630000, 'lon': -484590000, 'relative_alt': 7980}\nhb = {'custom_mode': 4, 'base_mode_bits': 217}\nlat_deg = gps['lat'] / 1e7\nalt_m = gps['relative_alt'] / 1000.0\narmed = bool(hb['base_mode_bits'] & 128)\nprint(f'Lat={lat_deg:.4f} Alt={alt_m:.2f}m Armed={armed}')"><code class="language-python">gps = {"lat": -275630000, "lon": -484590000, "relative_alt": 7980}
+hb = {"custom_mode": 4, "base_mode_bits": 217}
+
+# TODO: Convert scaled MAVLink integers to degrees/metres and check bit 7 (& 128) for armed state
+lat_deg = 0.0
+alt_m = 0.0
+armed = False
+
+print(f"Lat={lat_deg:.4f} Alt={alt_m:.2f}m Armed={armed}")
+</code></pre>
+</div>
+
+<h3>4.6 Coordinate Frames: Local NED vs. Body NED vs. ENU (Critical!)</h3>
 <p>One of the most dangerous bugs in drone programming is confusing coordinate axes! MAVLink's <code>SET_POSITION_TARGET_LOCAL_NED</code> uses <strong>NED (North–East–Down)</strong>—NOT ENU (East–North–Up):</p>
 
 <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5 my-5 not-prose text-xs">
@@ -478,7 +607,7 @@
     </div>
 </div>
 
-<h3>4.2 Understanding the <code>type_mask</code> Bitmask (Velocity vs. Position Targets)</h3>
+<h3>4.7 Understanding the <code>type_mask</code> Bitmask (Velocity vs. Position Targets)</h3>
 <p><code>SET_POSITION_TARGET_LOCAL_NED</code> can command a <strong>position target</strong> $(x, y, z)$, a <strong>velocity vector</strong> $(v_x, v_y, v_z)$, or an acceleration—controlled by the 12-bit <code>type_mask</code> integer where setting a bit to <code>1</code> tells ArduPilot to <strong>IGNORE</strong> that field (keeping Bit 9 <code>FORCE_SET = 0</code>):</p>
 <ul>
     <li><strong>Velocity + Yaw Rate Active (<code>type_mask = 1479</code>):</strong> Ignore position (bits 0,1,2 = <code>1+2+4</code>), ignore accel (bits 6,7,8 = <code>64+128+256</code>), ignore yaw angle (bit 10 = <code>1024</code>) &rarr; $1+2+4+64+128+256+1024 = \mathbf{1479}$. Active fields: $(v_x, v_y, v_z, \dot{\psi})$.</li>
@@ -570,7 +699,7 @@ plt.tight_layout(); plt.show()
 </code></pre>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 1 (Clamped PD Velocity with Deadband):</strong> Given raw pixel error <code>raw_e = 0.72</code>, previous error <code>prev_e = 0.60</code>, deadband <code>db = 0.05</code>, step <code>dt = 0.05</code> s, gains <code>Kp = 2.0</code>, <code>Kd = 0.25</code>, and limit <code>v_max = 1.5</code> m/s, apply deadband (<code>e = 0.0 if abs(raw_e) &lt;= db else raw_e</code>), compute raw PD output <code>u = Kp * e + Kd * ((e - prev_e) / dt)</code>, and clamp to <code>[-v_max, +v_max]</code>.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (Clamped PD Velocity with Deadband):</strong> Given raw pixel error <code>raw_e = 0.72</code>, previous error <code>prev_e = 0.60</code>, deadband <code>db = 0.05</code>, step <code>dt = 0.05</code> s, gains <code>Kp = 2.0</code>, <code>Kd = 0.25</code>, and limit <code>v_max = 1.5</code> m/s, apply deadband (<code>e = 0.0 if abs(raw_e) &lt;= db else raw_e</code>), compute raw PD output <code>u = Kp * e + Kd * ((e - prev_e) / dt)</code>, and clamp to <code>[-v_max, +v_max]</code>.</p>
 <pre data-py-exercise="true" data-py-expected="Raw=2.04 Clamped=1.50" data-py-hint="e = 0.0 if abs(raw_e) <= db else raw_e; raw = Kp * e + Kd * ((e - prev_e) / dt); clamped = max(-v_max, min(v_max, raw))." data-py-solution="raw_e, prev_e, db, dt = 0.72, 0.60, 0.05, 0.05\nKp, Kd, v_max = 2.0, 0.25, 1.5\ne = 0.0 if abs(raw_e) <= db else raw_e\nraw = Kp * e + Kd * ((e - prev_e) / dt)\nclamped = max(-v_max, min(v_max, raw))\nprint(f'Raw={raw:.2f} Clamped={clamped:.2f}')"><code class="language-python">raw_e, prev_e, db, dt = 0.72, 0.60, 0.05, 0.05
 Kp, Kd, v_max = 2.0, 0.25, 1.5
 
@@ -636,7 +765,7 @@ print(f"Raw={raw:.2f} Clamped={clamped:.2f}")
 </ul>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 2 (3D NED Cylindrical Geofence Validator):</strong> In Local <strong>NED</strong> coordinates, <code>down = -22.0</code> m corresponds to altitude <code>alt = -down = 22.0</code> m above home! Given <code>(north, east, down) = (36.0, 27.0, -22.0)</code> m, compute radial distance <code>r = math.hypot(north, east)</code>, altitude <code>alt = -down</code>, and verify <code>r &lt;= 50.0</code> and <code>0.0 &lt; alt &lt;= 30.0</code>.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (3D NED Cylindrical Geofence Validator):</strong> In Local <strong>NED</strong> coordinates, <code>down = -22.0</code> m corresponds to altitude <code>alt = -down = 22.0</code> m above home! Given <code>(north, east, down) = (36.0, 27.0, -22.0)</code> m, compute radial distance <code>r = math.hypot(north, east)</code>, altitude <code>alt = -down</code>, and verify <code>r &lt;= 50.0</code> and <code>0.0 &lt; alt &lt;= 30.0</code>.</p>
 <pre data-py-exercise="true" data-py-expected="Radius=45.0m Alt=22.0m Safe=True" data-py-hint="r = math.hypot(north, east); alt = -down; safe = (r <= max_r) and (0.0 < alt <= max_alt)." data-py-solution="import math\nnorth, east, down = 36.0, 27.0, -22.0\nmax_r, max_alt = 50.0, 30.0\nr = math.hypot(north, east)\nalt = -down\nsafe = (r <= max_r) and (0.0 < alt <= max_alt)\nprint(f'Radius={r:.1f}m Alt={alt:.1f}m Safe={safe}')"><code class="language-python">import math
 
 north, east, down = 36.0, 27.0, -22.0
@@ -652,7 +781,7 @@ print(f"Radius={r:.1f}m Alt={alt:.1f}m Safe={safe}")
 </div>
 
 <div class="py-exercise-box">
-    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 3 (Application Watchdog + Armed/Mode Gate):</strong> Given ticks <code>(armed, mode, frame_age_ms)</code>, return <code>'ALLOW'</code> only when <code>armed</code> is <code>True</code>, <code>mode == 'GUIDED'</code>, AND application watchdog age <code>frame_age_ms &lt;= 500</code>; otherwise return <code>'HOLD'</code>.</p>
+    <p class="m-0 text-sm"><strong class="text-emerald-700 dark:text-emerald-300">Try It Yourself — Exercise 4 (Application Watchdog + Armed/Mode Gate):</strong> Given ticks <code>(armed, mode, frame_age_ms)</code>, return <code>'ALLOW'</code> only when <code>armed</code> is <code>True</code>, <code>mode == 'GUIDED'</code>, AND application watchdog age <code>frame_age_ms &lt;= 500</code>; otherwise return <code>'HOLD'</code>.</p>
 <pre data-py-exercise="true" data-py-expected="['ALLOW', 'HOLD', 'HOLD', 'HOLD']" data-py-hint="Use ['ALLOW' if (arm and m == 'GUIDED' and age <= 500) else 'HOLD' for arm, m, age in ticks]." data-py-solution="ticks = [(True, 'GUIDED', 80), (True, 'GUIDED', 620), (True, 'LOITER', 50), (False, 'GUIDED', 60)]\ndecisions = ['ALLOW' if (arm and m == 'GUIDED' and age <= 500) else 'HOLD' for arm, m, age in ticks]\nprint(decisions)"><code class="language-python">ticks = [(True, 'GUIDED', 80), (True, 'GUIDED', 620), (True, 'LOITER', 50), (False, 'GUIDED', 60)]
 
 # TODO: Allow AI velocity command ONLY if armed, in GUIDED mode, and frame age <= 500 ms
@@ -685,15 +814,15 @@ print(decisions)
 <div class="grid grid-cols-1 md:grid-cols-3 gap-5 my-6">
     <div class="bg-emerald-50/50 dark:bg-emerald-950/20 p-5 rounded-xl border border-emerald-300 dark:border-emerald-800 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-widest">Lab 1 &bull; Sim-to-Real Foundation</span>
+            <span class="text-xs font-bold text-emerald-700 dark:text-emerald-300 uppercase tracking-widest">Lab 1 &bull; Direct <code>pymavlink</code></span>
             <h4 class="text-base font-bold text-primary dark:text-emerald-300 mt-1 mb-2">ArduPilot SITL &amp; Autonomous Waypoints</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">3-layer decoupled <code>pymavlink</code> architecture flying dual-mode <code>GUIDED</code> 4-asset patrols &amp; Mission Planner <code>Plan &rarr; Write</code> <code>AUTO</code> routes with <code>LOITER</code> pilot override.</p>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Direct <code>pymavlink</code> heartbeats, telemetry &amp; 3-layer architecture flying dual-mode <code>GUIDED</code> 4-asset patrols and Mission Planner <code>Plan &rarr; Write</code> <code>AUTO</code> routes with <code>LOITER</code> pilot override.</p>
         </div>
         <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html" class="inline-block mt-3 text-sm font-semibold text-emerald-700 dark:text-emerald-300 hover:text-secondary no-underline">Start Lab 1 &rarr;</a>
     </div>
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 2 &bull; Docker Pi 5 &amp; Vision</span>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 2 &bull; Edge AI + <code>pymavlink</code></span>
             <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">Virtual Pi 5 Hand-Gesture Drone Control</h4>
             <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Package MediaPipe (<code>VIDEO</code> mode), wrist-distance hysteresis, Hover Deadzone &amp; MAVLink body-frame velocities (<code>type_mask=1479</code>) in a Debian Bookworm Docker container with Web HUD.</p>
         </div>
@@ -701,9 +830,9 @@ print(decisions)
     </div>
     <div class="bg-card dark:bg-slate-800 p-5 rounded-xl border border-gray-200 dark:border-gray-700 shadow-sm flex flex-col justify-between">
         <div>
-            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 3 &bull; BlueOS &amp; Control Math</span>
-            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">BlueOS &amp; MAVLink2REST PID Tracker</h4>
-            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Exact <code>type_mask</code> bitmasks (<code>1479</code>/<code>3527</code>), NED visual servoing, ArduRover track-width kinematics &amp; real MAVLink RTL/HOLD fault injection.</p>
+            <span class="text-xs font-bold text-secondary uppercase tracking-widest">Lab 3 &bull; BlueOS &amp; <code>MAVLink2REST</code></span>
+            <h4 class="text-base font-bold text-primary dark:text-sky-400 mt-1 mb-2">BlueOS Docker &amp; AI Inspection App</h4>
+            <p class="text-xs sm:text-sm text-slate-600 dark:text-slate-300">Deploy a Dockerized OpenCV PID &amp; <code>AUTO &harr; GUIDED</code> mission-inspection app onto BlueOS 1.4.7 over pure HTTP <code>MAVLink2REST</code>, with geo-tagged snapshots, 500 ms watchdog &amp; real RTL.</p>
         </div>
         <a href="Module_12_Lab_3_BlueOS_MAVLink_Control.html" class="inline-block mt-3 text-sm font-semibold text-primary dark:text-sky-400 hover:text-secondary no-underline">Start Lab 3 &rarr;</a>
     </div>

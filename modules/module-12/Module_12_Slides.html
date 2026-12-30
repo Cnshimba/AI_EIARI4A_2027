@@ -68,7 +68,7 @@
             <tr><td><strong>Platform</strong></td><td>Host environment / firmware</td><td>ArduPilot, Linux, BlueOS</td></tr>
             <tr><td><strong>Protocol</strong></td><td>Message exchange rules</td><td>MAVLink, HTTP REST, JSON, WebSocket</td></tr>
             <tr><td><strong>Algorithm</strong></td><td>Math / ML computation</td><td>EKF, PID, YOLO inference, ByteTrack</td></tr>
-            <tr><td><strong>Middleware &amp; Sim</strong></td><td>Node messaging &amp; safe testing</td><td>ROS 2, Zenoh (emerging), SITL, Gazebo, Docker</td></tr>
+            <tr><td><strong>Middleware &amp; Sim</strong></td><td>Node messaging &amp; safe testing</td><td>ROS 2, Zenoh (emerging), SITL, Mission Planner, Docker</td></tr>
         </table>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
@@ -82,7 +82,29 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>4. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
+        <h2>4. MAVLink, <code>pymavlink</code> &amp; <code>MAVLink2REST</code></h2>
+        <p><strong>Protocol &rarr; Library &rarr; Service &rarr; Application</strong> (complementary layers, NOT competing protocols!)</p>
+        <table>
+            <tr><th>Layer</th><th>Role</th><th>Transport / Format</th><th>Module 12 Labs</th></tr>
+            <tr><td><strong>MAVLink</strong></td><td>Binary communication protocol</td><td>Header + Payload + CRC-16</td><td>Labs 1, 2 &amp; 3</td></tr>
+            <tr><td><strong><code>pymavlink</code></strong></td><td>Python MAVLink client library</td><td>Serial / UDP / TCP objects</td><td><strong>Labs 1 &amp; 2</strong></td></tr>
+            <tr><td><strong><code>MAVLink2REST</code></strong></td><td>HTTP REST &amp; WebSocket gateway*</td><td>JSON over HTTP / WS</td><td><strong>Lab 3 (BlueOS :6040)</strong></td></tr>
+        </table>
+        <p style="font-size:1.02em; margin-top:10px;"><em>*Not exclusive to BlueOS—runs standalone on any Linux/Pi too! Note: MAVLink 2 signing provides authentication, NOT encryption.</em></p>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>5. Telemetry vs. Commands, Scaled Units &amp; WebSockets</h2>
+        <ul>
+            <li><strong>Core Messages &amp; Scaled Units:</strong> <code>HEARTBEAT</code> (<code>base_mode &amp; 128</code> = Armed), <code>ATTITUDE</code> (rad), <code>GLOBAL_POSITION_INT</code> (<code>lat/lon &div; 10^7</code>, <code>alt &div; 1000</code> mm &rarr; m), <code>LOCAL_POSITION_NED</code> (m), <code>STATUSTEXT</code>.</li>
+            <li><strong>Telemetry vs. Commands:</strong> Sending <code>COMMAND_LONG</code> is a <em>request</em>—always verify <code>COMMAND_ACK</code> and live <code>HEARTBEAT</code> state!</li>
+            <li><strong>REST Polling vs. WebSockets:</strong> Use HTTP <code>GET</code> for one-off queries and <code>ws://localhost:6040/v1/ws/mavlink?filter=...</code> for low-overhead live streams.</li>
+            <li><strong>Stream Rates:</strong> Send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> (10 Hz = 100,000 &mu;s) so visual servoing and Mission Planner maps glide smoothly!</li>
+        </ul>
+        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    </div>
+    <div class="slide">
+        <h2>6. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
         <ul>
             <li><strong>Local NED:</strong> $+X$ North, $+Y$ East, $+Z$ <strong>DOWN</strong> (altitude $h = -z$).</li>
             <li><strong>Body NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>):</strong> $+X$ Forward, $+Y$ Right, $+Z$ <strong>DOWN</strong> (ideal for visual servoing; climb = negative $v_z$!).</li>
@@ -97,7 +119,7 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>5. Object Detection (YOLO) vs. Tracking (ByteTrack / DeepSORT)</h2>
+        <h2>7. Object Detection (YOLO) vs. Tracking (ByteTrack / DeepSORT)</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Detection (Per-Frame)</h3>
@@ -119,7 +141,7 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>6. Practical PID Visual Servoing &amp; Rover Track Width</h2>
+        <h2>8. Practical PID Visual Servoing &amp; Rover Track Width</h2>
         <ul>
             <li><strong>IBVS vs. PBVS:</strong> IBVS controls normalized image error $(e_x, e_y)$ directly; PBVS estimates 3D metric pose first.</li>
             <li><strong>6 Practical PID Essentials:</strong> Deadband ($|e| \le \epsilon$), Integral anti-windup clamp, low-pass derivative filtering, velocity/accel limits, fixed update rate (10–20 Hz), and immediate zero-velocity <code>HOLD</code> on target loss!</li>
@@ -128,7 +150,7 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>7. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
+        <h2>9. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
         <ul>
             <li><strong>Obstacle Avoidance Filter:</strong> Depth/LiDAR &rarr; Distance estimate &rarr; Compare vs. stopping distance &rarr; Override tracking velocity before sending to ArduPilot!</li>
             <li><strong>Onboard (Edge):</strong> Lowest latency (&lt;30 ms) &amp; survives Wi-Fi/GCS loss cleanly—mandatory for inner-loop avoidance.</li>
@@ -137,7 +159,7 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>8. Three-Layer Safety Architecture (Do Not Confuse Them!)</h2>
+        <h2>10. Three-Layer Safety Architecture (Do Not Confuse Them!)</h2>
         <table>
             <tr><th>Layer</th><th>Runs On</th><th>Responsibility</th></tr>
             <tr><td><strong>1. AI App Watchdog</strong></td><td>Companion SBC</td><td>Detects frozen inference / stale frames (e.g., 500 ms target — YOU implement &amp; test!)</td></tr>
@@ -147,16 +169,16 @@
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>9. Progressive SITL Testing &amp; Quantitative Metrics</h2>
+        <h2>11. Progressive SITL Testing &amp; Quantitative Metrics</h2>
         <ul>
             <li><strong>6-Step Testing Ladder:</strong> Offline payloads &rarr; Schema/bitmask check &rarr; Read SITL telemetry &rarr; Command SITL &rarr; Inject mode/watchdog/fence faults &rarr; Supervised physical test.</li>
             <li><strong>7 Metrics:</strong> Detection accuracy, steady-state tracking error, response time, settling time, overshoot, command rate (Hz), and fault-injection safety response.</li>
-            <li><strong>Labs:</strong> <strong>Lab 1</strong> (ArduPilot SITL &amp; Dual-Mode Waypoints), <strong>Lab 2</strong> (Virtual Pi 5 Docker Hand-Gesture Control, <code>type_mask=1479</code>) &amp; <strong>Lab 3</strong> (BlueOS &amp; MAVLink2REST PID Tracker).</li>
+            <li><strong>Labs:</strong> <strong>Lab 1</strong> (<code>pymavlink</code> SITL &amp; Dual-Mode Waypoints), <strong>Lab 2</strong> (Virtual Pi 5 Docker Gesture Control, <code>type_mask=1479</code>) &amp; <strong>Lab 3</strong> (BlueOS 1.4.7 Docker + <code>MAVLink2REST</code> + Dockerized AI <code>AUTO &harr; GUIDED</code> Inspection App).</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
     <div class="slide">
-        <h2>10. Bridge to Unit 4 Capstone Project (Module 13)</h2>
+        <h2>12. Bridge to Unit 4 Capstone Project (Module 13)</h2>
         <ul>
             <li>You now master the complete stack: <strong>Classical ML &rarr; Deep Vision &amp; GenAI &rarr; TinyML (ESP32) &rarr; Edge Gateways/GPUs (Pi 5 &amp; Jetson) &rarr; Autonomous Vehicles (ArduPilot &amp; MAVLink)</strong>.</li>
             <li>Next up: <strong>Unit 4 — Module 13 (Weeks 15–16)</strong> End-to-End AI Capstone Project &amp; Presentation!</li>
