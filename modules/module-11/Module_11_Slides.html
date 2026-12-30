@@ -135,7 +135,8 @@
         <h2>9. Bridge to Module 12: From Edge Platforms to Autonomy</h2>
         <ul>
             <li><strong>Module 11</strong> built the stationary multi-tier edge platform (ESP32 + RPi 5 + Jetson + LAN VLM).</li>
-            <li><strong>Module 12</strong> mounts it on mobile drones &amp; rovers: BlueOS (RPi 5) + TensorRT Vision (Jetson) &rarr; <strong>MAVLink</strong> &rarr; <strong>ArduPilot</strong>.</li>
+            <li><strong>Companion Computer vs. Flight Controller:</strong> In <strong>Module 12</strong>, a Linux companion SBC (RPi 5 / Jetson, optionally running BlueOS) handles vision &amp; high-level AI decisions, while a real-time autopilot (<strong>ArduPilot</strong>) handles 400 Hz stabilization &amp; safety.</li>
+            <li><strong>Communication Bridge:</strong> Companion AI sends structured velocity/waypoint commands over <strong>MAVLink</strong> (via <code>pymavlink</code> or <code>MAVLink2REST</code>) — never direct motor PWM!</li>
             <li><strong>Shared Engineering Truth:</strong> AI makes intelligent high-level decisions; deterministic controllers maintain physical safety!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>

@@ -87,6 +87,7 @@
             <li><strong>Naive Persistence Baseline:</strong> Always benchmark against predicting the last value ($\hat{y}_t = y_{t-1}$) first!</li>
             <li><strong>Multi-Step Horizons:</strong> Avoid recursive error compounding—prefer <strong>Direct Multi-Horizon</strong> (<code>Dense(H)</code>) or <strong>Seq-to-Seq</strong> (<code>TimeDistributed</code>).</li>
             <li><strong>1D Dilated CNNs (WaveNet):</strong> Dilation rates $1, 2, 4, 8$ process long time series in parallel!</li>
+            <li><strong>Recurring Course Thread (Motor Condition Monitoring):</strong> Time-series windowing here (<strong>Mod 8</strong>) &rarr; ESP32-S3 FFT + TinyML anomaly node (<strong>Mod 10</strong>) &rarr; RPi 5 SQLite telemetry gateway (<strong>Mod 11</strong>)!</li>
         </ol>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
@@ -128,7 +129,7 @@
             <li><strong>Lab 1 (Text Classification):</strong> IMDB sentiment with <code>TextVectorization</code>, <code>Embedding</code>, 1D CNN &amp; RNN.</li>
             <li><strong>Lab 2 (Sequence Modeling):</strong> Functional-API LSTM/GRU waveform forecasting.</li>
             <li><strong>In-Class Practice:</strong> Complete the 3 Pyodide exercises in Student Notes (Chronological Sliding Windows, Naive vs. MA-3 MAE, Cosine Similarity).</li>
-            <li><strong>Deadlines:</strong> Submit <strong>1-page Capstone Proposal PDF</strong> (Fri 16 Apr) &amp; review Assignment 2 Brief (20%).</li>
+            <li><strong>Deadlines:</strong> Submit <strong>1–2 page Capstone Proposal PDF + initial architecture sketch</strong> (Fri 16 Apr) &amp; review Assignment 2 Brief (20%).</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>

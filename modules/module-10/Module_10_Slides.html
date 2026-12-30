@@ -129,6 +129,7 @@
             <li><strong>Zero-Copy FlatBuffers (<code>xxd -i</code>):</strong> Model compiled as a C byte array read directly out of Flash (never unpacked into SRAM!).</li>
             <li><strong>Static Tensor Arena:</strong> <code>alignas(16) uint8_t tensor_arena[N]</code> holds inputs, outputs, overlapping live activations, scratch buffers &amp; persistent planner metadata — zero <code>malloc()</code> fragmentation!</li>
             <li><strong>Operator Resolver Pruning:</strong> Replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver&lt;N&gt;</code> to cut 100+ KB of unused Flash kernels.</li>
+            <li><strong>Building on Module 6:</strong> Module 6 introduced standard <code>.tflite</code> export &amp; OS-backed TFLite Interpreter (Linux/Android); Module 10 targets bare-metal C++11 <strong>TFLM</strong> inside static MCU SRAM.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
