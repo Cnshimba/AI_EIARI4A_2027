@@ -295,12 +295,12 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 2: BlueOS & MAVLink</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 3: BlueOS &amp; MAVLink</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="mark-done-btn" data-page-id="module-12-lab-2" type="button"></button>
+                    <button id="mark-done-btn" data-page-id="module-12-lab-3" type="button"></button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         <span>PDF</span>
@@ -384,7 +384,7 @@ def build_ned_velocity_payload(vx, vy, vz, yaw_rate=0.0, use_yaw_rate=True, v_ma
     """Builds a Body-Relative NED velocity payload (+X=Forward, +Y=Right, +Z=DOWN)."""
     clamp = lambda v: round(max(-v_max, min(v_max, float(v))), 3)
     return {
-        "header": {"system_id": 255, "component_id": 190, "sequence": 0},
+        "header": {"system_id": 250, "component_id": 190, "sequence": 0},
         "message": {
             "type": "SET_POSITION_TARGET_LOCAL_NED",
             "time_boot_ms": 0, "target_system": 1, "target_component": 1,
@@ -795,9 +795,17 @@ def main():
         return
 
     # 3. Live Flight via BlueOS MAVLink2REST HTTP POST!
+    # Note: HTTP 200 OK proves MAVLink2REST forwarded the packet — ALWAYS confirm via HEARTBEAT!
     print(&quot;\n[FLY] Switching to GUIDED via HTTP POST COMMAND_LONG...&quot;)
     post_cmd_long(base, &quot;MAV_CMD_DO_SET_MODE&quot;, p1=1, p2=4)
-    time.sleep(1.0)
+    for _ in range(15):
+        mode, _, _ = get_heartbeat(base)
+        if mode == &quot;GUIDED&quot;:
+            print(&quot;[FLY] Confirmed Mode=GUIDED via HEARTBEAT!&quot;)
+            break
+        time.sleep(0.35)
+    else:
+        raise RuntimeError(f&quot;GUIDED mode request not confirmed via HEARTBEAT (current={mode})!&quot;)
     print(&quot;[FLY] Arming motors via HTTP POST COMMAND_LONG...&quot;)
     post_cmd_long(base, &quot;MAV_CMD_COMPONENT_ARM_DISARM&quot;, p1=1)
     for _ in range(15):
@@ -861,7 +869,7 @@ if __name__ == &quot;__main__&quot;:
 </details>
 
 <h3>4.4 Deploying Your Dockerized AI Application onto BlueOS (<code>blueos_lab3/ai_app/</code>)</h3>
-<p>Once your virtual BlueOS environment (<code>blueos-core</code>) is running and Mission Planner is connected to <code>TCP 127.0.0.1:5777</code>, you package and deploy your <strong>own Dockerized AI Application</strong> directly onto the same <code>blueos_lab3_default</code> Docker network—the exact same containerized Extension pattern used on a physical Raspberry Pi 5! Your container runs OpenCV HSV target detection, closed-loop PID visual servoing, optional MediaPipe hand gestures, a 500 ms application watchdog, and a 45 m NED geofence, posting pure HTTP <code>MAVLink2REST</code> commands to <code>http://blueos-core:6040/v1/mavlink</code> while serving a live Web HUD at <strong><code>http://localhost:8085</code></strong> (plus standard BlueOS <code>/register_service</code> metadata).</p>
+<p>Once your virtual BlueOS environment (<code>blueos-core</code>) is running and Mission Planner is connected to <code>TCP 127.0.0.1:5777</code>, you package and deploy your <strong>own Dockerized AI Application</strong> directly onto the same <code>blueos_lab3_default</code> Docker network—the exact same containerized Extension pattern used on a physical Raspberry Pi 5! Your container runs OpenCV HSV target detection, closed-loop PID visual servoing (calibrated for camera mounting orientation), optional MediaPipe hand gestures, a 500 ms application watchdog, and a 110 m NED geofence, posting pure HTTP <code>MAVLink2REST</code> commands to <code>http://blueos-core:6040/v1/mavlink</code> while serving a live Web HUD at <strong><code>http://localhost:8085</code></strong> (plus standard BlueOS <code>/register_service</code> metadata).</p>
 
 <pre><code class="language-yaml"># blueos_lab3/ai_app/docker-compose.yml — Deploy with: docker compose up -d --build
 services:
@@ -912,7 +920,7 @@ networks:
 <ol>
     <li><strong>Bitmask Proof:</strong> Show your binary calculation proving why <code>1479</code> activates <code>(vx, vy, vz, yaw_rate)</code> and <code>3527</code> activates <code>(vx, vy, vz)</code> only (explaining why bit 9 must remain 0).</li>
     <li><strong>Drone &amp; Rover Tracking Output:</strong> Execute the notebook demonstrating Body-NED drone tracking commands (noting $+z$ = DOWN) and ArduRover differential wheel speeds using track width $T$.</li>
-    <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's ~3 s Guided command timeout, and GCS/RC failsafes.</li>
+    <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's vehicle/firmware-dependent ~3 s Guided command timeout, and configured GCS/RC failsafes.</li>
     <li><strong>Live BlueOS 1.4.7 &amp; Dockerized AI App Deployment Proof (Part C):</strong> Capture (a) the BlueOS Web Dashboard (<code>http://localhost:8095</code>) in <strong>Pirate Mode</strong> showing <code>arducopter</code> and live MAVLink Inspector messages, (b) your deployed Dockerized AI App HUD (<code>http://localhost:8085</code>) alongside Mission Planner (<code>TCP 127.0.0.1:5777</code>) showing OpenCV PID tracking and a geo-tagged <code>AUTO &harr; GUIDED</code> inspection report + snapshot (<code>/api/detections</code>), and (c) proof of <code>APP_WATCHDOG_HOLD</code> and real <code>RTL</code> touchdown &amp; disarm.</li>
 </ol>
 

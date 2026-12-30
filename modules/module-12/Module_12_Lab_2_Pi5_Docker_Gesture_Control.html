@@ -295,12 +295,12 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 3: ArduPilot SITL &amp; pymavlink</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 2: Pi 5 Gesture Docker</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="mark-done-btn" data-page-id="module-12-Module_12_Lab_3_ArduPilot_SITL_Pymavlink" type="button"></button>
+                    <button id="mark-done-btn" data-page-id="module-12-lab-2" type="button"></button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         <span>PDF</span>
@@ -350,7 +350,7 @@
 </div>
 
 <h2>1. Why Containerize a Virtual Raspberry Pi 5?</h2>
-<p>In <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html"><strong>Lab 1</strong></a>, you mastered waypoint autonomy against <strong>ArduPilot SITL</strong>. In real field deployments, your Python computer-vision stack runs on a Linux companion computer (such as a <strong>Raspberry Pi 5</strong> running 64-bit <strong>Debian Bookworm</strong>) inside a reproducible <strong>Docker container</strong>. By packaging your AI gesture controller in a multi-arch <code>python:3.11-slim-bookworm</code> container today, the <em>exact same container image</em> deploys onto a physical Raspberry Pi 5 later by changing only two environment variables (<code>CAMERA_SOURCE</code> and <code>MAVLINK_CONNECT</code>)!</p>
+<p>In <a href="Module_12_Lab_1_ArduPilot_SITL_Waypoints.html"><strong>Lab 1</strong></a>, you mastered waypoint autonomy against <strong>ArduPilot SITL</strong>. In real field deployments, your Python computer-vision stack runs on a Linux companion computer (such as a <strong>Raspberry Pi 5</strong> running 64-bit <strong>Debian Bookworm</strong>) inside a reproducible <strong>Docker container</strong>. By packaging your AI gesture controller in a multi-arch <code>python:3.11-slim-bookworm</code> container today, the <em>exact same container image</em> carries forward to a physical Raspberry Pi 5 once you map physical devices (<code>/dev/video0</code>, <code>/dev/ttyAMA0</code>), match UART baud rate &amp; Linux permissions, verify MAVLink routing, and calibrate camera orientation!</p>
 
 <pre data-no-run="architecture"><code class="language-text">[Windows Laptop]                                      [Docker: pi5-gesture-companion (Debian Bookworm)]
   Webcam ──► win_host_bridge.py (:8081 /frame.jpg) ──► Zero-Lag HTTP Pull + MediaPipe VIDEO HandLandmarker
@@ -892,7 +892,7 @@ and deploys UNCHANGED onto a physical Raspberry Pi 5!
 
 Architecture:
   - Input Video  : CAMERA_SOURCE env var
-                   * Windows Docker: http://host.docker.internal:8081/video (from win_host_bridge.py)
+                   * Windows Docker: http://host.docker.internal:8081/frame.jpg (from win_host_bridge.py)
                    * Physical Pi 5 : 0 (local USB/CSI camera /dev/video0) or BlueOS RTSP/MJPEG URL
   - Vision &amp; FSM : MediaPipe Tasks HandLandmarker + wrist-distance hysteresis + 5-state FSM
   - MAVLink Link : pymavlink Companion (SysID=250) -&gt; SET_POSITION_TARGET_LOCAL_NED

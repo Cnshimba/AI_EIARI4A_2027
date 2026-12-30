@@ -295,12 +295,12 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 3: ArduPilot SITL &amp; pymavlink</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 12 / Lab 1: ArduPilot SITL &amp; pymavlink</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
                 <div class="flex items-center gap-2">
-                    <button id="mark-done-btn" data-page-id="module-12-Module_12_Lab_3_ArduPilot_SITL_Pymavlink" type="button"></button>
+                    <button id="mark-done-btn" data-page-id="module-12-lab-1" type="button"></button>
                     <button type="button" onclick="window.print()" class="inline-flex items-center gap-1.5 px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary transition-colors cursor-pointer">
                         <svg class="w-4 h-4" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M17 17h2a2 2 0 002-2v-4a2 2 0 00-2-2H5a2 2 0 00-2 2v4a2 2 0 002 2h2m2 4h6a2 2 0 002-2v-4a2 2 0 00-2-2H9a2 2 0 00-2 2v4a2 2 0 002 2zm8-12V5a2 2 0 00-2-2H9a2 2 0 00-2 2v4h10z"/></svg>
                         <span>PDF</span>
@@ -351,7 +351,7 @@
 
 <h2>1. Why ArduPilot SITL + <code>pymavlink</code>? (Sim-to-Real Engineering)</h2>
 <p>Before adding computer vision or Dockerized companion apps, you first master the real flight-control backbone used in industrial UAVs: <strong>ArduPilot SITL (Software-in-the-Loop)</strong> + <strong><code>pymavlink</code></strong>. ArduPilot SITL runs the <em>exact same ArduCopter flight-control firmware</em> that flies on physical <strong>Cube / Pixhawk</strong> flight controllers—so your Python autonomy code transfers directly to real hardware without rewriting the control stack.</p>
-<p>By separating your Python code into <strong>three clean architectural layers</strong>, you never rewrite your AI or mission logic when moving from your laptop simulator to a physical <strong>Raspberry Pi 5 companion computer</strong>—you only swap the MAVLink connection string:</p>
+<p>By separating your Python code into <strong>three clean architectural layers</strong>, your core AI and mission logic stays reusable when moving from your laptop simulator to a physical <strong>Raspberry Pi 5 companion computer</strong>—though physical deployment also requires hardware-specific serial, routing, permission, power, and failsafe configuration (Section 5):</p>
 
 <div class="not-prose grid grid-cols-1 md:grid-cols-3 gap-3 my-5 text-xs">
     <div class="p-4 rounded-xl bg-sky-50/70 dark:bg-sky-950/30 border border-sky-200 dark:border-sky-800">
@@ -478,7 +478,7 @@ print(&quot;Pilot Override   -&gt;&quot;, res_ov)</code></pre>
 pip install pymavlink opencv-python numpy</code></pre>
     </li>
 </ol>
-<p class="text-sm text-slate-500 dark:text-slate-400"><em>Linux / WSL / Gazebo Advanced Option:</em> Launch <code>sim_vehicle.py -v ArduCopter --console --map</code> (or add <code>-f gazebo-iris</code> for 3D Gazebo physics/cameras) and connect via <code>--connect udp:127.0.0.1:14550</code>.</p>
+<p class="text-sm text-slate-500 dark:text-slate-400"><em>Linux / WSL Advanced Option:</em> Launch <code>sim_vehicle.py -v ArduCopter --console --map</code> and connect via <code>--connect udp:127.0.0.1:14550</code>. Note: Lab 1 uses <code>MAV_FRAME_LOCAL_NED</code> (<code>type_mask = 3576</code>) for position waypoints—always verify supported frames for your target ArduPilot vehicle and firmware version.</p>
 
 <h2>4. Part C: Live Dual-Mode Waypoint Patrol Script (<code>sitl_asset_inspection.py</code>)</h2>
 <p>A critical ArduPilot engineering distinction is the difference between <strong>companion-driven <code>GUIDED</code> navigation</strong> and <strong>onboard <code>AUTO</code> missions</strong>:</p>
@@ -996,17 +996,17 @@ if __name__ == &quot;__main__&quot;:
     <tbody>
         <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Layer 1: AI Model &amp; Mission Logic</td><td class="p-2.5 border">Identical Python code</td><td class="p-2.5 border">Identical Python code (validated for real lighting/wind)</td></tr>
         <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Layer 2: <code>DroneInterface</code> API</td><td class="p-2.5 border">Identical class &amp; methods</td><td class="p-2.5 border">Identical class &amp; methods</td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Layer 3: MAVLink Endpoint</td><td class="p-2.5 border"><code>tcp:127.0.0.1:5762</code> or <code>udp:127.0.0.1:14550</code></td><td class="p-2.5 border"><code>/dev/ttyAMA0 --baud 921600</code> (TELEM2 UART) or BlueOS UDP</td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Autopilot &amp; Sensors</td><td class="p-2.5 border">ArduCopter SITL + simulated IMU/GPS/EKF</td><td class="p-2.5 border">Physical Cube/Pixhawk + real IMU/GPS/compass/LiDAR</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Layer 3: MAVLink Endpoint &amp; Host Setup</td><td class="p-2.5 border"><code>tcp:127.0.0.1:5762</code> or <code>udp:127.0.0.1:14550</code></td><td class="p-2.5 border"><code>/dev/ttyAMA0 --baud 921600</code> (TELEM2 UART) + <code>mavlink-routerd</code>/BlueOS routing, Linux <code>dialout</code> permissions &amp; distinct SysID/CompID (<code>250/190</code>)</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Autopilot, Power &amp; Sensors</td><td class="p-2.5 border">ArduCopter SITL + simulated IMU/GPS/EKF</td><td class="p-2.5 border">Physical Cube/Pixhawk + regulated 5 V BEC power for Pi 5 + real IMU/GPS/compass/LiDAR</td></tr>
     </tbody>
 </table>
 
 <div class="p-4 my-5 rounded-xl bg-red-50 dark:bg-red-950/40 border-l-4 border-red-500 text-sm">
-    <strong>Mandatory Physical Transfer Safety Rules (Never Skip!):</strong>
+    <strong>Mandatory Physical Transfer &amp; Safety Checklist (Beyond the Connection String!):</strong>
     <ul class="mt-1.5 mb-0 space-y-1">
-        <li><strong>Propellers-Off Bench Test First:</strong> Always verify MAVLink heartbeat, <code>GUIDED</code> switching, telemetry rates, and RC override with propellers physically removed.</li>
-        <li><strong>Real-World Validation:</strong> Simulation transfers the <em>software architecture and MAVLink protocol</em>, not physical wind resistance, camera glare/vibration blur, or magnetic interference—validate each carefully!</li>
-        <li><strong>Safety Pilot Authority:</strong> A qualified RC pilot with an instant <code>LOITER</code> / <code>STABILIZE</code> hardware switch and configured ArduPilot geofence (<code>FENCE_ENABLE=1</code>) must supervise every physical test.</li>
+        <li><strong>Hardware &amp; OS Configuration:</strong> Match ArduPilot <code>SERIALx_PROTOCOL=2</code> &amp; baud rate, disable the Pi serial login console, add your user to <code>dialout</code> (or pass <code>--device /dev/ttyAMA0</code> in Docker), configure <code>mavlink-routerd</code>/BlueOS endpoints, and keep unique System/Component IDs.</li>
+        <li><strong>Propellers-Off Bench Test &amp; Power Check:</strong> Verify clean 5 V/5 A BEC power (no Pi brownouts!), MAVLink heartbeat, <code>GUIDED</code> confirmation, telemetry rates, and RC override with propellers physically removed.</li>
+        <li><strong>Real-World Validation &amp; Safety Pilot Authority:</strong> Simulation validates software architecture and MAVLink messaging—not physical wind, glare, vibration, or magnetic interference. Configure <code>FENCE_ENABLE=1</code> &amp; GCS/battery failsafes, and fly only with a qualified RC safety pilot ready to switch to <code>LOITER</code> / <code>STABILIZE</code>!</li>
     </ul>
 </div>
 

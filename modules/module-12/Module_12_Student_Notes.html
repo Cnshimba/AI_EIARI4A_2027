@@ -518,11 +518,12 @@
 </table>
 
 <h3>4.3 Direct MAVLink Programming with <code>pymavlink</code> (Labs 1 &amp; 2)</h3>
-<p>Without a library, your Python code would have to pack raw binary structs, compute CRC-16 checksums, and parse message IDs manually. <strong><code>pymavlink</code></strong> handles framing, checksums, dialect definitions, and transport connections (UART serial, USB, UDP, or TCP—e.g., <code>tcp:127.0.0.1:5762</code> for Mission Planner SITL or <code>tcp:127.0.0.1:5777</code> for BlueOS's <code>mavlink-routerd</code>):</p>
-<pre data-no-run="hardware"><code class="language-python">from pymavlink import mavutil
+<p>Without a library, your Python code would have to pack raw binary structs, compute CRC-16 checksums, and parse message IDs manually. <strong><code>pymavlink</code></strong> handles framing, checksums, dialect definitions, and transport connections (UART serial, USB, UDP, or TCP—e.g., <code>tcp:127.0.0.1:5762</code> for Mission Planner SITL or <code>tcp:127.0.0.1:5777</code> for BlueOS's <code>mavlink-routerd</code>). Notice below how requesting a flight mode (just like arming or takeoff) is treated strictly as a <strong>request</strong>—the script verifies both <code>COMMAND_ACK</code> and a confirmed autopilot <code>HEARTBEAT</code> before continuing:</p>
+<pre data-no-run="hardware"><code class="language-python">import time
+from pymavlink import mavutil
 
-# Transport-agnostic: swap tcp:127.0.0.1:5777 (BlueOS SITL) for /dev/ttyAMA0 on a real Pi 5!
-master = mavutil.mavlink_connection("tcp:127.0.0.1:5777", source_system=250)
+# Transport-agnostic: swap tcp:127.0.0.1:5762 (SITL) for /dev/ttyAMA0 on a real Pi 5
+master = mavutil.mavlink_connection("tcp:127.0.0.1:5762", source_system=250)
 master.wait_heartbeat()
 print(f"Connected to Vehicle SysID={master.target_system}, CompID={master.target_component}")
 
@@ -531,24 +532,102 @@ msg = master.recv_match(type="GLOBAL_POSITION_INT", blocking=True, timeout=3)
 if msg:
     print(f"GPS=({msg.lat / 1e7:.6f}, {msg.lon / 1e7:.6f}) | RelAlt={msg.relative_alt / 1000:.2f} m")
 
-# Request GUIDED mode (remember: requesting a mode is NOT a guarantee — always confirm via HEARTBEAT!)
+# Request GUIDED mode via COMMAND_LONG, then verify COMMAND_ACK AND autopilot HEARTBEAT!
+# (Apply this same ACK + HEARTBEAT confirmation pattern to arming and takeoff commands.)
 mode_id = master.mode_mapping()["GUIDED"]
-master.set_mode(mode_id)</code></pre>
+master.mav.command_long_send(
+    master.target_system, master.target_component,
+    mavutil.mavlink.MAV_CMD_DO_SET_MODE, 0,
+    mavutil.mavlink.MAV_MODE_FLAG_CUSTOM_MODE_ENABLED, mode_id, 0, 0, 0, 0, 0,
+)
+ack = master.recv_match(type="COMMAND_ACK", blocking=True, timeout=3)
+if not ack or ack.result != mavutil.mavlink.MAV_RESULT_ACCEPTED:
+    raise RuntimeError(f"GUIDED mode request rejected or timed out (ack={ack})")
 
-<h3>4.4 API-Based Robotics with <code>MAVLink2REST</code>: HTTP, JSON &amp; WebSockets (Lab 3)</h3>
+deadline = time.time() + 5.0
+while time.time() &lt; deadline:
+    hb = master.recv_match(type="HEARTBEAT", blocking=True, timeout=1.0)
+    if hb and hb.get_srcSystem() == master.target_system and hb.custom_mode == mode_id:
+        armed = bool(hb.base_mode &amp; mavutil.mavlink.MAV_MODE_FLAG_SAFETY_ARMED)
+        print(f"Confirmed mode=GUIDED (custom_mode={hb.custom_mode}, armed={armed})")
+        break
+else:
+    raise TimeoutError("Autopilot HEARTBEAT never confirmed GUIDED mode!")</code></pre>
+
+<div class="p-4 my-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm">
+    <strong>Sim-to-Real Engineering Note — Moving from SITL to Physical Hardware (Beyond the Connection String):</strong><br>
+    Keeping a decoupled Python architecture means your high-level AI and control logic remains reusable between simulation and a physical Raspberry Pi 5 + Pixhawk/Cube. However, changing the connection string is <strong>not</strong> the only step required on physical hardware—you must also configure and validate:
+    <ul class="mt-1.5 mb-0 space-y-1">
+        <li><strong>Serial Port &amp; Baud Rate:</strong> Enable the Pi UART (<code>/dev/ttyAMA0</code>, disabling the Linux serial login console) and match ArduPilot's <code>SERIALx_PROTOCOL = 2</code> (MAVLink 2) and <code>SERIALx_BAUD</code> (e.g., <code>921600</code>).</li>
+        <li><strong>MAVLink Routing:</strong> Run <code>mavlink-routerd</code> or BlueOS MAVLink Endpoints so your AI app, Mission Planner, and telemetry radio share the flight controller cleanly without serial-port contention.</li>
+        <li><strong>System &amp; Component IDs:</strong> Assign unique IDs (e.g., Autopilot <code>1/1</code>, Companion AI <code>250/190</code>, GCS <code>255/190</code>) to avoid heartbeat and command collisions.</li>
+        <li><strong>Linux Permissions &amp; Container Devices:</strong> Grant <code>dialout</code> / <code>video</code> permissions (or map <code>--device /dev/ttyAMA0</code> and <code>/dev/video0</code> in Docker).</li>
+        <li><strong>Power &amp; Communication Reliability:</strong> Use a regulated high-current 5 V BEC for the Raspberry Pi 5 (voltage brownouts reboot the companion mid-flight!), strain-relieved UART cabling, and vibration isolation.</li>
+        <li><strong>Physical Failsafes &amp; RC Override:</strong> Bench-test with <strong>propellers removed</strong> first, configure ArduPilot geofences and battery/GCS/RC failsafes, and always fly with a qualified RC safety pilot ready to switch to <code>LOITER</code> / <code>STABILIZE</code> / <code>HOLD</code>.</li>
+    </ul>
+</div>
+
+<h3>4.4 API-Based Robotics with <code>MAVLink2REST</code>: HTTP <code>GET</code>/<code>POST</code>, JSON &amp; WebSockets (Lab 3)</h3>
 <p>When you want a web dashboard, a browser HUD, a mobile app, or a Dockerized AI microservice (in Python, JavaScript, Go, or Rust) to communicate with an autopilot <em>without</em> embedding binary MAVLink libraries inside every app, <strong>MAVLink2REST</strong> acts as a lightweight gateway service that translates live MAVLink traffic into <strong>HTTP REST JSON</strong> and <strong>WebSocket</strong> streams:</p>
 <ul>
-    <li><strong>HTTP REST (<code>GET</code> / <code>POST</code>):</strong> Read the latest cached message (e.g., <code>GET http://localhost:6040/v1/mavlink/vehicles/1/components/1/messages/ATTITUDE</code>) or transmit commands (<code>POST http://localhost:6040/v1/mavlink</code>). Inside Docker on the BlueOS network, containers call <code>http://blueos-core:6040/v1/mavlink</code> directly. <em>(If running standalone <code>mavlink2rest</code> on standard Linux outside BlueOS, specify any port such as <code>--server 0.0.0.0:8088</code>.)</em></li>
+    <li><strong>HTTP REST (<code>GET</code> / <code>POST</code>):</strong> Read the latest cached message (e.g., <code>GET http://localhost:6040/v1/mavlink/vehicles/1/components/1/messages/ATTITUDE</code>) or transmit commands via <code>POST http://localhost:6040/v1/mavlink</code> (inside Docker on the BlueOS network: <code>http://blueos-core:6040/v1/mavlink</code>). <em>(If running standalone <code>mavlink2rest</code> on standard Linux outside BlueOS, specify any port such as <code>--server 0.0.0.0:8088</code>.)</em></li>
     <li><strong>WebSockets (Push Subscriptions vs. Polling):</strong> Sending repeated HTTP <code>GET</code> requests at 20 Hz creates avoidable HTTP overhead. Opening a persistent WebSocket (<code>ws://localhost:6040/v1/ws/mavlink?filter=ATTITUDE</code>) lets MAVLink2REST push live JSON packets automatically as they arrive—ideal for real-time ground dashboards!</li>
     <li><strong>Explicit Stream Rate Lesson (<code>MAV_CMD_SET_MESSAGE_INTERVAL</code>):</strong> ArduPilot defaults to slow ~2 Hz GPS/position updates, and MAVLink2REST retains the last cached packet across autopilot restarts. Always send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> on startup (e.g., <strong>10 Hz = 100,000 &mu;s</strong> for message <code>32 = LOCAL_POSITION_NED</code> and <code>33 = GLOBAL_POSITION_INT</code>) so both visual servoing and Mission Planner's map glide smoothly without jumping or reading stale telemetry!</li>
 </ul>
-<pre data-no-run="hardware"><code class="language-python"># Python REST GET (zero pymavlink needed — stdlib or requests!)
+<pre data-no-run="hardware"><code class="language-python"># 1. Python REST GET (zero pymavlink needed — stdlib or requests!)
 import json, urllib.request
 url = "http://localhost:6040/v1/mavlink/vehicles/1/components/1/messages/ATTITUDE"
 data = json.loads(urllib.request.urlopen(url, timeout=3).read())
 att = data["message"]
 print(f"Roll={att['roll']:.2f} rad, Pitch={att['pitch']:.2f} rad, Yaw={att['yaw']:.2f} rad")</code></pre>
-<pre data-no-run="hardware"><code class="language-javascript">// Browser WebSocket subscription (zero HTTP polling overhead!)
+<pre data-no-run="hardware"><code class="language-python"># 2. Python REST POST — Exact Lab 3 JSON Request Format (BlueOS 1.4.7 MAVLink2REST)
+# Endpoint: POST http://localhost:6040/v1/mavlink  (or http://blueos-core:6040/v1/mavlink inside Docker)
+import json, time, urllib.request
+
+BASE = "http://localhost:6040/v1"
+
+# Example A: Send COMMAND_LONG (request GUIDED mode: param1=1 custom-mode flag, param2=4 Copter GUIDED)
+cmd_payload = {
+    "header": {"system_id": 250, "component_id": 190, "sequence": 0},
+    "message": {
+        "type": "COMMAND_LONG",
+        "target_system": 1, "target_component": 1,
+        "command": {"type": "MAV_CMD_DO_SET_MODE"}, "confirmation": 0,
+        "param1": 1.0, "param2": 4.0, "param3": 0.0,
+        "param4": 0.0, "param5": 0.0, "param6": 0.0, "param7": 0.0,
+    },
+}
+req = urllib.request.Request(
+    f"{BASE}/mavlink", data=json.dumps(cmd_payload).encode("utf-8"),
+    headers={"Content-Type": "application/json"}, method="POST",
+)
+with urllib.request.urlopen(req, timeout=3.0) as resp:
+    # CRITICAL: HTTP 200 OK proves ONLY that MAVLink2REST accepted &amp; forwarded the JSON packet —
+    # it does NOT prove ArduPilot accepted or executed the command!
+    print(f"HTTP POST status={resp.status} (forwarded to MAVLink bus)")
+
+# Verify resulting vehicle state via COMMAND_ACK + live HEARTBEAT!
+time.sleep(0.5)
+hb = json.loads(urllib.request.urlopen(f"{BASE}/mavlink/vehicles/1/components/1/messages/HEARTBEAT", timeout=3).read())["message"]
+print(f"Verified HEARTBEAT -&gt; custom_mode={hb['custom_mode']} (4=GUIDED), armed={bool(hb['base_mode']['bits'] &amp; 128)}")
+
+# Example B: Send Body-Frame Velocity Setpoint (SET_POSITION_TARGET_LOCAL_NED, type_mask=1479)
+vel_payload = {
+    "header": {"system_id": 250, "component_id": 190, "sequence": 1},
+    "message": {
+        "type": "SET_POSITION_TARGET_LOCAL_NED",
+        "time_boot_ms": 0, "target_system": 1, "target_component": 1,
+        "coordinate_frame": {"type": "MAV_FRAME_BODY_OFFSET_NED"},
+        "type_mask": {"bits": 1479},  # Active: vx, vy, vz, yaw_rate (Bit 9 FORCE_SET = 0)
+        "x": 0.0, "y": 0.0, "z": 0.0,
+        "vx": 1.2, "vy": 0.0, "vz": 0.0,
+        "afx": 0.0, "afy": 0.0, "afz": 0.0,
+        "yaw": 0.0, "yaw_rate": 0.25,
+    },
+}
+# POST vel_payload to f"{BASE}/mavlink" at 10-20 Hz, then verify motion via LOCAL_POSITION_NED!</code></pre>
+<p class="text-xs sm:text-sm"><strong>Interpreting HTTP Responses vs. Autopilot State:</strong> When sending a command via <code>POST /v1/mavlink</code>, an <strong>HTTP <code>200 OK</code></strong> simply confirms that MAVLink2REST parsed your JSON schema and injected the binary frame onto the MAVLink bus (an HTTP <code>400/422</code> means your JSON schema failed validation—inspect templates via <code>GET /v1/helper/mavlink?name=COMMAND_LONG</code>). To prove the vehicle actually responded, always check <strong><code>COMMAND_ACK</code></strong> (for discrete commands) and confirm the resulting state in <strong><code>HEARTBEAT</code></strong> (mode/armed) or <strong><code>LOCAL_POSITION_NED</code></strong> (actual motion).</p>
+<pre data-no-run="hardware"><code class="language-javascript">// 3. Browser WebSocket subscription (zero HTTP polling overhead!)
 const ws = new WebSocket("ws://localhost:6040/v1/ws/mavlink?filter=ATTITUDE");
 ws.onmessage = (ev) => {
     const { roll, pitch, yaw } = JSON.parse(ev.data).message;
@@ -599,12 +678,18 @@ print(f"Lat={lat_deg:.4f} Alt={alt_m:.2f}m Armed={armed}")
     </div>
     <div class="p-4 rounded-xl bg-amber-50 dark:bg-amber-950/40 border border-amber-200 dark:border-amber-800">
         <div class="font-extrabold text-amber-800 dark:text-amber-300 mb-1">Body-Relative NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>)</div>
-        <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = Vehicle <strong>Forward</strong> &bull; $+Y$ = Vehicle <strong>Right</strong> &bull; $+Z$ = <strong>DOWN</strong>.<br><em>Best for Visual Servoing:</em> Target right of center ($+e_x$) maps directly to positive yaw rate or $+v_y$ right; commanding climb requires <strong>negative</strong> $v_z$!</p>
+        <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = Vehicle <strong>Forward</strong> &bull; $+Y$ = Vehicle <strong>Right</strong> &bull; $+Z$ = <strong>DOWN</strong>.<br><em>Best for Visual Servoing:</em> Velocities align with the vehicle nose; commanding climb requires <strong>negative</strong> $v_z$! Always calibrate image-to-body sign mapping for your camera mount.</p>
     </div>
     <div class="p-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/40 border border-emerald-200 dark:border-emerald-800">
         <div class="font-extrabold text-emerald-800 dark:text-emerald-300 mb-1">ROS ENU (East–North–Up)</div>
         <p class="m-0 text-slate-700 dark:text-slate-300">$+X$ = East &bull; $+Y$ = North &bull; $+Z$ = <strong>UP</strong>.<br><em>Bridge Warning:</em> ROS 2 uses ENU while ArduPilot/MAVLink uses NED—always convert axes explicitly when bridging!</p>
     </div>
+</div>
+
+<div class="p-4 my-4 rounded-xl bg-amber-50/70 dark:bg-amber-950/30 border-l-4 border-amber-500 text-xs sm:text-sm">
+    <strong>Camera-Mounting &amp; Frame Verification Rule (Never Guess Axis Signs!):</strong>
+    <p class="mt-1 mb-2">The mapping between image-space pixel error $(e_x, e_y)$ and vehicle body-frame velocity/yaw <strong>must be calibrated for the physical camera mounting orientation, image coordinate origin (top-left in OpenCV), mirror state, and control convention</strong>. Do <strong>not</strong> assume that positive image $X$ always corresponds to positive vehicle-right velocity $+v_y$ (for example, a downward-facing belly camera rotated 90&deg; or a mirrored front webcam reverses or swaps image axes relative to body $+X/+Y$!).</p>
+    <p class="mt-0 mb-0"><strong>Exact MAVLink Frames Used in Module 12 Labs</strong> <em>(always verify frame support for your target ArduPilot vehicle—Copter vs. Rover—and firmware version in ArduPilot's official Guided Mode docs)</em>: <strong>Lab 1</strong> uses <code>MAV_FRAME_LOCAL_NED</code> (position waypoints, <code>type_mask = 3576</code>); <strong>Lab 2</strong> and <strong>Lab 3</strong> use <code>MAV_FRAME_BODY_OFFSET_NED</code> (body-relative velocity + yaw rate, <code>type_mask = 1479</code>, verified live on ArduCopter 4.7.3 SITL).</p>
 </div>
 
 <h3>4.7 Understanding the <code>type_mask</code> Bitmask (Velocity vs. Position Targets)</h3>
@@ -732,11 +817,11 @@ print(f"Raw={raw:.2f} Clamped={clamped:.2f}")
         </tr>
     </thead>
     <tbody>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Onboard (Edge Pi 5 / Jetson)</td><td class="p-2.5 border">Real-time object tracking, obstacle avoidance, station-keeping, rover corridor following</td><td class="p-2.5 border">Lowest latency (&lt;30 ms) and <strong>survives Wi-Fi / GCS dropouts completely</strong> because perception &amp; control stay on the airframe; constrained by payload weight &amp; battery.</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">Onboard (Edge Pi 5 / Jetson)</td><td class="p-2.5 border">Real-time object tracking, obstacle avoidance, station-keeping, rover corridor following</td><td class="p-2.5 border">Lowest latency (&lt;30 ms) and <strong>can continue operating across Wi-Fi / GCS dropouts</strong> provided the onboard companion computer, local autopilot link (UART/Ethernet), power supply, and required onboard sensors remain healthy (and subject to configured GCS failsafe rules); constrained by payload weight &amp; battery.</td></tr>
         <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">Offboard (Topside GPU / Cloud)</td><td class="p-2.5 border">Heavy VLMs, multi-vehicle mission planning, offline RL training</td><td class="p-2.5 border">Abundant GPU compute, but vulnerable to Wi-Fi jitter, packet loss, and link dropouts—<strong>never place inner-loop collision avoidance offboard!</strong></td></tr>
     </tbody>
 </table>
-<p><strong>Network-Failure Drill (What happens if the drone loses Wi-Fi to the topside laptop?):</strong> If vision runs <em>offboard</em>, packet loss spikes latency, telemetry stalls, and the GCS failsafe triggers RTL/Land—ending the mission. If vision and control run <em>onboard</em> (companion computer wired via UART/Ethernet to ArduPilot), the vehicle smoothly completes or holds its local mission safely even with zero Wi-Fi, while logging <code>.tlog</code> telemetry locally until link recovery!</p>
+<p><strong>Network-Failure Drill (What happens if the drone loses Wi-Fi to the topside laptop?):</strong> If vision runs <em>offboard</em>, packet loss spikes latency and commands stall; whether ArduPilot enters RTL, Land, or Hold depends on your configured failsafe parameters (e.g., <code>FS_GCS_ENABLE</code>, <code>FS_GCS_TIMEOUT</code>) and <em>which</em> MAVLink heartbeat link was lost (for instance, an active companion link may still keep heartbeats alive unless GCS failsafe rules explicitly distinguish ground-station heartbeats). If perception and control run <em>onboard</em>, the vehicle can continue or safely hold its local mission without Wi-Fi—<strong>only</strong> so long as the companion computer, its local UART/Ethernet connection to ArduPilot, power rail, and required onboard sensors remain operational, while logging <code>.tlog</code> telemetry locally until link recovery!</p>
 
 <h2>7. Layered Safety Architecture: Watchdogs, Timeouts, Geofences &amp; Failsafes</h2>
 <div class="p-4 my-5 rounded-xl bg-red-50 dark:bg-red-950/40 border-l-4 border-red-500 text-sm">
@@ -755,8 +840,8 @@ print(f"Raw={raw:.2f} Clamped={clamped:.2f}")
     </thead>
     <tbody>
         <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">1. AI Application Watchdog</td><td class="p-2.5 border">Companion Computer (your code!)</td><td class="p-2.5 border">Detects frozen inference, stale camera frames, or stale telemetry (e.g., <strong>500 ms design target</strong>) and immediately commands zero velocity / <code>HOLD</code>. <em>You must explicitly implement and test this!</em></td></tr>
-        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">2. ArduPilot Guided Command Timeout</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">If velocity setpoints stop arriving in <code>GUIDED</code> mode (e.g., companion container crashes completely), ArduPilot stops the vehicle after its documented <strong>~3-second timeout</strong> (velocity commands should be resent continuously at 10–20 Hz).</td></tr>
-        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">3. ArduPilot Vehicle Failsafes</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">Handles <strong>GCS MAVLink heartbeat loss</strong>, <strong>RC radio failsafe</strong>, <strong>low battery</strong>, <strong>EKF/GPS loss</strong>, and <strong>hard geofence breaches</strong> (triggering RTL / Land / Hold).</td></tr>
+        <tr class="bg-slate-50 dark:bg-slate-900"><td class="p-2.5 border font-bold">2. ArduPilot Guided Command Timeout</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">In ArduCopter <code>GUIDED</code> mode, velocity setpoints should be resent continuously (10–20 Hz); documented Copter velocity timeout behavior stops the vehicle after approximately <strong>3 seconds</strong> if commands cease (exact stopping behavior depends on <strong>vehicle type</strong>—Copter vs. Rover, <strong>firmware version</strong>, and Guided/failsafe parameters—so <em>do not treat ~3 s as a universal safety guarantee</em> across all vehicles; always test on your target firmware!).</td></tr>
+        <tr class="bg-white dark:bg-slate-800"><td class="p-2.5 border font-bold">3. ArduPilot Vehicle Failsafes</td><td class="p-2.5 border">ArduPilot Firmware</td><td class="p-2.5 border">Handles <strong>GCS MAVLink heartbeat loss</strong> (action—RTL / Land / Hold / None—depends on <code>FS_GCS_ENABLE</code>, <code>FS_GCS_TIMEOUT</code>, and which MAVLink link failed), <strong>RC radio failsafe</strong> (<code>FS_THR_ENABLE</code>), <strong>low battery</strong>, <strong>EKF/GPS loss</strong>, and <strong>hard geofence breaches</strong> (<code>FENCE_ENABLE</code> / <code>FENCE_ACTION</code>).</td></tr>
     </tbody>
 </table>
 <ul>

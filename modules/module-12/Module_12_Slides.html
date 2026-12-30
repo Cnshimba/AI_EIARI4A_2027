@@ -97,9 +97,9 @@
         <h2>5. Telemetry vs. Commands, Scaled Units &amp; WebSockets</h2>
         <ul>
             <li><strong>Core Messages &amp; Scaled Units:</strong> <code>HEARTBEAT</code> (<code>base_mode &amp; 128</code> = Armed), <code>ATTITUDE</code> (rad), <code>GLOBAL_POSITION_INT</code> (<code>lat/lon &div; 10^7</code>, <code>alt &div; 1000</code> mm &rarr; m), <code>LOCAL_POSITION_NED</code> (m), <code>STATUSTEXT</code>.</li>
-            <li><strong>Telemetry vs. Commands:</strong> Sending <code>COMMAND_LONG</code> is a <em>request</em>—always verify <code>COMMAND_ACK</code> and live <code>HEARTBEAT</code> state!</li>
-            <li><strong>REST Polling vs. WebSockets:</strong> Use HTTP <code>GET</code> for one-off queries and <code>ws://localhost:6040/v1/ws/mavlink?filter=...</code> for low-overhead live streams.</li>
-            <li><strong>Stream Rates:</strong> Send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> (10 Hz = 100,000 &mu;s) so visual servoing and Mission Planner maps glide smoothly!</li>
+            <li><strong>Telemetry vs. Commands:</strong> Sending <code>COMMAND_LONG</code> via <code>pymavlink</code> or <code>POST /v1/mavlink</code> (even with HTTP <code>200 OK</code>!) is only a <em>request</em>—always verify <code>COMMAND_ACK</code> and live <code>HEARTBEAT</code> state!</li>
+            <li><strong>REST Polling vs. WebSockets:</strong> Use HTTP <code>GET</code>/<code>POST</code> for queries &amp; commands and <code>ws://localhost:6040/v1/ws/mavlink?filter=...</code> for live streams.</li>
+            <li><strong>Stream Rates &amp; Physical Transfer:</strong> Send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> (10 Hz = 100,000 &mu;s); real Pi 5 deployment also requires UART/baud, routing, SysIDs, Linux permissions, 5 V BEC power &amp; failsafe checks!</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
@@ -107,8 +107,8 @@
         <h2>6. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
         <ul>
             <li><strong>Local NED:</strong> $+X$ North, $+Y$ East, $+Z$ <strong>DOWN</strong> (altitude $h = -z$).</li>
-            <li><strong>Body NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>):</strong> $+X$ Forward, $+Y$ Right, $+Z$ <strong>DOWN</strong> (ideal for visual servoing; climb = negative $v_z$!).</li>
-            <li><strong>ROS ENU:</strong> $+X$ East, $+Y$ North, $+Z$ <strong>UP</strong> (always convert axes when bridging!).</li>
+            <li><strong>Body NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>):</strong> $+X$ Forward, $+Y$ Right, $+Z$ <strong>DOWN</strong> (climb = negative $v_z$). <em>Calibrate camera-mount sign mapping</em>—never assume $+e_x$ always maps to $+v_y$!</li>
+            <li><strong>ROS ENU:</strong> $+X$ East, $+Y$ North, $+Z$ <strong>UP</strong> (always convert axes when bridging!). <em>Labs:</em> Lab 1 uses <code>LOCAL_NED</code> (<code>3576</code>); Labs 2–3 use <code>BODY_OFFSET_NED</code> (<code>1479</code>)—verify frame support per vehicle/firmware.</li>
             <li><strong>Exact Bitmasks (Bit 9 <code>FORCE_SET = 0</code>!):</strong>
                 <ul>
                     <li><code>1479</code> = active <code>(vx, vy, vz, yaw_rate)</code></li>
@@ -153,8 +153,8 @@
         <h2>9. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
         <ul>
             <li><strong>Obstacle Avoidance Filter:</strong> Depth/LiDAR &rarr; Distance estimate &rarr; Compare vs. stopping distance &rarr; Override tracking velocity before sending to ArduPilot!</li>
-            <li><strong>Onboard (Edge):</strong> Lowest latency (&lt;30 ms) &amp; survives Wi-Fi/GCS loss cleanly—mandatory for inner-loop avoidance.</li>
-            <li><strong>Offboard (Topside/Cloud):</strong> Best for heavy VLMs, fleet coordination &amp; RL training; vulnerable to Wi-Fi dropouts.</li>
+            <li><strong>Onboard (Edge):</strong> Lowest latency (&lt;30 ms); continues across Wi-Fi/GCS loss <em>only while</em> companion SBC, local autopilot link, power &amp; onboard sensors remain healthy (and subject to GCS failsafe config).</li>
+            <li><strong>Offboard (Topside/Cloud):</strong> Best for heavy VLMs, fleet coordination &amp; RL training; link-loss outcome depends on <code>FS_GCS_ENABLE</code>/timeout and which link dropped.</li>
         </ul>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
@@ -163,8 +163,8 @@
         <table>
             <tr><th>Layer</th><th>Runs On</th><th>Responsibility</th></tr>
             <tr><td><strong>1. AI App Watchdog</strong></td><td>Companion SBC</td><td>Detects frozen inference / stale frames (e.g., 500 ms target — YOU implement &amp; test!)</td></tr>
-            <tr><td><strong>2. Guided Command Timeout</strong></td><td>ArduPilot</td><td>Stops vehicle if velocity setpoints cease (~3-second documented Guided timeout)</td></tr>
-            <tr><td><strong>3. Vehicle Failsafes</strong></td><td>ArduPilot</td><td>GCS heartbeat loss, RC radio override (<code>LOITER/HOLD</code>), battery, EKF &amp; hard geofence RTL</td></tr>
+            <tr><td><strong>2. Guided Command Timeout</strong></td><td>ArduPilot</td><td>Stops velocity commands if setpoints cease (~3 s documented in ArduCopter; depends on vehicle type, firmware &amp; params—never treat as a universal guarantee!)</td></tr>
+            <tr><td><strong>3. Vehicle Failsafes</strong></td><td>ArduPilot</td><td>GCS heartbeat loss (depends on <code>FS_GCS_ENABLE</code> &amp; which link dropped), RC override (<code>LOITER/HOLD</code>), battery, EKF &amp; hard geofence RTL</td></tr>
         </table>
         <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
