@@ -309,7 +309,7 @@ The Chain Rule ripples blame backwards through all layers.</p>
 <ul>
 <li><p><strong>Step 1 — Convert</strong>: <code>tf.lite.TFLiteConverter.from_keras_model(model).convert()</code>.</p></li>
 <li><p><strong>Step 2 — Quantize</strong>: INT8 quantization shrinks model size up to <strong>4x</strong> and accelerates edge inference.</p></li>
-<li><p><strong>Step 3 — Infer</strong>: Run lightweight <code>.tflite</code> flatbuffers locally on Raspberry Pi, ESP32-S3, or mobile devices.</p></li>
+<li><p><strong>Step 3 — Infer</strong>: Run <code>.tflite</code> via <strong>TFLite Interpreter</strong> on OS-backed edge devices (Raspberry Pi, Android), or via C++11 <strong>TFLite Micro (TFLM)</strong> with a static SRAM Tensor Arena on bare-metal MCUs (ESP32-S3 in <strong>Module 10</strong>).</p></li>
 </ul>
 </div>
 <div class="slide">
