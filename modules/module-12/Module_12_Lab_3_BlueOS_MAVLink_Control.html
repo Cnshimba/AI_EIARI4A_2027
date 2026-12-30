@@ -488,11 +488,11 @@ for name, *args in tests:
 <div class="p-4 my-4 rounded-xl bg-emerald-50 dark:bg-emerald-950/30 border-l-4 border-emerald-500 text-xs sm:text-sm">
     <strong>Verified BlueOS 1.4.7 Live Endpoints (Single Container, Zero Sidecar):</strong>
     <ul class="mt-1.5 mb-0 space-y-1">
-        <li><strong>BlueOS Web Dashboard:</strong> <code>http://localhost:8095</code> (mapped from container port <code>80</code> to avoid Windows HTTP.sys on port 80)</li>
-        <li><strong>MAVLink2REST Direct API:</strong> <code>http://127.0.0.1:6040/v1/mavlink</code> (Nginx reverse proxy: <code>http://localhost:8095/mavlink2rest/v1/mavlink</code>)</li>
+        <li><strong>BlueOS Web Dashboard:</strong> <code>http://localhost:8095</code> (mapped from container port <code>80</code> to avoid Windows HTTP.sys on port 80). <em>Tip:</em> Click the <strong>robot-head icon</strong> in the top-right BlueOS header bar and toggle <strong>Pirate Mode</strong> ON to unlock <em>Tools &rarr; MAVLink Inspector</em>, <em>MAVLink Endpoints</em>, and <em>Terminal</em>!</li>
+        <li><strong>MAVLink2REST Direct API:</strong> <code>http://127.0.0.1:6040/v1/mavlink</code> (inside Docker: <code>http://blueos-core:6040/v1/mavlink</code>)</li>
         <li><strong>Mission Planner GCS Link:</strong> <code>TCP &rarr; 127.0.0.1 : 5777</code> (BlueOS internal <code>mavlink-routerd</code> TCP server — watch the drone fly on Mission Planner's map!)</li>
-        <li><strong>Zenoh Router:</strong> <code>127.0.0.1:7447</code> (BlueOS 1.4 edge-to-cloud pub/sub router)</li>
-        <li><strong>Live Schema Discovery Helper:</strong> <code>GET http://127.0.0.1:6040/v1/helper/mavlink?name=SET_POSITION_TARGET_LOCAL_NED</code> or <code>COMMAND_LONG</code> — always query this endpoint to confirm exact Rust JSON field names!</li>
+        <li><strong>Dockerized AI Vision HUD:</strong> <code>http://localhost:8085</code> (your deployed AI container talking directly to <code>blueos-core:6040</code>)</li>
+        <li><strong>Zenoh Router:</strong> <code>127.0.0.1:7447</code> &bull; <strong>Schema Helper:</strong> <code>GET http://127.0.0.1:6040/v1/helper/mavlink?name=COMMAND_LONG</code></li>
     </ul>
 </div>
 
@@ -537,7 +537,11 @@ services:
 
 volumes:
   blueos_config:
-  blueos_logs:</code></pre>
+  blueos_logs:
+
+networks:
+  default:
+    name: blueos_lab3_default</code></pre>
 
 <h3>4.2 One-Command BlueOS Built-In ArduCopter SITL Setup (<code>setup_blueos_copter.py</code>)</h3>
 <p>BlueOS defaults to ArduSub (Submarine) when its internal SITL board is enabled. Run <code>python setup_blueos_copter.py</code> once (stdlib-only — zero pip packages!) to switch BlueOS's built-in SITL to <strong>ArduCopter STABLE-4.7.3 (<code>quad</code> frame)</strong>, apply virtual SITL IMU/compass/RC calibration via pure HTTP <code>PARAM_SET</code> + Simple Accel Cal (while keeping <code>ARMING_SKIPCHK = 0</code> full PreArm safety enabled!), and turn the BlueOS heartbeat indicator <strong>GREEN</strong>:</p>
@@ -677,7 +681,7 @@ COPTER_MODES = {0: &quot;STABILIZE&quot;, 3: &quot;AUTO&quot;, 4: &quot;GUIDED&q
 MASK_VEL_YAWRATE = 0b0000010111000111  # 1479: vx, vy, vz, yaw_rate
 
 
-def http_get_json(url, timeout=3.0):
+def http_get_json(url, timeout=5.0):
     req = urllib.request.Request(url, headers={&quot;Accept&quot;: &quot;application/json&quot;})
     with urllib.request.urlopen(req, timeout=timeout) as resp:
         return json.loads(resp.read().decode(&quot;utf-8&quot;))
@@ -840,12 +844,15 @@ def main():
     post_cmd_long(base, &quot;MAV_CMD_NAV_RETURN_TO_LAUNCH&quot;)
 
     for _ in range(120):
-        mode, armed, _ = get_heartbeat(base)
-        n, e, d = get_local_ned(base)
-        print(f&quot;   [RTL] Mode={mode} | Armed={armed} | Alt={-d:.1f}m&quot;)
-        if not armed:
-            print(&quot;[PASS] Live BlueOS MAVLink2REST flight + RTL touchdown &amp; disarm verified!&quot;)
-            return
+        try:
+            mode, armed, _ = get_heartbeat(base)
+            n, e, d = get_local_ned(base)
+            print(f&quot;   [RTL] Mode={mode} | Armed={armed} | Alt={-d:.1f}m&quot;)
+            if not armed:
+                print(&quot;[PASS] Live BlueOS MAVLink2REST flight + RTL touchdown &amp; disarm verified!&quot;)
+                return
+        except Exception as exc:
+            print(f&quot;   [RTL] Transient HTTP hiccup ({exc}) — retrying...&quot;)
         time.sleep(1.0)
 
 
@@ -853,8 +860,51 @@ if __name__ == &quot;__main__&quot;:
     main()</code></pre>
 </details>
 
+<h3>4.4 Deploying Your Dockerized AI Application onto BlueOS (<code>blueos_lab3/ai_app/</code>)</h3>
+<p>Once your virtual BlueOS environment (<code>blueos-core</code>) is running and Mission Planner is connected to <code>TCP 127.0.0.1:5777</code>, you package and deploy your <strong>own Dockerized AI Application</strong> directly onto the same <code>blueos_lab3_default</code> Docker network—the exact same containerized Extension pattern used on a physical Raspberry Pi 5! Your container runs OpenCV HSV target detection, closed-loop PID visual servoing, optional MediaPipe hand gestures, a 500 ms application watchdog, and a 45 m NED geofence, posting pure HTTP <code>MAVLink2REST</code> commands to <code>http://blueos-core:6040/v1/mavlink</code> while serving a live Web HUD at <strong><code>http://localhost:8085</code></strong> (plus standard BlueOS <code>/register_service</code> metadata).</p>
+
+<pre><code class="language-yaml"># blueos_lab3/ai_app/docker-compose.yml — Deploy with: docker compose up -d --build
+services:
+  blueos-ai-app:
+    build: .
+    image: eiari4a/blueos-ai-app:latest
+    container_name: blueos-ai-app
+    ports:
+      - &quot;8085:8085&quot;          # Live AI Vision + PID Control + Safety HUD (http://localhost:8085)
+    extra_hosts:
+      - &quot;host.docker.internal:host-gateway&quot;
+    environment:
+      BLUEOS_REST_URL: &quot;http://blueos-core:6040/v1&quot;
+      CAM_BRIDGE_URL: &quot;http://host.docker.internal:8081/frame.jpg&quot;
+      AI_MODE: &quot;sim_rover&quot;   # sim_rover | webcam_color | webcam_gesture (live-switchable in HUD!)
+      GEOFENCE_RADIUS_M: &quot;45.0&quot;
+      GEOFENCE_MAX_ALT_M: &quot;25.0&quot;
+      WATCHDOG_MS: &quot;500&quot;
+      HUD_PORT: &quot;8085&quot;
+    networks:
+      - blueos_net
+    restart: unless-stopped
+
+networks:
+  blueos_net:
+    external: true
+    name: blueos_lab3_default</code></pre>
+
+<ol>
+    <li><strong>Deploy the AI Container:</strong> Inside <code>blueos_lab3/ai_app/</code>, run <code>docker compose up -d --build</code> and open <strong><code>http://localhost:8085</code></strong>.</li>
+    <li><strong>Closed-Loop Rover Visual Servoing (No Webcam Required):</strong> Click <strong>1. Takeoff (8 m)</strong>, then click <strong>2. Enable AI Tracking</strong>. Watch the OpenCV HSV detector lock onto the simulated moving orange rover, compute PID errors <code>(ex, ey)</code>, POST <code>SET_POSITION_TARGET_LOCAL_NED (type_mask=1479)</code> to BlueOS, and fly the real ArduCopter SITL drone across the Mission Planner map! Click anywhere on the camera feed to reposition the rover.</li>
+    <li><strong>Live Safety Guardrail Verification:</strong>
+        <ul>
+            <li>Click <strong>Inject Watchdog Fault</strong> &rarr; camera input freezes (&gt;500 ms) &rarr; HUD switches to <code>APP_WATCHDOG_HOLD</code> and commands <code>(0, 0, 0, 0)</code> brake!</li>
+            <li>Switch flight mode to <strong>LOITER</strong> in Mission Planner &rarr; HUD immediately displays <code>RC_MODE_OVERRIDE</code> and yields control to the pilot!</li>
+            <li>Click <strong>Drive Rover Outside Fence</strong> &rarr; as soon as <code>hypot(N, E) &gt; 45 m</code>, your AI container automatically fires a real <code>COMMAND_LONG(MAV_CMD_NAV_RETURN_TO_LAUNCH)</code> so ArduCopter climbs to 15 m, returns Home, lands, and disarms!</li>
+        </ul>
+    </li>
+    <li><strong>Optional Live Webcam Modes:</strong> Start <code>python win_cam_bridge.py</code> on Windows and switch the HUD mode selector to <strong>Webcam Orange Object PID</strong> or <strong>Webcam MediaPipe Hand Gestures</strong>.</li>
+</ol>
+
 <div class="p-4 my-5 rounded-xl bg-sky-50 dark:bg-sky-950/30 border-l-4 border-sky-500 text-xs sm:text-sm">
-    <strong>Next Step — Physical Raspberry Pi 5 with BlueOS:</strong> Because Lab 3 already uses BlueOS's native <code>ardupilot-manager</code> and <code>mavlink-routerd</code> architecture (zero sidecar!), moving to a real Raspberry Pi 5 connected to a Cube/Pixhawk over USB/UART requires <strong>zero code changes</strong>: BlueOS auto-detects the physical flight controller board instead of <code>SITL</code>, and you simply run <code>python test_blueos_mavlink2rest.py --host blueos.local --port 6040</code>!
+    <strong>Student Deployment Workflow (Zero Physical Hardware Required):</strong> Your lecturer provides the ready-to-run <code>blueos_lab3/</code> BlueOS Docker environment; you only install <strong>Docker Desktop</strong> and <strong>Mission Planner</strong>, start BlueOS + ArduCopter SITL, and deploy your own Dockerized AI application onto <code>blueos_lab3_default</code>. Because your AI container talks strictly to <code>http://blueos-core:6040/v1/mavlink</code> and exposes <code>/register_service</code>, the exact same Docker image transfers cleanly to a physical Raspberry Pi 5 running BlueOS in future capstone or industrial deployments!
 </div>
 
 <h2>5. Deliverables &amp; Sign-Off Checklist</h2>
@@ -862,7 +912,7 @@ if __name__ == &quot;__main__&quot;:
     <li><strong>Bitmask Proof:</strong> Show your binary calculation proving why <code>1479</code> activates <code>(vx, vy, vz, yaw_rate)</code> and <code>3527</code> activates <code>(vx, vy, vz)</code> only (explaining why bit 9 must remain 0).</li>
     <li><strong>Drone &amp; Rover Tracking Output:</strong> Execute the notebook demonstrating Body-NED drone tracking commands (noting $+z$ = DOWN) and ArduRover differential wheel speeds using track width $T$.</li>
     <li><strong>Safety Fault Matrix:</strong> Demonstrate 100% pass rate across all 4 injected failures (Disarmed, RC Mode Override, Application Watchdog &gt;500 ms, and NED Geofence emitting a real MAVLink <code>COMMAND_LONG</code> RTL/HOLD message) and summarize the difference between your 500 ms application watchdog, ArduPilot's ~3 s Guided command timeout, and GCS/RC failsafes.</li>
-    <li><strong>Live BlueOS 1.4.7 &amp; MAVLink2REST Flight Proof (Part C):</strong> Capture (a) the BlueOS Web Dashboard (<code>http://localhost:8095</code>) showing a <strong>GREEN ArduCopter 4.7.3 heartbeat</strong> and live MAVLink Inspector messages, and (b) terminal + Mission Planner (<code>TCP 127.0.0.1:5777</code>) output from <code>python test_blueos_mavlink2rest.py --fly</code> completing Guided takeoff (8 m), Body-NED velocity flight (<code>type_mask=1479</code>), and confirmed <code>RTL</code> touchdown &amp; disarm over pure HTTP REST.</li>
+    <li><strong>Live BlueOS 1.4.7 &amp; Dockerized AI App Deployment Proof (Part C):</strong> Capture (a) the BlueOS Web Dashboard (<code>http://localhost:8095</code>) in <strong>Pirate Mode</strong> showing <code>arducopter</code> and live MAVLink Inspector messages, (b) your deployed Dockerized AI App HUD (<code>http://localhost:8085</code>) alongside Mission Planner (<code>TCP 127.0.0.1:5777</code>) tracking the moving rover with OpenCV PID, and (c) proof of <code>APP_WATCHDOG_HOLD</code> and real <code>RTL</code> touchdown &amp; disarm.</li>
 </ol>
 
 </article>
