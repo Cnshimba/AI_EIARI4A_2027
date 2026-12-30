@@ -877,7 +877,7 @@ services:
       BLUEOS_REST_URL: &quot;http://blueos-core:6040/v1&quot;
       CAM_BRIDGE_URL: &quot;http://host.docker.internal:8081/frame.jpg&quot;
       AI_MODE: &quot;sim_rover&quot;   # sim_rover | webcam_color | webcam_gesture (live-switchable in HUD!)
-      GEOFENCE_RADIUS_M: &quot;45.0&quot;
+      GEOFENCE_RADIUS_M: &quot;110.0&quot;
       GEOFENCE_MAX_ALT_M: &quot;25.0&quot;
       WATCHDOG_MS: &quot;500&quot;
       HUD_PORT: &quot;8085&quot;
@@ -892,12 +892,12 @@ networks:
 
 <ol>
     <li><strong>Deploy the AI Container:</strong> Inside <code>blueos_lab3/ai_app/</code>, run <code>docker compose up -d --build</code> and open <strong><code>http://localhost:8085</code></strong>.</li>
-    <li><strong>Closed-Loop Rover Visual Servoing (No Webcam Required):</strong> Click <strong>1. Takeoff (8 m)</strong>, then click <strong>2. Enable AI Tracking</strong>. Watch the OpenCV HSV detector lock onto the simulated moving orange rover, compute PID errors <code>(ex, ey)</code>, POST <code>SET_POSITION_TARGET_LOCAL_NED (type_mask=1479)</code> to BlueOS, and fly the real ArduCopter SITL drone across the Mission Planner map! Click anywhere on the camera feed to reposition the rover.</li>
+    <li><strong>Closed-Loop Rover Visual Servoing (No Webcam Required):</strong> Click <strong>1. Takeoff (8 m)</strong>, then click <strong>2. Enable AI Tracking</strong>. Watch the OpenCV HSV detector lock onto the simulated moving orange rover, compute PID errors <code>(ex, ey)</code>, POST <code>SET_POSITION_TARGET_LOCAL_NED (type_mask=1479)</code> to BlueOS, and fly the real ArduCopter SITL drone across the Mission Planner map! Use <strong>Rover &rarr; North / East / South / West (&plusmn;60 m)</strong>, <strong>Auto Patrol (130 m Loop)</strong>, or click anywhere on the camera feed to send the drone to different locations.</li>
     <li><strong>Live Safety Guardrail Verification:</strong>
         <ul>
             <li>Click <strong>Inject Watchdog Fault</strong> &rarr; camera input freezes (&gt;500 ms) &rarr; HUD switches to <code>APP_WATCHDOG_HOLD</code> and commands <code>(0, 0, 0, 0)</code> brake!</li>
             <li>Switch flight mode to <strong>LOITER</strong> in Mission Planner &rarr; HUD immediately displays <code>RC_MODE_OVERRIDE</code> and yields control to the pilot!</li>
-            <li>Click <strong>Drive Rover Outside Fence</strong> &rarr; as soon as <code>hypot(N, E) &gt; 45 m</code>, your AI container automatically fires a real <code>COMMAND_LONG(MAV_CMD_NAV_RETURN_TO_LAUNCH)</code> so ArduCopter climbs to 15 m, returns Home, lands, and disarms!</li>
+            <li>Click <strong>Drive Rover Outside Fence</strong> &rarr; as soon as <code>hypot(N, E) &gt; 110 m</code>, your AI container automatically fires a real <code>COMMAND_LONG(MAV_CMD_NAV_RETURN_TO_LAUNCH)</code> so ArduCopter climbs to 15 m, returns Home, lands, and disarms!</li>
         </ul>
     </li>
     <li><strong>Optional Live Webcam Modes:</strong> Start <code>python win_cam_bridge.py</code> on Windows and switch the HUD mode selector to <strong>Webcam Orange Object PID</strong> or <strong>Webcam MediaPipe Hand Gestures</strong>.</li>
