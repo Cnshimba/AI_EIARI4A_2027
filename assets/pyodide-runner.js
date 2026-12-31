@@ -213,42 +213,29 @@ except Exception:
         return raw.replace(/\\n/g, "\n");
     }
 
-    function ensureBanner(liveCount) {
-        if (liveCount <= 0) return;
+    function ensureBanner(liveCount, firstLiveWrapper) {
+        if (liveCount <= 0 || !firstLiveWrapper) return;
         if (document.getElementById("pyodide-banner")) return;
-        const article = document.querySelector("article");
-        if (!article) return;
 
         const banner = document.createElement("div");
         banner.id = "pyodide-banner";
-        banner.className = "not-prose mb-6 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-3";
+        banner.className = "not-prose my-4 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-3";
         banner.innerHTML = `
             <div class="flex items-center gap-2.5 min-w-0">
                 <span id="py-kernel-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0"></span>
                 <div class="text-xs sm:text-sm text-slate-700 dark:text-slate-200 leading-snug">
                     <strong class="text-emerald-800 dark:text-emerald-300">Interactive Python (Pyodide):</strong>
-                    Click <span class="font-semibold text-emerald-700 dark:text-emerald-300">▶ Run</span> or <span class="font-semibold">✎ Edit</span> on any <code class="px-1 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">LIVE</code> block below to run Python right in your browser.
+                    Click <span class="font-semibold text-emerald-700 dark:text-emerald-300">▶ Run</span> or <span class="font-semibold">✎ Edit</span> on any <code class="px-1 py-0.5 rounded bg-emerald-100 dark:bg-emerald-900/50 text-emerald-800 dark:text-emerald-200 text-[11px] font-bold">LIVE</code> or <code class="px-1 py-0.5 rounded bg-amber-100 dark:bg-amber-900/50 text-amber-800 dark:text-amber-200 text-[11px] font-bold">EXERCISE</code> block below to run Python right in your browser.
                     <span id="py-kernel-status" class="block text-[11px] text-slate-500 dark:text-slate-400 mt-0.5">Lazy-loaded on first Run (zero page-load delay)</span>
                 </div>
             </div>
             <button id="py-kernel-reset" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer transition-colors">↺ Reset Kernel</button>
         `;
 
-        // Insert right after the leading top hero / Colab download card(s) only —
-        // stop at the first content element so later `div.not-prose` diagrams or glossaries never pull the banner down.
-        let anchor = null;
-        for (const child of Array.from(article.children)) {
-            if (child.tagName === "DIV" && child.classList.contains("not-prose")) {
-                anchor = child;
-            } else {
-                break;
-            }
-        }
-        if (anchor) {
-            anchor.insertAdjacentElement("afterend", banner);
-        } else {
-            article.insertAdjacentElement("afterbegin", banner);
-        }
+        // Place directly above the first runnable Pyodide block (or its enclosing exercise card)
+        // so the banner never appears at the top of a page without a live Python box right beneath it.
+        const target = firstLiveWrapper.closest(".py-exercise-box") || firstLiveWrapper;
+        target.insertAdjacentElement("beforebegin", banner);
     }
 
     function enhancePythonBlock(wrapper, idx) {
@@ -673,11 +660,15 @@ del _k, _keep
     function initPyodideRunner() {
         const wrappers = document.querySelectorAll(".code-block-wrapper");
         let liveCount = 0;
+        let firstLiveWrapper = null;
         wrappers.forEach((w, idx) => {
-            if (enhancePythonBlock(w, idx)) liveCount += 1;
+            if (enhancePythonBlock(w, idx)) {
+                liveCount += 1;
+                if (!firstLiveWrapper) firstLiveWrapper = w;
+            }
         });
 
-        ensureBanner(liveCount);
+        ensureBanner(liveCount, firstLiveWrapper);
 
         const resetBtn = document.getElementById("py-kernel-reset");
         if (resetBtn) {
