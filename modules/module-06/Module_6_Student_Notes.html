@@ -343,7 +343,7 @@
                 <span class="text-xs font-medium text-slate-300">30 Mar – 02 Apr 2027</span>
             </div>
             <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Artificial Neural Networks & Training Deep Nets</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.</p>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
@@ -358,12 +358,12 @@
         <li>Trace forward propagation and derive <strong>Backpropagation</strong> (chain rule + gradient descent) inside Multi-Layer Perceptrons (MLPs) from scratch.</li>
         <li>Diagnose and mitigate deep-network training instabilities (vanishing/exploding gradients) using He/Glorot initialization, <strong>Batch Normalization</strong>, and modern optimizers (Adam/AdamW).</li>
         <li>Prevent overfitting in deep neural networks with <strong>Dropout</strong>, $L_2$ weight decay, learning-rate scheduling, and Early Stopping.</li>
-        <li>Build, train, tune, and export neural networks in both <strong>PyTorch</strong> and <strong>TensorFlow/Keras</strong>, preparing models for lightweight edge export.</li>
+        <li>Build, train, tune, and export neural networks in <strong>TensorFlow &amp; Keras</strong>, preparing models for lightweight edge export.</li>
     </ol>
 </div>
 
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 6 Goal</strong>:<br />
-We are leaving "Classical Machine Learning" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, <strong>Neural Networks</strong> attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python—before scaling up with high-level frameworks (PyTorch &amp; TensorFlow/Keras) in this module.</p></div></div>
+We are leaving "Classical Machine Learning" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, <strong>Neural Networks</strong> attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python—before scaling up with <strong>TensorFlow &amp; Keras</strong> in this module.</p></div></div>
 
 <div data-milestone-ribbon="true" class="not-prose my-5 p-4 rounded-xl bg-emerald-50/75 dark:bg-emerald-950/30 border border-emerald-300/80 dark:border-emerald-800 flex flex-col sm:flex-row sm:items-center justify-between gap-3 text-xs sm:text-sm">
     <div class="min-w-0">
@@ -533,7 +533,7 @@ model.compile(optimizer=tf.keras.optimizers.Adam(1e-3), loss="binary_crossentrop
 </div>
 <hr />
 <h2>5. Lab Preview: Building it from Scratch</h2>
-<p>In this week's lab (Experiment 1), we will <strong>not</strong> use <code>sklearn</code> or <code>PyTorch</code>.<br />
+<p>In this week's lab (Experiment 1), we will <strong>not</strong> use <code>sklearn</code> or <code>TensorFlow</code>.<br />
 We will use pure Python and <code>numpy</code> to build:<br />
 1.  <strong>Affine Layer</strong>: The $wx+b$ math.<br />
 2.  <strong>ReLU Layer</strong>: The non-linearity.<br />
@@ -543,7 +543,7 @@ We will use pure Python and <code>numpy</code> to build:<br />
 <hr />
 <h2>6. Introduction to TensorFlow &amp; Keras</h2>
 <h3>6.1 What is TensorFlow? (Course Framework Pathway)</h3>
-<p><strong>TensorFlow &amp; Keras</strong> serve as the <strong>primary practical deep-learning pathway</strong> across Modules 6, 7, 8, and 10 (where Keras models export directly to TensorFlow Lite and TFLite Micro). Lab 1 also introduces PyTorch/NumPy from scratch so you understand framework-agnostic fundamentals and can compare ecosystems cleanly.</p>
+<p><strong>TensorFlow &amp; Keras</strong> serve as our <strong>unified deep-learning framework</strong> across EIARI4A (Modules 6–13), giving you a seamless engineering pipeline from high-level Keras training directly to ONNX, TensorRT, TensorFlow Lite, and TFLite Micro. Lab 1 first builds a neural network in pure NumPy from scratch so you master forward and backward propagation before moving into TensorFlow &amp; Keras.</p>
 <p><strong>TensorFlow</strong> is an end-to-end open-source platform for machine learning, developed by <strong>Google</strong>. While it is famous for Deep Learning, it is essentially a library for <strong>numerical computation</strong> using data flow graphs.</p>
 <p>Key features:</p>
 <ul>

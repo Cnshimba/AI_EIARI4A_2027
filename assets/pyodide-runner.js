@@ -11,7 +11,7 @@
     const fetchedUrls = new Map();
     const fetchedLocalFiles = new Set();
 
-    // Detect snippets that require GPU / TensorFlow / PyTorch / Local OS / Edge Hardware
+    // Detect snippets that require GPU / TensorFlow / Local OS / Edge Hardware
     const EDGE_PATTERNS = [
         /\bimport\s+(cv2|mediapipe|ultralytics|whisper|speech_recognition|pyaudio|RPi|Jetson|serial|machine|scapy|pysimverse|rclpy)\b/,
         /\bfrom\s+(ultralytics|mediapipe|scapy|picamera2|rclpy)\b/,

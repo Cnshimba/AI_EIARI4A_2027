@@ -376,7 +376,7 @@
 <h2>2. Tier 0 (Mandatory Baseline): Export &amp; Local Application Packaging</h2>
 <p>Regardless of hardware availability, follow the 6-stage deployment lifecycle from Module 11:</p>
 <ol>
-    <li><strong>Export Clean Artifacts:</strong> Save preprocessing + model together (<code>joblib</code> pipeline for Scikit-Learn; <code>.onnx</code> or <code>.tflite</code> / SavedModel for PyTorch/Keras).</li>
+    <li><strong>Export Clean Artifacts:</strong> Save preprocessing + model together (<code>joblib</code> pipeline for Scikit-Learn; <code>.onnx</code> or <code>.tflite</code> / SavedModel for TensorFlow/Keras).</li>
     <li><strong>Wrap Inference in a Service or App:</strong> Expose a clean FastAPI endpoint, Streamlit/Gradio dashboard, or CLI daemon that loads the artifact once at startup (never re-loading inside the request loop!).</li>
     <li><strong>Persist Events Safely:</strong> Use SQLite with WAL mode (<code>PRAGMA journal_mode=WAL;</code>) and two-step store-and-forward logging (persist raw request/event first, then update with inference result).</li>
     <li><strong>Benchmark Properly:</strong> Discard warm-up runs (e.g., first 20 inferences), then measure <strong>mean and P95 latency</strong> over &ge;200 inputs alongside memory/artifact footprint.</li>

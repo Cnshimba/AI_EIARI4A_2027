@@ -376,7 +376,7 @@ As we transition from AI theory to practice, we must master the tools of the tra
     <a href="../../milestones/milestone-01.html" class="px-3.5 py-2 rounded-lg bg-primary hover:bg-blue-900 text-white font-bold text-xs no-underline whitespace-nowrap flex-shrink-0 shadow-sm">Open Milestone 01 &rarr;</a>
 </div>
 <h2>1. The Python Ecosystem for AI</h2>
-<p>Python is the lingua franca of AI, but not because it is fast. In fact, raw Python is famously slow compared to C++ or Rust. It wins because it acts as a "glue" language. When you run a command in <code>PyTorch</code> or <code>NumPy</code>, you are writing simple Python code, but triggering highly optimized C/C++/CUDA kernels that run on the metal of your CPU or GPU.</p>
+<p>Python is the lingua franca of AI, but not because it is fast. In fact, raw Python is famously slow compared to C++ or Rust. It wins because it acts as a "glue" language. When you run a command in <code>TensorFlow</code> or <code>NumPy</code>, you are writing simple Python code, but triggering highly optimized C/C++/CUDA kernels that run on the metal of your CPU or GPU.</p>
 <h3>1.1 The Necessity of Virtual Environments</h3>
 <p>Before writing a single line of code, we must address the environment. AI libraries are heavy, complex, and updated frequently. A project built on <code>TensorFlow 2.1</code> might break completely on <code>TensorFlow 2.5</code>.</p>
 <p>If you install everything into your global Python environment, you will eventually encounter <strong>Dependency Conflicts</strong>—where Project A needs <code>numpy 1.18</code> and Project B needs <code>numpy 1.21</code>, making it impossible to run both.</p>
@@ -420,7 +420,7 @@ conda list
     <strong class="text-primary dark:text-sky-400">What's happening here?</strong> This achieves the same environment isolation using Anaconda/Miniconda instead of <code>venv</code>, with the extra ability to pin an exact Python interpreter version (<code>python=3.9</code>). Activating the environment switches your shell path so <code>conda install</code> and <code>conda list</code> operate only inside <code>my_env</code>.
 </div>
 <h3>1.2 Alternative: Google Colab</h3>
-<p>If you cannot set up a local environment, you can use <strong>Google Colab</strong> (colab.research.google.com). It is a free, browser-based Jupyter Notebook environment that runs in the cloud. It comes with Python, NumPy, Pandas, and PyTorch <strong>pre-installed</strong>.</p>
+<p>If you cannot set up a local environment, you can use <strong>Google Colab</strong> (colab.research.google.com). It is a free, browser-based Jupyter Notebook environment that runs in the cloud. It comes with Python, NumPy, Pandas, and TensorFlow <strong>pre-installed</strong>.</p>
 <ul>
 <li>
 <p><strong>Pros</strong>: No setup, free access to GPUs, easy sharing.</p>

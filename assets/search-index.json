@@ -356,8 +356,8 @@
     "category": "Glossary",
     "week": "Edge AI",
     "url": "glossary.html",
-    "snippet": "Model export and inference acceleration runtimes optimizing trained PyTorch/Keras models for Jetson GPUs, Raspberry Pi, and microcontrollers.",
-    "text": "TensorRT / TFLite / ONNX Edge AI Model export and inference acceleration runtimes optimizing trained PyTorch/Keras models for Jetson GPUs, Raspberry Pi, and microcontrollers."
+    "snippet": "Model export and inference acceleration runtimes optimizing trained TensorFlow/Keras models for Jetson GPUs, Raspberry Pi, and microcontrollers.",
+    "text": "TensorRT / TFLite / ONNX Edge AI Model export and inference acceleration runtimes optimizing trained TensorFlow/Keras models for Jetson GPUs, Raspberry Pi, and microcontrollers."
   },
   {
     "title": "Tokenization & TF-IDF",
@@ -588,16 +588,16 @@
     "category": "Notes",
     "week": "Module 6",
     "url": "modules/module-06/Module_6_Student_Notes.html",
-    "snippet": "Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.",
-    "text": "Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning. p]:!m-0\"> Course : Computer Systems Engineering Module : Artificial Intelligence (AI) Topic : Neural Networks (The \"Deep\" in Deep Learning) Estimated Reading Time : 40 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the anatomy of a perceptron (weights, bias, activation). 2. Differentiate between Sigmoid and ReLU activation functions. 3. Design a Multi-Layer Perceptron (MLP) architecture. 4. Trace the flow of Backpropagation (Forward, Loss, Backward, Update). 5. Build a neural network forward pass using NumPy. Module 6 Goal : We are leaving \"Classical Machine Learning\" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, Neural Networks attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from scratch —us"
+    "snippet": "Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.",
+    "text": "Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning. p]:!m-0\"> Course : Computer Systems Engineering Module : Artificial Intelligence (AI) Topic : Neural Networks (The \"Deep\" in Deep Learning) Estimated Reading Time : 40 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the anatomy of a perceptron (weights, bias, activation). 2. Differentiate between Sigmoid and ReLU activation functions. 3. Design a Multi-Layer Perceptron (MLP) architecture. 4. Trace the flow of Backpropagation (Forward, Loss, Backward, Update). 5. Build a neural network forward pass using NumPy. Module 6 Goal : We are leaving \"Classical Machine Learning\" behind. While Linear Regression drew a simple line and Decision Trees built a flowchart, Neural Networks attempt to build a brain. This week is arguably the hardest but most rewarding. We will deconstruct the internal mechanics of modern AI by building a Neural Network from scratch —us"
   },
   {
-    "title": "Module 6 – Lab 1: FCNN from Scratch (PyTorch)",
+    "title": "Module 6 – Lab 1: FCNN from Scratch (NumPy)",
     "category": "Lab",
     "week": "Module 6",
     "url": "modules/module-06/Module_6_Lab_1_FCNN_from_Scratch.html",
     "snippet": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Foreword Lab Goal In ",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Foreword Lab Goal In this lab, we strip away the mechanics of libraries like PyTorch or TensorFlow. We will build a simple 2-Layer Neural Network using only Python and numpy . This \"Naked AI\" approach ensures you understand exactly what happens inside the Black Box. We will implement: 1. Forward Propagation : Matrix multiplication. 2. Activation Functions : ReLU and Softmax. 3. Backpropagation : Calculating gradients manually. 4. Training Loop : Learning to recognize handwritten digits (MNIST). Step 1: Import Dependencies We need numpy"
+    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Foreword Lab Goal In this lab, we strip away the mechanics of high-level frameworks like TensorFlow and Keras. We will build a simple 2-Layer Neural Network using only Python and numpy . This \"Naked AI\" approach ensures you understand exactly what happens inside the Black Box. We will implement: 1. Forward Propagation : Matrix multiplication. 2. Activation Functions : ReLU and Softmax. 3. Backpropagation : Calculating gradients manually. 4. Training Loop : Learning to recognize handwritten digits (MNIST). Step 1: Import Dependencies We need numpy"
   },
   {
     "title": "Module 6 – Lab 2: Intro to TensorFlow",
@@ -605,7 +605,7 @@
     "week": "Module 6",
     "url": "modules/module-06/Module_6_Lab_2_Intro_to_TensorFlow.html",
     "snippet": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Goal In this lab, you",
-    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Goal In this lab, you will build your first Neural Network using TensorFlow and its high-level API, Keras . You will implement a simple Feed Forward Neural Network (FCNN) to classify handwritten digits from the famous MNIST dataset. In Module 7, you will solve the same problem using PyTorch , allowing you to compare the two most popular Deep Learning frameworks. 1. Setup and Imports First, we need to import TensorFlow and other necessary libraries. import tensorflow as tf import numpy as np import matplotlib.pyplot as plt print(f\"Tenso"
+    "text": ".ipynb Interactive Jupyter Notebook Ready Download locally or launch immediately in Google Colab with zero local GPU required. Download .ipynb Open in Colab ↗ Goal In this lab, you will build your first Neural Network using TensorFlow and its high-level API, Keras . You will implement a simple Feed Forward Neural Network (FCNN) to classify handwritten digits from the famous MNIST dataset. In Lab 3 and Module 7, you will scale this exact TensorFlow & Keras workflow to real-world engineering datasets, CNNs, and Transfer Learning. 1. Setup and Imports First, we need to import TensorFlow and other necessary libraries. import tensorflow as tf import numpy as np import matplotlib.pyplot as plt print(f\"Tenso"
   },
   {
     "title": "Module 6 – Lab 3: Classification & Tuning (Keras)",
@@ -621,7 +621,7 @@
     "week": "Module 6",
     "url": "modules/module-06/Module_6_Slides.html",
     "snippet": "Interactive presenter slide deck for Artificial Neural Networks & Training Deep Nets.",
-    "text": "slides presentation Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning."
+    "text": "slides presentation Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning."
   },
   {
     "title": "Module 6 Interactive Quiz",
@@ -629,7 +629,7 @@
     "week": "Module 6",
     "url": "modules/module-06/Module_6_Quiz.html",
     "snippet": "Formative self-test quiz for Module 6: Artificial Neural Networks & Training Deep Nets.",
-    "text": "quiz test revision Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning."
+    "text": "quiz test revision Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning."
   },
   {
     "title": "Module 7: Deep Computer Vision — CNNs, OpenCV, YOLO & MediaPipe",

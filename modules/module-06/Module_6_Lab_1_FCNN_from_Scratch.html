@@ -3,7 +3,7 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 6 – Lab 1: FCNN from Scratch (PyTorch) | EIARI4A Artificial Intelligence 2027</title>
+    <title>Module 6 – Lab 1: FCNN from Scratch (NumPy) | EIARI4A Artificial Intelligence 2027</title>
     <script>
         if (localStorage.theme === 'dark' || (!('theme' in localStorage) && window.matchMedia('(prefers-color-scheme: dark)').matches)) {
             document.documentElement.classList.add('dark');
@@ -310,7 +310,7 @@
                     </button>
                     <a href="../../index.html" class="hover:text-secondary no-underline font-medium">Home</a>
                     <span>/</span>
-                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</span>
+                    <span class="text-slate-700 dark:text-slate-200 font-semibold">Module 6 – Lab 1: FCNN from Scratch (NumPy)</span>
                     <span class="hidden sm:inline text-slate-300 dark:text-slate-600">•</span>
                     <span id="reading-time" class="hidden sm:inline text-xs font-medium text-slate-500"></span>
                 </div>
@@ -342,8 +342,8 @@
                 <span class="px-2.5 py-0.5 rounded-full text-[11px] font-bold bg-sky-500/20 text-sky-200 border border-sky-400/40">ELO 4</span>
                 <span class="text-xs font-medium text-slate-300">30 Mar – 02 Apr 2027</span>
             </div>
-            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 6 – Lab 1: FCNN from Scratch (PyTorch)</h1>
-            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.</p>
+            <h1 class="text-2xl sm:text-3xl font-extrabold tracking-tight text-white m-0 leading-tight">Module 6 – Lab 1: FCNN from Scratch (NumPy)</h1>
+            <p class="text-xs sm:text-sm text-slate-300 mt-1.5 mb-0">Perceptrons, MLPs in TensorFlow & Keras, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning.</p>
         </div>
     </div>
     <div class="mt-5 pt-4 border-t border-white/15 flex flex-wrap gap-2">
@@ -378,7 +378,7 @@
             
 <h2>Foreword</h2>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Lab Goal</strong><br />
-In this lab, we strip away the mechanics of libraries like PyTorch or TensorFlow. We will build a simple <strong>2-Layer Neural Network</strong> using only Python and <code>numpy</code>. This "Naked AI" approach ensures you understand exactly what happens inside the Black Box.</p></div></div>
+In this lab, we strip away the mechanics of high-level frameworks like TensorFlow and Keras. We will build a simple <strong>2-Layer Neural Network</strong> using only Python and <code>numpy</code>. This "Naked AI" approach ensures you understand exactly what happens inside the Black Box.</p></div></div>
 <p>We will implement:<br />
 1.  <strong>Forward Propagation</strong>: Matrix multiplication.<br />
 2.  <strong>Activation Functions</strong>: ReLU and Softmax.<br />
@@ -394,7 +394,7 @@ from sklearn.model_selection import train_test_split
 from sklearn.preprocessing import OneHotEncoder
 </code></pre>
 <div data-whh-box="true" class="mt-3 mb-5 p-4 bg-slate-50/90 dark:bg-slate-800/70 rounded-lg border border-slate-200 dark:border-slate-700 border-l-4 border-l-primary dark:border-l-sky-400 shadow-sm text-sm">
-    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> This setup block imports only low-level numerical and utility tools—<code>numpy</code> for matrix math and <code>matplotlib.pyplot</code> for plotting—deliberately omitting deep-learning frameworks like TensorFlow or PyTorch so you build every forward and backward pass by hand. From <code>scikit-learn</code>, we bring in <code>load_digits</code> for the 8×8 handwritten-digit dataset, <code>train_test_split</code> to separate unseen test samples, and <code>OneHotEncoder</code> to convert integer class labels into probability-ready vectors.
+    <strong class="text-primary dark:text-sky-400">What's happening here?</strong> This setup block imports only low-level numerical and utility tools—<code>numpy</code> for matrix math and <code>matplotlib.pyplot</code> for plotting—deliberately omitting deep-learning frameworks like TensorFlow and Keras so you build every forward and backward pass by hand. From <code>scikit-learn</code>, we bring in <code>load_digits</code> for the 8×8 handwritten-digit dataset, <code>train_test_split</code> to separate unseen test samples, and <code>OneHotEncoder</code> to convert integer class labels into probability-ready vectors.
 </div>
 <hr />
 <h3>Step 2: Prepare the Data</h3>
