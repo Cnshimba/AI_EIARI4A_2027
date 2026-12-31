@@ -346,6 +346,9 @@
         <li>Evaluate and compare classifiers and regressors using Confusion Matrices, Precision, Recall, F1-score, ROC-AUC, MSE/RMSE, and $R^2$.</li>
     </ol>
 </div>
+
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 3 Goal</strong><br />
+Up until now, you have been a <strong>Programmer</strong>: you wrote explicit rules (<code>if x &gt; 5: do y</code>). Today, you become a <strong>Teacher</strong>. You will stop writing rules and start feeding data to algorithms so <em>they</em> can figure out the rules. This is <strong>Machine Learning</strong>.</p></div></div>
 <div id="pyodide-banner" class="not-prose mb-6 px-4 py-3 rounded-xl bg-emerald-50 dark:bg-emerald-950/35 border border-emerald-200 dark:border-emerald-800/70 flex flex-wrap items-center justify-between gap-3">
     <div class="flex items-center gap-2.5 min-w-0">
         <span id="py-kernel-dot" class="w-2.5 h-2.5 rounded-full bg-slate-400 flex-shrink-0"></span>
@@ -357,21 +360,6 @@
     </div>
     <button id="py-kernel-reset" type="button" class="hidden px-3 py-1.5 rounded-lg text-xs font-semibold bg-white dark:bg-slate-800 text-slate-700 dark:text-slate-200 border border-slate-200 dark:border-slate-700 hover:border-secondary cursor-pointer transition-colors">↺ Reset Kernel</button>
 </div>
-<div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
-<strong>Module</strong>: Artificial Intelligence (EIARI4A)<br />
-<strong>Topic</strong>: The Paradigm Shift: From Programming to Learning<br />
-<strong>Reading Time</strong>: ~90 Minutes</p></div></div>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 10V3L4 14h7v7l9-11h-7z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this module, you will be able to:<br />
-1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning, and classify Supervised, Unsupervised, and Reinforcement Learning tasks.<br />
-2.  <strong>Split</strong> data properly into stratified Train / Validation / Test sets and prevent <strong>data leakage</strong>.<br />
-3.  <strong>Build</strong> leak-free Scikit-Learn workflows using <code>ColumnTransformer</code>, <code>Pipeline</code>, <code>cross_val_score</code>, and <code>GridSearchCV</code> / <code>RandomizedSearchCV</code>.<br />
-4.  <strong>Diagnose</strong> Overfitting (High Variance) vs. Underfitting (High Bias) using the Bias–Variance Tradeoff.<br />
-5.  <strong>Apply</strong> Bayes' Theorem, a probabilistic <code>GaussianNB</code> classifier, and proper evaluation metrics (Confusion Matrix, Precision, Recall, F1, ROC/AUC, and RMSE vs. MAE).</div></div>
-<!-- break -->
-
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Chapter Goal</strong><br />
-Up until now, you have been a <strong>Programmer</strong>: you wrote explicit rules (<code>if x &gt; 5: do y</code>). Today, you become a <strong>Teacher</strong>. You will stop writing rules and start feeding data to algorithms so <em>they</em> can figure out the rules. This is <strong>Machine Learning</strong>.</p></div></div>
 <h2>1. The Paradigm Shift</h2>
 <p>Traditional programming works well for logic we understand (e.g., "Calculate payroll tax"). It fails for tasks where the rules are intuitive but hard to define (e.g., "Is this picture a cat?").</p>
 <h3>1.1 Rules vs. Data</h3>

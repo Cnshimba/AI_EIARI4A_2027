@@ -345,21 +345,9 @@
         <li>Construct informative exploratory visualizations (distributions, correlations, scatter plots, boxplots) to uncover anomalies and data patterns.</li>
         <li>Apply foundational linear algebra, probability, and calculus concepts directly to engineering datasets such as network traffic logs.</li>
     </ol>
-</div><div class="flex items-start p-4 mb-8 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base [&>p]:!m-0"><p><strong>Course</strong>: Computer Systems Engineering<br />
-<strong>Module</strong>: Artificial Intelligence (EIARI4A)<br />
-<strong>Topic</strong>: The Data Science Stack (NumPy, Pandas, Visualization)<br />
-<strong>Reading Time</strong>: ~60 Minutes</p></div></div>
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Learning Outcomes</strong><br />
-By the end of this chapter, you will be able to:<br />
-1.  <strong>Explain</strong> why NumPy outperforms native Python using concepts like Vectorization and C-Contiguity.<br />
-2.  <strong>Use</strong> NumPy broadcasting to perform complex matrix arithmetic without explicit loops.<br />
-3.  <strong>Clean</strong> and aggregate structured datasets using Pandas DataFrames.<br />
-4.  <strong>Apply</strong> the Split-Apply-Combine strategy to extract meaningful insights from raw log data.<br />
-5.  <strong>Visualize</strong> multivariate relationships using Matplotlib and Seaborn to identify potential AI features.<br />
-6.  <strong>Interpret</strong> plotted results to distinguish between benign and malicious network traffic.</p></div></div>
-<!-- break -->
+</div>
 
-<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Chapter Goal</strong><br />
+<div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Module 2 Goal</strong><br />
 As we transition from AI theory to practice, we must master the tools of the trade. This chapter is not just a syntax reference; it is a deep dive into the <strong>Data Science Stack</strong>. We will explore <em>why</em> standard Python is too slow for AI, how <strong>NumPy</strong> tricks the CPU into doing matrix math orders of magnitude faster, and how <strong>Pandas</strong> allows us to manipulate millions of records with the ease of a SQL query.</p></div></div>
 <h2>1. The Python Ecosystem for AI</h2>
 <p>Python is the lingua franca of AI, but not because it is fast. In fact, raw Python is famously slow compared to C++ or Rust. It wins because it acts as a "glue" language. When you run a command in <code>PyTorch</code> or <code>NumPy</code>, you are writing simple Python code, but triggering highly optimized C/C++/CUDA kernels that run on the metal of your CPU or GPU.</p>
