@@ -3,149 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 6 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 6: Artificial Neural Networks & Training Deep Nets | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -157,11 +18,63 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 6 Slides: Neural Networks &amp; Deep Learning Basics</h1>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 2 &bull; Module 6 &bull; 2027</span>
+        <h1>Artificial Neural Networks &amp; Training Deep Nets</h1>
+        <p class="vut-cover-subtitle">Perceptrons, ReLU/Softmax, MLPs, Backpropagation, BatchNorm/Dropout, TensorFlow/Keras &amp; TFLite export.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 30 Mar – 02 Apr 2027 (ELO 4)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 03)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Learning Outcomes</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> The Perceptron (Neuron)</span><span>5</span></li>
+            <li><span><span class="toc-num">3.</span> MLP Architecture</span><span>7</span></li>
+            <li><span><span class="toc-num">4.</span> The Learning Cycle (Backpropagation)</span><span>9</span></li>
+            <li><span><span class="toc-num">5.</span> Calculus: Chain Rule &amp; Backpropagation</span><span>11</span></li>
+            <li><span><span class="toc-num">6.</span> TensorFlow &amp; Keras Sequential API</span><span>12</span></li>
+            <li><span><span class="toc-num">7.</span> From Cloud to Edge: TensorFlow Lite (TFLite)</span><span>14</span></li>
+            <li><span><span class="toc-num">8.</span> Module 6 Summary</span><span>15</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>1. Learning Outcomes</h2>
 <p>By the end of this module, you will be able to:</p>
 <ol>
@@ -171,12 +84,40 @@
 <li><strong>Trace</strong> the flow of Backpropagation (Forward, Loss, Backward, Update).</li>
 <li><strong>Build</strong> a neural network forward pass using NumPy.</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 4 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>2. Chapter Goal</h2>
 <p>We are leaving "Classical Machine Learning" behind. This module is arguably the hardest but most rewarding: we will deconstruct the internal mechanics of modern AI by building a Neural Network from <strong>scratch</strong>—using only raw mathematics and Python.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 5 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>3. The Perceptron (Neuron)</h2>
 <h3>Anatomy</h3>
 <ul>
@@ -197,8 +138,22 @@
 <p><strong>Output</strong>: Firing rate (Activation).</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 6 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>4. Activation Functions</h2>
 <h3>Why Non-Linearity?</h3>
 <p>Linear layers stacked together are just one big linear layer ($y=mx+c$). We need non-linearity to learn curves and complex patterns.</p>
@@ -224,8 +179,22 @@
 <p>Benefit: Fast, solves vanishing gradient.</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 7 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>5. MLP Architecture</h2>
 <h3>The Structure</h3>
 <ol>
@@ -234,8 +203,22 @@
 <li><strong>Output Layer</strong>: The final decision (e.g., 10 probabilities for digits 0-9).</li>
 </ol>
 <p><strong>Fully Connected</strong>: Every neuron in Layer 1 is connected to every neuron in Layer 2.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 8 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 1 Checkpoint</h2>
 <h3>Summary</h3>
 <ul>
@@ -258,8 +241,22 @@
 <p>What happens if we remove the Bias term?</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 9 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>6. The Learning Cycle (Backpropagation)</h2>
 <h3>The Loop</h3>
 <ol>
@@ -268,8 +265,22 @@
 <li><strong>Backpropagation</strong>: Calculate <strong>Gradients</strong> (Calculus Chain Rule). Find out which weight caused the error.</li>
 <li><strong>Update</strong>: Nudge weights in opposite direction of gradient.</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 10 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>Calculus: Gradient Descent</h2>
 <p><strong>Concept</strong>: You are on a foggy mountain (Loss Function). The <strong>Gradient</strong> points uphill — step downhill repeatedly to reach the valley (minimum error).</p>
 <p><strong>Formula</strong>: $\theta_{new} = \theta_{old} - \alpha \nabla f$</p>
@@ -277,15 +288,43 @@
 x    = x - lr * grad
 </code></pre>
 <p><strong>AI Application</strong>: <strong>ALL</strong> neural networks learn via Gradient Descent. Millions of small downhill steps adjust every weight toward lower error.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 11 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>Calculus: Chain Rule &amp; Backpropagation</h2>
 <p><strong>Concept</strong>: Networks are deep: $y = f_3(f_2(f_1(x)))$. Who is to blame when output is wrong?<br />
 The Chain Rule ripples blame backwards through all layers.</p>
 <p><strong>Formula</strong>: $\frac{dz}{dx} = \frac{dz}{dy} \times \frac{dy}{dx}$</p>
 <p><strong>AI Application</strong>: This IS <strong>Backpropagation</strong>. Without it, we could not train networks deeper than 1 layer. It enables the entire deep learning revolution.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 12 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>7. TensorFlow &amp; Keras Sequential API</h2>
 <h3>From Math to Production Code</h3>
 <ul>
@@ -294,8 +333,22 @@ The Chain Rule ripples blame backwards through all layers.</p>
 <li><p><strong>Train &amp; Evaluate</strong>: <code>model.fit(X_train, y_train, validation_split=0.2, epochs=...)</code>.</p></li>
 <li><p><strong>Course Framework Pathway</strong>: <strong>TensorFlow/Keras</strong> is our primary practical framework across Modules 6–10 (while Lab 1 contrasts pure-NumPy/PyTorch mechanics so you understand autograd under the hood).</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 13 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>8. Training Deep Neural Networks Reliably</h2>
 <h3>Modern Deep Learning Engineering Checklist</h3>
 <ul>
@@ -303,8 +356,22 @@ The Chain Rule ripples blame backwards through all layers.</p>
 <li><p><strong>Faster Convergence</strong>: <strong>Adam / AdamW</strong> optimizer + Learning Rate Schedules.</p></li>
 <li><p><strong>Preventing Overfitting</strong>: <strong>Dropout (0.2–0.5)</strong> + <strong>Early Stopping</strong> + $L_2$ weight decay.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 14 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>9. From Cloud to Edge: TensorFlow Lite (TFLite)</h2>
 <h3>Deploying Neural Nets on Constrained Hardware</h3>
 <ul>
@@ -312,8 +379,22 @@ The Chain Rule ripples blame backwards through all layers.</p>
 <li><p><strong>Step 2 — Quantize</strong>: INT8 quantization shrinks model size up to <strong>4x</strong> and accelerates edge inference.</p></li>
 <li><p><strong>Step 3 — Infer</strong>: Run <code>.tflite</code> via <strong>TFLite Interpreter</strong> on OS-backed edge devices (Raspberry Pi, Android), or via C++11 <strong>TFLite Micro (TFLM)</strong> with a static SRAM Tensor Arena on bare-metal MCUs (ESP32-S3 in <strong>Module 10</strong>).</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 15 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 6: Neural Networks &amp; Deep Learning</div>
+    </div>
+    <div class="vut-body">
 <h2>10. Module 6 Summary</h2>
 <h3>Core Concepts</h3>
 <ul>
@@ -339,12 +420,40 @@ The Chain Rule ripples blame backwards through all layers.</p>
 <p><strong>Next Module</strong>: Convolutional Neural Networks (CNNs) for Vision.</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">15</span>
+        </div>
+    </div>
 </div>
-<div class="slide">
-<h2>Questions?</h2>
-<p><strong>Ready to code your first Neural Network?</strong></p>
+<!-- SLIDE 16: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 6 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about Backpropagation, He initialization &amp; Dropout stability, Keras Sequential models, or TFLite Interpreter vs. TFLite Micro? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">16</span>
+        </div>
+    </div>
 </div>
-
-
 
 <script src="../../assets/slides.js"></script>
+</body>
+</html>

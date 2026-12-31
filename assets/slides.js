@@ -9,7 +9,7 @@
 
         const style = document.createElement("style");
         style.textContent = `
-            body.deck-mode {
+            body.deck-mode:not(.vut-theme) {
                 padding: 20px 20px 84px 20px !important;
                 overflow: hidden;
                 height: 100vh;
@@ -17,7 +17,7 @@
                 align-items: center;
                 justify-content: center;
             }
-            body.deck-mode .slide {
+            body.deck-mode:not(.vut-theme) .slide {
                 display: none !important;
                 width: 100%;
                 min-height: calc(100vh - 110px) !important;

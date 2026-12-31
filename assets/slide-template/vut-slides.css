@@ -1,0 +1,533 @@
+/* Official VUT Slide Template Stylesheet (Extracted from Powerpoin_Template.pptx)
+   - Slide 1 (.title-slide): VUT Cover Design (vut-cover-bg.jpg + vut-logo-cover.svg)
+   - Content Slides (.slide): VUT Content Design (vut-content-bg.jpg + vut-logo-header.svg)
+   - Final Slide (.closing-slide): VUT Thank You / Questions? Design (vut-cover-bg.jpg)
+*/
+
+* { margin: 0; padding: 0; box-sizing: border-box; }
+
+:root {
+    --vut-navy: #17325c;
+    --vut-deep: #002060;
+    --vut-gold: #d99b26;
+    --vut-gold-soft: #f3c15b;
+    --vut-sky: #7dd3fc;
+    --vut-white: #ffffff;
+    --vut-muted: #dbe6f7;
+}
+
+body.vut-theme {
+    font-family: 'Corbel', 'Inter', 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+    background: #081326;
+    color: var(--vut-white);
+    padding: 36px 20px 96px 20px;
+}
+
+/* Base 16:9 Slide Frame */
+body.vut-theme .slide {
+    position: relative;
+    width: 100%;
+    max-width: 1280px;
+    aspect-ratio: 16 / 9;
+    min-height: 0;
+    margin: 0 auto 36px auto;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 22px 60px rgba(0, 0, 0, 0.55), 0 0 0 1px rgba(255, 255, 255, 0.08);
+    display: flex;
+    flex-direction: column;
+    background: var(--vut-navy) url("vut-content-bg.jpg") center / cover no-repeat;
+}
+
+/* Deck Mode: Fit cleanly as crisp 16:9 presentation viewport above presenter bar */
+body.vut-theme.deck-mode {
+    padding: 16px 24px 76px 24px !important;
+    overflow: hidden;
+    height: 100vh;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+body.vut-theme.deck-mode .slide {
+    display: none !important;
+    margin: 0 auto !important;
+    width: min(94vw, calc((100vh - 96px) * 16 / 9)) !important;
+    height: min(calc(100vh - 96px), calc(94vw * 9 / 16)) !important;
+    max-width: none !important;
+    max-height: none !important;
+    min-height: 0 !important;
+    padding: 0 !important;
+    overflow: hidden !important;
+}
+
+body.vut-theme.deck-mode .slide.active-slide {
+    display: flex !important;
+}
+
+/* =========================================================
+   COVER SLIDE & CLOSING SLIDE (Design 1: vut-cover-bg.jpg)
+   ========================================================= */
+body.vut-theme .slide.title-slide,
+body.vut-theme .slide.closing-slide {
+    background: var(--vut-navy) url("vut-cover-bg.jpg") center / cover no-repeat;
+    text-align: left;
+    align-items: stretch;
+    justify-content: flex-start;
+}
+
+/* Subtle left scrim so cover titles stay razor-sharp over the stripe fade */
+body.vut-theme .slide.title-slide::before,
+body.vut-theme .slide.closing-slide::before {
+    content: "";
+    position: absolute;
+    inset: 0;
+    background: linear-gradient(90deg, rgba(16, 36, 70, 0.72) 0%, rgba(16, 36, 70, 0.42) 48%, rgba(16, 36, 70, 0.0) 72%);
+    pointer-events: none;
+    z-index: 1;
+}
+
+.vut-cover-logo {
+    position: absolute;
+    top: 8.5%;
+    left: 20%;
+    width: 17.5%;
+    height: auto;
+    z-index: 3;
+    filter: drop-shadow(0 2px 6px rgba(0, 0, 0, 0.25));
+}
+
+.vut-cover-content {
+    position: relative;
+    z-index: 3;
+    flex: 1 1 auto;
+    padding: 24.5% 36% 1.5% 5.5%;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    gap: 10px;
+}
+
+.vut-cover-kicker {
+    display: inline-block;
+    align-self: flex-start;
+    padding: 4px 12px;
+    border-radius: 999px;
+    background: rgba(217, 155, 38, 0.22);
+    border: 1px solid rgba(243, 193, 91, 0.65);
+    color: var(--vut-gold-soft);
+    font-size: clamp(11px, 1.05vw, 15px);
+    font-weight: 800;
+    letter-spacing: 0.08em;
+    text-transform: uppercase;
+}
+
+body.vut-theme .slide.title-slide h1,
+body.vut-theme .slide.closing-slide h1 {
+    font-size: clamp(24px, 3.05vw, 46px);
+    line-height: 1.15;
+    font-weight: 800;
+    text-transform: uppercase;
+    color: var(--vut-white);
+    letter-spacing: 0.015em;
+    text-shadow: 0 3px 14px rgba(0, 0, 0, 0.35);
+    margin: 2px 0 4px 0;
+}
+
+.vut-cover-subtitle {
+    font-size: clamp(13px, 1.25vw, 19px);
+    line-height: 1.45;
+    color: var(--vut-muted);
+    font-weight: 500;
+    margin: 0;
+}
+
+.vut-cover-meta {
+    margin-top: 10px;
+    padding-top: 10px;
+    border-top: 1.5px solid rgba(243, 193, 91, 0.45);
+    display: flex;
+    flex-wrap: wrap;
+    gap: 8px 22px;
+    font-size: clamp(11px, 1.02vw, 15px);
+    color: #e2ecf9;
+}
+
+.vut-cover-meta strong {
+    color: var(--vut-gold-soft);
+}
+
+/* Closing Slide ("Thank You / Questions?") Prompt Box */
+.vut-qa-box {
+    margin-top: 8px;
+    padding: 14px 18px;
+    border-radius: 10px;
+    background: rgba(11, 27, 54, 0.72);
+    border: 1px solid rgba(243, 193, 91, 0.55);
+    border-left: 5px solid var(--vut-gold);
+    backdrop-filter: blur(4px);
+}
+
+.vut-qa-box .qa-title {
+    font-size: clamp(15px, 1.45vw, 22px);
+    font-weight: 800;
+    color: var(--vut-gold-soft);
+    margin-bottom: 4px;
+}
+
+.vut-qa-box p {
+    font-size: clamp(12px, 1.05vw, 16px) !important;
+    line-height: 1.45 !important;
+    color: #e6eefb;
+    margin: 0 !important;
+}
+
+/* =========================================================
+   CONTENT SLIDE HEADER & BODY (Design 2: vut-content-bg.jpg)
+   ========================================================= */
+.vut-header {
+    position: relative;
+    z-index: 3;
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 2.6% 4.5% 1.2% 4.5%;
+    flex-shrink: 0;
+}
+
+.vut-header-logo {
+    height: clamp(22px, 2.75vw, 38px);
+    width: auto;
+    display: block;
+}
+
+.vut-running-title {
+    font-size: clamp(11px, 1.02vw, 15px);
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: 0.06em;
+    color: rgba(255, 255, 255, 0.88);
+    text-align: right;
+    border-bottom: 2px solid rgba(217, 155, 38, 0.65);
+    padding-bottom: 4px;
+}
+
+.vut-body {
+    position: relative;
+    z-index: 3;
+    flex: 1 1 auto;
+    min-height: 0;
+    overflow-y: auto;
+    padding: 1.0% 5.2% 1.6% 5.2%;
+    display: flex;
+    flex-direction: column;
+    justify-content: flex-start;
+    scrollbar-width: thin;
+    scrollbar-color: rgba(217, 155, 38, 0.45) transparent;
+}
+
+/* Typography inside Content Slides (proportional to 16:9 slide width) */
+body.vut-theme .vut-body h2 {
+    font-size: clamp(20px, 2.15vw, 32px);
+    font-weight: 800;
+    color: var(--vut-white);
+    margin: 0 0 14px 0;
+    padding-bottom: 8px;
+    border-bottom: 2.5px solid var(--vut-gold);
+    letter-spacing: 0.01em;
+}
+
+body.vut-theme .vut-body h3 {
+    font-size: clamp(14px, 1.35vw, 20px);
+    font-weight: 700;
+    color: var(--vut-gold-soft);
+    margin: 12px 0 6px 0;
+}
+
+body.vut-theme .vut-body p {
+    font-size: clamp(13px, 1.15vw, 17.5px);
+    line-height: 1.52;
+    margin: 0 0 10px 0;
+    color: #f1f5fb;
+}
+
+body.vut-theme .vut-body ul,
+body.vut-theme .vut-body ol {
+    font-size: clamp(13px, 1.12vw, 17px);
+    line-height: 1.48;
+    margin: 0 0 10px 26px;
+    color: #eef4fc;
+}
+
+body.vut-theme .vut-body li {
+    margin-bottom: 6px;
+    line-height: 1.48;
+}
+
+body.vut-theme .vut-body li p {
+    font-size: inherit;
+    margin: 0;
+}
+
+body.vut-theme .vut-body strong {
+    color: #ffffff;
+}
+
+/* Slide 2 Official VUT Dashed Contents List */
+.vut-toc-list {
+    list-style: none !important;
+    margin: 8px 0 0 0 !important;
+    padding: 0;
+    max-width: 68%;
+}
+
+.vut-toc-list li {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 9px 4px;
+    border-bottom: 1.5px dashed rgba(255, 255, 255, 0.45);
+    font-size: clamp(14px, 1.25vw, 19px);
+    font-weight: 700;
+    color: #ffffff;
+    margin: 0 !important;
+}
+
+.vut-toc-list li .toc-num {
+    color: var(--vut-gold-soft);
+    font-weight: 800;
+    min-width: 28px;
+}
+
+/* Clean 2-column & 3-column content helpers (native + legacy Module 7–13 compatibility) */
+.vut-two-col,
+body.vut-theme .vut-body .grid-2 {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 16px;
+    margin-top: 4px;
+}
+
+.vut-three-col,
+body.vut-theme .vut-body .grid-3 {
+    display: grid;
+    grid-template-columns: 1fr 1fr 1fr;
+    gap: 14px;
+    margin-top: 4px;
+}
+
+.vut-card,
+body.vut-theme .vut-body .card {
+    background: rgba(11, 27, 54, 0.56);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-top: 3px solid var(--vut-gold);
+    border-radius: 10px;
+    padding: 12px 15px;
+}
+
+.vut-card h3,
+body.vut-theme .vut-body .card h3 {
+    margin-top: 0 !important;
+}
+
+/* Tables on VUT content canvas */
+body.vut-theme .vut-body table {
+    width: 100%;
+    border-collapse: collapse;
+    margin: 8px 0 12px 0;
+    font-size: clamp(11px, 0.98vw, 15px);
+    background: rgba(9, 23, 47, 0.58);
+    border-radius: 8px;
+    overflow: hidden;
+}
+
+body.vut-theme .vut-body th {
+    background: rgba(217, 155, 38, 0.24);
+    color: var(--vut-gold-soft);
+    text-align: left;
+    font-weight: 800;
+    padding: 8px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.18);
+}
+
+body.vut-theme .vut-body td {
+    padding: 7px 10px;
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    color: #eef4fc;
+    line-height: 1.4;
+}
+
+body.vut-theme .vut-body tr:nth-child(even) td {
+    background: rgba(255, 255, 255, 0.03);
+}
+
+/* Code blocks & images on VUT content canvas */
+body.vut-theme .vut-body code {
+    background: rgba(8, 19, 38, 0.85);
+    color: var(--vut-sky);
+    padding: 2px 6px;
+    border-radius: 4px;
+    font-family: 'JetBrains Mono', 'Courier New', monospace;
+    font-size: 0.88em;
+}
+
+body.vut-theme .vut-body pre {
+    background: rgba(7, 17, 36, 0.88);
+    border: 1px solid rgba(255, 255, 255, 0.14);
+    border-left: 4px solid var(--vut-gold);
+    border-radius: 8px;
+    padding: 10px 14px;
+    margin: 8px 0 12px 0;
+    overflow-x: auto;
+    font-size: clamp(10.5px, 0.92vw, 13.5px);
+    line-height: 1.45;
+}
+
+body.vut-theme .vut-body pre code {
+    background: transparent;
+    padding: 0;
+    color: #7dd3fc;
+}
+
+body.vut-theme .vut-body img {
+    max-width: 78%;
+    max-height: 46vh;
+    width: auto;
+    height: auto;
+    margin: 8px auto;
+    display: block;
+    border-radius: 8px;
+    box-shadow: 0 6px 20px rgba(0, 0, 0, 0.38);
+    background: rgba(255, 255, 255, 0.96);
+    padding: 4px;
+}
+
+body.vut-theme .vut-body a {
+    color: var(--vut-gold-soft);
+    text-decoration: underline;
+}
+
+body.vut-theme .vut-body blockquote {
+    background: rgba(217, 155, 38, 0.14);
+    border-left: 4px solid var(--vut-gold);
+    padding: 10px 15px;
+    margin: 10px 0;
+    border-radius: 0 8px 8px 0;
+    font-style: italic;
+}
+
+/* =========================================================
+   OFFICIAL VUT FOOTER BAR (Matches Slides 1 & 2 Exactly)
+   ========================================================= */
+.vut-footer {
+    position: relative;
+    z-index: 4;
+    display: flex;
+    align-items: flex-end;
+    justify-content: space-between;
+    padding: 0 3.2% 2.0% 0;
+    flex-shrink: 0;
+    min-height: 12%;
+}
+
+/* Flush-left white department badge matching PPTX Slides 1 & 2 */
+.vut-dept-badge {
+    background: #ffffff;
+    color: var(--vut-deep);
+    padding: 7px 18px 8px 14px;
+    min-width: 16.5%;
+    font-weight: 800;
+    font-size: clamp(10px, 0.96vw, 14px);
+    line-height: 1.22;
+    box-shadow: 0 4px 12px rgba(0, 0, 0, 0.25);
+}
+
+.vut-footer-right {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+    padding-bottom: 4px;
+}
+
+.vut-confidential {
+    font-size: clamp(9px, 0.78vw, 11.5px);
+    color: rgba(255, 255, 255, 0.86);
+    font-weight: 500;
+}
+
+.vut-website {
+    font-size: clamp(11px, 0.95vw, 14px);
+    color: #ffffff;
+    font-weight: 700;
+    letter-spacing: 0.02em;
+}
+
+/* Official white circular slide-number badge */
+.vut-slide-circle {
+    width: clamp(28px, 2.8vw, 40px);
+    height: clamp(28px, 2.8vw, 40px);
+    border-radius: 999px;
+    border: 2.5px solid #ffffff;
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    color: #ffffff;
+    font-weight: 800;
+    font-size: clamp(11px, 0.98vw, 14px);
+    flex-shrink: 0;
+}
+
+/* Mobile responsiveness */
+@media (max-width: 768px) {
+    body.vut-theme.deck-mode {
+        padding: 10px 8px 76px 8px !important;
+    }
+    body.vut-theme .slide {
+        aspect-ratio: auto;
+        min-height: calc(100vh - 96px);
+    }
+    .vut-two-col {
+        grid-template-columns: 1fr;
+    }
+    .vut-cover-logo {
+        left: 6%;
+        width: 34%;
+    }
+    .vut-cover-content {
+        padding: 36% 6% 8% 6%;
+    }
+    .vut-toc-list {
+        max-width: 100%;
+    }
+}
+
+/* Print to 16:9 Landscape PDF */
+@page {
+    size: 13.333in 7.5in;
+    margin: 0;
+}
+@media print {
+    body.vut-theme,
+    body.vut-theme.deck-mode {
+        background: #ffffff !important;
+        padding: 0 !important;
+        display: block !important;
+        height: auto !important;
+        overflow: visible !important;
+    }
+    body.vut-theme .slide,
+    body.vut-theme.deck-mode .slide {
+        display: flex !important;
+        width: 13.333in !important;
+        height: 7.5in !important;
+        max-width: none !important;
+        max-height: none !important;
+        margin: 0 !important;
+        border-radius: 0 !important;
+        box-shadow: none !important;
+        page-break-after: always;
+        -webkit-print-color-adjust: exact !important;
+        print-color-adjust: exact !important;
+    }
+}

@@ -3,153 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 5 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f !important;
-            border-left: 4px solid #c9984a !important; /* VUT Gold */
-            padding: 25px !important;
-            margin: 25px 0 !important;
-            overflow-x: auto !important;
-            border-radius: 8px !important;
-            font-size: 1.1em !important;
-            line-height: 1.5 !important;
-            /* color removed to support highlight.js */
-        }
-        
-        pre code {
-            background: transparent !important;
-            padding: 0 !important;
-            color: inherit !important;
-            font-family: 'Courier New', monospace !important;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 5: Dimensionality Reduction & Unsupervised Learning | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -160,15 +17,64 @@
         };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
-    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/styles/atom-one-dark.min.css">
-    <script src="https://cdnjs.cloudflare.com/ajax/libs/highlight.js/11.9.0/highlight.min.js"></script>
-    <script>hljs.highlightAll();</script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 5 Slides: Unsupervised Learning - Clustering</h1>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 1 &bull; Module 5 &bull; 2027</span>
+        <h1>Dimensionality Reduction &amp; Unsupervised Learning</h1>
+        <p class="vut-cover-subtitle">K-Means clustering, Elbow &amp; Silhouette diagnostics, Gaussian Mixture Models, PCA &amp; anomaly discovery.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 08–19 Mar 2027 (ELO 3)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 02 &bull; Assign. 1)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Learning Outcomes</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Supervised vs Unsupervised</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> The K-Means Algorithm</span><span>6</span></li>
+            <li><span><span class="toc-num">4.</span> Picking "K" (The Elbow Method)</span><span>8</span></li>
+            <li><span><span class="toc-num">5.</span> Silhouette Score &amp; Distance Metrics</span><span>9</span></li>
+            <li><span><span class="toc-num">6.</span> Gaussian Mixture Models (GMM)</span><span>10</span></li>
+            <li><span><span class="toc-num">7.</span> Assignment 1 Overview (20%)</span><span>12</span></li>
+            <li><span><span class="toc-num">8.</span> Summary</span><span>13</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>1. Learning Outcomes</h2>
 <p>By the end of this session, you will be able to:</p>
 <ol>
@@ -177,8 +83,22 @@
 <li><strong>Execute</strong> the K-Means algorithm (Assign $\rightarrow$ Update loop).</li>
 <li><strong>Evaluate</strong> the optimal number of clusters ($K$) using the Elbow Method.</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 4 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>2. Supervised vs Unsupervised</h2>
 <table>
 <thead>
@@ -213,8 +133,22 @@
 </table>
 <!-- note -->
 <p><strong>Key Insight</strong>: Supervised learning maps Inputs to Outputs. Unsupervised learning maps Inputs to <strong>Structure</strong>.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 5 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>3. What is Clustering?</h2>
 <p><strong>Definition</strong>: Grouping a set of objects so that objects in the same group (Cluster) are more similar to each other than to those in other groups.</p>
 <ul>
@@ -228,8 +162,22 @@
 <p><strong>Anomaly Detection</strong>: Finding points that <em>don't</em> belong to any group.</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 6 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>4. The K-Means Algorithm</h2>
 <p>The goal is to partition data into <strong>K</strong> clusters.</p>
 <h3>The Algorithm Loop:</h3>
@@ -241,8 +189,22 @@
 </ol>
 <!-- note -->
 <p>Think of the "Party Speaker" analogy. People move to the loudest speaker, then you move the speaker to the crowd's center. Repeat.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 7 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>5. Checkpoint 1</h2>
 <p><strong>Scenario</strong>: You have a dataset of emails labeled "Spam" or "Not Spam".</p>
 <p><strong>Question</strong>: Is this a Supervised or Unsupervised problem?</p>
@@ -255,8 +217,22 @@ C) Reinforcement Learning</p>
 **A) Supervised**
 because we have **Labels** ("Spam"/"Not Spam").
 </details>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 8 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>6. Picking "K" (The Elbow Method)</h2>
 <p>How do we know if there are 3 clusters or 5?</p>
 <ul>
@@ -269,8 +245,22 @@ because we have **Labels** ("Spam"/"Not Spam").
 </ul>
 <p><img alt="Elbow Method" src="images/elbow_method.webp" /><br />
 <em>Adding more clusters after the elbow gives diminishing returns.</em></p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 9 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>7. Silhouette Score &amp; Distance Metrics</h2>
 <h3>Measuring Cluster Quality Without Labels</h3>
 <p>$$s = \frac{b - a}{\max(a, b)}$$</p>
@@ -278,8 +268,22 @@ because we have **Labels** ("Spam"/"Not Spam").
 <li><p><strong>Close to +1</strong>: Compact, well-separated clusters; <strong>~0</strong>: Overlapping; <strong>&lt; 0</strong>: Misassigned.</p></li>
 <li><p><strong>Euclidean Distance</strong> (default in K-Means) is sensitive to scale — always apply <code>StandardScaler()</code> first!</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 10 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>8. Gaussian Mixture Models (GMM)</h2>
 <h3>Soft Probabilistic Clustering</h3>
 <ul>
@@ -287,8 +291,22 @@ because we have **Labels** ("Spam"/"Not Spam").
 <li><p><code>gmm.predict_proba(X)</code> outputs soft membership probabilities instead of rigid boundaries.</p></li>
 <li><p>Handles elongated, overlapping, and unequal-sized clusters where K-Means struggles.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 11 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>9. Curse of Dimensionality &amp; PCA</h2>
 <h3>Principal Component Analysis (PCA)</h3>
 <ul>
@@ -296,8 +314,22 @@ because we have **Labels** ("Spam"/"Not Spam").
 <li><p><strong>PCA</strong> projects correlated features onto orthogonal axes capturing maximum variance.</p></li>
 <li><p>Use <code>make_pipeline(StandardScaler(), PCA(n_components=0.95))</code> to retain 95% variance automatically without leakage.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 12 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>10. Assignment 1 Overview (20%)</h2>
 <ul>
 <li>
@@ -320,8 +352,22 @@ because we have **Labels** ("Spam"/"Not Spam").
 </ol>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 13 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 5: Unsupervised Learning &amp; PCA</div>
+    </div>
+    <div class="vut-body">
 <h2>11. Summary</h2>
 <ul>
 <li>
@@ -338,6 +384,38 @@ because we have **Labels** ("Spam"/"Not Spam").
 </li>
 </ul>
 <p><strong>Next Module</strong>: We leave classical ML and enter <strong>Neural Networks</strong> (Deep Learning).</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 14: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 5 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about scaling before K-Means/PCA, interpreting Silhouette scores, detecting unlabeled data-centre anomalies, or finalizing Assignment 1? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
 </div>
 
 <script src="../../assets/slides.js"></script>

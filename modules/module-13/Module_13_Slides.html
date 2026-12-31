@@ -3,44 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 13 Slides - End-to-End AI Engineering Capstone &amp; Defence</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.35em; color: #ffffff; }
-        h2 { font-size: 2.25em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
-        h3 { font-size: 1.45em; color: #38bdf8; margin-top: 12px; margin-bottom: 8px; }
-        p { font-size: 1.22em; line-height: 1.65; margin-bottom: 14px; }
-        ul, ol { font-size: 1.14em; margin-left: 34px; margin-bottom: 14px; line-height: 1.58; }
-        li { margin-bottom: 8px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .grid-3 { display: grid; grid-template-columns: 1fr 1fr 1fr; gap: 18px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 18px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 0.98em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 9px 10px; border: 1px solid rgba(255,255,255,0.18); }
-        @media print { .slide { page-break-after: always; min-height: 100vh; } }
-    </style>
+    <title>Module 13: End-to-End AI Engineering Capstone & Defence | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
+    </script>
+    <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-        <a href="Module_13_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 13: End-to-End AI Engineering Capstone</h1>
-        <p><em>From Trained Models to Validated, Integrated AI Systems (Tracks A–F &bull; 10% CASS)</em></p>
-        <p style="font-size:1.05em; color:#94a3b8; margin-top:12px;">Proposal: Wk 10 (12–16 Apr) &bull; Final Delivery &amp; Defence: Wk 15–16 (17–28 May 2027)</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 4: End-to-End AI Capstone Project (ELO 7, ELO 8)</div>
-    </div>
+<body class="vut-theme">
 
-    <div class="slide">
-        <h2>1. From ML Notebooks to AI Engineering Systems</h2>
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 4 &bull; Module 13 &bull; 2027</span>
+        <h1>End-to-End AI Engineering Capstone &amp; Defence</h1>
+        <p class="vut-cover-subtitle">Integrating Units 1–3 across the 10-Stage AI Lifecycle &amp; 6 Data Centre Capstone Tracks (A–F) to final technical defence.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 17–28 May 2027 (ELO 7, ELO 8)</span>
+            <span><strong>Flagship:</strong> Capstone Project (Tracks A–F &bull; 10% CASS)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> From ML Notebooks to AI Engineering Systems</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> The 10-Stage AI Engineering Lifecycle</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Worked Blueprint: Data Centre Infrastructure AI (Modules 1–12)</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> Choose One of Six Engineering Tracks (A – F)</span><span>6</span></li>
+            <li><span><span class="toc-num">5.</span> XAI, Security &amp; AI-Assisted Engineering Policy</span><span>8</span></li>
+            <li><span><span class="toc-num">6.</span> Required Capstone Deliverables</span><span>9</span></li>
+            <li><span><span class="toc-num">7.</span> Unified Assessment Rubric (100 Marks &rarr; 10% CASS)</span><span>10</span></li>
+            <li><span><span class="toc-num">8.</span> 2027 Schedule &amp; Defence Winning Tips</span><span>11</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>1. From ML Notebooks to AI Engineering Systems</h2>
         <div class="grid-3">
             <div class="card">
                 <h3>Model Development</h3>
@@ -59,11 +94,23 @@
             </div>
         </div>
         <p style="margin-top:20px;"><strong>Core ELO 8 Goal:</strong> Integrate Units 1–3 (Classical ML, Deep Learning, GenAI, TinyML, Edge Gateways &amp; Robotics) into a defensible engineering solution.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>2. The 10-Stage AI Engineering Lifecycle</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>2. The 10-Stage AI Engineering Lifecycle</h2>
         <div class="grid-2">
             <ol>
                 <li><strong>Problem &amp; Requirements</strong> (scope, constraints, KPIs)</li>
@@ -80,26 +127,49 @@
                 <li><strong>Documentation &amp; Defence</strong> (README, 4–6 pg report, 5–7 min Q&amp;A)</li>
             </ol>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>3. Worked Blueprint: Industrial Predictive Maintenance</h2>
-        <p>How Units 1–3 unite in one coherent industrial architecture:</p>
-        <table>
-            <tr><th>Layer</th><th>Component / Technology</th><th>EIARI4A Link</th></tr>
-            <tr><td><strong>1. Acquisition</strong></td><td>Motor vibration accelerometer / CSV stream + inspection camera</td><td>Modules 2, 10</td></tr>
-            <tr><td><strong>2. Processing</strong></td><td>Windowed FFT features + SQLite WAL store-and-forward gateway</td><td>Modules 2, 11</td></tr>
-            <tr><td><strong>3. AI Inference</strong></td><td>INT8 TinyML anomaly detector + YOLOv8 / CNN visual check</td><td>Modules 6, 7, 10</td></tr>
-            <tr><td><strong>4. Decision Logic</strong></td><td>Temporal debouncing, RUL forecast &amp; local VLM operator brief</td><td>Modules 8, 9, 11</td></tr>
-            <tr><td><strong>5. Application</strong></td><td>Operator dashboard, work-order alerts &amp; hardware-safe interlock</td><td>Modules 11, 12</td></tr>
-            <tr><td><strong>6. Monitoring</strong></td><td>P95 latency logs, confidence drift alerts &amp; retraining trigger</td><td>Modules 3, 11, 13</td></tr>
-        </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
     </div>
-
-    <div class="slide">
-        <h2>4. Choose One of Six Engineering Tracks (A – F)</h2>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Worked Blueprint: Data Centre Infrastructure AI (Modules 1–12)</h2>
+<p>How Units 1–3 unite inside one cyber-physical Data Centre ecosystem—and how every Capstone Track (A–F) maps natively onto one layer:</p>
+<table>
+    <tr><th>Layer</th><th>Data Centre Component / Technology</th><th>EIARI4A Link &amp; Capstone Track</th></tr>
+    <tr><td><strong>1. Physical &amp; Acquisition</strong></td><td>UPS/PDUs, CRAC fans, rack switches, ESP32-S3 512 Hz FFT &amp; cameras</td><td>M2, M10 &bull; <strong>Tracks D &amp; E</strong></td></tr>
+    <tr><td><strong>2. Edge BMS Gateway</strong></td><td>RPi 5 SQLite WAL store-and-forward + Jetson TensorRT &amp; safe relays</td><td>M11 &bull; <strong>Track E</strong></td></tr>
+    <tr><td><strong>3. Predictive &amp; Vision AI</strong></td><td>Classical ML baselines, Network IDS, Keras nets, OpenCV, YOLOv8 &amp; MediaPipe</td><td>M3–M7 &bull; <strong>Tracks A, B &amp; D</strong></td></tr>
+    <tr><td><strong>4. AIOps &amp; Security</strong></td><td>Thermal/load forecasting, incident NLP, offline Ollama reports &amp; POPIA</td><td>M8, M9 &bull; <strong>Tracks A &amp; C</strong></td></tr>
+    <tr><td><strong>5. Autonomous Inspection</strong></td><td>Event-triggered indoor/outdoor drone + Pi 5/Jetson video relay (ArduPilot/BlueOS)</td><td>M12 &bull; <strong>Track F</strong></td></tr>
+</table>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>4. Choose One of Six Engineering Tracks (A – F)</h2>
         <table>
             <tr><th>Track</th><th>Engineering Focus</th><th>Modules Connected</th></tr>
             <tr><td><strong>Track A</strong></td><td>Intelligent Cybersecurity Systems (Network IDS &amp; SOC Triage)</td><td>M3–M6, M9, M11</td></tr>
@@ -110,11 +180,23 @@
             <tr><td><strong>Track F</strong></td><td>Autonomous &amp; Robotic AI (ArduPilot SITL, Docker Virtual Pi 5, BlueOS, PID Vision)</td><td>M7, M10, M11, M12</td></tr>
         </table>
         <p style="font-size:1.05em; margin-top:10px;"><strong>Equity Rule:</strong> Physical boards are optional—software prototypes and ArduPilot SITL / Docker Pi 5 simulations meet 100% of mandatory criteria.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>5. Mandatory System Architecture &amp; Deployment Tiers</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Mandatory System Architecture &amp; Deployment Tiers</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Mandatory Baseline (All Students)</h3>
@@ -134,11 +216,23 @@
             </div>
         </div>
         <p style="margin-top:16px;"><strong>Safety Rule:</strong> Always separate <em>probabilistic AI inference</em> from <em>deterministic safety control</em> (E-stops, autopilot failsafes, human confirmation).</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>6. XAI, Security &amp; AI-Assisted Engineering Policy</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>6. XAI, Security &amp; AI-Assisted Engineering Policy</h2>
         <ul>
             <li><strong>Explainability (XAI):</strong> Mandatory evidence (SHAP, Grad-CAM, feature attribution, or error inspection) explaining <em>why</em> the model predicts as it does.</li>
             <li><strong>POPIA &amp; Security:</strong> Document data licensing, bias risks, personal-data safeguards, and network/endpoint hardening.</li>
@@ -150,11 +244,23 @@
                 </ul>
             </li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>7. Required Capstone Deliverables</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Required Capstone Deliverables</h2>
         <ol>
             <li><strong>Project Proposal (1–2 pp PDF):</strong> Submitted <strong>Wk 10 (12–16 Apr)</strong> before full build.</li>
             <li><strong>Reproducible Codebase + <code>README.md</code>:</strong> Notebooks/scripts, dependencies, run commands &amp; AI disclosure.</li>
@@ -163,11 +269,23 @@
             <li><strong>Working Prototype Demo:</strong> Live run or backup 60–90 s video showing end-to-end execution.</li>
             <li><strong>Technical Defence (5–7 min):</strong> 5-minute engineering pitch + 2-minute panel Q&amp;A (<strong>Wk 15</strong>).</li>
         </ol>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>8. Unified Assessment Rubric (100 Marks &rarr; 10% CASS)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Unified Assessment Rubric (100 Marks &rarr; 10% CASS)</h2>
         <table>
             <tr><th>Component</th><th>Weight</th><th>What Assessors Look For</th></tr>
             <tr><td>Problem Definition &amp; Requirements</td><td><strong>10%</strong></td><td>Clear scope, KPIs, approved Wk 10 proposal</td></tr>
@@ -179,11 +297,23 @@
             <tr><td>Documentation &amp; Technical Defence</td><td><strong>10%</strong></td><td>README, 4–6 pg report, clear 5–7 min defence</td></tr>
         </table>
         <p style="font-size:1em;">Official CASS weight: <strong>10%</strong> (ITS Mark 3, 50% Practical) &bull; Dual-pass &ge; 50% required &bull; External moderation (Rule G22).</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>9. 2027 Schedule &amp; Defence Winning Tips</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 13: End-to-End AI Capstone</div>
+    </div>
+    <div class="vut-body">
+<h2>9. 2027 Schedule &amp; Defence Winning Tips</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>2027 Key Dates</h3>
@@ -205,9 +335,40 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; End of Module 13</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 12: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 13 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about selecting your Capstone Track (A–F), scoping your 6-layer architecture, deployment tiers, the 100-mark rubric, or preparing for your 5–7 minute panel defence? Ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
 
-    <script src="../../assets/slides.js"></script>
+<script src="../../assets/slides.js"></script>
 </body>
 </html>

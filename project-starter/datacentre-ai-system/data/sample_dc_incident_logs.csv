@@ -1,0 +1,5 @@
+incident_id,date,subsystem,technician_note,severity
+INC_001,2027-01-18,CRAC_01,"Quarterly air-filter replacement completed; cold-aisle intake steady at 21.4 C.",low
+INC_002,2027-01-24,CRAC_02,"High-frequency bearing whine on supply blower fan; cold-aisle temp rose +3.2 C during peak HPC batch.",high
+INC_003,2027-01-29,UPS_BANK_B,"Cell string #3 elevated at 34.8 C under 63 kW draw; infrared scan flagged loose busbar lug.",critical
+INC_004,2027-02-01,SW_BMS_MGMT,"Repeated unauthorized SNMP write attempts targeting PDU relay controller from unauthenticated VLAN host.",critical

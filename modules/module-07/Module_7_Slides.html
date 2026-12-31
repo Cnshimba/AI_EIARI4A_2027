@@ -3,58 +3,101 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 7 Slides - Deep Computer Vision (CNNs)</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.45em; color: #ffffff; }
-        h2 { font-size: 2.45em; color: #c9984a; margin-bottom: 28px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
-        h3 { font-size: 1.65em; color: #38bdf8; margin-top: 16px; margin-bottom: 12px; }
-        p { font-size: 1.32em; line-height: 1.7; margin-bottom: 16px; }
-        ul, ol { font-size: 1.28em; margin-left: 40px; margin-bottom: 18px; line-height: 1.68; }
-        li { margin-bottom: 10px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.02em; }
-        pre code { color: #38bdf8; background: none; padding: 0; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.12em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
-    </style>
+    <title>Module 7: Deep Computer Vision: CNNs, OpenCV, YOLO & MediaPipe | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
-        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
+<body class="vut-theme">
 
-    <div class="slide title-slide">
-        <a href="Module_7_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 7: Deep Computer Vision Using CNNs</h1>
-        <p><em>Convolutions, Pooling, Modern Architectures, Transfer Learning, Detection &amp; XAI</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 2 &bull; Module 7 &bull; 2027</span>
+        <h1>Deep Computer Vision: CNNs, OpenCV, YOLO &amp; MediaPipe</h1>
+        <p class="vut-cover-subtitle">Convolutions, ResNet/MobileNet transfer learning, classical OpenCV pipelines, YOLOv8 detection, MediaPipe 3D landmarks &amp; Grad-CAM XAI.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 05–09 Apr 2027 (ELO 5)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 03)</span>
+        </div>
     </div>
-
-    <div class="slide">
-        <h2>1. Why Dense Networks Fail on Images</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Why Dense Networks Fail on Images</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Multi-Channel Convolutions &amp; Exact Parameter Math</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Tensor Shapes (Channel-Last) &amp; LeNet-5</span><span>6</span></li>
+            <li><span><span class="toc-num">4.</span> Evolution of Modern CNN Architectures</span><span>7</span></li>
+            <li><span><span class="toc-num">5.</span> Detection (YOLO, IoU, NMS), Segmentation &amp; Grad-CAM</span><span>9</span></li>
+            <li><span><span class="toc-num">6.</span> Classical Computer Vision Theory with OpenCV</span><span>10</span></li>
+            <li><span><span class="toc-num">7.</span> Keypoint &amp; Landmark Estimation with MediaPipe</span><span>12</span></li>
+            <li><span><span class="toc-num">8.</span> Module 7 Labs (OpenCV &amp; YOLOv8) &amp; Summary</span><span>13</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>1. Why Dense Networks Fail on Images</h2>
         <ul>
             <li><strong>Loss of Spatial Structure:</strong> Flattening pixels destroys 2D neighborhoods—shifting an object by 3 pixels scrambles every weight.</li>
             <li><strong>Parameter Explosion:</strong> A $224\times 224\times 3$ RGB image ($150{,}528$ inputs) into just $100$ Dense neurons requires <strong>15.05M weights</strong>!</li>
             <li><strong>CNN Solution:</strong> Inspired by Hubel &amp; Wiesel's visual cortex—<strong>Local Receptive Fields</strong> + <strong>Weight Sharing</strong> provide translation equivariance with 1,000&times; fewer parameters.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>2. Multi-Channel Convolutions &amp; Exact Parameter Math</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>2. Multi-Channel Convolutions &amp; Exact Parameter Math</h2>
         <p>Every filter spans <strong>ALL input channels $C_{\text{in}}$</strong> simultaneously and slides across width/height:</p>
         <pre><code>O = floor((W - K + 2P) / S) + 1      |      Params = (K * K * C_in + 1) * C_out</code></pre>
         <ul>
@@ -62,11 +105,23 @@
             <li><strong>Stride ($S$):</strong> $S=2$ halves height &amp; width (4&times; less activation RAM!).</li>
             <li><strong>Example:</strong> $3\times 3$ Conv on RGB ($C_{\text{in}}=3$) with $32$ filters = $(9\times 3 + 1)\times 32 = 896$ weights!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>3. Pooling Variants, GAP &amp; Data Augmentation</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Pooling Variants, GAP &amp; Data Augmentation</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Pooling &amp; GAP</h3>
@@ -83,11 +138,23 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>4. Tensor Shapes (Channel-Last) &amp; LeNet-5</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>4. Tensor Shapes (Channel-Last) &amp; LeNet-5</h2>
         <p>Keras uses <strong>Channel-Last</strong> tensors: <code>[Batch, Height, Width, Channels]</code>.</p>
         <ol>
             <li>Input <code>(28, 28, 1)</code> &rarr; <code>Conv2D(6, 5x5, same)</code> &rarr; <code>(28, 28, 6)</code></li>
@@ -96,11 +163,23 @@
             <li><code>Flatten()</code> ($400$) &rarr; <code>Dense(120)</code> &rarr; <code>Dense(84)</code> &rarr; <code>Dense(10, softmax)</code></li>
         </ol>
         <p><em>Feature Hierarchy:</em> Layer 1 finds edges &rarr; Layer 2 finds shapes &rarr; Deep layers recognize objects.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>5. Evolution of Modern CNN Architectures</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Evolution of Modern CNN Architectures</h2>
         <table>
             <thead><tr><th>Architecture</th><th>Breakthrough</th><th>Engineering Takeaway</th></tr></thead>
             <tbody>
@@ -110,11 +189,23 @@
                 <tr><td><strong>MobileNet / Xception</strong></td><td>Depthwise Separable Convolutions</td><td>8–9&times; fewer MACs for Edge AI</td></tr>
             </tbody>
         </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>6. Two-Phase Transfer Learning Workflow</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>6. Two-Phase Transfer Learning Workflow</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Phase 1: Frozen Base</h3>
@@ -133,30 +224,190 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>7. Detection (YOLO, IoU, NMS), Segmentation &amp; Grad-CAM</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Detection (YOLO, IoU, NMS), Segmentation &amp; Grad-CAM</h2>
         <ul>
             <li><strong>Localization &amp; IoU:</strong> Overlap / Union of predicted vs. ground-truth bounding boxes ($\text{IoU} \ge 0.50$ = match).</li>
             <li><strong>Object Detection (YOLO + NMS + mAP):</strong> Single-pass grid detection + <strong>Non-Max Suppression</strong> pruning duplicate boxes (directly powers Module 11 Pi 5 / Jetson &amp; Module 12 drones!).</li>
             <li><strong>Semantic Segmentation (U-Net / FCN):</strong> Pixel-level masks via Transposed Convolutions + skip connections.</li>
             <li><strong>Visual XAI (Grad-CAM):</strong> Highlights which pixels drove the prediction—catching dataset shortcut bugs (Capstone Track B)!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>8. Module 7 Labs (OpenCV &amp; YOLOv8) &amp; Summary</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Classical Computer Vision Theory with OpenCV</h2>
+<div class="grid-2">
+    <div class="card">
+        <h3>Memory Layout, BGR Trap &amp; HSV</h3>
+        <ul>
+            <li>Frames are NumPy <code>uint8 (H, W, 3)</code> with origin <code>(0,0)</code> at <strong>top-left</strong> (<code>+y</code> downward).</li>
+            <li><strong>BGR vs. RGB Trap:</strong> Always call <code>cv2.cvtColor(..., COLOR_BGR2RGB)</code> before Keras/MediaPipe!</li>
+            <li><strong>HSV Space:</strong> <code>H: 0–179</code>, <code>S/V: 0–255</code> decouples color from server-room shadows (Red wraps <code>0..10</code> &amp; <code>170..179</code>).</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Canny Edges, Morphology &amp; Centroids</h3>
+        <ul>
+            <li><strong>4-Stage Canny:</strong> Gaussian blur &rarr; Sobel gradients &rarr; NMS edge thinning &rarr; double-threshold hysteresis.</li>
+            <li><strong>Morphology:</strong> <code>MORPH_OPEN</code> removes noise specks; <code>MORPH_CLOSE</code> seals dark pinholes.</li>
+            <li><strong>Spatial Moments:</strong> $c_x = M_{10}/M_{00}$, $c_y = M_{01}/M_{00}$ feed visual-servoing errors directly!</li>
+        </ul>
+    </div>
+</div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Real-Time Object Detection Theory: YOLOv8</h2>
+<div class="grid-2">
+    <div class="card">
+        <h3>Single-Stage Architecture</h3>
+        <ul>
+            <li><strong>Backbone:</strong> CSPDarknet + <code>C2f</code> + <code>SPPF</code> extracts rich multi-scale features.</li>
+            <li><strong>Neck (PAN-FPN):</strong> Fuses deep semantics (&ldquo;what&rdquo;) with shallow edges (&ldquo;exact borders&rdquo;).</li>
+            <li><strong>Anchor-Free Head (P3/P4/P5):</strong> Strides 8/16/32 ($80^2+40^2+20^2 = 8{,}400$ candidates at 640px); BCE + CIoU + DFL losses.</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Post-Processing &amp; Metrics</h3>
+        <ul>
+            <li><strong>Letterboxing:</strong> Aspect-preserving gray-padded resize to <code>640&times;640</code>.</li>
+            <li><strong>Confidence Gate + Greedy NMS:</strong> Drops weak boxes &amp; suppresses same-class duplicates with $\text{IoU} &gt; \tau_{\text{NMS}}$.</li>
+            <li><strong>mAP@50 vs. mAP@50:95:</strong> COCO standard averages across 10 strict IoU thresholds ($0.50\text{–}0.95$).</li>
+        </ul>
+    </div>
+</div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 12 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>9. Keypoint &amp; Landmark Estimation with MediaPipe</h2>
+<div class="grid-2">
+    <div class="card">
+        <h3>Two-Stage Cascade (30–60 FPS on CPU)</h3>
+        <ul>
+            <li><strong>Stage 1 (BlazePalm):</strong> Finds rigid palm crop on frame 1 or tracking loss.</li>
+            <li><strong>Stage 2 (HandLandmarker):</strong> Regresses <strong>21 normalized 3D keypoints</strong> (<code>0=Wrist</code>, <code>4/8/12/16/20=Tips</code>) + reuses ROI next frame!</li>
+            <li><strong>Tasks API:</strong> Modern <code>mp.tasks.vision.HandLandmarker</code> + <code>hand_landmarker.task</code> (M12 Lab 2).</li>
+        </ul>
+    </div>
+    <div class="card">
+        <h3>Geometry Rules &amp; 3-Way Selection</h3>
+        <ul>
+            <li>Vertical fingers: <code>TIP.y &lt; PIP.y - 0.03</code>; handedness-agnostic thumb uses Euclidean ratio to <code>PINKY_MCP (17)</code>.</li>
+            <li>Require <strong>0.8 s hold debouncing</strong> + deadzones before drone takeoff/land!</li>
+            <li><strong>Hybrid Stack:</strong> OpenCV (capture/HUD) + YOLOv8 (objects) + MediaPipe (operator HMI).</li>
+        </ul>
+    </div>
+</div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 13 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 7: CNNs, OpenCV, YOLOv8 &amp; MediaPipe</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Module 7 Labs (OpenCV &amp; YOLOv8) &amp; Summary</h2>
         <ul>
             <li><strong>Lab 1 (OpenCV Vision Toolkit):</strong> Build reusable <code>drone_vision_utils.py</code> (HSV tracking, centroids, Canny edges &amp; HUD) — reused directly in Module 12 ArduPilot SITL drone control!</li>
             <li><strong>Lab 2 (YOLOv8 Detection):</strong> Build reusable <code>yolo_detector_utils.py</code> (bounding boxes, class filtering &amp; obstacle-corridor alerts) — reused across Module 11 RPi 5 / Jetson &amp; Module 12 UAV labs!</li>
             <li><strong>Vision-to-Action Progression:</strong> Classification &amp; Detection (Mod 7) &rarr; Object Tracking &amp; Visual Servoing (Mod 12).</li>
             <li><strong>Capstone Reminder:</strong> Release Unit 4 Capstone Tracks A–F (1–2 page Proposal due Friday, Week 10!).</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 14: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 7 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about CNN parameter math, BGR vs. HSV in OpenCV, YOLOv8 anchor-free NMS/mAP, MediaPipe 21-point hand geometry, or Milestone 03 Labs? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
+</div>
 
 <script src="../../assets/slides.js"></script>
 </body>

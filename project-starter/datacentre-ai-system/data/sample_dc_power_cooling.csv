@@ -1,0 +1,7 @@
+timestamp,subsystem_id,ups_voltage_v,ups_load_kw,battery_temp_c,crac_fan_rpm,vib_rms_g,cold_aisle_c,humidity_pct,pue,status
+2027-02-01T08:00:00,CRAC_01_UPS_A,230.2,42.5,24.1,1480,0.16,21.4,45.2,1.34,normal
+2027-02-01T08:15:00,CRAC_01_UPS_A,229.8,44.1,24.4,1485,0.17,21.6,45.0,1.35,normal
+2027-02-01T08:30:00,CRAC_02_UPS_A,229.5,48.8,25.2,1390,0.61,24.8,44.1,1.46,fan_bearing_wear
+2027-02-01T08:45:00,CRAC_02_UPS_A,228.9,51.2,26.0,1340,0.74,26.9,43.5,1.52,cooling_degradation
+2027-02-01T09:00:00,UPS_BANK_B,221.4,63.0,34.8,1490,0.19,22.1,46.0,1.41,ups_thermal_warning
+2027-02-01T09:15:00,CRAC_02_UPS_A,227.6,55.4,29.5,1210,0.92,29.7,41.8,1.64,critical_thermal_fault

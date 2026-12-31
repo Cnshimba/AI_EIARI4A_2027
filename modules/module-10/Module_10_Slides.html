@@ -3,46 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 10 Slides - TinyML &amp; Microcontroller Intelligence (ESP32-S3)</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.35em; color: #ffffff; }
-        h2 { font-size: 2.25em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
-        h3 { font-size: 1.45em; color: #38bdf8; margin-top: 12px; margin-bottom: 8px; }
-        p { font-size: 1.22em; line-height: 1.65; margin-bottom: 14px; }
-        ul, ol { font-size: 1.15em; margin-left: 34px; margin-bottom: 14px; line-height: 1.6; }
-        li { margin-bottom: 8px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 14px; border-radius: 6px; margin: 12px 0; overflow-x: auto; font-size: 0.95em; }
-        pre code { color: #38bdf8; background: none; padding: 0; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 24px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 18px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.0em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 9px 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 9px 10px; border: 1px solid rgba(255,255,255,0.18); }
-        @media print { .slide { page-break-after: always; min-height: 100vh; } }
-    </style>
-    <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+    <title>Module 10: TinyML & Microcontroller Intelligence (ESP32-S3) | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-        <a href="Module_10_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 10: TinyML &amp; Microcontroller Intelligence</h1>
-        <p><em>ESP32-S3 Hardware, FFT Signal Processing, Baselines, INT8 Quantization, TFLite Micro &amp; Energy Budgeting</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
-    </div>
+<body class="vut-theme">
 
-    <div class="slide">
-        <h2>1. Cloud AI vs. Edge AI vs. TinyML</h2>
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 3 &bull; Module 10 &bull; 2027</span>
+        <h1>TinyML &amp; Microcontroller Intelligence (ESP32-S3)</h1>
+        <p class="vut-cover-subtitle">512 Hz CRAC fan/UPS vibration FFT, INT8 quantization (PTQ/QAT), TFLite Micro static Tensor Arena &amp; energy budgeting.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 28–30 Apr 2027 (ELO 6, ELO 7)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 05)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Cloud AI vs. Edge AI vs. TinyML</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Understanding the ESP32-S3 as an AI Platform</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Baselines Before Neural Networks &amp; Feasibility</span><span>6</span></li>
+            <li><span><span class="toc-num">4.</span> Model Optimisation: INT8 Quantisation, PTQ, QAT &amp; Pruning</span><span>7</span></li>
+            <li><span><span class="toc-num">5.</span> Inside TensorFlow Lite Micro (TFLM Architecture)</span><span>8</span></li>
+            <li><span><span class="toc-num">6.</span> Correct TFLM C++11 Lifecycle &amp; Golden Vectors</span><span>9</span></li>
+            <li><span><span class="toc-num">7.</span> Unit 3 Distributed Progression &amp; Embedded Security</span><span>11</span></li>
+            <li><span><span class="toc-num">8.</span> Design Challenge &amp; Progressive Lab 1</span><span>12</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>1. Cloud AI vs. Edge AI vs. TinyML</h2>
         <p><em>"Edge AI means placing the appropriate level of intelligence as close as possible to the data source."</em></p>
         <table>
             <tr><th>Paradigm</th><th>Hardware</th><th>Memory &amp; Power</th><th>Best Role</th></tr>
@@ -51,11 +84,23 @@
             <tr><td><strong>TinyML (MCU)</strong></td><td>ESP32-S3, Cortex-M4/M55</td><td>~512 KB SRAM &bull; &lt;0.5 W</td><td>Always-on sensor intelligence (M10)</td></tr>
         </table>
         <p style="font-size:1.05em; margin-top:10px;"><strong>POPIA Caveat:</strong> Local SRAM processing <em>supports</em> data minimization, but full POPIA compliance still requires lawful purpose, access control, retention rules &amp; security.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>2. Understanding the ESP32-S3 as an AI Platform</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>2. Understanding the ESP32-S3 as an AI Platform</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Core Architecture</h3>
@@ -75,22 +120,46 @@
             </div>
         </div>
         <p style="margin-top:14px;"><strong>System Flow:</strong> Physical Asset &rarr; Sensors &rarr; ESP32-S3 (Sample &rarr; Preprocess &rarr; Infer) &rarr; Decision &rarr; Local Action / Gateway Alert</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>3. Sensor Intelligence First: Sampling, Nyquist &amp; FFT</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Sensor Intelligence First: Sampling, Nyquist &amp; FFT</h2>
         <ul>
             <li><strong>Sampling Frequency ($f_s$) &amp; Period ($T_s = 1/f_s$):</strong> At $512\text{ Hz}$, $T_s \approx 1.95\text{ ms}$.</li>
             <li><strong>Nyquist Frequency ($f_N = f_s / 2$):</strong> At $512\text{ Hz}$, max alias-free frequency is $256\text{ Hz}$.</li>
             <li><strong>Window ($N = f_s \cdot T$) &amp; Resolution ($\Delta f = f_s / N = 1/T$):</strong> 2 s window &rarr; $N=1024$ samples &amp; $\Delta f = 0.5\text{ Hz}$.</li>
             <li><strong>Crucial Distinction:</strong> <strong>FFT is deterministic signal processing (feature extraction)—NOT an AI model!</strong> Never classify a single raw accelerometer reading; always buffer a time window.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>4. Baselines Before Neural Networks &amp; Feasibility</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>4. Baselines Before Neural Networks &amp; Feasibility</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Compare Before Using AI!</h3>
@@ -108,11 +177,23 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>5. Model Optimisation: INT8 Quantisation, PTQ, QAT &amp; Pruning</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Model Optimisation: INT8 Quantisation, PTQ, QAT &amp; Pruning</h2>
         <pre><code>q = clip(round(r / S) + Z, -128, 127)    |    r_hat = S * (q - Z)</code></pre>
         <ul>
             <li><strong>FP32 (4 B) &rarr; INT8 (1 B):</strong> ~4&times; smaller weights + fast integer SIMD arithmetic.</li>
@@ -120,22 +201,46 @@
             <li><strong>Pruning Caveat:</strong> <em>Unstructured pruning</em> needs sparse kernels/storage to accelerate MCU inference; <strong>structured channel pruning</strong> directly shrinks dense layers!</li>
             <li><strong>Depthwise Separable Conv2D:</strong> Splits $3\times 3$ spatial + $1\times 1$ pointwise — cuts params/MACs by <strong>~8&times;–9&times;</strong>.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>6. Inside TensorFlow Lite Micro (TFLM Architecture)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>6. Inside TensorFlow Lite Micro (TFLM Architecture)</h2>
         <ul>
             <li><strong>Zero-Copy FlatBuffers (<code>xxd -i</code>):</strong> Model compiled as a C byte array read directly out of Flash (never unpacked into SRAM!).</li>
             <li><strong>Static Tensor Arena:</strong> <code>alignas(16) uint8_t tensor_arena[N]</code> holds inputs, outputs, overlapping live activations, scratch buffers &amp; persistent planner metadata — zero <code>malloc()</code> fragmentation!</li>
             <li><strong>Operator Resolver Pruning:</strong> Replace <code>AllOpsResolver</code> with <code>MicroMutableOpResolver&lt;N&gt;</code> to cut 100+ KB of unused Flash kernels.</li>
             <li><strong>Building on Module 6:</strong> Module 6 introduced standard <code>.tflite</code> export &amp; OS-backed TFLite Interpreter (Linux/Android); Module 10 targets bare-metal C++11 <strong>TFLM</strong> inside static MCU SRAM.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>7. Correct TFLM C++11 Lifecycle &amp; Golden Vectors</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Correct TFLM C++11 Lifecycle &amp; Golden Vectors</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>1. <code>init_tinyml()</code> (ONCE at Boot)</h3>
@@ -154,21 +259,45 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>8. Embedded Memory, Latency &amp; Battery Energy Budgets</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Embedded Memory, Latency &amp; Battery Energy Budgets</h2>
         <ul>
             <li><strong>SRAM Margin:</strong> $\text{Free SRAM} = 512\text{ KB} - \text{RTOS/Wi-Fi} - \text{Stacks/DMA} - \text{Tensor Arena (incl. scratch/overhead)}$. <em>(Remember: FlatBuffer weights live in Flash!)</em></li>
             <li><strong>Power vs. Energy:</strong> Distinguish <strong>Peak Power</strong> (regulator sizing during 600 mW Wi-Fi TX bursts), <strong>Average Power</strong> ($P_{\text{avg}} = \sum d_i P_i$), and <strong>Daily Energy</strong> ($P_{\text{avg}} \times 24\text{ h}$).</li>
             <li><strong>Duty Cycling + Cascading:</strong> Sleeping 95% of each cycle with Wi-Fi OFF until an anomaly occurs multiplies battery life <strong>10&times;–50&times;</strong>.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>9. Unit 3 Distributed Progression &amp; Embedded Security</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>9. Unit 3 Distributed Progression &amp; Embedded Security</h2>
         <table>
             <tr><th>Module</th><th>Tier / Role</th><th>Key Technologies</th></tr>
             <tr><td><strong>Module 10</strong></td><td>Tier 1: Sensor Intelligence (MCU)</td><td>ESP32-S3, FFT, INT8 TFLite Micro, UDP/MQTT</td></tr>
@@ -177,11 +306,23 @@
             <tr><td><strong>Module 13</strong></td><td>End-to-End AI Capstone</td><td>6-Layer System Architecture across Tracks A–F</td></tr>
         </table>
         <p style="font-size:1.05em; margin-top:10px;"><strong>Embedded Security:</strong> Enable Flash Encryption, Secure Boot, signed OTA updates &amp; drift logging on production nodes.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>10. Design Challenge &amp; Progressive Lab 1</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 12 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 10: TinyML &amp; ESP32-S3</div>
+    </div>
+    <div class="vut-body">
+<h2>10. Design Challenge &amp; Progressive Lab 1</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Design Challenge</h3>
@@ -196,9 +337,40 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; End of Module 10</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 13: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 10 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about Nyquist/FFT feature extraction, static SRAM Tensor Arena sizing, Golden Test Vectors, or deploying INT8 TinyML on ESP32-S3? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
 
-    <script src="../../assets/slides.js"></script>
+<script src="../../assets/slides.js"></script>
 </body>
 </html>

@@ -3,149 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 2 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 2: Python, End-to-End Data Prep & Maths for AI | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -157,18 +18,83 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 2: Python for AI &amp; Data Handling</h1>
-<p><strong>Course</strong>: Artificial Intelligence Module 2027</p>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 1 &bull; Module 2 &bull; 2027</span>
+        <h1>Python, End-to-End Data Prep & Maths for AI</h1>
+        <p class="vut-cover-subtitle">NumPy vectorization, Pandas telemetry cleaning, exploratory visualization &amp; Maths for AI refresher.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 08–12 Feb 2027 (ELO 1, ELO 2)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 01)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> What You'll Learn in This Module</span><span>4</span></li>
+            <li><span><span class="toc-num">2.</span> The Fuel of AI</span><span>5</span></li>
+            <li><span><span class="toc-num">3.</span> NumPy (Numerical Python)</span><span>6</span></li>
+            <li><span><span class="toc-num">4.</span> Pandas (Dataframes)</span><span>8</span></li>
+            <li><span><span class="toc-num">5.</span> The 3 Deadly Sins of Data</span><span>9</span></li>
+            <li><span><span class="toc-num">6.</span> Data Visualization (Matplotlib &amp; Seaborn)</span><span>10</span></li>
+            <li><span><span class="toc-num">7.</span> Module 2 Lab</span><span>12</span></li>
+            <li><span><span class="toc-num">8.</span> Preparing for Module 3</span><span>13</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>Welcome to Module 2!</h2>
 <p>We are moving from <strong>Theory</strong> (Math) to <strong>Practice</strong> (Code).<br />
 In this module, we master the <strong>Data Science Stack</strong>.<br />
 If you want to build AI, you must first learn to handle Data.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 4 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>What You'll Learn in This Module</h2>
 <h3>Learning Goals</h3>
 <p>By the end of this module, you will be able to:<br />
@@ -178,8 +104,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 4.  <strong>Identify</strong> and fix common data quality issues (NaNs, outliers)</p>
 <h3>Module Goal</h3>
 <p>We move from theory to practice. We master the <strong>Data Science Stack</strong> (NumPy, Pandas, Matplotlib), giving you the practical engineering skills required to build real AI models in the upcoming weeks.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 5 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>1. The Fuel of AI</h2>
 <ul>
 <li>
@@ -201,8 +141,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <p><strong>Matplotlib</strong>: Visualization (The Window).</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 6 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>2. NumPy (Numerical Python)</h2>
 <ul>
 <li>
@@ -221,8 +175,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <p><strong>Crucial for</strong>: Deep Learning matrix multiplications ($Wx + b$).</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 7 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 1 Checkpoint</h2>
 <h3>Summary</h3>
 <ul>
@@ -239,8 +207,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <h3>Reflection</h3>
 <p>Why do we use <code>np.array</code> instead of lists?<br />
 <strong>Answer</strong>: Speed (SIMD) and Memory Efficiency.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 8 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>3. Pandas (Dataframes)</h2>
 <ul>
 <li>
@@ -259,8 +241,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <p><strong>Grouping</strong>: <code>df.groupby('City')['Sales'].mean()</code> (Split-Apply-Combine).</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 9 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>4. The 3 Deadly Sins of Data</h2>
 <ol>
 <li><strong>Missing Values</strong> (<code>NaN</code>):</li>
@@ -278,8 +274,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <p><strong>Fix</strong>: <strong>Normalization</strong> (Min-Max Scaling).</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 10 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>5. Data Visualization (Matplotlib &amp; Seaborn)</h2>
 <h3>Object-Oriented Matplotlib</h3>
 <ul>
@@ -291,8 +301,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 <li><p><strong>Scatterplots with <code>hue='label'</code></strong>: Visually separate benign vs. suspicious network traffic.</p></li>
 <li><p><strong>Heatmaps &amp; Pairplots</strong>: Spot feature correlations and outliers before modeling.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 11 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>Final Checkpoint</h2>
 <h3>Module 2 Summary</h3>
 <ul>
@@ -311,8 +335,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 </ul>
 <h3>Key Insight</h3>
 <p>Garbage In, <strong>Garbage Out</strong>. The quality of your AI model is capped by the quality of your data cleaning.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 12 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>Module 2 Lab</h2>
 <p>This module includes <strong>1 practical lab</strong>:</p>
 <p><strong>Lab: Python Data Science</strong></p>
@@ -331,8 +369,22 @@ If you want to build AI, you must first learn to handle Data.</p>
 </li>
 </ul>
 <p><strong>Key Skills</strong>: You will build the exact data pipeline used for <strong>Practical Assignment 1</strong> (Network Intrusion Detection).</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 13 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 2: Python, Data Prep &amp; Maths</div>
+    </div>
+    <div class="vut-body">
 <h2>Preparing for Module 3</h2>
 <p><strong>Next Module</strong>: Machine Learning Foundations</p>
 <p>We finally ignite the engine. We will explore:</p>
@@ -351,6 +403,38 @@ If you want to build AI, you must first learn to handle Data.</p>
 </li>
 </ul>
 <p><strong>Ready to train your first model?</strong></p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 14: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 2 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about NumPy broadcasting, Pandas data cleaning, handling missing sensor packets, or preparing your Milestone 01 dataset? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
 </div>
 
 <script src="../../assets/slides.js"></script>

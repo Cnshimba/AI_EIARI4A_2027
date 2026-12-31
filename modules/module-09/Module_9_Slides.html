@@ -3,48 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 9 Slides - Transformers, LLMs & Generative AI</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.45em; color: #ffffff; }
-        h2 { font-size: 2.45em; color: #c9984a; margin-bottom: 28px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
-        h3 { font-size: 1.65em; color: #38bdf8; margin-top: 16px; margin-bottom: 12px; }
-        p { font-size: 1.32em; line-height: 1.7; margin-bottom: 16px; }
-        ul, ol { font-size: 1.28em; margin-left: 40px; margin-bottom: 18px; line-height: 1.68; }
-        li { margin-bottom: 10px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.02em; }
-        pre code { color: #38bdf8; background: none; padding: 0; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.12em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
-    </style>
+    <title>Module 9: Transformers, LLMs & Deep Generative AI | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
-        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
+<body class="vut-theme">
 
-    <div class="slide title-slide">
-        <a href="Module_9_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 9: Transformers, LLMs &amp; Deep Generative AI</h1>
-        <p><em>Self-Attention, Decoding, RAG/LoRA, VAEs, GANs, Diffusion &amp; Offline VS Code LLMs</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 2 &bull; Module 9 &bull; 2027</span>
+        <h1>Transformers, LLMs &amp; Deep Generative AI</h1>
+        <p class="vut-cover-subtitle">Scaled dot-product attention, ViTs, RAG, LoRA, VAEs/GANs/Diffusion &amp; air-gapped local Ollama AIOps assistants.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 19–23 Apr 2027 (ELO 6)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 04)</span>
+        </div>
     </div>
-
-    <div class="slide">
-        <h2>1. The Transformer &amp; Scaled Dot-Product Attention</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> The Transformer &amp; Scaled Dot-Product Attention</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Foundation Flavors &amp; Vision Transformers (ViT)</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> LLM Training &amp; Decoding Strategies</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> Customizing LLMs: RAG, LoRA &amp; 4-Bit GGUF</span><span>6</span></li>
+            <li><span><span class="toc-num">5.</span> Deep Generative Models: Autoencoders &amp; VAEs</span><span>7</span></li>
+            <li><span><span class="toc-num">6.</span> GANs vs. Denoising &amp; Latent Diffusion Models</span><span>8</span></li>
+            <li><span><span class="toc-num">7.</span> Hands-On Lab 1: Local Coding LLM + Offline VS Code</span><span>9</span></li>
+            <li><span><span class="toc-num">8.</span> Module 9 Summary &amp; Next Steps</span><span>10</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>1. The Transformer &amp; Scaled Dot-Product Attention</h2>
         <p>Replaced slow sequential RNNs with parallel global context across all tokens:</p>
         <pre><code>Attention(Q, K, V) = softmax( (Q @ K^T) / sqrt(d_k) + Mask ) @ V</code></pre>
         <ul>
@@ -53,11 +84,23 @@
             <li><strong>Cross-Attention:</strong> Decoder Queries attend to Encoder Keys/Values (translation, Whisper).</li>
             <li><strong>Stability &amp; Speed:</strong> Multi-Head Attention + <code>LayerNorm(x + Sublayer(x))</code> + RoPE + <strong>KV-Cache</strong>.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>2. Foundation Flavors &amp; Vision Transformers (ViT)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>2. Foundation Flavors &amp; Vision Transformers (ViT)</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>3 Transformer Flavors</h3>
@@ -75,41 +118,89 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>3. LLM Training &amp; Decoding Strategies</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>3. LLM Training &amp; Decoding Strategies</h2>
         <ul>
             <li><strong>Two-Stage Training:</strong> Next-Token Pre-training (trillions of tokens) &rarr; Supervised Fine-Tuning (SFT) &amp; Alignment (<strong>RLHF / DPO</strong>).</li>
             <li><strong>Temperature ($T$):</strong> Low $T$ ($0.1$–$0.3$) sharpens probabilities for coding/math; high $T$ increases creativity (<em>note: $T=0$ is deterministic, not guaranteed factual!</em>).</li>
             <li><strong>Top-K &amp; Top-P (Nucleus):</strong> Trims bizarre low-probability tail tokens; <strong>Beam Search</strong> tracks top $B$ hypotheses.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>4. Customizing LLMs: RAG, LoRA &amp; 4-Bit GGUF</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>4. Customizing LLMs: RAG, LoRA &amp; 4-Bit GGUF</h2>
         <ul>
             <li><strong>RAG (Retrieval-Augmented Generation):</strong> Chunk PDFs &rarr; Vector DB &rarr; Top-K retrieval &rarr; grounded prompt (instant policy updates, fewer hallucinations!).</li>
             <li><strong>LoRA / QLoRA:</strong> Freeze $W(d\times d)$, train tiny adapters $B(d\times r)\cdot A(r\times d)$ ($r=8$ cuts $4096\times 4096$ trainable weights by <strong>99.61%</strong>!).</li>
             <li><strong>4-Bit GGUF (Ollama):</strong> Fits <code>qwen2.5-coder:1.5b</code> in ~986 MB RAM for offline laptop coding!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>5. Deep Generative Models: Autoencoders &amp; VAEs</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Deep Generative Models: Autoencoders &amp; VAEs</h2>
         <ul>
             <li><strong>Undercomplete / Denoising Autoencoders:</strong> Compress $\mathbf{x} \to \mathbf{z} \to \hat{\mathbf{x}}$. Trained on normal data only, <strong>high reconstruction MSE</strong> flags industrial &amp; network anomalies (Module 10 &amp; Track A)!</li>
             <li><strong>Variational Autoencoders (VAEs):</strong> Predict Gaussian $(\boldsymbol{\mu}, \log\boldsymbol{\sigma}^2)$, sample via the differentiable <strong>Reparameterization Trick</strong> ($\mathbf{z} = \boldsymbol{\mu} + \boldsymbol{\sigma}\odot\boldsymbol{\epsilon}$).</li>
             <li><strong>VAE Loss:</strong> $\mathcal{L} = \text{Reconstruction Loss} + \text{KL-Divergence}$ (forces a smooth generative latent space).</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>6. GANs vs. Denoising &amp; Latent Diffusion Models</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>6. GANs vs. Denoising &amp; Latent Diffusion Models</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>GANs</h3>
@@ -128,30 +219,85 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>7. Hands-On Lab 1: Local Coding LLM + Offline VS Code</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Hands-On Lab 1: Local Coding LLM + Offline VS Code</h2>
         <ul>
             <li><strong>Step 1 (Ollama):</strong> Install local GGUF inference server on <code>http://localhost:11434</code>.</li>
             <li><strong>Step 2 (Lightweight Coder):</strong> <code>ollama pull qwen2.5-coder:1.5b</code> (~986 MB, runs smoothly on 8 GB laptop CPUs!).</li>
             <li><strong>Step 3 (Python API Benchmark):</strong> Measure real tokens/sec via local REST API.</li>
             <li><strong>Step 4 (VS Code Continue):</strong> Wire <code>provider: ollama</code> for offline Chat (<code>Ctrl+L</code>), Inline Edit (<code>Ctrl+I</code>) &amp; Autocomplete—test with <strong>Wi-Fi OFF</strong>!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>8. Module 9 Summary &amp; Next Steps</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 9: Transformers &amp; Generative AI</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Module 9 Summary &amp; Next Steps</h2>
         <ul>
             <li>Complete the <strong>3 Pyodide exercises</strong> in Notes (Self-Attention, Temperature + Top-K, LoRA 99.61% Savings).</li>
             <li>Complete <strong>Module 9 – Lab 1</strong> (Ollama + VS Code Continue) for Assignment 2 Part B &amp; take Quiz 9.</li>
             <li><strong>From LLMs to Multimodal Edge AI:</strong> Text-only SLMs (<code>qwen2.5-coder</code>, Mod 9) evolve into Vision-Language Models (<strong>Moondream2 VLM</strong> over LAN in <strong>Module 11</strong>).</li>
             <li><strong>Next Unit (Unit 3 — Embedded &amp; Autonomous Edge AI):</strong> <strong>Mod 10</strong> (ESP32-S3 TinyML) &rarr; <strong>Mod 11</strong> (Raspberry Pi 5, Jetson TensorRT &amp; LAN VLM) &rarr; <strong>Mod 12</strong> (Autonomous Drones &amp; Rovers)!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 9 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about causal attention masks, RAG vs. fine-tuning, 4-bit GGUF quantization, or running an offline POPIA-safe Ollama assistant in VS Code? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
 
 <script src="../../assets/slides.js"></script>
 </body>

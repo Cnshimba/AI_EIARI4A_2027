@@ -1,5 +1,61 @@
 [
   {
+    "title": "Milestone 6: Autonomous Facility & Perimeter Inspection (ArduPilot & BlueOS)",
+    "category": "Milestone",
+    "week": "Module 12",
+    "url": "milestones/milestone-06.html",
+    "snippet": "Extend perception, containerization, and safety engineering to Layer 6 Autonomous Inspection using ArduPilot SITL, pymavlink, Virtual Pi 5 Docker, and BlueOS MAVLink2REST—covering both indoor aisle rovers and outdoor rooftop chiller/generator-yard UAV patrols.",
+    "text": "Milestone 06 Autonomous Facility Inspection Module 12 A verified simulated autonomous facility inspection & visual-servoing system (ArduPilot SITL + Mission Planner + Docker + BlueOS MAVLink2REST) with fault-injection safety proof and a documented physical rover/drone transfer plan. Exercise 6.1 ArduPilot SITL & Autonomous Facility Waypoints (pymavlink) Exercise 6.2 Virtual Raspberry Pi 5 Hand-Gesture Docker Companion Exercise 6.3 BlueOS 1.4.7 & MAVLink2REST Closed-Loop PID Inspection event-triggered indoor caged micro-drone outdoor perimeter UAV video relay RTSP MJPEG offboard Pi 5 Jetson YOLOv8 GPS-denied Optical Flow ToF LiDAR VIO AprilTag"
+  },
+  {
+    "title": "Milestone 5: Embedded CRAC/UPS Sensing & Distributed Edge BMS",
+    "category": "Milestone",
+    "week": "Modules 10–11",
+    "url": "milestones/milestone-05.html",
+    "snippet": "Deploy the 4-tier Data Centre Edge Monitoring stack: ESP32-S3 CRAC cooling-fan / UPS vibration & thermal TinyML → Raspberry Pi 5 SQLite WAL BMS gateway → Jetson TensorRT rack-aisle QC & opto-isolated relay safety → hardened LAN Moondream2 VLM.",
+    "text": "Milestone 05 Embedded & Edge BMS Modules 10–11 A working multi-tier Data Centre Edge AI prototype demonstrating ESP32-S3 CRAC/UPS anomaly alerts persisted in RPi 5 SQLite WAL, P95 rack-vision benchmarks, hardware-safe BMS GPIO design, and secured LAN VLM diagnostics. Exercise 5.1 ESP32-S3 CRAC Cooling-Fan & UPS TinyML Sensor Node Exercise 5.2 Raspberry Pi 5 SQLite WAL Data-Centre BMS Gateway Exercise 5.3 Jetson TensorRT Rack-Vision Benchmark & Safe BMS GPIO Exercise 5.4 Secured Air-Gapped LAN Vision Assistant (Moondream2)"
+  },
+  {
+    "title": "Milestone 4: Temporal Forecasting & Offline AIOps Assistant",
+    "category": "Milestone",
+    "week": "Modules 8–9",
+    "url": "milestones/milestone-04.html",
+    "snippet": "Forecast changing rack temperature, UPS power, and workload sequences chronologically, classify data-centre incident logs with NLP, and deploy an offline local LLM (Ollama) as a privacy-safe AI Operations Assistant.",
+    "text": "Milestone 04 Temporal & AIOps GenAI Modules 8–9 A leak-free temporal power/thermal forecaster, incident-log NLP classifier, and air-gapped local-LLM AIOps diagnostic report generator—consolidating Applied AI evidence for Assignment 2 (20%). Exercise 4.1 Incident & Maintenance Log Classification (NLP) Exercise 4.2 Chronological Power, Thermal & Workload Forecasting Exercise 4.3 Offline AIOps Assistant & Local Coding LLM (Ollama) Checkpoint 4A Assignment 2: Applied DL, AIOps & Edge Portfolio"
+  },
+  {
+    "title": "Milestone 3: Deep Learning & Server-Room Visual Intelligence",
+    "category": "Milestone",
+    "week": "Modules 6–7",
+    "url": "milestones/milestone-03.html",
+    "snippet": "Build neural networks from scratch and in TensorFlow/Keras to learn non-linear equipment behaviour, benchmark against Milestone 2's classical baseline, and build reusable OpenCV & YOLOv8 server-room visual inspection modules.",
+    "text": "Milestone 03 Deep Learning & Rack Vision Modules 6–7 A trained, tuned TensorFlow/Keras neural network benchmarked against your Milestone 2 baseline, plus reusable OpenCV & YOLOv8 visual inspection modules ready for edge gateways and autonomous facility inspection. Exercise 3.1 FCNN from Scratch (Backprop Mechanics) Exercise 3.2 TensorFlow Foundations & Parameter Budgeting Exercise 3.3 Deep Equipment Classification, Tuning & Export (Keras) Exercise 3.4 OpenCV Server-Room & Corridor Vision Toolkit Exercise 3.5 YOLOv8 Server-Rack, Equipment & Security Detection"
+  },
+  {
+    "title": "Milestone 2: Classical ML, Power/Cooling Baselines & Network IDS",
+    "category": "Milestone",
+    "week": "Modules 3–5",
+    "url": "milestones/milestone-02.html",
+    "snippet": "Build a leak-free Scikit-Learn monitoring pipeline, benchmark five supervised models on equipment/power/classification tasks, uncover unusual rack & cooling operating regimes via K-Means/PCA, and deliver Assignment 1's Network Intrusion Detection pipeline.",
+    "text": "Milestone 02 Classical ML & Security Modules 3–5 One consolidated comparative engineering report and reproducible Scikit-Learn pipeline comparing supervised predictors and unsupervised anomaly clusters—evidenced formally through Assignment 1's Data Centre Network IDS pipeline (20%). Exercise 2.0 Repeatable Monitoring Pipelines & Stratified Validation Exercise 2.1 Linear Regression & Gradient Descent Exercise 2.2 Multi-Feature Regression & Regularization Exercise 2.3 Logistic Regression (Probabilistic Fault Classifier) Exercise 2.4 CART Decision Trees (Interpretable Fault Rules) Exercise 2.5 Random Forest & Telemetry Feature Importance Exercise 2.6 K-Means Clustering & PCA Operating-Regime Anomalies Checkpoint 2A Assignment 1: Data Centre Network IDS ML Pipeline"
+  },
+  {
+    "title": "Milestone 1: Data Centre Telemetry & Data Foundation",
+    "category": "Milestone",
+    "week": "Modules 1–2",
+    "url": "milestones/milestone-01.html",
+    "snippet": "Configure a reproducible Python AI environment, define the Data Centre Infrastructure Monitoring problem (electrical power & cooling core), audit AI ethics/cybersecurity/POPIA risks, and produce a clean, documented telemetry dataset.",
+    "text": "Milestone 01 Data Foundation Modules 1–2 A documented, cleaned data-centre telemetry dataset and reproducible development environment, paired with an infrastructure problem definition, EDA visual summary, and responsible-AI/POPIA/security risk audit. Exercise 1.1 AI Tools & Environment Setup Exercise 1.2 Ethics, Bias, POPIA & Infrastructure Integrity Audit Exercise 1.3 Python Data Science, Cleaning & Telemetry EDA"
+  },
+  {
+    "title": "AI Engineering Practical Programme — Data Centre Infrastructure Flagship Hub",
+    "category": "Practical Programme",
+    "week": "Modules 1–13",
+    "url": "project-programme.html",
+    "snippet": "AI-Driven Data Centre Infrastructure Monitoring & Autonomous Operations (6 Milestones + Module 13 Tracks A–F + datacentre-ai-system starter repo).",
+    "text": "datacentre-ai-system data centre UPS cooling CRAC PDU PUE cybersecurity IDS AIOps BMS flagship project 6 milestones starter repository download"
+  },
+  {
     "title": "2027 Assessment Structure & Semester Schedule",
     "category": "Assessments",
     "week": "All Weeks",
@@ -576,12 +632,12 @@
     "text": "quiz test revision Artificial Neural Networks & Training Deep Nets Perceptrons, MLPs in Keras & PyTorch, backpropagation, vanishing gradients, Adam/LR schedules, Dropout, BatchNorm & hyperparameter tuning."
   },
   {
-    "title": "Module 7: Deep Computer Vision Using CNNs",
+    "title": "Module 7: Deep Computer Vision — CNNs, OpenCV, YOLO & MediaPipe",
     "category": "Notes",
     "week": "Module 7",
     "url": "modules/module-07/Module_7_Student_Notes.html",
-    "snippet": "Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview.",
-    "text": "Deep Computer Vision Using CNNs Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview. p]:!m-0\"> Course : Computer Systems Engineering Module : Artificial Intelligence (AI) Topic : Convolutional Neural Networks (CNNs) with TensorFlow & Keras Estimated Reading Time : 40 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the limitations of Dense Networks for image data. 2. Describe the mechanics of Convolution and Pooling layers. 3. Calculate the output shape of a tensor passing through a CNN. 4. Implement the classic LeNet-5 architecture in Keras. Module 7 Goal : Last week, we introduced the concept of the Neural Network. This week, we transition to professional tools. We will build upon the TensorFlow and Keras skills you learned last week. By leveraging the high-level Keras API, we can focus entirely on architecture rather than low-level calculus. We will use this power to build a Convolutional Neural Network (CNN) , the architecture tha"
+    "snippet": "CNNs, ResNet, Transfer Learning, OpenCV (BGR/HSV, Canny, morphology), YOLOv8 (PAN-FPN, anchor-free, IoU, NMS, mAP), MediaPipe (BlazePalm, 21 3D hand landmarks) & Grad-CAM XAI.",
+    "text": "Deep Computer Vision Using CNNs Convolutional & pooling layers, LeNet-5 / VGG / ResNet-34 architectures, transfer learning, object detection (YOLO) & Jetson preview. p]:!m-0\"> Course : Computer Systems Engineering Module : Artificial Intelligence (AI) Topic : Convolutional Neural Networks (CNNs) with TensorFlow & Keras Estimated Reading Time : 40 Minutes Learning Outcomes By the end of this chapter, you will be able to: 1. Explain the limitations of Dense Networks for image data. 2. Describe the mechanics of Convolution and Pooling layers. 3. Calculate the output shape of a tensor passing through a CNN. 4. Implement the classic LeNet-5 architecture in Keras. Module 7 Goal : Last week, we introduced the concept of the Neural Network. This week, we transition to professional tools. We will build upon the TensorFlow and Keras skills you learned last week. By leveraging the high-level Keras API, we can focus entirely on architecture rather than low-level calculus. We will use this power to build a Convolutional Neural Network (CNN) , the architecture tha OpenCV BGR RGB HSV Hue Saturation Value GaussianBlur Sobel Canny hysteresis morphology erosion dilation opening closing contours moments centroid YOLO YOLOv8 CSPDarknet C2f SPPF PAN-FPN anchor-free decoupled head CIoU DFL letterbox IoU NMS non-max suppression mAP@50 mAP@50:95 yolov8n MediaPipe BlazePalm HandLandmarker hand_landmarker.task 21 hand landmarks 33 pose keypoints gesture HMI handedness-agnostic Euclidean thumb debounce tasks API"
   },
   {
     "title": "Module 7 – Lab 1: Computer Vision Foundations with OpenCV",
@@ -730,7 +786,7 @@
     "week": "Module 12",
     "url": "modules/module-12/Module_12_Student_Notes.html",
     "snippet": "Decoupled ArduPilot/ArduRover & BlueOS Extensions, MAVLink2REST, Zenoh/ROS 2, closed-loop PID visual servoing & safety guardrails.",
-    "text": "Module 12 Unit 3 BlueOS ArduPilot ArduCopter ArduRover MAVLink2REST Zenoh ROS 2 tlog PID visual servoing SET_POSITION_TARGET_LOCAL_NED GUIDED watchdog geofence Safe Mode"
+    "text": "Module 12 Unit 3 BlueOS ArduPilot ArduCopter ArduRover MAVLink2REST Zenoh ROS 2 tlog PID visual servoing SET_POSITION_TARGET_LOCAL_NED GUIDED watchdog geofence Safe Mode event-triggered indoor caged micro-drone outdoor perimeter UAV video relay RTSP MJPEG offboard Pi 5 Jetson YOLOv8 GPS-denied Optical Flow ToF LiDAR VIO AprilTag"
   },
   {
     "title": "Module 12 Interactive Quiz: Autonomous Drones & Rovers (BlueOS)",
@@ -810,7 +866,7 @@
     "week": "Module 13",
     "url": "modules/module-13/Module_13_Project_Robotics.html",
     "snippet": "Closed-loop vision-guided drones and ground rovers using ArduPilot SITL, ArduPilot SITL, BlueOS/MAVLink2REST, PID visual servoing, ByteTrack & 3-layer safety watchdogs.",
-    "text": "Module 13 Track F Autonomous Robotic AI drone rover ArduPilot SITL Docker Virtual Pi 5 BlueOS MAVLink2REST NED type_mask 1479 3527 3576 PID visual servoing ByteTrack EKF watchdog geofence."
+    "text": "Module 13 Track F Autonomous Robotic AI drone rover ArduPilot SITL Docker Virtual Pi 5 BlueOS MAVLink2REST NED type_mask 1479 3527 3576 PID visual servoing ByteTrack EKF watchdog geofence. event-triggered indoor caged micro-drone outdoor perimeter UAV video relay RTSP MJPEG offboard Pi 5 Jetson YOLOv8 GPS-denied Optical Flow ToF LiDAR VIO AprilTag"
   },
   {
     "title": "Module 13 – Multi-Track System & Edge Deployment Guide",

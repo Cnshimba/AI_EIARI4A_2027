@@ -3,42 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 12 Slides - Autonomous Drones &amp; Rovers (MAVLink, Visual Servoing &amp; Safety)</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.35em; color: #ffffff; }
-        h2 { font-size: 2.3em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
-        h3 { font-size: 1.5em; color: #38bdf8; margin-top: 14px; margin-bottom: 10px; }
-        p { font-size: 1.25em; line-height: 1.65; margin-bottom: 14px; }
-        ul, ol { font-size: 1.18em; margin-left: 36px; margin-bottom: 16px; line-height: 1.6; }
-        li { margin-bottom: 9px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.02em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
-    </style>
-    <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+    <title>Module 12: Autonomous Drones & Rovers (ArduPilot, BlueOS & MAVLink) | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-        <a href="Module_12_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 12: Autonomous Drones &amp; Rovers</h1>
-        <p><em>ArduPilot &amp; Companion Computers, EKF Fusion, MAVLink NED Control, Visual Servoing &amp; Safety</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 3 &bull; Module 12 &bull; 2027</span>
+        <h1>Autonomous Drones &amp; Rovers (ArduPilot, BlueOS &amp; MAVLink)</h1>
+        <p class="vut-cover-subtitle">Decoupled autopilot/companion design, pymavlink &amp; MAVLink2REST, PID visual servoing, event-triggered video relay &amp; 3-layer safety.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 10–14 May 2027 (ELO 6, ELO 7)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 06)</span>
+        </div>
     </div>
-    <div class="slide">
-        <h2>1. Decoupled Robotics &amp; Running Case Study</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Decoupled Robotics &amp; Running Case Study</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Sensors &amp; Extended Kalman Filter (EKF) Fusion</span><span>5</span></li>
+            <li><span><span class="toc-num">3.</span> MAVLink, pymavlink &amp; MAVLink2REST</span><span>6</span></li>
+            <li><span><span class="toc-num">4.</span> MAVLink Frames (NED vs. ENU) &amp; Exact type_mask</span><span>8</span></li>
+            <li><span><span class="toc-num">5.</span> Practical PID Visual Servoing &amp; Rover Track Width</span><span>10</span></li>
+            <li><span><span class="toc-num">6.</span> Event-Triggered Indoor/Outdoor Drones + Pi 5 / Jetson Video Relay</span><span>12</span></li>
+            <li><span><span class="toc-num">7.</span> Three-Layer Safety Architecture (Do Not Confuse Them!)</span><span>13</span></li>
+            <li><span><span class="toc-num">8.</span> Bridge to Unit 4 Capstone Project (Module 13)</span><span>15</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>1. Decoupled Robotics &amp; Running Case Study</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Autopilot (ArduPilot)</h3>
@@ -58,10 +95,23 @@
             </div>
         </div>
         <p style="margin-top:16px;"><strong>Running Case Study:</strong> Autonomous Drone tracking a moving ArduRover via Perception &rarr; Intelligence &rarr; Control &rarr; MAVLink &rarr; ArduPilot.</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>2. Robotics Technology Taxonomy</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>2. Robotics Technology Taxonomy</h2>
         <table>
             <tr><th>Category</th><th>Role</th><th>Examples</th></tr>
             <tr><td><strong>Hardware</strong></td><td>Compute &amp; sensing boards</td><td>Pixhawk, Raspberry Pi 5, Jetson, IMU, LiDAR</td></tr>
@@ -70,19 +120,45 @@
             <tr><td><strong>Algorithm</strong></td><td>Math / ML computation</td><td>EKF, PID, YOLO inference, ByteTrack</td></tr>
             <tr><td><strong>Middleware &amp; Sim</strong></td><td>Node messaging &amp; safe testing</td><td>ROS 2, Zenoh (emerging), SITL, Mission Planner, Docker</td></tr>
         </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>3. Sensors &amp; Extended Kalman Filter (EKF) Fusion</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Sensors &amp; Extended Kalman Filter (EKF) Fusion</h2>
         <ul>
             <li><strong>Two Complementary Estimators:</strong> AI estimates <em>what it sees</em>; ArduPilot's EKF estimates <em>vehicle state</em> (pose &amp; velocity).</li>
             <li><strong>Multi-Sensor Fusion:</strong> IMU (fast 400 Hz, drifts) + GPS (global, slow, fails indoors) + Compass + Rangefinder/LiDAR + Visual Odometry.</li>
             <li><strong>EKF Cycle:</strong> Predict from IMU &rarr; Measure external sensors &rarr; Update weighted by uncertainty!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>4. MAVLink, <code>pymavlink</code> &amp; <code>MAVLink2REST</code></h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>4. MAVLink, <code>pymavlink</code> &amp; <code>MAVLink2REST</code></h2>
         <p><strong>Protocol &rarr; Library &rarr; Service &rarr; Application</strong> (complementary layers, NOT competing protocols!)</p>
         <table>
             <tr><th>Layer</th><th>Role</th><th>Transport / Format</th><th>Module 12 Labs</th></tr>
@@ -91,20 +167,46 @@
             <tr><td><strong><code>MAVLink2REST</code></strong></td><td>HTTP REST &amp; WebSocket gateway*</td><td>JSON over HTTP / WS</td><td><strong>Lab 3 (BlueOS :6040)</strong></td></tr>
         </table>
         <p style="font-size:1.02em; margin-top:10px;"><em>*Not exclusive to BlueOS—runs standalone on any Linux/Pi too! Note: MAVLink 2 signing provides authentication, NOT encryption.</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>5. Telemetry vs. Commands, Scaled Units &amp; WebSockets</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Telemetry vs. Commands, Scaled Units &amp; WebSockets</h2>
         <ul>
             <li><strong>Core Messages &amp; Scaled Units:</strong> <code>HEARTBEAT</code> (<code>base_mode &amp; 128</code> = Armed), <code>ATTITUDE</code> (rad), <code>GLOBAL_POSITION_INT</code> (<code>lat/lon &div; 10^7</code>, <code>alt &div; 1000</code> mm &rarr; m), <code>LOCAL_POSITION_NED</code> (m), <code>STATUSTEXT</code>.</li>
             <li><strong>Telemetry vs. Commands:</strong> Sending <code>COMMAND_LONG</code> via <code>pymavlink</code> or <code>POST /v1/mavlink</code> (even with HTTP <code>200 OK</code>!) is only a <em>request</em>—always verify <code>COMMAND_ACK</code> and live <code>HEARTBEAT</code> state!</li>
             <li><strong>REST Polling vs. WebSockets:</strong> Use HTTP <code>GET</code>/<code>POST</code> for queries &amp; commands and <code>ws://localhost:6040/v1/ws/mavlink?filter=...</code> for live streams.</li>
             <li><strong>Stream Rates &amp; Physical Transfer:</strong> Send <code>MAV_CMD_SET_MESSAGE_INTERVAL</code> (10 Hz = 100,000 &mu;s); real Pi 5 deployment also requires UART/baud, routing, SysIDs, Linux permissions, 5 V BEC power &amp; failsafe checks!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>6. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>6. MAVLink Frames (NED vs. ENU) &amp; Exact <code>type_mask</code></h2>
         <ul>
             <li><strong>Local NED:</strong> $+X$ North, $+Y$ East, $+Z$ <strong>DOWN</strong> (altitude $h = -z$).</li>
             <li><strong>Body NED (<code>MAV_FRAME_BODY_OFFSET_NED</code>):</strong> $+X$ Forward, $+Y$ Right, $+Z$ <strong>DOWN</strong> (climb = negative $v_z$). <em>Calibrate camera-mount sign mapping</em>—never assume $+e_x$ always maps to $+v_y$!</li>
@@ -116,10 +218,23 @@
                 </ul>
             </li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>7. Object Detection (YOLO) vs. Tracking (ByteTrack / DeepSORT)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Object Detection (YOLO) vs. Tracking (ByteTrack / DeepSORT)</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Detection (Per-Frame)</h3>
@@ -138,53 +253,175 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>8. Practical PID Visual Servoing &amp; Rover Track Width</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Practical PID Visual Servoing &amp; Rover Track Width</h2>
         <ul>
             <li><strong>IBVS vs. PBVS:</strong> IBVS controls normalized image error $(e_x, e_y)$ directly; PBVS estimates 3D metric pose first.</li>
             <li><strong>6 Practical PID Essentials:</strong> Deadband ($|e| \le \epsilon$), Integral anti-windup clamp, low-pass derivative filtering, velocity/accel limits, fixed update rate (10–20 Hz), and immediate zero-velocity <code>HOLD</code> on target loss!</li>
             <li><strong>ArduRover Differential Kinematics:</strong> Uses <strong>track width $T$</strong> (lateral distance between left &amp; right wheels, NOT wheelbase): $v_L = v_x - \frac{T}{2}\dot{\psi}$, $v_R = v_x + \frac{T}{2}\dot{\psi}$.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>9. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>9. Obstacle Avoidance &amp; Edge vs. Offboard Link Failures</h2>
         <ul>
             <li><strong>Obstacle Avoidance Filter:</strong> Depth/LiDAR &rarr; Distance estimate &rarr; Compare vs. stopping distance &rarr; Override tracking velocity before sending to ArduPilot!</li>
             <li><strong>Onboard (Edge):</strong> Lowest latency (&lt;30 ms); continues across Wi-Fi/GCS loss <em>only while</em> companion SBC, local autopilot link, power &amp; onboard sensors remain healthy (and subject to GCS failsafe config).</li>
             <li><strong>Offboard (Topside/Cloud):</strong> Best for heavy VLMs, fleet coordination &amp; RL training; link-loss outcome depends on <code>FS_GCS_ENABLE</code>/timeout and which link dropped.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>10. Three-Layer Safety Architecture (Do Not Confuse Them!)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 12 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>10. Event-Triggered Indoor/Outdoor Drones + Pi 5 / Jetson Video Relay</h2>
+<p><strong>Closed-Loop Unit 3 Architecture:</strong> ESP32-S3 CRAC/UPS or Security Alarm (M10) &rarr; RPi 5 SQLite WAL &amp; Safety Gate (M11) &rarr; Autonomous UAV Dispatch (M12) &rarr; <strong>Live RTSP/MJPEG Video Relay to Stationary Pi 5 / Jetson</strong> (YOLOv8 + VLM Verdict &rarr; RTL).</p>
+<table>
+    <tr><th>Platform</th><th>Best Data Centre Role</th><th>Localization Stack</th><th>AI Compute &amp; Link-Loss Safety</th></tr>
+    <tr><td><strong>Indoor Caged Micro-Drone</strong></td><td>Unoccupied power/UPS rooms, mechanical bays &amp; restricted corridors</td><td><strong>GPS-Denied:</strong> Optical Flow + ToF/LiDAR + VIO / AprilTags</td><td><strong>Offboard Pi 5 / Jetson video relay</strong>; onboard ArduPilot hovers/lands on Wi-Fi drop</td></tr>
+    <tr><td><strong>Outdoor Security UAV</strong></td><td>Perimeter fence alarms, rooftop chillers &amp; generator yard</td><td><strong>GNSS / RTK GPS</strong> + Compass + Cylindrical Geofence</td><td>Onboard companion OR ground edge video relay; GPS RTL on link loss</td></tr>
+    <tr><td><strong>Indoor Rover (<code>ArduRover</code>)</strong></td><td>Occupied server aisles where rotor airflow is restricted</td><td>Wheel odometry + LiDAR / SLAM / visual corridors</td><td>Onboard Pi 5 / Jetson; immediate zero-velocity <code>HOLD</code> on fault</td></tr>
+</table>
+<blockquote><strong>Safety Rule:</strong> Offboard video relay offloads <em>perception only</em>—attitude stabilization, altitude hold, and link-loss failsafes stay <strong>100% onboard ArduPilot</strong> with prop cages &amp; pre-flight clear-zone interlocks.</blockquote>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 13 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>10. Three-Layer Safety Architecture (Do Not Confuse Them!)</h2>
         <table>
             <tr><th>Layer</th><th>Runs On</th><th>Responsibility</th></tr>
             <tr><td><strong>1. AI App Watchdog</strong></td><td>Companion SBC</td><td>Detects frozen inference / stale frames (e.g., 500 ms target — YOU implement &amp; test!)</td></tr>
             <tr><td><strong>2. Guided Command Timeout</strong></td><td>ArduPilot</td><td>Stops velocity commands if setpoints cease (~3 s documented in ArduCopter; depends on vehicle type, firmware &amp; params—never treat as a universal guarantee!)</td></tr>
             <tr><td><strong>3. Vehicle Failsafes</strong></td><td>ArduPilot</td><td>GCS heartbeat loss (depends on <code>FS_GCS_ENABLE</code> &amp; which link dropped), RC override (<code>LOITER/HOLD</code>), battery, EKF &amp; hard geofence RTL</td></tr>
         </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>11. Progressive SITL Testing &amp; Quantitative Metrics</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 14 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>11. Progressive SITL Testing &amp; Quantitative Metrics</h2>
         <ul>
             <li><strong>6-Step Testing Ladder:</strong> Offline payloads &rarr; Schema/bitmask check &rarr; Read SITL telemetry &rarr; Command SITL &rarr; Inject mode/watchdog/fence faults &rarr; Supervised physical test.</li>
             <li><strong>7 Metrics:</strong> Detection accuracy, steady-state tracking error, response time, settling time, overshoot, command rate (Hz), and fault-injection safety response.</li>
             <li><strong>Labs:</strong> <strong>Lab 1</strong> (<code>pymavlink</code> SITL &amp; Dual-Mode Waypoints), <strong>Lab 2</strong> (Virtual Pi 5 Docker Gesture Control, <code>type_mask=1479</code>) &amp; <strong>Lab 3</strong> (BlueOS 1.4.7 Docker + <code>MAVLink2REST</code> + Dockerized AI <code>AUTO &harr; GUIDED</code> Inspection App).</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>12. Bridge to Unit 4 Capstone Project (Module 13)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 15 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 12: Autonomous Drones &amp; Rovers</div>
+    </div>
+    <div class="vut-body">
+<h2>12. Bridge to Unit 4 Capstone Project (Module 13)</h2>
         <ul>
             <li>You now master the complete stack: <strong>Classical ML &rarr; Deep Vision &amp; GenAI &rarr; TinyML (ESP32) &rarr; Edge Gateways/GPUs (Pi 5 &amp; Jetson) &rarr; Autonomous Vehicles (ArduPilot &amp; MAVLink)</strong>.</li>
             <li>Next up: <strong>Unit 4 — Module 13 (Weeks 15–16)</strong> End-to-End AI Capstone Project &amp; Presentation!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">15</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 16: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 12 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about NED vs. Body-NED frames, type_mask 1479/3527, event-triggered indoor/outdoor drone video relay to Pi 5/Jetson, or BlueOS safety watchdogs? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">16</span>
+        </div>
+    </div>
+</div>
+
 <script src="../../assets/slides.js"></script>
 </body>
 </html>

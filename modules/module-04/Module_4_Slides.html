@@ -3,149 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 4 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 4: Training Supervised Models: Linear, SVM, Trees & Ensembles | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -157,11 +18,63 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 4 Slides: Supervised Learning Algorithms</h1>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 1 &bull; Module 4 &bull; 2027</span>
+        <h1>Training Supervised Models: Linear, SVM, Trees &amp; Ensembles</h1>
+        <p class="vut-cover-subtitle">Linear/Polynomial/Logistic Regression, Ridge/Lasso, SVMs, CART Decision Trees, Random Forests &amp; Boosting.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 22 Feb – 05 Mar 2027 (ELO 3)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 02)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Learning Outcomes</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Section 1: Linear &amp; Regularized Regression</span><span>6</span></li>
+            <li><span><span class="toc-num">3.</span> How Do We Learn?</span><span>8</span></li>
+            <li><span><span class="toc-num">4.</span> Section 2: Classification</span><span>11</span></li>
+            <li><span><span class="toc-num">5.</span> Logistic Regression</span><span>13</span></li>
+            <li><span><span class="toc-num">6.</span> Decision Trees</span><span>15</span></li>
+            <li><span><span class="toc-num">7.</span> Module 4 Summary</span><span>18</span></li>
+            <li><span><span class="toc-num">8.</span> Preparing for Module 5</span><span>20</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>1. Learning Outcomes</h2>
 <p>By the end of this module, you will be able to:</p>
 <ol>
@@ -171,12 +84,40 @@
 <li><strong>Construct</strong> a Decision Tree to classify data based on entropy and information gain.</li>
 <li><strong>Apply</strong> the Sigmoid activation function to transform linear outputs into probabilities.</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 4 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>2. Chapter Goal</h2>
 <p>This module bridges the gap between pure theory and practical application. We demystify the mathematics of <strong>Linear Regression</strong> and explore the core loop of all ML systems: <strong>Model, Loss Function, and Optimizer</strong>.</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 5 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>1. Building on Module 3</h2>
 <h3>From Pipelines to Supervised Models</h3>
 <ul>
@@ -185,11 +126,39 @@
 <li><p><strong>Regression</strong>: Linear, Polynomial, Ridge ($L_2$), Lasso ($L_1$) &amp; Elastic Net</p></li>
 <li><p><strong>Classification</strong>: Logistic / Softmax Regression, Support Vector Machines (SVMs), CART Decision Trees, Random Forests &amp; Gradient Boosting</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 6 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 1: Linear &amp; Regularized Regression</h2>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 7 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>3. Linear Regression: The Basics</h2>
 <h3>Goal</h3>
 <p>Predict a <strong>continuous value</strong> from input features</p>
@@ -211,8 +180,22 @@
 <p>$b$ = bias (intercept)</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 8 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>4. How Do We Learn?</h2>
 <h3>The Loss Function: Mean Squared Error (MSE)</h3>
 <p>How do we measure our prediction error?</p>
@@ -226,8 +209,22 @@
 <li>Take a step (controlled by <strong>learning rate</strong> $\alpha$)</li>
 <li>Repeat until you reach the bottom</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 9 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>5. Regularized Linear Models</h2>
 <h3>Preventing Overfitting in Polynomial &amp; Wide Models</h3>
 <ul>
@@ -236,8 +233,22 @@
 <li><p><strong>Elastic Net</strong>: Blends $L_1$ and $L_2$ penalties (great for correlated features).</p></li>
 </ul>
 <p><em>Always pair regularized models with <code>StandardScaler()</code> inside a <code>Pipeline</code>!</em></p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 10 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 1 Checkpoint</h2>
 <h3>Summary</h3>
 <ul>
@@ -260,11 +271,39 @@
 <p>What happens if the learning rate is too large or too small?</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 11 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 2: Classification</h2>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 12 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>6. Regression vs. Classification</h2>
 <h3>Key Difference</h3>
 <p><strong>Regression</strong>:</p>
@@ -285,8 +324,22 @@
 <p>Examples: Spam/Not Spam (0/1), Cat/Dog/Bird (0/1/2)</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 13 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>7. Logistic Regression</h2>
 <h3>Concept</h3>
 <p>Despite the name, it's a <strong>classification</strong> algorithm!</p>
@@ -303,8 +356,22 @@
 </ul>
 <h3>Decision Boundary</h3>
 <p>The line/surface where $g(z) = 0.5$ separates the two classes</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 14 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>7.5 Support Vector Machines (SVMs)</h2>
 <h3>Large-Margin Classification</h3>
 <ul>
@@ -313,8 +380,22 @@
 <li><p><strong>Kernel Trick (RBF)</strong>: Handles nonlinear boundaries implicitly without materializing high-degree features.</p></li>
 <li><p><em>Mandatory</em>: Always scale features with <code>StandardScaler()</code> before <code>SVC</code>.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 15 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>8. Decision Trees</h2>
 <h3>Concept</h3>
 <p>A <strong>flowchart-like structure</strong> for making decisions</p>
@@ -356,8 +437,22 @@
 <p><strong>Handles categorical data</strong>: No need for encoding like Logistic Regression</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">15</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 16 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>9. Ensemble Learning: Random Forests &amp; Boosting</h2>
 <h3>Bagging &amp; Random Forests (Cut Variance)</h3>
 <ul>
@@ -369,8 +464,22 @@
 <li><p>Train shallow trees <strong>sequentially</strong> — each tree corrects the residual errors of the previous ensemble.</p></li>
 <li><p><code>HistGradientBoostingClassifier</code> / XGBoost / LightGBM dominate structured tabular problems.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">16</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 17 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Section 2 Checkpoint</h2>
 <h3>Summary</h3>
 <ul>
@@ -393,8 +502,22 @@
 <p>When would you choose Decision Trees over Logistic Regression?</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">17</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 18 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>10. Module 4 Summary</h2>
 <h3>What We Covered</h3>
 <p><strong>Regression</strong>:</p>
@@ -428,8 +551,22 @@
 <li>Using industry-standard libraries (scikit-learn)</li>
 <li>Interpreting model predictions</li>
 </ol>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">18</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 19 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Module 4 Hands-On Labs (5 Labs)</h2>
 <p>This module includes <strong>5 practical labs</strong> using the leak-free Pipeline &amp; CV workflow from Module 3:</p>
 <h3>Regression Labs (Medical Insurance Dataset)</h3>
@@ -443,8 +580,22 @@
 <li><p><strong>Lab 4: Decision Trees</strong> — CART rules, tree visualization &amp; variance analysis</p></li>
 <li><p><strong>Lab 5: Random Forest</strong> — 100-tree ensemble &amp; ranked Feature Importance</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">19</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 20 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 4: Supervised ML Algorithms</div>
+    </div>
+    <div class="vut-body">
 <h2>Preparing for Module 5</h2>
 <p><strong>Next Module</strong>: Unsupervised Learning</p>
 <ul>
@@ -470,11 +621,38 @@
 <p>Practice explaining model predictions</p>
 </li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">20</span>
+        </div>
+    </div>
 </div>
-<div class="slide">
-<h2>Questions?</h2>
-<p>Review the key concepts covered in this module's material.</p>
-<p><strong>Ready to dive into the labs?</strong></p>
+<!-- SLIDE 21: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 4 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about Gradient Descent, regularization, SVM kernels, Random Forest feature importance, or Exercises 2.1–2.5? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">21</span>
+        </div>
+    </div>
 </div>
 
 <script src="../../assets/slides.js"></script>

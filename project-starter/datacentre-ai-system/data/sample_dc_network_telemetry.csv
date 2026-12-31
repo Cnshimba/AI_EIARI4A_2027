@@ -1,0 +1,6 @@
+timestamp,switch_id,packets_per_sec,avg_latency_ms,failed_ssh_auth,snmp_write_attempts,bms_vlan_flag,traffic_label
+2027-02-01T08:00:00,SW_CORE_R01,18420,0.42,0,0,0,normal
+2027-02-01T08:05:00,SW_CORE_R01,19110,0.45,1,0,0,normal
+2027-02-01T08:10:00,SW_BMS_MGMT,420,1.10,0,0,1,normal
+2027-02-01T08:15:00,SW_BMS_MGMT,3950,8.75,47,12,1,unauthorized_bms_probe
+2027-02-01T08:20:00,SW_EDGE_R04,142500,19.40,3,0,0,ddos_burst

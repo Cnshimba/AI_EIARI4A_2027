@@ -3,48 +3,78 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 8 Slides - Sequence Modeling, RNNs & NLP</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.3em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.45em; color: #ffffff; }
-        h2 { font-size: 2.45em; color: #c9984a; margin-bottom: 28px; border-bottom: 4px solid #c9984a; padding-bottom: 14px; }
-        h3 { font-size: 1.65em; color: #38bdf8; margin-top: 16px; margin-bottom: 12px; }
-        p { font-size: 1.32em; line-height: 1.7; margin-bottom: 16px; }
-        ul, ol { font-size: 1.28em; margin-left: 40px; margin-bottom: 18px; line-height: 1.68; }
-        li { margin-bottom: 10px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        pre { background: #0f172a; border-left: 4px solid #c9984a; padding: 16px; border-radius: 6px; margin: 14px 0; overflow-x: auto; font-size: 1.02em; }
-        pre code { color: #38bdf8; background: none; padding: 0; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 32px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.12em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
-    </style>
+    <title>Module 8: Sequence Modeling, RNNs & NLP Foundations | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
-        window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
+<body class="vut-theme">
 
-    <div class="slide title-slide">
-        <a href="Module_8_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 8: Sequence Modeling, RNNs &amp; NLP Foundations</h1>
-        <p><em>RNN Topologies, BPTT, LSTM/GRU, Time-Series Forecasting &amp; Word Embeddings</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 2</div>
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 2 &bull; Module 8 &bull; 2027</span>
+        <h1>Sequence Modeling, RNNs &amp; NLP Foundations</h1>
+        <p class="vut-cover-subtitle">Chronological time-series forecasting, LSTMs/GRUs, tokenization, embeddings &amp; data-centre incident log NLP.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 12–16 Apr 2027 (ELO 5)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 04 &bull; Proposal)</span>
+        </div>
     </div>
-
-    <div class="slide">
-        <h2>1. Recurrent Neurons &amp; The 4 RNN Topologies</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Recurrent Neurons &amp; The 4 RNN Topologies</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> BPTT, Vanishing Gradients &amp; Gated Cells (LSTM / GRU)</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Time-Series Forecasting Engineering Rules</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> NLP Pipeline: Tokenization, TF-IDF &amp; Cosine Similarity</span><span>6</span></li>
+            <li><span><span class="toc-num">5.</span> Dense Word Embeddings (Word2Vec &amp; Keras Embedding)</span><span>7</span></li>
+            <li><span><span class="toc-num">6.</span> Masking, Bidirectional RNNs, 1D TextCNN &amp; Attention Bridge</span><span>8</span></li>
+            <li><span><span class="toc-num">7.</span> Module 8 Labs, Assignment 2 &amp; Proposal Reminder</span><span>9</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>1. Recurrent Neurons &amp; The 4 RNN Topologies</h2>
         <p>RNNs feed hidden state $\mathbf{h}_{t-1}$ into step $t$: $\mathbf{h}_t = \tanh(\mathbf{W}_x^\top \mathbf{x}_t + \mathbf{W}_h^\top \mathbf{h}_{t-1} + \mathbf{b})$.</p>
         <table>
             <thead><tr><th>Topology</th><th>Keras Flag</th><th>Engineering Use Case</th></tr></thead>
@@ -55,11 +85,23 @@
                 <tr><td><strong>Encoder&ndash;Decoder</strong></td><td><code>return_state=True</code></td><td>Translation &amp; summarization</td></tr>
             </tbody>
         </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>2. BPTT, Vanishing Gradients &amp; Gated Cells (LSTM / GRU)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>2. BPTT, Vanishing Gradients &amp; Gated Cells (LSTM / GRU)</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Stabilizing BPTT</h3>
@@ -77,11 +119,23 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>3. Time-Series Forecasting Engineering Rules</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Time-Series Forecasting Engineering Rules</h2>
         <ol>
             <li><strong>Strict Chronological Splitting:</strong> Train on past, test on future—NEVER random shuffle! Split raw series <em>before</em> building sliding windows.</li>
             <li><strong>Naive Persistence Baseline:</strong> Always benchmark against predicting the last value ($\hat{y}_t = y_{t-1}$) first!</li>
@@ -89,50 +143,129 @@
             <li><strong>1D Dilated CNNs (WaveNet):</strong> Dilation rates $1, 2, 4, 8$ process long time series in parallel!</li>
             <li><strong>Recurring Course Thread (Motor Condition Monitoring):</strong> Time-series windowing here (<strong>Mod 8</strong>) &rarr; ESP32-S3 FFT + TinyML anomaly node (<strong>Mod 10</strong>) &rarr; RPi 5 SQLite telemetry gateway (<strong>Mod 11</strong>)!</li>
         </ol>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>4. NLP Pipeline: Tokenization, TF-IDF &amp; Cosine Similarity</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>4. NLP Pipeline: Tokenization, TF-IDF &amp; Cosine Similarity</h2>
         <ul>
             <li><strong>Subword Tokenization (BPE):</strong> Balances compact vocabulary with unseen words/typos (<code>"micro" + "controller" + "s"</code>).</li>
             <li><strong>Bag-of-Words &amp; TF-IDF:</strong> Downweights common words, but ignores order (<em>"Dog bites man"</em> = <em>"Man bites dog"</em>).</li>
             <li><strong>Cosine Similarity:</strong> $\cos(\theta) = \frac{\mathbf{A}\cdot\mathbf{B}}{\|\mathbf{A}\|\|\mathbf{B}\|}$ compares direction regardless of length.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>5. Dense Word Embeddings (Word2Vec &amp; Keras Embedding)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Dense Word Embeddings (Word2Vec &amp; Keras Embedding)</h2>
         <ul>
             <li><strong>One-Hot Problem:</strong> Sparse, orthogonal—<code>cos("Pizza", "Burger") == 0</code>!</li>
             <li><strong>Word Embeddings:</strong> Dense trainable vectors (64–300 dims) capturing semantic geometry: <code>King - Man + Woman ≈ Queen</code>.</li>
             <li><strong>Keras <code>layers.Embedding(10000, 64, mask_zero=True)</code>:</strong> Acts as a learnable lookup table ($640{,}000$ weights) and skips zero-padding!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>6. Masking, Bidirectional RNNs, 1D TextCNN &amp; Attention Bridge</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>6. Masking, Bidirectional RNNs, 1D TextCNN &amp; Attention Bridge</h2>
         <ul>
             <li><strong>Masking (<code>mask_zero=True</code>):</strong> Prevents padding zeros from corrupting RNN states.</li>
             <li><strong>Bidirectional RNNs:</strong> Great for sentiment/classification—<strong>strictly illegal</strong> for causal forecasting or text generation!</li>
             <li><strong>1D TextCNN:</strong> Captures local n-grams (<em>"not good"</em>) fast in parallel.</li>
             <li><strong>Why Transformers Next?</strong> Sequential RNNs cannot parallelize across time—<strong>Self-Attention</strong> (Module 9) processes all tokens at once!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-
-    <div class="slide">
-        <h2>7. Module 8 Labs, Assignment 2 &amp; Proposal Reminder</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 8: Sequences, RNNs &amp; NLP</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Module 8 Labs, Assignment 2 &amp; Proposal Reminder</h2>
         <ul>
             <li><strong>Lab 1 (Text Classification):</strong> IMDB sentiment with <code>TextVectorization</code>, <code>Embedding</code>, 1D CNN &amp; RNN.</li>
             <li><strong>Lab 2 (Sequence Modeling):</strong> Functional-API LSTM/GRU waveform forecasting.</li>
             <li><strong>In-Class Practice:</strong> Complete the 3 Pyodide exercises in Student Notes (Chronological Sliding Windows, Naive vs. MA-3 MAE, Cosine Similarity).</li>
             <li><strong>Deadlines:</strong> Submit <strong>1–2 page Capstone Proposal PDF + initial architecture sketch</strong> (Fri 16 Apr) &amp; review Assignment 2 Brief (20%).</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 8 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about strict chronological splitting, beating Naive Persistence, Bidirectional GRU masking, Assignment 2, or your Week 10 Capstone Proposal? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
 
 <script src="../../assets/slides.js"></script>
 </body>

@@ -3,149 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 1 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 1: Introduction to AI, ML Landscape &amp; Ethics | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -157,450 +18,628 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 1: Introduction to AI & Ethics</h1>
-<p><strong>Course</strong>: Artificial Intelligence Module 2027</p>
-</div>
-<div class="slide">
-<h2>Welcome to the AI EIARI4A Module!</h2>
-<p>Welcome to the beginning of your journey into Artificial Intelligence! In this module, we strip away the hype and mystique surrounding AI to reveal what it truly is: a diverse field of computer science with a rich history and tangible applications. You'll explore the fundamental question "What is AI?", trace its evolution from the Dartmouth Conference to today's Deep Learning revolution, and understand the three competing philosophies that have shaped the field. By the end of this module, you'll have a solid foundation to understand how modern AI works and where it's heading.</p>
-</div>
-<div class="slide">
-<h2>What You'll Learn in This Module</h2>
-<h3>Learning Goals</h3>
-<p>By the end of this module, you will be able to:<br />
-1. <strong>Define</strong> what Artificial Intelligence is and understand the "AI Effect"<br />
-2. <strong>Differentiate</strong> between ANI, AGI, and ASI capability levels<br />
-3. <strong>Trace</strong> the history of AI from Dartmouth (1956) to the Deep Learning era<br />
-4. <strong>Compare</strong> the three schools of thought: Symbolism, Connectionism, and Behaviorism<br />
-5. <strong>Identify</strong> the four key AI domains: ML, DL, NLP, and Robotics<br />
-6. <strong>Understand</strong> the AI ecosystem (Data, Algorithms, Computing Power, Scenarios)<br />
-7. <strong>Evaluate</strong> the ethical responsibility of the AI Engineer from Day 1</p>
-<h3>Module Goal</h3>
-<p>We strip away the hype and define what "Artificial Intelligence" actually is. We explore its history, the three major "Schools of Thought," and the key domains that make up the modern AI landscape.</p>
-</div>
-<div class="slide">
-<h2>1. What is AI?</h2>
-<h3>The Definition</h3>
-<p><strong>Artificial Intelligence (AI)</strong> is the branch of computer science dedicated to creating systems capable of performing tasks that typically require human intelligence.</p>
-<p><strong>Key Insight</strong>: "AI is whatever has not been done yet" — The AI Effect</p>
-<h3>The Hierarchy of Intelligence</h3>
-<p><strong>Artificial Narrow Intelligence (ANI)</strong>:</p>
-<ul>
-<li>
-<p>Specialized systems excelling at single tasks</p>
-</li>
-<li>
-<p>Examples: DeepBlue (chess), Google Maps, ChatGPT</p>
-</li>
-<li>
-<p><strong>Current State</strong>: This is where we are today</p>
-</li>
-</ul>
-<p><strong>Artificial General Intelligence (AGI)</strong>:</p>
-<ul>
-<li>
-<p>Human-level reasoning across diverse domains</p>
-</li>
-<li>
-<p>Can learn any intellectual task</p>
-</li>
-<li>
-<p><strong>Status</strong>: Theoretical/hypothetical</p>
-</li>
-</ul>
-<p><strong>Artificial Super Intelligence (ASI)</strong>:</p>
-<ul>
-<li>
-<p>Surpasses human intellect in every field</p>
-</li>
-<li>
-<p>Including creativity and social skills</p>
-</li>
-<li>
-<p><strong>Status</strong>: Speculative future</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>2. A Brief History of AI</h2>
-<h3>Key Milestones</h3>
-<p><strong>1956 - The Birth</strong>:</p>
-<ul>
-<li>
-<p>Dartmouth Conference</p>
-</li>
-<li>
-<p>John McCarthy coins "Artificial Intelligence"</p>
-</li>
-<li>
-<p>Logic Theorist proves mathematical theorems</p>
-</li>
-</ul>
-<p><strong>1974-1980 - First AI Winter</strong>:</p>
-<ul>
-<li>
-<p>Logic-based systems fail on real-world complexity</p>
-</li>
-<li>
-<p>Funding dries up, skepticism grows</p>
-</li>
-<li>
-<p>"Gloomy Period"</p>
-</li>
-</ul>
-<p><strong>1980s - Expert Systems Era</strong>:</p>
-<ul>
-<li>
-<p>Corporate "if-then" rule engines</p>
-</li>
-<li>
-<p>Knowledge Period returns</p>
-</li>
-<li>
-<p>Brittle and expensive to maintain</p>
-</li>
-</ul>
-<p><strong>2010s-Present - Deep Learning Revolution</strong>:</p>
-<ul>
-<li>
-<p>Big Data + Cloud Computing + GPUs</p>
-</li>
-<li>
-<p>Systems learn from data, not rules</p>
-</li>
-<li>
-<p>Vision, language, creativity breakthroughs</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>Section 1 Checkpoint</h2>
-<h3>Summary</h3>
-<ul>
-<li>
-<p><strong>AI</strong> is creating systems that perform tasks requiring human intelligence</p>
-</li>
-<li>
-<p>We are currently in the <strong>ANI (Weak AI)</strong> era</p>
-</li>
-<li>
-<p>AI history is cyclical: hype → winter → rebirth</p>
-</li>
-<li>
-<p>Current era powered by <strong>Deep Learning</strong> (learning from data)</p>
-</li>
-</ul>
-<h3>Key Insight</h3>
-<p>The "AI Effect" constantly moves goalposts—yesterday's AI becomes today's standard software</p>
-</div>
-<div class="slide">
-<h2>3. The Three Schools of Thought</h2>
-<h3>Symbolism (Logic)</h3>
-<p><strong>"Thinking is Computing"</strong></p>
-<p><strong>Concept</strong>: Intelligence = symbol manipulation via logical rules</p>
-<p><strong>Mechanism</strong>: </p>
-<ul>
-<li>
-<p>Explicit programming: <code>If Bird(x) then Fly(x)</code></p>
-</li>
-<li>
-<p>Physical symbol systems</p>
-</li>
-</ul>
-<p><strong>Strengths</strong>: Chess, theorem proving, planning</p>
-<p><strong>Weaknesses</strong>: Perception, learning from raw data (can't write rules for "cat")</p>
-<p><strong>Example</strong>: Deep Blue, Expert Systems</p>
-</div>
-<div class="slide">
-<h3>Connectionism (Neural Networks)</h3>
-<p><strong>"Thinking is Biological"</strong></p>
-<p><strong>Concept</strong>: Intelligence emerges from networks of simple processing units</p>
-<p><strong>Mechanism</strong>:</p>
-<ul>
-<li>
-<p>Mimics brain's neural structure</p>
-</li>
-<li>
-<p>Learn patterns by adjusting connection weights</p>
-</li>
-<li>
-<p>Foundation of modern Deep Learning</p>
-</li>
-</ul>
-<p><strong>Strengths</strong>: Messy tasks—vision, speech, language</p>
-<p><strong>Status</strong>: <strong>Dominant school today</strong> (ChatGPT, Computer Vision)</p>
-<p><strong>Example</strong>: All modern Deep Learning systems</p>
-</div>
-<div class="slide">
-<h3>Behaviorism (Evolution)</h3>
-<p><strong>"Intelligence is Action"</strong></p>
-<p><strong>Concept</strong>: Adapt behavior through environment interaction</p>
-<p><strong>Mechanism</strong>:</p>
-<ul>
-<li>
-<p>Perception → Action loops</p>
-</li>
-<li>
-<p>No complete internal world model needed</p>
-</li>
-<li>
-<p>React correctly to stimuli</p>
-</li>
-</ul>
-<p><strong>Strengths</strong>: Robotics, physical world interaction</p>
-<p><strong>Example</strong>: Boston Dynamics robots, Reinforcement Learning</p>
-</div>
-<div class="slide">
-<h2>Section 2 Checkpoint</h2>
-<h3>The Three Philosophies</h3>
-<ul>
-<li>
-<p><strong>Symbolism</strong>: Explicit logic rules (GOFAI—Good Old-Fashioned AI)</p>
-</li>
-<li>
-<p><strong>Connectionism</strong>: Neural networks learning from data (<strong>Current dominant</strong>)</p>
-</li>
-<li>
-<p><strong>Behaviorism</strong>: Evolution through action (Robotics, RL)</p>
-</li>
-</ul>
-<h3>Reflection</h3>
-<p>Why did Connectionism become dominant in the 2010s?<br />
-<strong>Answer</strong>: Convergence of Big Data, GPUs, and scalable algorithms</p>
-</div>
-<div class="slide">
-<h2>4. The AI Triad: Key Elements</h2>
-<p>Modern AI requires three pillars to succeed:</p>
-<h3>1. Data (The Fuel)</h3>
-<ul>
-<li>
-<p>Big Data provides training examples</p>
-</li>
-<li>
-<p>Without data, models cannot learn</p>
-</li>
-</ul>
-<h3>2. Algorithms (The Engine)</h3>
-<ul>
-<li>
-<p>Mathematical techniques: CNNs, Transformers, Regression</p>
-</li>
-<li>
-<p>Process data to extract patterns</p>
-</li>
-</ul>
-<h3>3. Computing Power (The Chassis)</h3>
-<ul>
-<li>
-<p>GPUs, TPUs, NPUs, Ascend Chips</p>
-</li>
-<li>
-<p>Execute billions of matrix operations</p>
-</li>
-</ul>
-<p><strong>Together</strong>: These create the modern AI revolution</p>
-</div>
-<div class="slide">
-<h2>5. Key AI Domains</h2>
-<h3>Machine Learning (ML)</h3>
-<p><strong>Learning from data without explicit programming</strong></p>
-<p>Traditional: You write rules<br />
-ML: Machine discovers rules from data + answers</p>
-<h3>Deep Learning (DL)</h3>
-<p><strong>Neural networks with multiple layers</strong></p>
-<p>Learns hierarchical representations<br />
-Example: Lines → curves → shapes → car</p>
-<h3>Natural Language Processing (NLP)</h3>
-<p><strong>Computers understanding human language</strong></p>
-<p>Translation, sentiment analysis, text generation<br />
-Powers: ChatGPT, Google Translate</p>
-<h3>Robotics</h3>
-<p><strong>Physical manifestation of AI</strong></p>
-<p>Perception (sensors) → Planning → Action (motors)<br />
-Example: Boston Dynamics, autonomous vehicles</p>
-</div>
-<div class="slide">
-<h2>6. The AI Ecosystem</h2>
-<h3>The Four Pillars</h3>
-<ol>
-<li><strong>Data</strong>: Training examples and memory</li>
-<li><strong>Algorithms</strong>: Mathematical engines (CNNs, Transformers)</li>
-<li><strong>Computing Power</strong>: Specialized hardware (GPUs, TPUs)</li>
-<li><strong>Scenarios</strong>: Real-world problems and use cases</li>
-</ol>
-<h3>The Relationship Triangle</h3>
-<ul>
-<li>
-<p><strong>Cloud Computing</strong>: The body (storage, compute)</p>
-</li>
-<li>
-<p><strong>Big Data</strong>: The memory (training material)</p>
-</li>
-<li>
-<p><strong>IoT</strong>: The nervous system (sensors, edge execution)</p>
-</li>
-<li>
-<p><strong>AI</strong>: The brain (processes and decides)</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>7. AI Hardware: The Compute Layer</h2>
-<h3>Why Not Just CPUs?</h3>
-<p>CPUs excel at sequential logic but are terrible at parallel matrix math required for Deep Learning.</p>
-<h3>The Specialists</h3>
-<p><strong>GPU (Graphics Processing Unit)</strong> - <em>The Labor Force</em>:</p>
-<ul>
-<li>
-<p>Thousands of simple cores</p>
-</li>
-<li>
-<p>Massive parallel processing</p>
-</li>
-<li>
-<p>Workhorse of AI revolution (NVIDIA A100)</p>
-</li>
-</ul>
-<p><strong>TPU (Tensor Processing Unit)</strong> - <em>Google's ASIC</em>:</p>
-<ul>
-<li>
-<p>Hardwired for TensorFlow</p>
-</li>
-<li>
-<p>Faster and more efficient than GPUs</p>
-</li>
-<li>
-<p>Application-specific, cannot be reprogrammed</p>
-</li>
-</ul>
-<p><strong>FPGA</strong> - <em>The Shape Shifter</em>:</p>
-<ul>
-<li>
-<p>Rewirable via software</p>
-</li>
-<li>
-<p>Updated hardware without replacing silicon</p>
-</li>
-<li>
-<p>Microsoft Azure uses extensively</p>
-</li>
-</ul>
-</div>
-<div class="slide">
-<h2>8. AI Ethics & Responsibility</h2>
-<h3>Why it's in Module 1</h3>
-<p>AI isn't just code; it's a social force. We start with ethics to ensure your projects are built for good.</p>
-<h3>Core Concepts</h3>
-<ul>
-    <li><strong>Bias In, Bias Out</strong>: If data is biased, the math will automate that bias.</li>
-    <li><strong>Historical Prejudice</strong>: Models can replicate past discrimination in hiring or policing.</li>
-    <li><strong>The Human Factor</strong>: Algorithms impact real lives. Accuracy is not the only metric—fairness matters.</li>
-</ul>
-<p><strong>Note</strong>: We will revisit these themes in <strong>Module 7</strong> (Grad-CAM visual XAI) and <strong>Module 13</strong> (Capstone XAI, bias &amp; POPIA audit).</p>
-</div>
-<div class="slide">
-<h2>8. AI Ethics: Algorithmic Bias &amp; Fairness</h2>
-<h3>The Myth of Neutrality</h3>
-<p>"Math can't be biased." <strong>Wrong.</strong> Models learn from historical data, which reflects human prejudices. <em>Bias In, Bias Out.</em></p>
-<h3>Types of Bias</h3>
-<ul>
-    <li><strong>Historical</strong>: Data reflects real-world inequality (e.g., hiring tools favoring men).</li>
-    <li><strong>Representation</strong>: Demographics underrepresented in training set (e.g., vision systems failing on darker skin).</li>
-    <li><strong>Measurement</strong>: Using a flawed proxy metric (e.g., arrests instead of actual crime).</li>
-</ul>
-<h3>Fairness Metrics</h3>
-<ul>
-    <li><strong>Group Fairness</strong>: Demographic groups get positive outcomes at equal rates.</li>
-    <li><strong>Individual Fairness</strong>: Similar individuals are treated similarly.</li>
-</ul>
-</div>
-<div class="slide">
-<h2>8. AI Ethics: Safety &amp; Governance</h2>
-<h3>AI Safety &amp; Security</h3>
-<ul>
-    <li><strong>Adversarial Attacks</strong>: Adding invisible perturbations to inputs to trick neural networks (e.g., panda classified as gibbon).</li>
-    <li><strong>Data Poisoning</strong>: Corrupting the training data to insert backdoors.</li>
-</ul>
-<h3>AI Governance</h3>
-<ul>
-    <li><strong>EU AI Act</strong>: Tiered risk-based regulation (Unacceptable, High, Limited, Minimal risk).</li>
-    <li><strong>POPIA (South Africa)</strong>: Strict data privacy regulation.</li>
-</ul>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 1 &bull; Module 1 &bull; 2027</span>
+        <h1>Introduction to AI, ML Landscape &amp; Ethics</h1>
+        <p class="vut-cover-subtitle">Advanced Diploma in Computer Systems Engineering (NQF Level 7 &bull; ELO 1, ELO 7)</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Semester 1:</strong> 01–05 Feb 2027</span>
+            <span><strong>Flagship Theme:</strong> Data Centre AI (Milestone 01)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
 
+<!-- SLIDE 2: CONTENTS (OFFICIAL VUT DASHED AGENDA LAYOUT) -->
 <div class="slide">
-<h2>Final Checkpoint</h2>
-<h3>Module 1 Summary</h3>
-<ul>
-<li>
-<p><strong>AI</strong> creates systems performing tasks requiring human intelligence</p>
-</li>
-<li>
-<p>We are in the <strong>ANI era</strong>, powered by <strong>Connectionism (Deep Learning)</strong></p>
-</li>
-<li>
-<p><strong>History</strong>: Dartmouth (1956) → AI Winters → Expert Systems → Deep Learning (2010s)</p>
-</li>
-<li>
-<p><strong>Three Schools</strong>: Symbolism (logic), Connectionism (neural nets), Behaviorism (action)</p>
-</li>
-<li>
-<p><strong>Four Domains</strong>: ML, DL, NLP, Robotics</p>
-</li>
-<li>
-<p><strong>AI Triad</strong>: Data + Algorithms + Computing Power</p>
-</li>
-</ul>
-<h3>Real-World Impact</h3>
-<p>Healthcare (AlphaFold), Finance (fraud detection), Autonomous Vehicles (Tesla FSD), Creative AI (Midjourney, Sora)</p>
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Module Learning Outcomes &amp; Goal</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Defining AI, the AI Effect &amp; Capability Hierarchy</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> History of Artificial Intelligence (1956–Present)</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> The Three Schools of Thought</span><span>7</span></li>
+            <li><span><span class="toc-num">5.</span> The AI Triad, Domains &amp; Ecosystem</span><span>11</span></li>
+            <li><span><span class="toc-num">6.</span> AI Compute Hardware (CPU, GPU, TPU, FPGA)</span><span>14</span></li>
+            <li><span><span class="toc-num">7.</span> AI Ethics, Algorithmic Bias, Safety &amp; POPIA</span><span>15</span></li>
+            <li><span><span class="toc-num">8.</span> Module 1 Labs (Milestone 01) &amp; Q&amp;A</span><span>19</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
 </div>
+
+<!-- SLIDE 3 -->
 <div class="slide">
-<h2>Module 1 Lab</h2>
-<p>This module includes <strong>2 practical labs</strong> to get hands-on experience:</p>
-<p><strong>Lab 1: AI Tools &amp; Setup</strong></p>
-<ul>
-<li>
-<p><strong>Anaconda</strong>: Environment Management (<code>ai_env</code>)</p>
-</li>
-<li>
-<p><strong>IDEs</strong>: Jupyter Lab (Beginner) vs VS Code (Pro)</p>
-</li>
-<li>
-<p><strong>Cloud</strong>: Using Google Colab for free GPUs</p>
-</li>
-<li>
-<p><strong>GitHub</strong>: Storing your code safely</p>
-</li>
-</ul>
-<p><strong>Lab 2: Ethics &amp; Bias Audit</strong></p>
-<ul>
-<li>
-<p>Quantifying hidden subgroup disparity using the <strong>Disparate Impact Ratio</strong> (0.80 rule)</p>
-</li>
-<li>
-<p>Exploring threshold adjustments and POPIA responsible-AI engineering trade-offs</p>
-</li>
-</ul>
-<p><strong>Key Skills</strong>: You'll gain fundamental Python setup and responsible AI auditing skills essential for all modules</p>
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>Module Learning Outcomes &amp; Goal</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Learning Outcomes (ELO 1, ELO 7)</h3>
+                <ol>
+                    <li><strong>Define</strong> AI and explain the &ldquo;AI Effect&rdquo;</li>
+                    <li><strong>Differentiate</strong> ANI, AGI, and ASI capability levels</li>
+                    <li><strong>Trace</strong> AI history from Dartmouth (1956) to Deep Learning</li>
+                    <li><strong>Compare</strong> Symbolism, Connectionism, and Behaviorism</li>
+                    <li><strong>Identify</strong> ML, DL, NLP, Robotics &amp; AI hardware pillars</li>
+                    <li><strong>Audit</strong> algorithmic bias, safety, and POPIA compliance</li>
+                </ol>
+            </div>
+            <div class="vut-card">
+                <h3>Module 1 Goal</h3>
+                <p>Strip away the marketing hype and establish what <strong>Artificial Intelligence</strong> actually is—building an engineering foundation for our semester-long <strong>AI-Driven Data Centre Monitoring</strong> flagship project.</p>
+                <blockquote>&ldquo;An AI engineer doesn't just train accurate models—they engineer reliable, fair, and privacy-compliant systems from Day 1.&rdquo;</blockquote>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+
+<!-- SLIDE 4 -->
 <div class="slide">
-<h2>Preparing for Module 2</h2>
-<p><strong>Next Module</strong>: Python &amp; Data Science Stack</p>
-<p>We open the hood and explore the mathematics that powers modern AI:</p>
-<ul>
-<li>
-<p><strong>Python Fundamentals</strong>: Functions, OOP, lists, dicts recap</p>
-</li>
-<li>
-<p><strong>NumPy</strong>: Matrix math, vectorization speedups</p>
-</li>
-<li>
-<p><strong>Pandas &amp; Visualization</strong>: Dataframes, plotting, preprocessing</p>
-</li>
-</ul>
-<p><strong>Ready to dive into the math?</strong></p>
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>1. What Is Artificial Intelligence?</h2>
+        <p><strong>Artificial Intelligence (AI)</strong> is the branch of computer science dedicated to creating systems capable of performing tasks that typically require human intelligence. <em>Key Insight: &ldquo;AI is whatever has not been done yet&rdquo; — The AI Effect.</em></p>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Artificial Narrow Intelligence (ANI)</h3>
+                <ul>
+                    <li>Specialized systems excelling at single defined tasks</li>
+                    <li>Examples: DeepBlue, Google Maps, YOLOv8, ChatGPT</li>
+                    <li><strong>Current State:</strong> Everything deployed in industry today</li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>AGI &amp; ASI (Theoretical Horizons)</h3>
+                <ul>
+                    <li><strong>AGI (General):</strong> Human-level reasoning across diverse domains; learns any intellectual task <em>(theoretical)</em></li>
+                    <li><strong>ASI (Super):</strong> Surpasses human intellect in every field including creativity <em>(speculative)</em></li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>2. A Brief History of AI (1956–Present)</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>1956 — The Birth</h3>
+                <ul>
+                    <li>Dartmouth Conference: John McCarthy coins &ldquo;AI&rdquo;</li>
+                    <li>Logic Theorist proves mathematical theorems</li>
+                </ul>
+                <h3>1974–1980 — First AI Winter</h3>
+                <ul>
+                    <li>Logic-based systems fail on messy real-world complexity</li>
+                    <li>Funding dries up during the &ldquo;Gloomy Period&rdquo;</li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>1980s — Expert Systems Era</h3>
+                <ul>
+                    <li>Corporate &ldquo;if-then&rdquo; rule engines return</li>
+                    <li>Brittle and expensive to maintain at scale</li>
+                </ul>
+                <h3>2010s–Present — Deep Learning Revolution</h3>
+                <ul>
+                    <li>Big Data + Cloud Computing + GPUs converge</li>
+                    <li>Systems learn representations from data, not hand-coded rules</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>Section 1 Checkpoint</h2>
+        <h3>Core Summary</h3>
+        <ul>
+            <li><strong>AI</strong> engineers systems that perform tasks requiring human-like perception or decision-making.</li>
+            <li>Industry operates strictly in the <strong>ANI (Narrow AI)</strong> era today.</li>
+            <li>AI history is cyclical: <em>hype &rarr; winter &rarr; rebirth</em>.</li>
+            <li>Modern breakthroughs are driven by <strong>Deep Learning</strong> (learning patterns directly from data).</li>
+        </ul>
+        <blockquote><strong>Key Insight:</strong> The &ldquo;AI Effect&rdquo; constantly moves the goalposts—yesterday's AI breakthrough (OCR, chess engines) becomes today's routine software.</blockquote>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>3. The Three Schools of Thought: Symbolism</h2>
+        <h3>&ldquo;Thinking Is Computing&rdquo; (GOFAI — Logic &amp; Rules)</h3>
+        <ul>
+            <li><strong>Core Concept:</strong> Intelligence equals symbol manipulation via explicit logical rules.</li>
+            <li><strong>Mechanism:</strong> Hand-crafted physical symbol systems such as <code>If Temp(rack) &gt; 35 then Alert(CRAC)</code>.</li>
+            <li><strong>Strengths:</strong> Deterministic planning, chess search, formal theorem proving, and safety interlocks.</li>
+            <li><strong>Weaknesses:</strong> Fails at messy perception—you cannot write rigid pixel rules to recognize every server fault or human face.</li>
+            <li><strong>Historical Examples:</strong> IBM Deep Blue, 1980s Expert Systems.</li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>3. The Three Schools of Thought: Connectionism</h2>
+        <h3>&ldquo;Thinking Is Biological&rdquo; (Neural Networks)</h3>
+        <ul>
+            <li><strong>Core Concept:</strong> Intelligence emerges from interconnected layers of simple processing units inspired by biological neurons.</li>
+            <li><strong>Mechanism:</strong> Learns hierarchical patterns from raw data by iteratively adjusting connection weights (backpropagation).</li>
+            <li><strong>Strengths:</strong> Excels at noisy, high-dimensional tasks—computer vision, speech, vibration signals, and natural language.</li>
+            <li><strong>Current Status:</strong> <strong>Dominant school today</strong> powering CNNs, YOLOv8, Transformers, and LLMs.</li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>3. The Three Schools of Thought: Behaviorism</h2>
+        <h3>&ldquo;Intelligence Is Action&rdquo; (Control &amp; Interaction)</h3>
+        <ul>
+            <li><strong>Core Concept:</strong> Intelligent agents adapt behavior through continuous interaction with a dynamic physical environment.</li>
+            <li><strong>Mechanism:</strong> Closed-loop <strong>Perception &rarr; Decision &rarr; Action</strong> feedback without necessarily needing a complete internal world model.</li>
+            <li><strong>Strengths:</strong> Real-time robotics, visual servoing, autonomous drones, and Reinforcement Learning.</li>
+            <li><strong>Course Connection:</strong> Directly underpins <strong>Module 12</strong> (ArduPilot autonomous inspection drones &amp; rovers!).</li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>Section 2 Checkpoint: Comparing Philosophies</h2>
+        <ul>
+            <li><strong>Symbolism:</strong> Explicit logic rules (GOFAI) — ideal for deterministic safety gates &amp; BMS interlocks.</li>
+            <li><strong>Connectionism:</strong> Neural networks learning from data — <strong>dominant engine of modern AI</strong>.</li>
+            <li><strong>Behaviorism:</strong> Closed-loop environmental interaction — core of robotics &amp; RL.</li>
+        </ul>
+        <blockquote><strong>Reflection Question:</strong> Why did Connectionism overtake Symbolism in the 2010s?<br><strong>Answer:</strong> The simultaneous convergence of massive labeled datasets (Big Data), parallel GPU compute, and scalable deep-learning algorithms.</blockquote>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>4. The AI Triad: Three Essential Pillars</h2>
+        <p>Every production AI system requires all three engineering pillars working together:</p>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>1. Data (The Fuel)</h3>
+                <p>Clean, representative telemetry, imagery, and logs provide the training examples models learn from. Poor data guarantees poor AI.</p>
+                <h3>2. Algorithms (The Engine)</h3>
+                <p>Mathematical models—Linear/Tree ensembles, CNNs, YOLOv8, Transformers—extract patterns and generalize to unseen inputs.</p>
+            </div>
+            <div class="vut-card">
+                <h3>3. Computing Power (The Chassis)</h3>
+                <p>GPUs, TPUs, Edge NPUs, and microcontrollers (ESP32-S3, RPi 5, Jetson) execute millions to billions of matrix operations within latency and power budgets.</p>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 12 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>5. Four Core AI Engineering Domains</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Machine Learning (ML)</h3>
+                <p>Learning predictive rules directly from data rather than hand-coding rules <em>(Modules 3–5)</em>.</p>
+                <h3>Deep Learning (DL)</h3>
+                <p>Multi-layer neural networks learning hierarchical features: pixels &rarr; edges &rarr; objects <em>(Modules 6–7)</em>.</p>
+            </div>
+            <div class="vut-card">
+                <h3>Natural Language Processing (NLP)</h3>
+                <p>Interpreting human text, maintenance logs, and generating diagnostic summaries via LLMs <em>(Modules 8–9)</em>.</p>
+                <h3>Embedded &amp; Autonomous Robotics</h3>
+                <p>Perception &rarr; Planning &rarr; Actuation across ESP32-S3, RPi 5, Jetson &amp; ArduPilot UAVs <em>(Modules 10–12)</em>.</p>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 13 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>6. The Modern Cyber-Physical AI Ecosystem</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Four Ecosystem Pillars</h3>
+                <ol>
+                    <li><strong>Data:</strong> Multi-modal sensor, network, image &amp; text streams</li>
+                    <li><strong>Algorithms:</strong> Classical ML, CNNs, YOLO, Transformers</li>
+                    <li><strong>Computing Power:</strong> Cloud GPUs down to edge SBCs &amp; MCUs</li>
+                    <li><strong>Engineering Scenarios:</strong> Real reliability &amp; security problems</li>
+                </ol>
+            </div>
+            <div class="vut-card">
+                <h3>The Body Analogy (Data Centre Context)</h3>
+                <ul>
+                    <li><strong>Cloud / HPC Infrastructure:</strong> The body (compute &amp; storage)</li>
+                    <li><strong>Big Data / SQLite Telemetry:</strong> The memory</li>
+                    <li><strong>IoT &amp; Edge Sensors (ESP32 / Pi 5):</strong> The nervous system</li>
+                    <li><strong>AI Models:</strong> The brain (detects, predicts &amp; advises)</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 14 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>7. AI Hardware: The Compute Layer</h2>
+        <p><strong>Why Not Just CPUs?</strong> CPUs excel at sequential control logic but bottleneck on the massively parallel matrix multiplications required by Deep Learning.</p>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>GPU — The Parallel Workhorse</h3>
+                <ul>
+                    <li>Thousands of parallel cores (e.g., NVIDIA A100 / Jetson)</li>
+                    <li>Standard hardware for training &amp; accelerated edge vision</li>
+                </ul>
+                <h3>TPU — Application-Specific ASIC</h3>
+                <ul>
+                    <li>Hardwired matrix units for ultra-efficient cloud training</li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>FPGA — Reconfigurable Silicon</h3>
+                <ul>
+                    <li>Rewired via hardware description for ultra-low latency</li>
+                </ul>
+                <h3>Edge MCUs &amp; SBCs (Unit 3 Focus)</h3>
+                <ul>
+                    <li><strong>ESP32-S3:</strong> &lt;0.5 W TinyML sensor inference</li>
+                    <li><strong>Raspberry Pi 5 &amp; Jetson:</strong> Local gateways &amp; TensorRT vision</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">14</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 15 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>8. AI Ethics &amp; Engineering Responsibility</h2>
+        <h3>Why Ethics Starts in Week 1</h3>
+        <p>AI is never &ldquo;just math.&rdquo; Deployed models govern hiring, security cameras, facility safety interlocks, and critical infrastructure—accuracy alone is never enough.</p>
+        <ul>
+            <li><strong>Bias In, Bias Out:</strong> If historical records are skewed, models automate and amplify that disparity at machine speed.</li>
+            <li><strong>Human Accountability:</strong> Engineers remain responsible for failure modes, explainability, and fail-safe overrides.</li>
+            <li><strong>Course Thread:</strong> We build on this in <strong>Lab 2</strong> (Disparate Impact Audit), <strong>Module 7</strong> (Grad-CAM XAI), <strong>Module 11</strong> (VLAN/BMS security), and <strong>Module 13</strong> (Capstone POPIA &amp; Ethics Audit).</li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">15</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 16 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>8. Algorithmic Bias &amp; Fairness Metrics</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Three Primary Sources of Bias</h3>
+                <ul>
+                    <li><strong>Historical Bias:</strong> Training data encodes past societal or operational inequity.</li>
+                    <li><strong>Representation Bias:</strong> Underrepresented groups or rare fault modes perform poorly.</li>
+                    <li><strong>Measurement Bias:</strong> Flawed proxy labels distort the true engineering target.</li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>Quantifying Fairness</h3>
+                <ul>
+                    <li><strong>Group Fairness:</strong> Comparable positive outcome rates across demographic groups (audited via the <strong>0.80 Disparate Impact Rule</strong> in Lab 2).</li>
+                    <li><strong>Individual Fairness:</strong> Similar inputs receive consistent, auditable predictions.</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">16</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 17 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>8. AI Safety, Security &amp; Governance</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>AI Security &amp; Infrastructure Threats</h3>
+                <ul>
+                    <li><strong>Adversarial Attacks:</strong> Subtle input perturbations crafted to fool vision or IDS models.</li>
+                    <li><strong>Data &amp; Sensor Poisoning:</strong> Spoofed environmental readings or corrupted training records inserting backdoors.</li>
+                    <li><strong>Air-Gapped Privacy:</strong> Running local SLMs/VLMs on-prem protects confidential facility telemetry.</li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>Regulatory &amp; Legal Frameworks</h3>
+                <ul>
+                    <li><strong>POPIA (South Africa):</strong> Strict lawful processing, minimization, and consent for CCTV, access logs, and personal data.</li>
+                    <li><strong>EU AI Act:</strong> Tiered risk-based governance (Unacceptable, High, Limited, Minimal risk).</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">17</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 18 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>Final Summary Checkpoint</h2>
+        <ul>
+            <li><strong>AI</strong> creates systems performing intelligent perception, prediction, and decision tasks—currently in the <strong>ANI era</strong>.</li>
+            <li><strong>History:</strong> Dartmouth (1956) &rarr; AI Winters &rarr; Expert Systems &rarr; Deep Learning (2010s–Present).</li>
+            <li><strong>Three Schools:</strong> Symbolism (logic), Connectionism (neural nets — dominant), Behaviorism (robotics/control).</li>
+            <li><strong>AI Triad:</strong> Clean Data + Right-Sized Algorithms + Appropriate Compute (Cloud &rarr; Edge).</li>
+            <li><strong>Responsible AI:</strong> Bias auditing, adversarial resilience, and South African <strong>POPIA</strong> compliance start on Day 1.</li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">18</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 19 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 1: Introduction to AI &amp; Ethics</div>
+    </div>
+    <div class="vut-body">
+        <h2>Module 1 Labs (Milestone 01) &amp; Next Steps</h2>
+        <div class="vut-two-col">
+            <div class="vut-card">
+                <h3>Exercise 1.1: AI Tools &amp; Setup</h3>
+                <ul>
+                    <li>Initialize <code>datacentre-ai-system/</code> &amp; Python <code>venv</code>/Anaconda</li>
+                    <li>Verify Jupyter Lab, VS Code, Google Colab &amp; Git workflow</li>
+                </ul>
+                <h3>Exercise 1.2: Ethics &amp; Bias Audit</h3>
+                <ul>
+                    <li>Compute <strong>Disparate Impact Ratio</strong> (0.80 rule)</li>
+                    <li>Document POPIA &amp; spoofed-sensor risks in <code>ethics_audit.md</code></li>
+                </ul>
+            </div>
+            <div class="vut-card">
+                <h3>Preparing for Module 2</h3>
+                <p>Next week we dive into the <strong>Python Data Science Stack &amp; Maths for AI</strong>:</p>
+                <ul>
+                    <li>NumPy vectorization &amp; matrix algebra</li>
+                    <li>Pandas cleaning of real telemetry CSVs</li>
+                    <li>Seaborn log-scale exploratory visualization</li>
+                </ul>
+            </div>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">19</span>
+        </div>
+    </div>
+</div>
+
+<!-- SLIDE 20: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 1 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about AI foundations, the Data Centre flagship project, algorithmic bias / POPIA, or setting up Python &amp; Colab for Milestone 01? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">20</span>
+        </div>
+    </div>
 </div>
 
 <script src="../../assets/slides.js"></script>

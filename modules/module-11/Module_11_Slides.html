@@ -3,42 +3,79 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 11 Slides - Edge Gateways, Accelerated Vision &amp; Distributed Inference</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        body { font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif; background: #1a1a2e; color: #ffffff; padding: 40px 20px; }
-        .slide { min-height: 100vh; max-width: 1200px; margin: 0 auto 40px auto; padding: 70px 90px; background: linear-gradient(135deg, #002F6E 0%, #142a46 100%); border-radius: 20px; box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4); display: flex; flex-direction: column; justify-content: center; }
-        .slide:nth-child(even) { background: linear-gradient(135deg, #142a46 0%, #002F6E 100%); }
-        .title-slide { text-align: center; align-items: center; background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%); }
-        .title-slide h1 { font-size: 3.1em; margin-bottom: 20px; color: #c9984a; text-shadow: 2px 2px 4px rgba(0,0,0,0.5); }
-        .title-slide p { font-size: 1.35em; color: #ffffff; }
-        h2 { font-size: 2.3em; color: #c9984a; margin-bottom: 24px; border-bottom: 4px solid #c9984a; padding-bottom: 12px; }
-        h3 { font-size: 1.5em; color: #38bdf8; margin-top: 14px; margin-bottom: 10px; }
-        p { font-size: 1.25em; line-height: 1.65; margin-bottom: 14px; }
-        ul, ol { font-size: 1.2em; margin-left: 36px; margin-bottom: 16px; line-height: 1.65; }
-        li { margin-bottom: 10px; }
-        code { font-family: 'Courier New', monospace; background: rgba(0, 0, 0, 0.35); color: #f472b6; padding: 2px 8px; border-radius: 4px; font-size: 0.92em; }
-        .footer-note { margin-top: auto; padding-top: 18px; text-align: center; font-size: 0.9em; opacity: 0.65; color: #c9984a; }
-        .grid-2 { display: grid; grid-template-columns: 1fr 1fr; gap: 28px; }
-        .card { background: rgba(255,255,255,0.06); border: 1px solid rgba(201,152,74,0.35); border-radius: 12px; padding: 20px; }
-        .back-link { display: inline-block; color: #c9984a; text-decoration: none; margin-bottom: 20px; font-weight: bold; }
-        .back-link:hover { color: #ffffff; }
-        table { width: 100%; border-collapse: collapse; margin: 12px 0; font-size: 1.05em; }
-        th { background: rgba(201,152,74,0.25); color: #facc15; text-align: left; padding: 10px; border: 1px solid rgba(255,255,255,0.2); }
-        td { padding: 10px; border: 1px solid rgba(255,255,255,0.18); }
-    </style>
-    <script>window.MathJax = { tex: { inlineMath: [['$', '$'], ['\\(', '\\)']] } };</script>
+    <title>Module 11: Edge Gateways, Accelerated Vision & Distributed Inference | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
+    <script>
+        MathJax = {
+            tex: {
+                inlineMath: [['$', '$'], ['\\(', '\\)']],
+                displayMath: [['$$', '$$'], ['\\[', '\\]']],
+                processEscapes: true
+            }
+        };
+    </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-        <a href="Module_11_Student_Notes.html" class="back-link">&larr; Back to Student Notes</a>
-        <h1>Module 11: Edge Gateways &amp; Accelerated Vision</h1>
-        <p><em>Raspberry Pi 5 Store-and-Forward Gateways, Jetson ONNX/TensorRT, Safe Industrial GPIO &amp; Secured LAN VLMs</em></p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027) &bull; Unit 3: Embedded &amp; Autonomous Edge AI</div>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 3 &bull; Module 11 &bull; 2027</span>
+        <h1>Edge Gateways, Accelerated Vision &amp; Distributed Inference</h1>
+        <p class="vut-cover-subtitle">Raspberry Pi 5 SQLite WAL BMS gateways, Jetson TensorRT FP16 P95 benchmarks, opto-isolated GPIO &amp; secured LAN VLMs.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 03–07 May 2027 (ELO 6, ELO 7)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 05)</span>
+        </div>
     </div>
-    <div class="slide">
-        <h2>1. Industrial Case Study: 4-Tier Motor Condition Monitoring</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Industrial Case Study: 4-Tier Motor Condition Monitoring</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> Platform Selection: RPi 5 vs. Jetson Nano vs. Jetson Orin Nano</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Two-Step SQLite Store-and-Forward &amp; Event Queues</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> Model Deployment Lifecycle &amp; Precision Trade-offs</span><span>6</span></li>
+            <li><span><span class="toc-num">5.</span> Industrial GPIO Safety (Beyond GPIO.cleanup())</span><span>8</span></li>
+            <li><span><span class="toc-num">6.</span> Distributed LAN VLMs &amp; Industrial Cybersecurity</span><span>9</span></li>
+            <li><span><span class="toc-num">7.</span> Module 11 Practical Labs (Week 13)</span><span>10</span></li>
+            <li><span><span class="toc-num">8.</span> Bridge to Module 12: From Edge Platforms to Autonomy</span><span>11</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>1. Industrial Case Study: 4-Tier Motor Condition Monitoring</h2>
         <ul>
             <li><strong>Engineering Principle:</strong> Not every AI workload belongs on the same device!</li>
             <li><strong>Tier 1 (ESP32-S3, Mod 10):</strong> Continuous vibration FFT &amp; acoustic TinyML (&lt;0.5 W) &rarr; UDP/MQTT alert.</li>
@@ -46,10 +83,23 @@
             <li><strong>Tier 3 (NVIDIA Jetson, Lab 2):</strong> GStreamer NVMM + TensorRT real-time vision &amp; debounced safe GPIO.</li>
             <li><strong>Tier 4 (LAN VLM Server, Lab 3):</strong> Secured Moondream2 natural-language inspection for plant operators.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>2. Platform Selection: RPi 5 vs. Jetson Nano vs. Jetson Orin Nano</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 4 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>2. Platform Selection: RPi 5 vs. Jetson Nano vs. Jetson Orin Nano</h2>
         <table>
             <tr><th>Platform</th><th>Silicon</th><th>Best Role</th></tr>
             <tr><td><strong>Raspberry Pi 5</strong></td><td>ARM Cortex-A76 CPU (4–8 GB RAM) + optional AI HAT+</td><td>Supervisory gateway, SQLite, event-triggered verification</td></tr>
@@ -57,10 +107,23 @@
             <tr><td><strong>Jetson Orin Nano</strong></td><td>1024-core Ampere GPU + Tensor Cores (8 GB RAM)</td><td>High-speed multi-stream QC, robotics &amp; local VLM hosting</td></tr>
         </table>
         <p style="font-size:1.05em; opacity:0.85;"><em>Benchmarking Caveat:</em> Always report input resolution, precision, power mode, and thermals—never assume guaranteed FPS!</p>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>3. Two-Step SQLite Store-and-Forward &amp; Event Queues</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 5 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>3. Two-Step SQLite Store-and-Forward &amp; Event Queues</h2>
         <div class="grid-2">
             <div class="card">
                 <h3>Step 1: Persist Immediately</h3>
@@ -79,10 +142,23 @@
                 </ul>
             </div>
         </div>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>4. Model Deployment Lifecycle &amp; Precision Trade-offs</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 6 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>4. Model Deployment Lifecycle &amp; Precision Trade-offs</h2>
         <p><strong>Lifecycle:</strong> <code>Train &rarr; Export (ONNX) &rarr; Optimize (FP16/INT8) &rarr; Deploy &rarr; Benchmark &rarr; Monitor</code></p>
         <table>
             <tr><th>Precision</th><th>Calibration Needed?</th><th>Key Engineering Consideration</th></tr>
@@ -90,57 +166,154 @@
             <tr><td><strong>FP16</strong></td><td><strong>No</strong> (direct cast)</td><td>Halves memory &amp; accelerates FP16 GPUs without INT8 calibration!</td></tr>
             <tr><td><strong>INT8</strong></td><td><strong>Yes</strong> (PTQ or QAT)</td><td>Highest potential throughput on Tensor Cores; requires representative calibration data.</td></tr>
         </table>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>5. Performance Engineering: Warm-Up, P95 &amp; Pipelined FPS</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 7 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>5. Performance Engineering: Warm-Up, P95 &amp; Pipelined FPS</h2>
         <ul>
             <li><strong>Five KPIs:</strong> Mean latency, <strong>P95 tail latency</strong>, throughput (FPS), CPU/GPU utilization, and power draw (W).</li>
             <li><strong>Warm-Up &amp; Sample Size:</strong> Discard the first 20–30 cold frames and log &ge;200 steady-state frames before signing off an SLA!</li>
             <li><strong>Serial vs. Pipelined FPS:</strong> <code>1000 / mean_ms</code> estimates <em>serial</em> inference rate only—pipelined capture/inference/NMS behaves differently.</li>
             <li><strong>Platform Selection:</strong> A board can pass mean latency (29 ms) yet fail a hard 35 ms conveyor SLA at P95 (38 ms)!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>6. Industrial GPIO Safety (Beyond <code>GPIO.cleanup()</code>)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 8 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>6. Industrial GPIO Safety (Beyond <code>GPIO.cleanup()</code>)</h2>
         <ul>
             <li><strong>Golden Rule:</strong> AI inference must <strong>NEVER</strong> be the sole safety interlock on industrial machinery!</li>
             <li><strong>Electrical Isolation:</strong> 3.3 V GPIO &rarr; opto-isolated relay or MOSFET driver + reverse-biased <strong>flyback diode</strong> across inductive coils.</li>
             <li><strong>Fail-Safe Wiring:</strong> Choose <strong>NO vs. NC</strong> relay contacts so power loss or OS crash defaults to the safest physical state.</li>
             <li><strong>Hardware E-Stop &amp; Debouncing:</strong> Independent physical E-stop in series + watchdogs + 3-frame temporal debouncing.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>7. Distributed LAN VLMs &amp; Industrial Cybersecurity</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 9 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>7. Distributed LAN VLMs &amp; Industrial Cybersecurity</h2>
         <ul>
             <li><strong>Hardware Verification:</strong> Moondream2 fits 8 GB Pi 5 / Orin Nano / lab GPU PCs; original 4 GB Jetson Nano is memory-tight.</li>
             <li><strong>Latency Budget:</strong> Total LAN time = <code>encode + base64 upload + remote inference + response RTT</code>.</li>
             <li><strong><code>OLLAMA_HOST=0.0.0.0:11434</code> Warning:</strong> Listens on all interfaces with ZERO built-in auth!</li>
             <li><strong>Mandatory Controls:</strong> Isolate on an OT/lab VLAN, lock port <code>11434</code> with <code>ufw</code> IP allow-lists, and put TLS + Bearer Token auth via Nginx/Caddy in front!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>8. Module 11 Practical Labs (Week 13)</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 10 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>8. Module 11 Practical Labs (Week 13)</h2>
         <ul>
             <li><strong>Lab 1 (RPi 5 Gateway):</strong> Queued two-step SQLite WAL store-and-forward + YOLOv8 + offline restart recovery.</li>
             <li><strong>Lab 2 (Jetson QC &amp; Safe GPIO):</strong> FP32 vs. TensorRT FP16 benchmark (200+ frames, P95) + 3-frame debouncing + opto-isolated safety design.</li>
             <li><strong>Lab 3 (Secured LAN VLM):</strong> Hardened Moondream2 server + local vs. remote transmission/inference latency comparison.</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
-    <div class="slide">
-        <h2>9. Bridge to Module 12: From Edge Platforms to Autonomy</h2>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 11 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 11: Edge Gateways &amp; LAN VLMs</div>
+    </div>
+    <div class="vut-body">
+<h2>9. Bridge to Module 12: From Edge Platforms to Autonomy</h2>
         <ul>
             <li><strong>Module 11</strong> built the stationary multi-tier edge platform (ESP32 + RPi 5 + Jetson + LAN VLM).</li>
             <li><strong>Companion Computer vs. Flight Controller:</strong> In <strong>Module 12</strong>, a Linux companion SBC (RPi 5 / Jetson, optionally running BlueOS) handles vision &amp; high-level AI decisions, while a real-time autopilot (<strong>ArduPilot</strong>) handles 400 Hz stabilization &amp; safety.</li>
             <li><strong>Communication Bridge:</strong> Companion AI sends structured velocity/waypoint commands over <strong>MAVLink</strong> (via <code>pymavlink</code> or <code>MAVLink2REST</code>) — never direct motor PWM!</li>
             <li><strong>Shared Engineering Truth:</strong> AI makes intelligent high-level decisions; deterministic controllers maintain physical safety!</li>
         </ul>
-        <div class="footer-note">Vaal University of Technology &bull; EIARI4A (2027)</div>
     </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 12: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 11 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about two-step SQLite WAL crash recovery, FP32 vs. TensorRT FP16 benchmarking, opto-isolated BMS relay safety, or VLAN hardening on port 11434? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+
 <script src="../../assets/slides.js"></script>
 </body>
 </html>

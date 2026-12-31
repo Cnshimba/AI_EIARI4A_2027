@@ -3,149 +3,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Module 3 Slides - Slides</title>
-    <style>
-        * { margin: 0; padding: 0; box-sizing: border-box; }
-        
-        body {
-            font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-            background: #1a1a2e;
-            color: #ffffff;
-            padding: 40px 20px;
-        }
-        
-        .slide {
-            min-height: 100vh;
-            max-width: 1200px;
-            margin: 0 auto 40px auto;
-            padding: 80px 100px;
-            background: linear-gradient(135deg, #002F6E 0%, #142a46 100%);
-            border-radius: 20px;
-            box-shadow: 0 8px 32px rgba(0, 0, 0, 0.4);
-            display: flex;
-            flex-direction: column;
-            justify-content: center;
-        }
-        
-        .slide:nth-child(even) {
-            background: linear-gradient(135deg, #142a46 0%, #002F6E 100%);
-        }
-        
-        .title-slide {
-            text-align: center;
-            align-items: center;
-            background: linear-gradient(135deg, #0f223d 0%, #002F6E 100%);
-        }
-        
-        .title-slide h1 {
-            font-size: 3.5em;
-            margin-bottom: 20px;
-            color: #c9984a;
-            text-shadow: 2px 2px 4px rgba(0,0,0,0.5);
-        }
-        
-        .title-slide p {
-            font-size: 1.5em;
-            color: #ffffff;
-        }
-        
-        h2 {
-            font-size: 2.8em;
-            color: #c9984a;
-            margin-bottom: 40px;
-            border-bottom: 4px solid #c9984a;
-            padding-bottom: 20px;
-        }
-        
-        h3 {
-            font-size: 2em;
-            color: #ffffff;
-            margin-top: 30px;
-            margin-bottom: 20px;
-        }
-        
-        p {
-            font-size: 1.5em;
-            line-height: 1.8;
-            margin-bottom: 20px;
-        }
-        
-        ul, ol {
-            font-size: 1.5em;
-            margin-left: 50px;
-            margin-bottom: 25px;
-            line-height: 1.8;
-        }
-        
-        li {
-            margin-bottom: 15px;
-            line-height: 1.8;
-        }
-        
-        li p {
-            font-size: inherit;
-            margin-bottom: 0;
-            line-height: inherit;
-        }
-        
-        blockquote {
-            background: rgba(201, 152, 74, 0.1);
-            border-left: 6px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            font-style: italic;
-            font-size: 1.2em;
-        }
-        
-        code {
-            background: #0f172a;
-            color: #38bdf8;
-            padding: 4px 8px;
-            border-radius: 4px;
-            font-family: 'Courier New', monospace;
-            font-size: 0.9em;
-        }
-        
-        pre {
-            background: #0f0f0f;
-            border-left: 4px solid #c9984a;
-            padding: 25px;
-            margin: 25px 0;
-            overflow-x: auto;
-            border-radius: 8px;
-        }
-        
-        pre code {
-            background: transparent;
-            padding: 0;
-            color: inherit;
-        }
-        
-        img {
-            max-width: 80%;
-            height: auto;
-            margin: 25px auto;
-            display: block;
-            border-radius: 10px;
-            box-shadow: 0 4px 12px rgba(0, 0, 0, 0.3);
-        }
-        
-        a {
-            color: #38bdf8;
-            text-decoration: none;
-        }
-        
-        a:hover {
-            text-decoration: underline;
-        }
-        
-        @media print {
-            .slide {
-                page-break-after: always;
-                min-height: 100vh;
-            }
-        }
-    </style>
+    <title>Module 3: ML Pipelines & Classification Foundations | VUT Slides</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700;800&family=JetBrains+Mono:wght@400;500;600&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="../../assets/slide-template/vut-slides.css">
     <script>
         MathJax = {
             tex: {
@@ -157,11 +18,63 @@
     </script>
     <script id="MathJax-script" async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-mml-chtml.js"></script>
 </head>
-<body>
-    <div class="slide title-slide">
-<h1>Module 3: Machine Learning Foundations</h1>
+<body class="vut-theme">
+
+<!-- SLIDE 1: OFFICIAL VUT COVER DESIGN -->
+<div class="slide title-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">EIARI4A &bull; Unit 1 &bull; Module 3 &bull; 2027</span>
+        <h1>ML Pipelines &amp; Classification Foundations</h1>
+        <p class="vut-cover-subtitle">Scikit-Learn ColumnTransformer pipelines, stratified splits, cross-validation, Naïve Bayes &amp; ROC/PR metrics.</p>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Schedule:</strong> 15–19 Feb 2027 (ELO 2, ELO 3)</span>
+            <span><strong>Flagship:</strong> Data Centre AI (Milestone 02)</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle"></span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 2: OFFICIAL VUT CONTENTS SLIDE -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="Vaal University of Technology" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
+        <h2>CONTENTS</h2>
+        <ul class="vut-toc-list">
+            <li><span><span class="toc-num">1.</span> Learning Outcomes</span><span>3</span></li>
+            <li><span><span class="toc-num">2.</span> The Paradigm Shift</span><span>4</span></li>
+            <li><span><span class="toc-num">3.</span> Taxonomy of Machine Learning</span><span>5</span></li>
+            <li><span><span class="toc-num">4.</span> The Engineering Workflow &amp; Pipelines</span><span>6</span></li>
+            <li><span><span class="toc-num">5.</span> How Learning Happens (Internals)</span><span>8</span></li>
+            <li><span><span class="toc-num">6.</span> Generalization: Bias–Variance Tradeoff</span><span>9</span></li>
+            <li><span><span class="toc-num">7.</span> Probability, Naïve Bayes &amp; Evaluation Metrics</span><span>10</span></li>
+            <li><span><span class="toc-num">8.</span> Summary</span><span>12</span></li>
+        </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">2</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 3 -->
+<div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>1. Learning Outcomes</h2>
 <p><strong>By the end of this session, you will be able to:</strong><br />
 1.  <strong>Differentiate</strong> between Traditional Programming and Machine Learning.<br />
@@ -170,8 +83,22 @@
 4.  <strong>Split</strong> data into Training and Testing sets significantly.<br />
 5.  <strong>Diagnose</strong> Overfitting vs Underfitting.</p>
 <p><strong>Module Goal</strong>: Transition from "Writing Rules" to "Teaching Machines."</p>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">3</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 4 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>2. The Paradigm Shift</h2>
 <h3>Programming vs Learning</h3>
 <ul>
@@ -189,8 +116,22 @@
 </li>
 </ul>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#c9984a]/10 dark:bg-[#c9984a]/20 border-[#c9984a] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#c9984a]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M9.663 17h4.673M12 3v1m6.364 1.636l-.707.707M21 12h-1M4 12H3m3.343-5.657l-.707-.707m2.828 9.9a5 0 117.072 0l-.548 5.478a1 1 0 01-1.636 0L9.663 17z"></path></svg><div class="flex-1 text-sm md:text-base"><strong>Key Insight</strong>: We don't code the solution. We code the pipeline that finds the solution.</p></div></div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">4</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 5 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>3. Taxonomy of Machine Learning</h2>
 <h3>3.1 Supervised Learning (The Teacher)</h3>
 <ul>
@@ -216,8 +157,22 @@
 <li><p><strong>Definition</strong>: An <strong>Agent</strong> interacts with an <strong>Environment</strong>, earning <strong>Rewards / Penalties</strong> to learn an optimal <strong>Policy</strong>.</p></li>
 <li><p><strong>Examples</strong>: Autonomous robotics, adaptive control, AlphaGo, and LLM alignment (RLHF).</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">5</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 6 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>4. The Engineering Workflow &amp; Pipelines</h2>
 <h3>4.1 Stratified Train / Val / Test Split</h3>
 <ul>
@@ -230,8 +185,22 @@
 <li><p><strong>Golden Rule</strong>: Fit <code>SimpleImputer</code>, <code>StandardScaler</code>, and <code>OneHotEncoder</code> <em>only</em> on training folds.</p></li>
 <li><p><strong><code>ColumnTransformer</code> + <code>Pipeline</code></strong>: Bundles preprocessing + estimator into one <code>.fit()</code> / <code>.predict()</code> object.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">6</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 7 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>5. Cross-Validation &amp; Hyperparameter Tuning</h2>
 <h3>5.1 K-Fold Cross-Validation (<code>cross_val_score</code>)</h3>
 <ul>
@@ -243,8 +212,22 @@
 <li><p><strong><code>GridSearchCV</code></strong>: Exhaustively tests all combinations in a small grid.</p></li>
 <li><p><strong><code>RandomizedSearchCV</code></strong>: Efficiently samples large or continuous hyperparameter spaces.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">7</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 8 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>6. How Learning Happens (Internals)</h2>
 <h3>Components of a Model</h3>
 <ol>
@@ -254,8 +237,22 @@
 <li><strong>Gradient Descent</strong>: The "Hike" (Adjusting weights to lower the error).</li>
 </ol>
 <div class="flex items-start p-4 my-4 rounded-lg border-l-4 shadow-sm bg-[#002F6E]/10 dark:bg-[#002F6E]/20 border-[#002F6E] text-slate-700 dark:text-slate-300"><svg class="w-6 h-6 mr-3 flex-shrink-0 text-[#002F6E]" fill="none" stroke="currentColor" viewBox="0 0 24 24"><path stroke-linecap="round" stroke-linejoin="round" stroke-width="2" d="M13 16h-1v-4h-1m1-4h.01M21 12a9 9 0 11-18 0 9 9 0 0118 0z"></path></svg><div class="flex-1 text-sm md:text-base">Learning is simply finding the specific Weights and Biases that minimize the Loss Function (derived in Module 4).</div></div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">8</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 9 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>7. Generalization: Bias–Variance Tradeoff</h2>
 <h3>Overfitting vs Underfitting</h3>
 <ul>
@@ -263,8 +260,22 @@
 <li><p><strong>Overfitting (High Variance)</strong>: Model memorizes noise (e.g., KNN at <code>k=1</code>: 100% Train, lower Val).</p></li>
 <li><p><strong>Fixes</strong>: More data, simpler model, cross-validation, or Regularization (Module 4).</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">9</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 10 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>8. Probability, Naïve Bayes &amp; Evaluation Metrics</h2>
 <h3>Bayes' Theorem &amp; <code>GaussianNB</code></h3>
 <p>$$P(A|B) = \frac{P(B|A) \cdot P(A)}{P(B)}$$</p>
@@ -276,8 +287,22 @@
 <li><p><strong>F1-Score &amp; ROC / PR AUC</strong>: Balanced summary &amp; threshold-independent ranking.</p></li>
 <li><p><strong>Regression Preview</strong>: <strong>RMSE</strong> penalizes large outliers; <strong>MAE</strong> is outlier-robust.</p></li>
 </ul>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">10</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 11 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>9. Section Checkpoint</h2>
 <ol>
 <li><strong>Scenario</strong>: You want to predict if a credit card transaction is fraudulent. Is this Regression, Classification, or Clustering?</li>
@@ -291,8 +316,22 @@
 2.  **Unsupervised** (Clustering: No "correct" answer given).
 3.  **FALSE**! Never train on the Test Set. That is cheating (Data Leakage).
 </details>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">11</span>
+        </div>
+    </div>
 </div>
+<!-- SLIDE 12 -->
 <div class="slide">
+    <div class="vut-header">
+        <img src="../../assets/slide-template/vut-logo-header.svg" alt="VUT" class="vut-header-logo">
+        <div class="vut-running-title">EIARI4A &bull; Module 3: ML Pipelines &amp; Classification</div>
+    </div>
+    <div class="vut-body">
 <h2>10. Summary</h2>
 <table>
 <thead>
@@ -328,6 +367,38 @@
 </tr>
 </tbody>
 </table>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-confidential">The contents of this presentation is confidential. &copy;VUT</span>
+            <span class="vut-slide-circle">12</span>
+        </div>
+    </div>
+</div>
+<!-- SLIDE 13: OFFICIAL VUT CLOSING / THANK YOU & QUESTIONS SLIDE -->
+<div class="slide closing-slide">
+    <img src="../../assets/slide-template/vut-logo-cover.svg" alt="Vaal University of Technology" class="vut-cover-logo">
+    <div class="vut-cover-content">
+        <span class="vut-cover-kicker">End of Module 3 &bull; EIARI4A 2027</span>
+        <h1>Thank You!</h1>
+        <div class="vut-qa-box">
+            <div class="qa-title">Questions, Comments &amp; Discussion?</div>
+            <p>Have a question about preventing data leakage, ColumnTransformer pipelines, 5-fold cross-validation, or Assignment 1 (Data Centre Network IDS)? Raise your hand or ask now!</p>
+        </div>
+        <div class="vut-cover-meta">
+            <span><strong>Lecturer:</strong> Mr KT Nshimba</span>
+            <span><strong>Email:</strong> nshimba@vut.ac.za</span>
+            <span><strong>Office:</strong> Main Campus, Room S314</span>
+        </div>
+    </div>
+    <div class="vut-footer">
+        <div class="vut-dept-badge">Electrical<br>Engineering<br>Department</div>
+        <div class="vut-footer-right">
+            <span class="vut-website">www.vut.ac.za</span>
+            <span class="vut-slide-circle">13</span>
+        </div>
+    </div>
 </div>
 
 <script src="../../assets/slides.js"></script>
